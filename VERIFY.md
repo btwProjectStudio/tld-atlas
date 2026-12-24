@@ -1,9 +1,9 @@
 # Verify the archive · Проверка архива
 
-**TLD-Atlas-v3-RU-EN.zip** · 51,537,105 bytes / 51 537 105 байт · SHA-256
+**TLD-Atlas-v1.0.0-RU-EN.zip** · 51,539,147 bytes / 51 539 147 байт · SHA-256
 
 ```text
-c71505e12b2632e1407b56d585f9e65ba26a7e6bc9b11cc1314d9b42d20e87d6
+caef97ac2ec4dd1cc1873474a13ed821faa11c85ba4c3851c858f364b524ec76
 ```
 
 Open a terminal in the download folder. Run the command for your device and compare all 64 characters with the value above. Uppercase and lowercase are equivalent.
@@ -13,19 +13,19 @@ Open a terminal in the download folder. Run the command for your device and comp
 **Windows · PowerShell**
 
 ```powershell
-Get-FileHash .\TLD-Atlas-v3-RU-EN.zip -Algorithm SHA256
+Get-FileHash .\TLD-Atlas-v1.0.0-RU-EN.zip -Algorithm SHA256
 ```
 
 **macOS**
 
 ```sh
-shasum -a 256 TLD-Atlas-v3-RU-EN.zip
+shasum -a 256 TLD-Atlas-v1.0.0-RU-EN.zip
 ```
 
 **Linux**
 
 ```sh
-sha256sum TLD-Atlas-v3-RU-EN.zip
+sha256sum TLD-Atlas-v1.0.0-RU-EN.zip
 ```
 
 A matching hash confirms that the bytes match this release. Scan the file with your antivirus. If the hash differs or a threat is detected, do not open it.

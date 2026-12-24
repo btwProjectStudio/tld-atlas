@@ -1,18 +1,15 @@
-# Changes · История изменений
+# Releases · История выпусков
 
-## 3.0.1 · 2026-12-24
+## v1.0.0 · 24.12.2026
 
-- Mobile instructions now cover iOS and Android. The ZIP includes a bilingual page index next to the HTML and PDF. Map images and marker data are unchanged.
-- В инструкции добавлены iOS и Android. Рядом с HTML и PDF в ZIP лежит двуязычная памятка с номерами страниц. Изображения карт и данные меток не менялись.
+### English · First release
 
-## 3.0.0 · 2026-12-24
+- Explore 22 regions and transition zones in one offline HTML map. Switch languages without losing your view or filters.
+- Start with hidden markers. Search for landmarks, choose among 72 marker types and plan routes between regions.
+- Use the 100-page PDF atlas on iOS and Android. The English index starts on page 51. A bilingual page guide is included in the ZIP.
 
-- A single bilingual HTML map and a 100-page PDF. Switching languages keeps the current view and filters.
-- Overview and detail sheets for 22 regions and transition zones. Start with hidden pins, reveal individual items or open the full sheet.
-- Region search, indexed pins and a route planner for transitions. Iron Road coverage is partial.
+### Русский · Первый выпуск
 
-## Изменения
-
-- Одна HTML-карта на двух языках и PDF на 100 страниц. При смене языка сохраняются положение и фильтры.
-- В атласе 22 региона и переходные зоны. Можно скрыть метки, открыть отдельные предметы или посмотреть подробный лист.
-- Добавлены поиск по регионам, переход между метками и планирование маршрута. Iron Road представлен частично.
+- На одной офлайн-карте собраны 22 региона и переходные зоны. При смене языка сохраняются положение карты и фильтры.
+- При запуске метки скрыты. Доступны поиск ориентиров, 72 типа меток и построение маршрутов между регионами.
+- PDF-атлас для iOS и Android содержит 100 страниц. Русское оглавление на странице 1. В ZIP есть двуязычная памятка с номерами страниц.

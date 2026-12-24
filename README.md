@@ -1,6 +1,6 @@
 # 🗺️ The Long Dark · BPS MAPS
 
-**Offline atlas · Офлайн-атлас | RU + EN | v3.0.1 | 51.5 MB / 51,5 МБ**
+**Offline atlas · Офлайн-атлас | RU + EN | v1.0.0 | 51.5 MB / 51,5 МБ**
 
 [English](#en) · [Русский](#ru) · [Steam guide · Руководство Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
 
@@ -10,9 +10,9 @@
 
 Pick the pins you want to see. Compare locations across the island, zoom in on a shelter and plan a way back to the coast without revealing every cache.
 
-**[⬇ Download from Google Drive](https://drive.google.com/file/d/1WVazjLwJJ2iQGNKsjhMNWk0N-8u50MRB/view?usp=sharing) · [⬇ Download from GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.1)**
+**[⬇ Download from Google Drive](https://drive.google.com/file/d/1WVazjLwJJ2iQGNKsjhMNWk0N-8u50MRB/view?usp=sharing) · [⬇ Download from GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0)**
 
-Under **Assets**, choose **TLD-Atlas-v3-RU-EN.zip**. The Source code archives contain only documentation and previews. Google Drive may omit the PDF from its preview. Download and extract the entire ZIP.
+Under **Assets**, choose **TLD-Atlas-v1.0.0-RU-EN.zip**. The Source code archives contain only documentation and previews. Google Drive may omit the PDF from its preview. Download and extract the entire ZIP.
 
 - 🗺️ **22 regions and transition zones** with spoiler-free diagrams and detailed sheets.
 - 🔎 **Search** for a region or landmark, then zoom straight to it.
@@ -52,9 +52,9 @@ Open **Filters** with an empty search box to see all types. Counts apply to the 
 
 Выберите, какие метки показать. Сравните регионы, найдите укрытие и проложите путь к побережью, оставив остальные тайники в секрете.
 
-**[⬇ Скачать с Google Диска](https://drive.google.com/file/d/1WVazjLwJJ2iQGNKsjhMNWk0N-8u50MRB/view?usp=sharing) · [⬇ Скачать с GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.1)**
+**[⬇ Скачать с Google Диска](https://drive.google.com/file/d/1WVazjLwJJ2iQGNKsjhMNWk0N-8u50MRB/view?usp=sharing) · [⬇ Скачать с GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0)**
 
-В разделе **Assets** выберите **TLD-Atlas-v3-RU-EN.zip**. В архивах Source code только документация и иллюстрации. Google Диск иногда скрывает PDF в предпросмотре. Скачайте и распакуйте ZIP целиком.
+В разделе **Assets** выберите **TLD-Atlas-v1.0.0-RU-EN.zip**. В архивах Source code только документация и иллюстрации. Google Диск иногда скрывает PDF в предпросмотре. Скачайте и распакуйте ZIP целиком.
 
 - 🗺️ **22 региона и переходные зоны** со схемами без спойлеров и подробными картами.
 - 🔎 **Поиск** по регионам и ориентирам с переходом к нужному месту.
@@ -104,13 +104,21 @@ Survival mode for Pilgrim, Voyageur and Stalker. Iron Road coverage is partial. 
 
 ### ❤️ Support BPS MAPS · Поддержать BPS MAPS
 
-If this atlas helped you find your way, share it with another survivor. A report with the region, nearby landmark and game version helps us fix the next map. 
+If this atlas helped you, share it with another survivor. To report an error, include the region, nearest landmark and game version.
 
-**I’d be grateful for a financial contribution to BPS MAPS.** Donations help pay for tools, keep the maps up to date and bring the atlas to more games. Donations are voluntary and every feature is free.
+**I’d be grateful for a donation to BPS MAPS.** Donations help pay for tools, keep maps up to date and create atlases for more games.
+
+**My goal is to keep every atlas free for everyone, with no subscriptions, ads or paid features.**
+
+Donations are optional. Thank you for helping BPS MAPS grow!
 
 Если с атласом стало проще ориентироваться, поделитесь им с другими игроками. Нашли ошибку? Укажите регион, ближайший ориентир и версию игры. 
 
-**Буду благодарен за финансовую поддержку BPS MAPS.** Пожертвования помогают оплачивать инструменты, обновлять карты и делать атласы для других игр. Поддержка добровольная, все функции бесплатны.
+**Буду благодарен за финансовую поддержку BPS MAPS.** Пожертвования помогают оплачивать инструменты, обновлять карты и создавать атласы для других игр.
+
+**Моя цель — сохранить все атласы бесплатными для каждого игрока, без подписок, рекламы и платных функций.**
+
+Поддержка добровольная. Спасибо, что помогаете развивать проект!
 
 **[❤️ Donate via DonationAlerts · Поддержать деньгами](https://www.donationalerts.com/r/fatalist_btw)** · [Twitch](https://www.twitch.tv/fatalist_btw) · [YouTube](https://www.youtube.com/@fatalist_btw)
 

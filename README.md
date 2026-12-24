@@ -122,5 +122,5 @@ Donations are optional. Thank you for helping BPS MAPS grow!
 
 **[❤️ Donate via DonationAlerts · Поддержать деньгами](https://www.donationalerts.com/r/fatalist_btw)** · [Twitch](https://www.twitch.tv/fatalist_btw) · [YouTube](https://www.youtube.com/@fatalist_btw)
 
-Assembly, interface, RU/EN localization — fatalist_btw / btw Project Studio  
-Сборка, интерфейс, RU/EN локализация — fatalist_btw / btw Project Studio
+Assembly, interface, RU/EN localization — [fatalist_btw](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) / btw Project Studio  
+Сборка, интерфейс, RU/EN локализация — [fatalist_btw](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) / btw Project Studio

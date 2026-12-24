@@ -8,7 +8,7 @@
 
 ## English
 
-Find a hatchet near Mystery Lake without seeing the rest of the loot. Open one filter, zoom in on Lake Cabins and plan your way back to the coast.
+Pick the pins you want to see. Compare locations across the island, zoom in on a shelter and plan a way back to the coast without revealing every cache.
 
 **[⬇ Download from Google Drive](https://drive.google.com/file/d/1WVazjLwJJ2iQGNKsjhMNWk0N-8u50MRB/view?usp=sharing) · [⬇ Download from GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.1)**
 
@@ -16,7 +16,7 @@ Under **Assets**, choose **TLD-Atlas-v3-RU-EN.zip**. The Source code archives co
 
 - 🗺️ **22 regions and transition zones** with spoiler-free diagrams and detailed sheets.
 - 🔎 **Search** for a region or landmark, then zoom straight to it.
-- 🎯 **Filters** reveal selected pins. Select *Hatchet* to keep other items hidden.
+- 🎯 **72 filters in 6 groups** cover tools, wildlife, resources, supplies, locations and more.
 - 🧭 **Routes** connect regions using the fewest transitions on the diagram.
 - 📱 **PDF atlas for iOS and Android** with a linked index. All 100 pages work offline.
 
@@ -24,13 +24,23 @@ Open **TLD-Atlas.html** in a browser with JavaScript enabled. Try **Regions → 
 
 On a phone or tablet, open **TLD-Atlas.pdf** in the same folder. Start on **page 51**. Pages 53–74 are spoiler-free. Detailed maps start on page 79. If your reader ignores links, enter the page number.
 
-![Great Bear without loot markers](assets/EN-01-Island.jpg)
+### 📱 Take the atlas offline
+
+Tap a region, spread two fingers to zoom in and switch languages. On the right, the PDF opens the same region from its index. Search, filters and routes are available in HTML.
+
+![Mobile HTML gestures and PDF navigation](assets/EN-Mobile.gif)
+
+### 🎯 72 filters · 6 groups · 6,669 indexed pins
+
+Open **Filters** with an empty search box to see all types. Counts apply to the current region or the whole island. You can combine types. Pins count potential locations. The atlas never reads your save.
 
 <details><summary>Watch search, filters and routes · Reveals hatchet locations</summary>
 
 ![Find Lake Cabins](assets/EN-Search.gif)
 
-![Reveal only hatchets](assets/EN-Filters.gif)
+**🎯 Browse all 72 filters.** The count next to each type is for the current region. In this example, Mystery Lake has 433 indexed pins across all types, including 9 hatchet pins.
+
+![Scroll through the full list and select Hatchet](assets/EN-Filters.gif)
 
 ![Plan a route to Desolation Point](assets/EN-Route.gif)
 
@@ -40,7 +50,7 @@ On a phone or tablet, open **TLD-Atlas.pdf** in the same folder. Start on **page
 
 ## Русский
 
-Как найти топор у Загадочного озера и случайно не раскрыть всю добычу? Включите один фильтр, приблизьте домики у озера и проложите путь к побережью.
+Выберите, какие метки показать. Сравните регионы, найдите укрытие и проложите путь к побережью, оставив остальные тайники в секрете.
 
 **[⬇ Скачать с Google Диска](https://drive.google.com/file/d/1WVazjLwJJ2iQGNKsjhMNWk0N-8u50MRB/view?usp=sharing) · [⬇ Скачать с GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.1)**
 
@@ -48,7 +58,7 @@ On a phone or tablet, open **TLD-Atlas.pdf** in the same folder. Start on **page
 
 - 🗺️ **22 региона и переходные зоны** со схемами без спойлеров и подробными картами.
 - 🔎 **Поиск** по регионам и ориентирам с переходом к нужному месту.
-- 🎯 **Фильтры** для отдельных предметов. Включите «Топор», чтобы скрыть остальную добычу.
+- 🎯 **72 фильтра в 6 категориях** для инструментов, животных, ресурсов, припасов и других меток.
 - 🧭 **Маршруты** с минимальным числом переходов по схеме.
 - 📱 **PDF-атлас для iOS и Android** с кликабельным оглавлением. Все 100 страниц доступны офлайн.
 
@@ -56,13 +66,23 @@ On a phone or tablet, open **TLD-Atlas.pdf** in the same folder. Start on **page
 
 На телефоне или планшете откройте **TLD-Atlas.pdf** в той же папке. Оглавление на **странице 1**. Схемы без спойлеров на страницах 3–24, подробные карты начинаются с 29-й. Если переходы не работают, введите номер страницы.
 
-![Большой Медведь без меток добычи](assets/RU-01-Island.jpg)
+### 📱 Атлас на телефоне
+
+Выберите регион касанием, разведите пальцы для увеличения и смените язык. Справа тот же регион открывается из оглавления PDF. Поиск, фильтры и маршруты доступны в HTML.
+
+![Жесты в HTML и навигация в PDF](assets/RU-Mobile.gif)
+
+### 🎯 72 фильтра · 6 категорий · 6 669 меток
+
+Откройте **Фильтры** с пустой строкой поиска, чтобы увидеть все типы. Цифры относятся к выбранному региону или всему острову. Можно включить несколько типов сразу. Метки указывают возможные места находок. Атлас не читает ваше сохранение.
 
 <details><summary>Посмотреть поиск, фильтры и маршруты · Видны места появления топоров</summary>
 
 ![Поиск домиков у озера](assets/RU-Search.gif)
 
-![Фильтр топоров](assets/RU-Filters.gif)
+**🎯 Пролистайте все 72 фильтра.** Цифра рядом с типом относится к выбранному региону. В примере на Загадочном озере 433 метки всех типов, в том числе 9 меток топора.
+
+![Прокрутка всех фильтров и выбор топора](assets/RU-Filters.gif)
 
 ![Маршрут в Зону запустения](assets/RU-Route.gif)
 
@@ -84,11 +104,15 @@ Survival mode for Pilgrim, Voyageur and Stalker. Iron Road coverage is partial. 
 
 ### ❤️ Support BPS MAPS · Поддержать BPS MAPS
 
-If this atlas helped you find your way, share it with another survivor. A report with the region, nearby landmark and game version helps us fix the next map. Optional contributions help cover the time and tools needed to check markers and build atlases for more games. Every feature is free.
+If this atlas helped you find your way, share it with another survivor. A report with the region, nearby landmark and game version helps us fix the next map. 
 
-Если с атласом стало проще ориентироваться, поделитесь им с другими игроками. Нашли ошибку? Укажите регион, ближайший ориентир и версию игры. Добровольная поддержка помогает оплачивать инструменты, проверять метки и делать атласы для других игр. Все функции бесплатны.
+**I’d be grateful for a financial contribution to BPS MAPS.** Donations help pay for tools, keep the maps up to date and bring the atlas to more games. Donations are voluntary and every feature is free.
 
-[Support on DonationAlerts · Поддержать на DonationAlerts](https://www.donationalerts.com/r/fatalist_btw) · [Twitch](https://www.twitch.tv/fatalist_btw) · [YouTube](https://www.youtube.com/@fatalist_btw)
+Если с атласом стало проще ориентироваться, поделитесь им с другими игроками. Нашли ошибку? Укажите регион, ближайший ориентир и версию игры. 
+
+**Буду благодарен за финансовую поддержку BPS MAPS.** Пожертвования помогают оплачивать инструменты, обновлять карты и делать атласы для других игр. Поддержка добровольная, все функции бесплатны.
+
+**[❤️ Donate via DonationAlerts · Поддержать деньгами](https://www.donationalerts.com/r/fatalist_btw)** · [Twitch](https://www.twitch.tv/fatalist_btw) · [YouTube](https://www.youtube.com/@fatalist_btw)
 
 Assembly, interface, RU/EN localization — fatalist_btw / btw Project Studio  
 Сборка, интерфейс, RU/EN локализация — fatalist_btw / btw Project Studio

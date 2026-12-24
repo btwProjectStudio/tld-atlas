@@ -1,0 +1,26 @@
+name: "Viewer problem / Проблема с просмотром"
+description: "HTML, PDF, language or download / HTML, PDF, перевод или скачивание"
+title: "[Atlas] "
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: "Where / Где возникла проблема"
+      options:
+        - HTML
+        - PDF
+        - "Download / Скачивание"
+        - "Localization / Перевод"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: "Device, OS and browser or reader / Устройство, система и программа просмотра"
+  - type: textarea
+    id: repro
+    attributes:
+      label: "Steps and result / Действия и результат"
+      description: "Remove personal details from screenshots. / Скройте личные данные на скриншотах."
+    validations:
+      required: true

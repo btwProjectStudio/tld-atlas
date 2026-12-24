@@ -1,12 +1,12 @@
 name: "Map correction / Ошибка на карте"
 description: "Missing or misplaced marker, route or label / Метка, переход или подпись"
-title: "[Map] "
+title: "[Map / Карта] "
 body:
   - type: input
     id: region
     attributes:
       label: "Region and landmark / Регион и ориентир"
-      placeholder: "Mystery Lake · Lake Cabins"
+      placeholder: "Mystery Lake · Lake Cabins / Загадочное озеро · Домики у озера"
     validations:
       required: true
   - type: input

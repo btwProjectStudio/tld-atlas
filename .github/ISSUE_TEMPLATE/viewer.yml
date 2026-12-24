@@ -1,6 +1,6 @@
 name: "Viewer problem / Проблема с просмотром"
 description: "HTML, PDF, language or download / HTML, PDF, перевод или скачивание"
-title: "[Atlas] "
+title: "[Atlas / Атлас] "
 body:
   - type: dropdown
     id: part

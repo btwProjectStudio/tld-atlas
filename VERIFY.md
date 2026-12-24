@@ -1,9 +1,9 @@
 # Verify the archive · Проверка архива
 
-**TLD-Atlas-v3-RU-EN.zip** · 51,536,156 bytes · SHA-256
+**TLD-Atlas-v3-RU-EN.zip** · 51,537,105 bytes / 51 537 105 байт · SHA-256
 
 ```text
-28882c0940afbbfdd7a551034b80083fc7895b6aeb94b78af60ffd2c8caae9fb
+c71505e12b2632e1407b56d585f9e65ba26a7e6bc9b11cc1314d9b42d20e87d6
 ```
 
 Open a terminal in the download folder. Run the command for your device and compare all 64 characters with the value above. Uppercase and lowercase are equivalent.
@@ -35,6 +35,7 @@ A matching hash confirms that the bytes match this release. Scan the file with y
 | File · Файл | Purpose · Содержимое |
 | --- | --- |
 | TLD-Atlas.html | Interactive map with embedded JavaScript · Карта со встроенным JavaScript |
-| TLD-Atlas.pdf | 100 pages · 100 страниц |
+| TLD-Atlas.pdf | PDF atlas for iOS and Android, 100 pages · PDF-атлас для iOS и Android, 100 страниц |
+| PDF - iOS + Android.txt | Mobile page index · Страницы для телефона |
 | START-RU.txt, START-EN.txt | Instructions · Инструкции |
 | Fonts/inter-OFL.txt, Fonts/oswald-OFL.txt | Font licenses · Лицензии шрифтов |

@@ -1,22 +1,22 @@
-name: "Map correction / Ошибка на карте"
-description: "Missing or misplaced marker, route or label / Метка, переход или подпись"
-title: "[Map / Карта] "
+name: EN · Map correction
+description: Missing or misplaced marker, route or label
+title: '[Map] '
 body:
-  - type: input
-    id: region
-    attributes:
-      label: "Region and landmark / Регион и ориентир"
-      placeholder: "Mystery Lake · Lake Cabins / Загадочное озеро · Домики у озера"
-    validations:
-      required: true
-  - type: input
-    id: version
-    attributes:
-      label: "Game version, difficulty and atlas version / Версия игры, сложность и версия атласа"
-  - type: textarea
-    id: issue
-    attributes:
-      label: "What did you see, and what did you expect? / Что вы видите и как должно быть?"
-      description: "One save may have different loot. Please include a cropped screenshot if possible. / Добыча может различаться. По возможности прикрепите фрагмент карты."
-    validations:
-      required: true
+- type: input
+  id: region
+  attributes:
+    label: Region and landmark
+    placeholder: Mystery Lake · Lake Cabins
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: Game version, difficulty and atlas version
+- type: textarea
+  id: issue
+  attributes:
+    label: What did you see, and what did you expect?
+    description: Loot varies between saves. If possible, include a cropped screenshot.
+  validations:
+    required: true

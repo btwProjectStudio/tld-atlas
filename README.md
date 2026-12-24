@@ -56,7 +56,7 @@ The atlas covers Survival mode on Pilgrim, Voyageur and Stalker. Iron Road is pa
 
 If you spot an error, include the region, nearest landmark and game version in your report.
 
-[Report a problem](https://github.com/btwProjectStudio/tld-atlas/issues/new/choose) · [Credits](CREDITS.md#en) · [Release history](CHANGELOG.md#en)
+[Report a map error](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=map.yml) · [Report an atlas issue](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=viewer.yml) · [Credits](CREDITS.md#en) · [Release history](CHANGELOG.md#en)
 
 ### ❤️ Support BPS MAPS
 
@@ -128,7 +128,7 @@ Assembly, interface, RU/EN localization — [fatalist_btw / btw Project Studio](
 
 Если заметили ошибку, укажите регион, ближайший ориентир и версию игры.
 
-[Сообщить об ошибке](https://github.com/btwProjectStudio/tld-atlas/issues/new/choose) · [Авторство](CREDITS.md#ru) · [История выпусков](CHANGELOG.md#ru)
+[Ошибка на карте](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=map-ru.yml) · [Проблема с атласом](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=viewer-ru.yml) · [Авторство](CREDITS.md#ru) · [История выпусков](CHANGELOG.md#ru)
 
 ### ❤️ Поддержать BPS MAPS
 

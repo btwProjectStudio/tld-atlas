@@ -1,0 +1,26 @@
+name: RU · Проблема с просмотром
+description: HTML, PDF, перевод или скачивание
+title: '[Атлас] '
+body:
+- type: dropdown
+  id: part
+  attributes:
+    label: Где возникла проблема?
+    options:
+    - HTML
+    - PDF
+    - Скачивание
+    - Перевод
+  validations:
+    required: true
+- type: input
+  id: device
+  attributes:
+    label: Устройство, система и программа просмотра
+- type: textarea
+  id: repro
+  attributes:
+    label: Действия и результат
+    description: Скройте личные данные на скриншотах.
+  validations:
+    required: true

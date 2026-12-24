@@ -1,0 +1,22 @@
+name: RU · Ошибка на карте
+description: Метка, переход или подпись
+title: '[Карта] '
+body:
+- type: input
+  id: region
+  attributes:
+    label: Регион и ориентир
+    placeholder: Загадочное озеро · Домики у озера
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: Версия игры, сложность и версия атласа
+- type: textarea
+  id: issue
+  attributes:
+    label: Что вы видите и как должно быть?
+    description: Добыча может различаться. По возможности прикрепите фрагмент карты.
+  validations:
+    required: true

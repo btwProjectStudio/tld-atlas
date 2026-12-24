@@ -1,4 +1,4 @@
-# BPS MAPS · v1.0.0
+# BPS MAPS · v1.0.0beta
 
 **[English](#en) · [Русский](#ru)**
 
@@ -6,7 +6,9 @@
 
 ## Release history
 
-### First release · 24 December 2026
+### Public beta · 24 December 2026
+
+I’ll be rebuilding the atlas from the ground up soon, with major improvements to the interface, search and route planning.
 
 - Explore 22 regions and transition zones in one offline HTML map. Switch languages without losing your view or filters.
 - Start with hidden markers. Search for landmarks, choose among 72 marker types and plan routes between regions.
@@ -20,7 +22,9 @@
 
 ## История выпусков
 
-### Первый выпуск · 24 декабря 2026
+### Открытая бета · 24 декабря 2026
+
+В ближайшее время я полностью переработаю атлас. Сделаю интерфейс удобнее, улучшу поиск и построение маршрутов.
 
 - На одной офлайн-карте собраны 22 региона и переходные зоны. При смене языка сохраняются положение карты и фильтры.
 - При запуске метки скрыты. Доступны поиск ориентиров, 72 типа меток и построение маршрутов между регионами.

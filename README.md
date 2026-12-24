@@ -6,13 +6,15 @@
 
 ## English
 
-**Offline atlas · v1.0.0 · 51.5 MB**
+**Offline atlas · v1.0.0beta · 51.5 MB**
+
+> I’ll be rebuilding the atlas from the ground up soon, with major improvements to the interface, search and route planning.
 
 Pick the pins you want to see. Compare locations across the island, zoom in on a shelter and plan a way back to the coast without revealing every cache.
 
-**[⬇ Download from Google Drive](https://drive.google.com/file/d/1WVazjLwJJ2iQGNKsjhMNWk0N-8u50MRB/view?usp=sharing) · [⬇ Download from GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/download/v1.0.0/TLD-Atlas-v1.0.0-RU-EN.zip)** · [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
+**[⬇ Download from Google Drive](https://drive.google.com/file/d/1WVazjLwJJ2iQGNKsjhMNWk0N-8u50MRB/view?usp=sharing) · [⬇ Download from GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/download/v1.0.0beta/TLD-Atlas-v1.0.0beta-RU-EN.zip)** · [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
 
-Download **TLD-Atlas-v1.0.0-RU-EN.zip** and extract the whole archive. The PDF may be missing from the Google Drive preview. If you use the [release page](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0#en), choose the atlas ZIP under **Assets**. The source archives contain documentation and previews only.
+Download **TLD-Atlas-v1.0.0beta-RU-EN.zip** and extract the whole archive. The PDF may be missing from the Google Drive preview. If you use the [release page](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta#en), choose the atlas ZIP under **Assets**. The source archives contain documentation and previews only.
 
 - 🗺️ **22 regions and transition zones** with spoiler-free diagrams and detailed sheets.
 - 🔎 **Search** for a region or landmark, then zoom straight to it.
@@ -78,13 +80,15 @@ Assembly, interface, RU/EN localization — [fatalist_btw / btw Project Studio](
 
 ## Русский
 
-**Офлайн-атлас · v1.0.0 · 51,5 МБ**
+**Офлайн-атлас · v1.0.0beta · 51,5 МБ**
+
+> В ближайшее время я полностью переработаю атлас. Сделаю интерфейс удобнее, улучшу поиск и построение маршрутов.
 
 Выберите, какие метки показать. Сравните регионы, найдите укрытие и проложите путь к побережью, оставив остальные тайники в секрете.
 
-**[⬇ Скачать с Google Диска](https://drive.google.com/file/d/1WVazjLwJJ2iQGNKsjhMNWk0N-8u50MRB/view?usp=sharing) · [⬇ Скачать с GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/download/v1.0.0/TLD-Atlas-v1.0.0-RU-EN.zip)** · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
+**[⬇ Скачать с Google Диска](https://drive.google.com/file/d/1WVazjLwJJ2iQGNKsjhMNWk0N-8u50MRB/view?usp=sharing) · [⬇ Скачать с GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/download/v1.0.0beta/TLD-Atlas-v1.0.0beta-RU-EN.zip)** · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
 
-Скачайте **TLD-Atlas-v1.0.0-RU-EN.zip** и распакуйте архив целиком. В предпросмотре Google Диска файл PDF иногда не виден. Если скачиваете со [страницы выпуска](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0#ru), выберите архив с указанным именем. В архивах с исходным кодом есть только документация и иллюстрации.
+Скачайте **TLD-Atlas-v1.0.0beta-RU-EN.zip** и распакуйте архив целиком. В предпросмотре Google Диска файл PDF иногда не виден. Если скачиваете со [страницы выпуска](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta#ru), выберите архив с указанным именем. В архивах с исходным кодом есть только документация и иллюстрации.
 
 - 🗺️ **22 региона и переходные зоны** со схемами без спойлеров и подробными картами.
 - 🔎 **Поиск** по регионам и ориентирам с переходом к нужному месту.

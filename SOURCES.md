@@ -66,3 +66,29 @@ The inspection drawings illustrate search stops and connections. Their footprint
 
 The web version fetches screenshots from credited hosts when you open their panels or explicitly save the gallery. The optional gallery uses a separate offline cache. The desktop HTML distributed to the project owner includes a private offline gallery. The original source pages, host credits and captions are in stills.js. Several Sundered Pass, Forsaken Airfield and Zone of Contamination views come from Hinterland’s official gallery at https://www.thelongdark.com/expansion/. Shots can show a different patch, condition or customization of the same location. Shared views of nearby landmarks have separate labels. All game imagery belongs to its respective owners.
 
+
+## Field additions · r3
+
+The field diagrams distinguish building-specific search stops, room-type examples and outside-only surveys. Numbers identify inspection points, not a random drop order. Some entries are for the exterior of a settlement or its approach. Only the facilities listed separately are treated as fixed. The same example can appear on multiple pins. Frame credits are attached to each gallery entry. The web edition refers to external hosts and stores successful images separately on request.
+
+- https://www.reddit.com/r/thelongdark/comments/197m7n7 (Lonely Lighthouse, stove and bed on different levels)
+- https://github.com/JasonSanford/the-long-dark-map/blob/gh-pages/index.html (ice fishing hut equipment)
+- https://steamcommunity.com/sharedfiles/filedetails/?id=937442672 (travel and site descriptions)
+- https://www.thelongdark.com/expansion/ (region images and expansion content)
+
+Pack rolls refer to the region changes described by Hinterland in December 2024. The table covers potential packs, not the chance of an encounter at the player’s location. Cougar grace periods are waiting times when enabled. Reports for the middle presets differ, so no exact arrival day is used there. Reports of a fixed item are conditional on the specified active site, in particular the lit signal fire. A percentage for a fixed find is not a measured frequency across every possible pin. Standard loot restrictions exclude crafting, story mode, custom settings and bugs.
+
+- https://hinterlandforums.com/topic/46031-quick-development-hotfixing-update-for-tld-leading-into-the-holidays-2024-edition/
+- https://hinterlandforums.com/forums/topic/46024-cougar-tips-tricks/?comment=304377&do=findComment
+- https://hinterlandforums.com/topic/46079-cougar-explainer-megathread-all-cougar-discussions-go-here/
+- https://hinterlandforums.com/topic/47812-can-someone-please-explain-the-cougar-timing/
+- https://www.reddit.com/r/thelongdark/comments/1r17xjz (active signal fire)
+- https://hinterlandforums.com/forums/topic/36215-first-time-interloper-problems/page/3/
+- https://steamcommunity.com/app/305620/discussions/0/591810592556420140/
+- https://www.reddit.com/r/thelongdark/comments/1lqih0h (Gold Mine and summit distinction)
+- https://steamcommunity.com/app/305620/discussions/16/597391520517075804/
+- https://www.youtube.com/watch?v=DJ3Hm8eAYCs
+- https://www.youtube.com/watch?v=9VpSYekJ3Dw
+- https://hinterlandforums.com/topic/45756-curious-about-stocked-prepper-caches/
+
+Personal samples only include completed inspections with a matching playthrough ID, site, floor and difficulty. A hit matches either catalogue language after punctuation, case and spacing normalization. Quantities do not multiply hits. The 95% Wilson score interval for the observed share assumes independent searches and cannot correct for missed items, changing game versions or player selection bias. It does not modify the community data.

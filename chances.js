@@ -59,6 +59,7 @@ function pointFacts(o){
  if(o.id==='l448'||o.id==='l449')return note(t('Откройте схему, чтобы выбрать участок.','Open the diagram to select a track section.'));
  if(destinations(o).length)return '';
  if(o.rank===3)return note(t('Переход. Проверьте направление и снаряжение перед выходом.','Passage. Check direction and supplies before leaving.'));
+ if(o.j===67)return note(levelName()+' · '+factFor(67,run().level));
  if(o.j===50)return note(t('Короткий сигнальный пистолет со вспышкой. Заряжается сигнальными ракетами. Возможен на всех сложностях.','Short distress pistol with a flare burst. Uses flare shells. Available on all difficulties.'));
  if([61,62,64,65,66].includes(o.j)){
   const l=run().level;

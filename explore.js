@@ -120,6 +120,8 @@ profiles.l404.layout.push({key:'upper',fixed:[25,26,28]});
 const cacheIDs=[113,120,162,194,202,244,279,312,316];
 define(cacheIDs,'main');
 define([516],'garage',[54,82]);define([455],'site',[82]);define([102,671,159],"site",[84]);define([98,99,122,133,321,335,336,342,365,379],"site",[87]);define([144,157,176,304,370,625],"site",[54]);define([173],"site",[54,85]);define([9],"main",[54]);define([5],"site",[54,82]);profiles.l168.poss.push(54);profiles.l170.poss.push(87);profiles.l130.poss.push(87);
+// Register additional structures before building the regional directory.
+define([373,209,272,620,75,381,95,318,33,36,37,43,454,567,213,125,228,612,613,690,549,550,551,552,603,604,664,665,666,667,668,669,670,323,158,205,72,218,326,565,566,561,562,563,622,564,592,621,560,559],'site');
 const variants={165:46,166:46,372:102};
 const buildings=/\b(office|forestry lookout|house|cabin|cabins|residence|garage|lodge|store|shed|workshop|control tower|weather station|church|dam|warehouse|warehouses|hut|huts|prepper cache|hangar|trailer|trailers|bunkhouse|bunkhouses|barn|barns|lighthouse|terminal|farmhouse|basement|power plant|cottage|bunker|depot|train station|bank|credit union|shelter|homestead)\b/i;
 const under=p=>!!p&&(['l401','l403','l411','l412','l413','l414','l415','l651','l652','l747','l748'].includes(p.id)||[11,12,13,18].includes(p.j)||p.kind==='place'&&p.rank!==3&&/\b(cave|caves|mine|tunnels?|cavern|coalmine)\b/i.test(p.name[1])&&!/mine road|to the mine|entrance to the mine/i.test(p.name[1]));
@@ -127,15 +129,40 @@ const outdoors=p=>['l124','l187','l198','l437','l661'].includes(p?.id);
 const siteFor=p=>!!p&&(under(p)||p.id==='l152'||!!profiles[p.id]||[14,15,17,19].includes(p.j)||(p.kind==='place'&&p.rank!==3&&p.show&&buildings.test(p.name[1])&&!/destroyed|derelict|by the |^to |key required|washed out|inside guard|footpath|gate|old schoolhouse|exit|entrance|code/i.test(p.name[1])));
 const sites=Object.fromEntries(K.map(k=>[k,byRegion[k].filter(siteFor).sort((a,b)=>(!!profiles[b.id])-(!!profiles[a.id])||!!a.j-!!b.j)]));
 const sitesButton=()=>btn('buildings',null,glyph(14,17)+t('Здания и пещеры','Sites & caves'),'float');
+function siteBadges(p){
+ const areas=profiles[p.id]?.layout||[{key:'site'}];
+ const count=areas.filter(a=>guideOf(p,a)).length;
+ const photos=captures[p.id]?.length||0;
+ const label=photos&&captures[p.id].every(a=>/пример/i.test(a[3]))?t('Примеры','Examples'):t('Кадры','Shots');
+ return (count?' · '+t('Схемы','Plans')+' '+count:'')+(photos?' · '+label+' '+photos:'');
+}
 function siteList(){
+ let tab=0;
+ const options=[t('Все','All'),t('Несколько зон','Multi-zone'),t('С фото','Photos'),t('Планы','Plans')];
  const named=sites[region],remote=K.filter(k=>k!==region).flatMap(k=>sites[k]);
  dialog(t('Здания и пещеры','Buildings and caves'),`<input type="search" autocomplete="off" id="siteQuery" placeholder="${t('Поиск по острову','Search island')}" aria-label="${t('Поиск зданий','Search buildings')}">`+note(t('Сначала показан выбранный регион. Введите название места или региона для поиска по всей карте.','The current region appears first. Search for a location or region to look across the map.'))+'<div id="siteRows"></div>');
  const populate=()=>{
   const q=normalize($('siteQuery').value);
-  const find=s=>(!q?s:s.filter(p=>normalize(p.name.join(' ')+' '+regions[p.k]).includes(q)));
-  const section=(txt,group)=>group.length?title(txt,group.length)+group.map(p=>row('enter:'+p.id,glyph(p.j||(under(p)?12:14)),`<b>${esc(label(p))}</b><small>${vicinityName(p)}</small>`,ico('next',16),profiles[p.id]?'surveyed':'')).join(''):'';
-  $('siteRows').innerHTML=section(nameOf(region),find(named))+section(t('Другие регионы','Other regions'),find(q?remote:remote.filter(p=>profiles[p.id])))||note(t('Нет совпадений','No matches'));
+  const find=s=>s.filter(p=>{
+   if(tab===1&&!(profiles[p.id]?.layout.length>1))return false;
+   if(tab===2&&!captures[p.id])return false;
+   if(tab===3&&!samplePlans[p.id]&&!profiles[p.id]?.layout.some(z=>guideOf(p,z)))return false;
+   return !q||normalize(p.name.join(' ')+' '+regions[p.k]).includes(q);
+  });
+  const section=(txt,group)=>group.length?title(txt,group.length)+group.map(p=>row('enter:'+p.id,glyph(p.j||(under(p)?12:14)),`<b>${esc(label(p))}</b><small>${vicinityName(p)}${siteBadges(p)}</small>`,ico('next',16),profiles[p.id]?'surveyed':'')).join(''):'';
+  $('siteRows').innerHTML=section(nameOf(region),find(named))+section(t('Другие регионы','Other regions'),find(q||tab?remote:remote.filter(p=>profiles[p.id])))||note(t('Нет совпадений','No matches'));
  };
+ const bar=document.createElement('div');bar.className='segments floors';bar.id='siteFilters';
+ options.forEach((v,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=v;
+  b.classList.toggle('active',i===0);b.setAttribute('aria-pressed',String(i===0));
+  b.onclick=()=>{
+   tab=i;[...bar.children].forEach((el,k)=>{el.classList.toggle('active',k===i);el.setAttribute('aria-pressed',String(k===i))});
+   populate();
+  };
+  bar.append(b);
+ });
+ $('siteQuery').after(bar);
  $('siteQuery').oninput=populate;populate();
 }
 function openInterior(id,requested=0){
@@ -203,10 +230,15 @@ function siteLoot(o,spec){
  const cache=cacheAt(o);
  if(cache)rates.push(`<div class="split intel"><b>${cacheNote(lv)}</b><strong>${lv<3?'≈ 33%':'0%'}</strong></div>`);
  if(lv<3)for(const j of ordinaryLoot[n]||[])add(j,t('Возможен','Possible'));
+ if(n===144||n===157){
+  add(115,lv<3?t('Только у огня','Only when lit'):'0%');
+  if(lv>=3){add(116,t('У огня','When lit'));add(54,t('У огня','When lit'))}
+ }
+ for(const [j,ids] of Object.entries(gearStops))if(ids.includes(n)&&+j>=117)add(+j,lv>=3&&+j>=118&&+j<=123?'0%':t('Ориентир','Search area'));
  if(n===292){add(88,t('Фиксировано','Fixed'));add(89,t('Фиксировано','Fixed'))}
  if(recipeSites[n])add(103,t('С дополнением','With DLC'));
  if(lv<3&&variants[n])add(variants[n],t('Возможна · DLC','Possible · DLC'));
- if(lv>=3&&spec)for(const j of new Set(spec.poss))if(allowed(j)){
+ if(lv>=3&&spec)for(const j of new Set(spec.poss))if(allowed(j)&&!rates.some(r=>r.includes(`data-a="compare:${j}:site"`))){
   add(j,j===82&&spec.pct&&lv===3?'≈ '+spec.pct+'%':lv===4?t('Ориентир','Reference'):t('Возможен','Possible'));
  }
  const sampled=sampledSites[o.id];
@@ -218,7 +250,7 @@ function siteLoot(o,spec){
   }
  }
  const cave=habitat(o);
- const side=guidance(o,spec?.layout?.[floorIndex]?.key);
+ const side=(n===144||n===157)?t('В мире горит один из двух костров. Данные в карточке относятся только к активному месту. Ищите дым.','Only one of the two fires is lit per world. These reports apply to the active site only. Look for smoke.'):guidance(o,spec?.layout?.[floorIndex]?.key);
  const exits=destinations(o);
  let out=(side?note(side):'')+(cave?`<div class="wildnote">${ico(under(o)?'mountain':'paw',19)}<span>${cave}</span></div>`:'');
  if(exits.length)out+=title(t('Переходы','Exits'))+exits.map(k=>row('region:'+k,swatch(crossings(o.k,k)[0]),nameOf(k),ico('next'))).join('');
@@ -251,8 +283,8 @@ function showInterior(i=0,maintainPhotos=false){
  <div class="split"><small>${nameOf(o.k)}</small><div class="split">${tip('site-copy','share',t('Ссылка на зону','Link to area'),'link')}${btn('select:'+o.id,'target',t('На карту','Locate'),'link')}</div></div>`;
  const detail=(areas.length>1?`<div class="segments floors">${areas.map((a,n)=>chips('floor:'+n,zones[a.key][lang],floorIndex===n)).join('')}</div>`:'')+
  (area.fixed.length?title(t('Оснащение','Facilities'))+`<div class="fixtures">${area.fixed.map(j=>`<span>${glyph(j,18)} ${typeOf(j)}</span>`).join('')}</div>`:'');
- const scene=spec&&stationList(o,area).length?`<div id="roomSlot">${room(o,area)}</div>`:'';
- dialog(esc(label(o)),header+photoCard(o)+vicinityCard()+walkDetails(o)+detail+scene+siteLoot(o,spec)+'<div id="findSlot"></div>');
+ const scene=stationList(o,area).length?`<div id="roomSlot">${room(o,area)}</div>`:'';
+ dialog(esc(label(o)),header+detail+photoCard(o)+scene+linkedCards(o)+vicinityCard()+walkDetails(o)+siteLoot(o,spec)+'<div id="findSlot"></div>');
  enablePhotos(o);if(showPhotos&&$('photos'))$('photos').open=true;findForm();
  enableVicinity(o);
 }
@@ -302,6 +334,10 @@ function surveyReport(){
  ${note(t('Отметьте осмотр, даже если ничего не нашли. Сравниваются только эта зона и эта сложность. Одинаковая вещь считается один раз за прохождение, независимо от количества. Это ваши наблюдения.','Mark the search complete even if you found nothing. Only this area and difficulty are compared. An item counts once per run regardless of quantity. These are your own observations.'))}
  ${stats}</details></div>`;
 }
+const gearSuggestions=[];
+function gearOptions(){
+ return gearSuggestions[lang]??=[...new Set(gearByTitle.values())].map(lootName).sort((a,b)=>a.localeCompare(b,lang?'en':'ru')).map(v=>`<option value="${esc(v)}"></option>`).join('');
+}
 function findForm(index=-1){
  const box=$('findSlot');if(!box)return;
  const r=run(),l=r.level,site=viewing.id,zone=floorIndex;
@@ -311,7 +347,7 @@ function findForm(index=-1){
  box.innerHTML=title(t('Мои находки','My finds'),qty+' '+t('шт.','items'))+
  note(t('Укажите вещь и количество. Повторный ввод прибавляет штуки. Ваши записи не меняют шансы выпадения.','Enter an item and quantity. Adding the same item increases its count. Personal records do not change spawn rates.'))+
  `<form id="finding"><label>${t('Предмет','Item')}<input name="nameOfItem" autocomplete="off" required maxlength="80" placeholder="${t('Чипсы, крекеры…','Chips, crackers…')}" value="${esc(edit?.title)}" list="gearOptions"></label>
- <datalist id="gearOptions">${[t('Чипсы','Chips'),t('Крекеры','Crackers'),t('Банка персиков','Peaches'),t('Банка фасоли','Pork and beans'),t('Вяленое мясо','Beef jerky'),...[82,83,84,85,86,87,54,93,94,97,100].map(lootName)].map(v=>`<option value="${v}"></option>`).join('')}</datalist>
+ <datalist id="gearOptions">${gearOptions()}</datalist>
  <label>${t('Шт.','Qty')}<input type="number" inputmode="numeric" name="qty" value="${edit?.qty||1}" min="1" max="9999" required></label>
  <button type="submit" class="accent">${ico(edit?'check':'plus',17)}${edit?t('Изменить','Update'):t('Добавить','Add')}</button></form>`+
  r.finds.map((f,i)=>here(f)?findRow(f,i):'').join('')+surveyReport()+

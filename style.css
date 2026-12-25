@@ -496,3 +496,11 @@ button.endwalk{position:absolute;left:18px;top:82px;padding:8px 11px;background:
 
 .rail .rose{position:relative}
 .rail .rose:not([data-yaw="0"]):after{position:absolute;content:attr(data-yaw) "°";right:-1px;bottom:-2px;border-radius:6px;border:1px solid #deb079;background:#112630;padding:2px 4px;color:#ffd4a3;font-size:11px;font-weight:bold}
+
+.planScope{font-size:.84rem;margin:.5rem 0;color:var(--fg);font-weight:700}
+.floor>.note{margin:5px 0 10px}
+
+#siteFilters,#oddsGroups{margin-top:10px}
+#siteRows .row,#oddRows .row{content-visibility:auto;contain-intrinsic-size:auto 56px}
+#siteRows small,#oddRows small{line-height:1.35}
+@media (max-width:420px){.rateGrid{font-size:11px}.rateGrid td,.rateGrid th{padding:7px 3px;overflow-wrap:anywhere}}

@@ -174,6 +174,7 @@ function closePopup(){
  selected=null;$('popup').hidden=true;$('hover').hidden=true;if(footpath)toolbar();syncURL();frame();
 }
 function selectItem(id,move=true){
+ cancelWheel();
  const p=get(id);if(!p)return;
  if(p.j&&!allowed(p.j))return levels();
  const jump=region!==p.k||mode==='world';

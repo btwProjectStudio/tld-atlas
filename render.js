@@ -78,32 +78,8 @@ function bake(world,bounds,resolution,detail,key){
  }finally{[ctx,w,h,z,cx,cy,turns]=state;angleCache={}}
  return {key,c,resolution,x,y,a,b};
 }
-// Once the scale settles, scrolling a rotated sheet needs just a blit.
-// Never resample a previous frame. Draw the original sheet at each refill.
-let panBuffer=null,lastRasterZ=0,steadyFrames=0;
 function blitLayer(layer){
- const ww=layer.c.width/layer.resolution,hh=layer.c.height/layer.resolution;
- const {rad,s}=orientation();
- if(!moving||mobile()||Math.abs(s)<.01||w*h<1050000){
-  if(panBuffer){releaseLayer(panBuffer);panBuffer=null}
-  steadyFrames=0;lastRasterZ=z;
-  ctx.drawImage(layer.c,layer.x,layer.y,ww,hh);return;
- }
- if(z!==lastRasterZ){lastRasterZ=z;steadyFrames=0}
- if(++steadyFrames<3){ctx.drawImage(layer.c,layer.x,layer.y,ww,hh);return}
- const a=Math.round(w*px),b=Math.round(h*px),pad=165;
- const [x,y]=panBuffer?rotate((panBuffer.cx-cx)*z*px,(panBuffer.cy-cy)*z*px):[0,0];
- if(!panBuffer||panBuffer.src!==layer.c||panBuffer.rad!==rad||panBuffer.z!==z||panBuffer.px!==px||
-   panBuffer.a!==a||panBuffer.b!==b||Math.abs(x)>pad-1||Math.abs(y)>pad-1){
-  const c=panBuffer?.c||surface(a+pad*2,b+pad*2);
-  if(c.width!==a+pad*2||c.height!==b+pad*2){c.width=a+pad*2;c.height=b+pad*2}
-  const g=c.getContext('2d');
-  g.resetTransform();g.clearRect(0,0,c.width,c.height);g.translate(w*px/2+pad,h*px/2+pad);
-  g.rotate(rad);g.scale(px*z,px*z);g.translate(-cx,-cy);g.drawImage(layer.c,layer.x,layer.y,ww,hh);
-  panBuffer={src:layer.c,rad,z,px,a,b,cx,cy,c};
- }
- const [dx,dy]=rotate((panBuffer.cx-cx)*z*px,(panBuffer.cy-cy)*z*px);
- ctx.save();ctx.resetTransform();ctx.drawImage(panBuffer.c,Math.round(dx)-pad,Math.round(dy)-pad);ctx.restore();
+ ctx.drawImage(layer.c,layer.x,layer.y,layer.c.width/layer.resolution,layer.c.height/layer.resolution);
 }
 function landscape(){
  const large=mode==='world',s=mobile();

@@ -143,7 +143,7 @@ function worldLabels(){
   words(countText,x,y+bh*.27,strong?'#15363d':'#92dfcc',null,bw-8);
   hits.push([x,y,bw/2,bh/2,{to:k}]);
  }
- document.body.classList.toggle('compactWorld',crowded);
+ if(!overscan)document.body.classList.toggle('compactWorld',crowded);
 }
 
 

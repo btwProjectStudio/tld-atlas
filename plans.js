@@ -85,17 +85,22 @@ const overhead={
  board:'M-24-7H24V7H-24ZM-9-7V7 M9-7V7',
  80:'M-24-12H24V12H-24ZM-15-10V10M-3-7H16V7H-3Z',81:'M-24-14H24V14H-24ZM-10-8H10V8H-10ZM17 0H24'
 };
+const samplePlans={};
+const guideOf=(p,zone)=>floorGuides[p.id.slice(1)+'.'+zone.key]||samplePlans[p.id];
 function floorDrawing(p,zone,active,ids){
- const plan=floorGuides[p.id.slice(1)+'.'+zone.key];
+ const plan=guideOf(p,zone);
  if(!plan)return '';
  const places=plan.points.filter(q=>ids.includes(q.id));
  if(!places.length)return '';
  return `<figure class="floor"><div class="split"><b>${t('Вид сверху','Top view')}</b><small>${zones[zone.key][lang]}</small></div>
+ ${plan.kind?`<div class="planScope">${plan.kind[lang]}</div>`:''}
+ ${plan.tip?note(plan.tip[lang]):''}
  <div class="plan"><svg viewBox="0 0 340 216" preserveAspectRatio="none" aria-hidden="true">
  <defs><pattern id="boards" width="56" height="13" patternUnits="userSpaceOnUse"><rect width="56" height="13" fill="#263e48"/><path d="M56 0H0V13M27 0V6" fill="none" stroke="#688790" stroke-width=".6" opacity=".54"/></pattern></defs>
  <path d="${plan.bounds}" stroke="#09171f" stroke-width="12" stroke-linejoin="round" fill="url(#boards)"/>
  <path d="${plan.bounds}" stroke="#bed4d3" stroke-width="5.5" stroke-linejoin="round" fill="none"/>
  <path d="${plan.partitions}" stroke="#9cb1b8" stroke-width="4" fill="none"/>
+ ${plan.detail?`<path d="${plan.detail}" stroke="#96bec2" stroke-width="1.5" fill="none"/>`:''}
  ${plan.stairs?`<path d="${plan.stairs}" fill="#142833" stroke="#8bacb1" stroke-width="1.5"/><path d="M40 157H88M77 150L89 157L77 164" stroke="#bce0e0" fill="none" stroke-width="1.5"/>`:''}
  ${places.map(({id,x,y,angle})=>`<path transform="translate(${x},${y}) rotate(${angle})" d="${overhead[id]}" stroke="${id===active?'#85ffde':'#f3c27b'}" fill="${id===active?'#287562':'#7b5736'}" stroke-linejoin="round" stroke-width="2"/>`).join('')}</svg>
  ${places.map(({id,x,y})=>btn('fixture:'+ids.indexOf(id),null,String(ids.indexOf(id)+1),'node'+(id===active?' here':''),`aria-label="${inspection[id][lang]}" title="${inspection[id][lang]}" aria-pressed="${id===active}" style="left:${x/3.4}%;top:${y/2.16}%"`)).join('')}</div>

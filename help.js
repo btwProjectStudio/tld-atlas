@@ -18,12 +18,14 @@ function controls(){
 function about(){
  const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
  dialog(t('О карте','About the map'),
- `<div class="calling"><img src="assets/explorer.webp" width="79" height="79" alt="BPS MAPS"><div><strong>THE LONG DARK</strong><small>BPS MAPS · v2.0.0 stable</small>${link('https://github.com/btwProjectStudio','fatalist_btw / btw Project Studio')}</div></div>`+
+ `<div class="calling"><img src="assets/explorer.webp" width="79" height="79" alt="BPS MAPS"><div><strong>THE LONG DARK</strong><small>BPS MAPS · v2.0.0 stable · r3</small>${link('https://github.com/btwProjectStudio','fatalist_btw / btw Project Studio')}</div></div>`+
  note(t('22 региона и переходные зоны Большого Медведя. Нажмите Esc или логотип, чтобы вернуться к карте мира. Ваши заметки, метки и находки сохранятся.','Explore 22 regions and connecting zones on Great Bear. Press Esc or select the logo to return to the world map. Your notes, pins and finds stay saved.'))+
  `<div class="split">${btn('legend','list',t('Обозначения','Legend'),'secondary')}${btn('theme',day?'moon':'sun',t('Тема','Theme'),'secondary')}</div>`+
  railButton()+title(t('Быстрый старт','Quick start'))+
  row('tutorial:search',ico('search'),t('Найти регион и метки','Find a region and pins'),ico('next'))+
  row('tutorial:finds',ico('bag'),t('Записать находки','Log your finds'),ico('next'))+
+ row('buildings',glyph(14,18),t('Планы этажей и кадры из игры','Floor plans and game screenshots'),ico('next'))+
+ row('catalog:',ico('bag'),t('Шансы и наблюдения','Chances and observations'),ico('next'))+
  row('transfer',ico('save'),t('Экспорт и импорт журнала','Export and import a journal'),ico('next'))+
  title(t('Управление','Controls'))+controls()+
  row('compass',ico('target'),t('Компас и поворот карты','Compass and rotation'),ico('next'))+
@@ -37,7 +39,7 @@ function about(){
 }
 function legend(){
  const names=[0,1,2,3].map(passName).concat([t('Дорога','Road'),t('Тропа','Trail'),t('Река или ручей','River or stream')]);
- const marks=[['flag','Именной ориентир','Named landmark'],['cave','Вход в пещеру или шахту','Cave or mine entrance'],['cabin','Строение','Building'],['cross','Последний бой Макса','Max’s Last Stand'],['tree','Лес или бурелом','Forest or deadfall']];
+ const marks=[['flag','Именной ориентир','Named landmark'],['cave','Вход в пещеру или шахту','Cave or mine entrance'],['cabin','Строение','Building'],['church','Церковь','Church'],['beacon','Маяк','Lighthouse'],['depot','Склад, гараж или сарай','Warehouse, garage or barn'],['trailer','Вагончик','Trailer'],['bunker','Бункер','Bunker'],['fishHut','Рыбацкий домик','Ice fishing hut'],['ruins','Разрушенное строение','Ruined structure'],['tower','Вышка','Tower'],['rail','Железная дорога','Railway'],['power','Электростанция или плотина','Power plant or dam'],['water','Водоём','Water'],['cross','Последний бой Макса','Max’s Last Stand'],['tree','Лес или бурелом','Forest or deadfall']];
  dialog(t('Условные обозначения','Legend'),title(t('Пути и переходы','Travel and connections'))+
  names.map((s,i)=>`<div class="row sample">${swatch(i)}${s}</div>`).join('')+
  `<div class="row sample">${trackSample()}${t('Путь по описанию · номера задают порядок','Landmark walk · follow numbers in order')}</div>`+

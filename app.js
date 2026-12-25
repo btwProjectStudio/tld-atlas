@@ -19,6 +19,7 @@ function pickPage(id){
  render();
 }
 function setMode(m){
+ cancelWheel();
  footpath=null;
  if(m!=='world'){active.clear();namesOn=true;if(m==='detail'){hideDone=false;save('hide','0')}}
  if(m==='world'&&page==='regions')page='map';
@@ -88,6 +89,12 @@ function action(raw){
   case 'compare':compareOdds(j,raw.split(':')[2]||'');return;
   case 'observe':observe(v);return;
   case 'record':case 'unrecord':saveObservation(v,a==='record');return;
+  case 'gearFloor':{
+   const [,,floor,item]=raw.split(':');
+   openInterior(v,+floor);
+   const input=$('finding').elements.nameOfItem;
+   input.value=lootName(+item);input.focus();input.scrollIntoView({block:'center'});return;
+  }
   case 'returnfloor':if(viewing)showInterior(floorIndex);return;
   case 'cachePhotos':cachePhotographs();return;
   case 'home':goHome();return;

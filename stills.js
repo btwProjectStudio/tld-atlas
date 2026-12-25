@@ -136,11 +136,83 @@ for(const [id,list] of Object.entries({
 })){
  captures[id]=[...(captures[id]||[]),...list];
 }
+const exampleGroups={
+ cabins:[177,186,189,195,197,357,359,360,369,371,207,225,294,299,301,306,76,623],
+ huts:[188,...Array.from({length:21},(_,i)=>495+i)],
+ caches:cacheIDs, bunkers:[205,323,158,72],
+ blinds:[67,602,603,604,664,665,666,667,668,669,670,671]
+};
+const galleryAdditions=[
+["288",["https://vignette.wikia.nocookie.net/thelongdark/images/3/31/Mountaineer%27s_Hut.png/revision/latest?cb=20200120122229&path-prefix=fr","https://thelongdark.fandom.com/fr/wiki/Cabane_du_montagnard","The Long Dark Wiki","По склону к хижине","Hillside approach"]],["32,38",["https://www.thelongdark.com/img/03-tld-tftft-buried-echoes-vista-foggy-night-comp.jpg","https://www.thelongdark.com/expansion/","thelongdark.com","Промзона в тумане","Site in the fog"]],["181",["https://www.pcgameshardware.de/screenshots/970x546/2025/04/The-Long-Dark-2-pc-games.jpg","https://www.pcgameshardware.de/The-Long-Dark-Spiel-55538/News/Episode-5-Finale-Release-Story-Update-1524198/","pcgameshardware.de","Со стороны озера","Lakeside approach"]],["cabins",["https://miro.medium.com/v2/resize%3Afit%3A2000/1%2Am3BzbAshL5aH8jx3t2MrAg.jpeg","https://medium.com/%40jhomewood/a-hiking-holiday-in-the-long-dark-part-1-3049563c7400","medium.com","Пример · спальные места","Example · bunks"]],["cabins",["https://cdn.mos.cms.futurecdn.net/8H2zCauR6YdPMdGBGm6MWQ.jpg","https://www.pcgamer.com/why-i-love-the-beautiful-isolation-of-the-long-dark/","PC Gamer","Пример · подход из леса","Example · woodland approach"]],["176",["https://igrozor.org/uploads/media/topic/2022/09/13/14/9fa420de8f4ab2a2645c.jpg","https://igrozor.org/the-long-dark-prohozhdenie-2-epizoda-gayd-1727","igrozor.org","Красные вагоны · сюжет","Red cars · story"]],["188",["https://media.invisioncic.com/g266965/monthly_2017_09/road_to_500.png.b33d58c359641136dacb16d032112cfd.png","https://hinterlandforums.com/forums/topic/17113-the-road-to-500/","Hinterland Forums","Пример · в тумане","Example · fog"]],
+["119",["https://vignette.wikia.nocookie.net/intothelongdark/images/f/f2/Greymotherhouse.jpg/revision/latest?cb=20170809140651","https://thelongdark.fandom.com/wiki/Milton_House","The Long Dark Wiki","Подход со стороны улицы","Street approach"]],
+["130",["https://landofgames.ru/uploads/posts/2017-08/1502037399_12.jpg","https://landofgames.ru/articles/guides/3731-raspolozhenie-klyuchey-ot-bankovskih-yacheek-v-miltone-v-the-long-dark.html","landofgames.ru","Колонки и магазин","Pumps and store"]],
+["huts",["https://shacknews-ugc.s3.us-east-2.amazonaws.com/user/10194967/article-inline/2021-03/the-long-dark-ice-fishing.jpg?versionId=a8b2JO1wjVlC.i.74pxlTudtnvpMv_l.","https://www.shacknews.com/cortex/article/806/screenshot-dump-the-long-dark","Shacknews","Пример · печь и полки","Example · stove and shelves"]],
+["huts",["https://media.invisioncic.com/g266965/monthly_2021_01/CH.Vacation_home.jpg.d4aaecac8bb2980f41edd45787a35f41.jpg","https://hinterlandforums.com/forums/topic/38824-what-is-your-favorite-homebase/page/2/","Hinterland Forums","Пример · со льда","Example · from the ice"]],
+["huts",["https://media.invisioncic.com/g266965/monthly_2020_07/305620_screenshots_20181017181738_1.jpg.db652f062bac015dfd7bc9ffe7f4094c.jpg","https://hinterlandforums.com/forums/topic/37649-can-wolf-get-in-a-fishing-cabin/","Hinterland Forums","Пример · вход и лунка","Example · doorway and hole"]],
+["209",["https://vignette.wikia.nocookie.net/intothelongdark/images/a/a9/Screen_8fe81024-1225-4d19-8ee2-cab3a9a3a50c_hi.jpg/revision/latest?cb=20191212203144","https://thelongdark.fandom.com/wiki/Pensive_Lookout","The Long Dark Wiki","Вид снизу","From below"]],
+["224,228",["https://www.pockettactics.com/wp-content/uploads/2020/09/the-long-dark-review.jpg","https://www.pockettactics.com/the-long-dark/switch-review","pockettactics.com","Склады на сваях","Waterside warehouses"]],
+["229",["https://images2.imgbox.com/63/0f/n8ZTp98E_o.jpg","https://www.reddit.com/r/thelongdark/comments/1hlnwg6/first_ive_ever_seen_of_this_a_wolf_inside_the/","reddit.com","Дверь мастерской","Workshop door"]],
+["248",["https://www.yekbot.com/wp-content/uploads/2025/02/1099693320_preview_The-Power-Plant-Puzzle-12.webp","https://www.yekbot.com/the-long-dark-the-power-plant-walkthrough/","yekbot.com","Стальные двери · сюжет","Steel doors · story"]],
+["249",["https://images.steamusercontent.com/ugc/1744574283303849037/DF26AB99D17FE1CACCD69DD4B2635C7466992E79/","https://steamcommunity.com/sharedfiles/filedetails/?id=2629399032","Steam Community","Вентиль · сюжет","Valve · story"]],
+["272,672",["https://cdn.mos.cms.futurecdn.net/9e66b62e77cdbd1a6d641757a464789f.png","https://www.pcgamer.com/the-long-dark-climbing-timberwolf-mountain/","PC Gamer","Вид на разлом","Broken fuselage"]],
+["272,672",["https://cdn.mos.cms.futurecdn.net/c24d5fd8b2972f2cdf619fa270882fa7.png","https://www.pcgamer.com/the-long-dark-climbing-timberwolf-mountain/","PC Gamer","У обломков","Beside the wreck"]],
+["391",["https://media.invisioncic.com/g266965/monthly_2025_07/StoneChurch.png.dff6c230731c27d81f8be025d633d44b.png","https://hinterlandforums.com/forums/topic/47394-tld-wallpapers-project/","Hinterland Forums","У стен в сумерках","Walls at dusk"]],
+["55",["https://media.invisioncic.com/g266965/monthly_2024_10/DiftIslandCabin.webp.9b02bb7422b2d83b34373fb4dda8c5c6.webp","https://hinterlandforums.com/forums/topic/45548-favorite-small-cabin/","Hinterland Forums","Фасад с крыльцом","Front porch"]],
+["blinds",["https://miro.medium.com/1%2A9vPnCTVW-cTw3EJJiypc8g%402x.jpeg","https://medium.com/%40sam.morgan134/nobody-survives-in-the-long-dark-af5b117cf017","medium.com","Пример · охотничья вышка","Example · hunting blind"]],
+["82",["https://d1lss44hh2trtw.cloudfront.net/resize?sign=GYCf4auCxu7jUs0djVfgNDwayePUvS4zx2p7_PVKBh8&type=webp&url=https%3A%2F%2Fshacknews-www.s3.amazonaws.com%2Fassets%2Feditorial%2F2022%2F12%2Fthe-long-dark-transfer-pass-vacant-depot.jpg&width=986","https://www.shacknews.com/article/133507/the-long-dark-tales-from-the-far-territory-impressions","Shacknews","У камина","By the fireplace"]],
+["373",["https://vignette.wikia.nocookie.net/intothelongdark/images/5/54/Jackrabbit_Island.jpg/revision/latest?cb=20151207111542","https://thelongdark.fandom.com/wiki/Jackrabbit_Island","The Long Dark Wiki","Остров со льда","Island from the ice"]],
+["189,197",["https://media.invisioncic.com/g266965/monthly_2022_12/20221205191859_1.jpg.132a96a8f15405143a6021e807f3f014.jpg","https://hinterlandforums.com/forums/topic/42401-revisiting-mystery-lake/","Hinterland Forums","Вид с веранды · пример","Example · porch view"]],
+["364,374,376",["https://media.invisioncic.com/g266965/monthly_2024_10/CabinontheoutskirtsoftheCoastalTownsite.thumb.webp.23c97bb500200463b1652f54e5c327bf.webp","https://hinterlandforums.com/forums/topic/45548-favorite-small-cabin/","Hinterland Forums","Пример · дом у дороги","Example · roadside house"]],
+["437",["https://techraptor.net/sites/default/files/2021-09/The%20Long%20Dark%20Episode%204%20Release%20Date%20cover.jpg","https://techraptor.net/gaming/news/long-dark-episode-4-release-date-arrives-next-month","techraptor.net","Главные ворота · сюжет","Main gate · story"]],
+["224,228",["https://media.invisioncic.com/g266965/monthly_2019_12/screen_df5190b9-7ab9-40e8-824b-20d01a746845_hi.png.be42f937645c2fed2a3a5bdfe2174e48.png","https://hinterlandforums.com/forums/topic/36091-bleak-inlet-cannery-workshop-find-the-fabled-shortcut/page/4/","Hinterland Forums","Переход между цехами","Walkway between buildings"]],
+["105",["https://media.invisioncic.com/g266965/monthly_2019_12/413499504_Poacherstree2.png.4808542a43d3180b7f0be3f152fa9c38.png","https://hinterlandforums.com/forums/topic/35962-forlorn-muskeg-poachers-camp-tree-change/","Hinterland Forums","Красный вагон","Red railcar"]],
+["123",["https://cdn.mos.cms.futurecdn.net/Lumvh37PHf8YNruH5byPuc.png","https://www.pcgamer.com/the-long-dark-review/","PC Gamer","Фасад и ограда","Front and fence"]],
+["caches",["https://media.invisioncic.com/g266965/monthly_2018_08/5b84ac17936e0_FirstImpressons.png.7ab70a3c8a0cb27a7f91e5136096e41a.png","https://hinterlandforums.com/forums/topic/21115-prepper-cache-post-apocalyptic-style-living-quarters/","Hinterland Forums","Пример · обжитой бункер","Example · furnished cache"]],
+["caches",["https://media.invisioncic.com/g266965/monthly_2018_08/5b84acf61c248_Utilitiesstorage.png.7f400c2a6bb86182490e350f1502c347.png","https://hinterlandforums.com/forums/topic/21115-prepper-cache-post-apocalyptic-style-living-quarters/","Hinterland Forums","Пример · запасы игрока","Example · player supplies"]],
+["caches",["https://media.invisioncic.com/g266965/monthly_2018_08/5b84acc085e2c_longviewladder.png.d6e4c42132b20389616f810ae6ef188f.png","https://hinterlandforums.com/forums/topic/21115-prepper-cache-post-apocalyptic-style-living-quarters/","Hinterland Forums","Пример · вид на лестницу","Example · ladder"]],
+["342",["https://www.thelongdark.com/wp-content/uploads/JuneDevDiary4_768x432-comp.jpg","https://www.thelongdark.com/news/dev-diary-june-2019/","thelongdark.com","Въезд в посёлок","Town approach"]],
+["288",["https://media.invisioncic.com/g266965/monthly_2019_02/5c71f5a19fcc1_afterslept5hours.jpg.e63f7b257315888df2186dba012a92e7.jpg","https://hinterlandforums.com/forums/topic/22457-just-a-foot-a-very-small-journal-in-timberwolf-mountain/","Hinterland Forums","Камин и кровать","Fireplace and bed"]],
+["318",["https://vignette.wikia.nocookie.net/intothelongdark/images/1/15/SS-PV-3strike-001.jpg/revision/latest/scale-to-width-down/2000?cb=20200112220209","https://thelongdark.fandom.com/wiki/Three_Strikes_Farmstead","The Long Dark Wiki","Сарай и навес","Barn and shelter"]],
+["huts",["https://media.invisioncic.com/g266965/monthly_2019_03/1299413910_screen_%28972151467%29_f0b04f7c-b112-4b0f-a839-050318c78db0.png.5b4dd9a20a196dc395067927b7822e1f.png","https://hinterlandforums.com/forums/topic/22652-heat-from-stove-in-fishing-hut/","Hinterland Forums","Пример · печь вблизи","Example · stove detail"]],
+["174",["https://media.invisioncic.com/g266965/monthly_2016_03/20160310202550_1.jpg.5985f7b1a08aad16773984eb7e32713d.jpg","https://hinterlandforums.com/forums/topic/10080-living-in-the-forestry-lookout/","Hinterland Forums","Вид с площадки","From the platform"]],
+["181",["https://vignette.wikia.nocookie.net/intothelongdark/images/b/bc/Camp_Office_Railroad_Side.jpg/revision/latest?cb=20151117215627","https://thelongdark.fandom.com/wiki/Camp_Office","The Long Dark Wiki","Фасад и вывеска","Facade and sign"]],
+["110",["https://vignette.wikia.nocookie.net/thelongdark/images/2/2e/Old_Spence_Family_Homestead.png/revision/latest?cb=20200121111118&path-prefix=fr","https://thelongdark.fandom.com/fr/wiki/Propri%C3%A9t%C3%A9_de_la_Famille_Old_Spence","The Long Dark Wiki","Постройки фермы","Farm buildings"]],
+["71",["https://media.iwillplay.ru/screens/the-long-dark-tales-from-the-far-territory-screen-10-full.jpg","https://iwillplay.ru/game/the-long-dark-tales-from-the-far-territory","iwillplay.ru","Вертолёт в ангаре","Helicopter inside"]],
+["398",["https://miro.medium.com/v2/resize%3Afit%3A2000/1%2AKj_Lqwu6eil9ZYoX6pL_Zg.jpeg","https://medium.com/%40jhomewood/my-hiking-holiday-in-the-long-dark-part-4-c4aba5b34b1e","medium.com","Подход с мостков","Bridge approach"]],
+["398",["https://cdn.bsky.app/img/feed_thumbnail/plain/did%3Aplc%3A5ofwofud44dslmh7ceiwrqmc/bafkreifnmvlahpwd63ais53gmjqnt3rje46wnpnrohwplwbkdjalw6gnxq","https://bsky.app/profile/thelongdark.bsky.social","bsky.app","Во время сияния","During an aurora"]],
+["bunkers",["https://www.hinterland.com/_next/image?q=100&url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fezejho6o%2Fproduction%2F05a207fc3c7a3f889e043a0658f55a638017a2cc-1360x566.webp%3Frect%3D177%2C0%2C1007%2C566%26w%3D1100%26h%3D618%26q%3D100%26fit%3Dcrop%26auto%3Dformat&w=3840","https://www.hinterland.com/latest/the-long-dark","Hinterland","Пример · вход с приёмником","Example · receiver at entrance"]],
+["bunkers",["https://xboxwire.thesourcemediaassets.com/sites/2/2023/03/Dev-Diary-Screenshots_0000s_0002_Bunker-2A-2-443e86ddbd39a47bfe91.jpg","https://news.xbox.com/en-us/2023/03/30/the-long-dark-tales-from-the-far-territory-on-xbox/","news.xbox.com","Пример · тёмный коридор","Example · dark passage"]],
+["224,228",["https://media.invisioncic.com/g266965/monthly_2019_12/screen_2b687f4e-7c58-4412-bef8-5157613b9d64_hi.png.f0d69786cd31c01d28ebafcd216d7eb8.png","https://hinterlandforums.com/forums/topic/36091-bleak-inlet-cannery-workshop-find-the-fabled-shortcut/page/4/","Hinterland Forums","Вид от берега","View from shore"]],
+["241",["https://www.yekbot.com/wp-content/uploads/2025/02/1099693320_preview_The-Detonators-1.webp","https://www.yekbot.com/the-long-dark-the-detonators-walkthrough/","yekbot.com","Ворота у шахты · сюжет","Mine gate · story"]],
+["68",["https://d1lss44hh2trtw.cloudfront.net/resize?sign=xHrE63aTh32iVDdPagwYBkLIShQvXUdFxUAYJ4bvpnA&type=webp&url=https%3A%2F%2Fshacknews-www.s3.amazonaws.com%2Fassets%2Feditorial%2F2022%2F12%2Fthe-long-dark-tales-from-the-far-territory-atc.jpg&width=986","https://www.shacknews.com/article/133344/the-long-dark-tales-from-the-far-territory-interview","Shacknews","Башня ночью","Tower at night"]],
+["5",["https://cs15.pikabu.ru/post_img/big/2024/12/11/3/1733884068155267920.png","https://pikabu.ru/story/the_long_dark_gde_vzyat_stolyarnyie_instrumentyi_i_fotoapparat__12122378","pikabu.ru","Здания у купола","Dome buildings"]],
+["192,196",["https://media.invisioncic.com/g266965/monthly_2017_09/screen_0292e347-32c1-42f1-ab9d-0602079af878_hi.png.368232a4c9fe117137f3303f897bcee2.png","https://hinterlandforums.com/forums/topic/17298-trappers-cabin-fever-500-days-stalker-mode/","Hinterland Forums","У печи","By the stove"]]];
+for(const [target,frame] of galleryAdditions){
+ for(const n of exampleGroups[target]||target.split(',')){
+  const list=captures['l'+n]??=[];
+  if(!list.some(rec=>rec[0]===frame[0]))list.push(frame);
+ }
+}
+for(const k of K)for(const p of sites[k]){
+ if(p.j===17||p.j===19&&p.id!=='m5-399')captures[p.id]=captures[p.j===17?'l188':'l194'];
+}
+// Reuse a credited frame for the same place or an explicitly marked example.
+for(const [id,index,targets,ru,en] of [
+ [168,0,[167,172],'Вагончики лагеря','Camp trailers'],
+ [96,0,[95],'Ремонтный двор','Maintenance yard'],
+ [22,0,[453,535,542],'Пример хижины на перевале','Example · pass refuge'],
+ [229,0,[224,228],'Завод со стороны залива','View across the inlet']
+]){
+ for(const n of targets){
+  const frames=captures['l'+n]??=[];
+  if(!frames.some(q=>q[0]===captures['l'+id][index][0]))frames.push([...captures['l'+id][index].slice(0,3),ru,en]);
+ }
+}
 function photoCard(p){
  const list=captures[p.id];if(!list)return '';
  return `<details id="photos" class="photos"><summary>
  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 1v12q0 1-1 1H3q-1 0-1-1V7q0-1 1-1Z"/><circle cx="12" cy="13" r="4.25"/></svg>
- ${t('Кадры из игры','Game screenshots')} · ${list.length}<span>${window.offlinePictures?t('Встроено','Included'):'↗'}</span></summary>
+ ${list.every(a=>/пример/i.test(a[3]))?t('Пример из игры','In-game example'):t('Кадры из игры','Game screenshots')} · ${list.length}<span>${window.offlinePictures?t('Встроено','Included'):'↗'}</span></summary>
  <div id="shotBody"></div></details>`;
 }
 async function showCapture(p,i){
@@ -149,7 +221,7 @@ async function showCapture(p,i){
  const [url,source,credit,ru,en]=list[i];
  const caption=t(ru,en);
  const link=(target,txt)=>`<a href="${esc(target)}" target="_blank" rel="noopener noreferrer">${esc(txt)} ↗</a>`;
- host.innerHTML=`${list.length>1?'<div class="segments stations">'+list.map((v,j)=>chips('still:'+j,v[lang+3],j===i)).join('')+'</div>':''}
+ host.innerHTML=`${list.length>1?'<div class="segments stations">'+list.map((v,j)=>chips('still:'+j,v[lang+3].replace(/^(Пример|Example) · /,''),j===i)).join('')+'</div>':''}
  <div class="photoFrame"><p role="status">${t('Загружаю кадр…','Loading screenshot…')}</p></div>
  <div class="split">${link(source,credit)}${link(url,t('Полный размер','Full size'))}</div>`;
  const frame=host.querySelector('.photoFrame'),status=frame.querySelector('p');
@@ -170,7 +242,7 @@ function enablePhotos(p){
  const target=$('photos');if(!target)return;
  target.ontoggle=()=>{
   if(target.open&&!target.querySelector('.photoFrame')){
-   const preferred={l181:[1,4],l166:[0,1,2],l372:[0,1],l344:[0,1,0]};
+   const preferred={l181:[1,4],l166:[0,1,2],l372:[0,1],l344:[0,1,0],l398:[1,1,0],l224:[0,1],l68:[0,1]};
    showCapture(p,preferred[p.id]?.[floorIndex]||0);
   }
  };
@@ -202,7 +274,7 @@ async function cachePhotographs(){
  if(!supported()||storingPhotos)return;
  if(!navigator.serviceWorker.controller||!navigator.onLine){$('shotStatus').textContent=t('Дождитесь загрузки карты и проверьте сеть.','Wait for the map download and check your connection.');return}
  storingPhotos=true;
- let saved=0,miss=0;
+ let saved=0,miss=0,full=false;
  try{
   const cache=await caches.open(photoStore),known=await knownPictures();
   const queue=photoURLs.filter(url=>!known.has(url));
@@ -211,21 +283,34 @@ async function cachePhotographs(){
    while(queue.length){
     const url=queue.shift(),ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),16000);
     try{
-     const req=new Request(url,{mode:'no-cors',referrerPolicy:'no-referrer',credentials:'omit'});
-     const response=await fetch(req,{signal:ctl.signal});
+     const opts={referrerPolicy:'no-referrer',credentials:'omit',signal:ctl.signal};
+     let response;
+     // Prefer a readable image. Browsers can charge many megabytes of
+     // quota for even a tiny opaque response from a third-party host.
+     try{response=await fetch(url,opts)}
+     catch(e){
+      if(ctl.signal.aborted||full)throw e;
+      response=await fetch(url,{...opts,mode:'no-cors'});
+     }
      if(!response.ok&&response.type!=='opaque')throw Error('photo unavailable');
-     await cache.put(req,response);
+     await cache.put(url,response);
      const shot=new Image();
      shot.referrerPolicy='no-referrer';shot.src=url;
      await Promise.race([shot.decode(),new Promise((_,fail)=>ctl.signal.addEventListener('abort',()=>fail(Error('timeout')),{once:true}))]);
      if(!shot.naturalWidth)throw Error('invalid image');
      saved++;
-    }catch{await cache.delete(url);miss++}finally{clearTimeout(timeout)}
+    }catch(e){
+     if(e.name==='QuotaExceededError')full=true;
+     await cache.delete(url);miss++;
+    }finally{clearTimeout(timeout)}
     shotMessage(saved,miss);
    }
   };
   await Promise.all([worker(),worker()]);
- }catch{miss=photoURLs.length-saved}finally{storingPhotos=false;shotMessage(saved,miss)}
+ }catch{miss=photoURLs.length-saved}finally{
+  storingPhotos=false;shotMessage(saved,miss);
+  if(full&&$('shotStatus'))$('shotStatus').textContent+=t(' · Лимит хранилища браузера. Все кадры есть в отдельном HTML.',' · Browser quota reached. The standalone HTML contains the complete gallery.');
+ }
 }
 
 function lightbox(p,i,src,caption){

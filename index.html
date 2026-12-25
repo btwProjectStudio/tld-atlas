@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#101c25">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>BPS MAPS · The Long Dark</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/mark-192.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="head"></header>
+<main>
+ <aside id="panel" aria-label="BPS MAPS">
+  <div id="cover"></div>
+  <div id="query"></div>
+  <div id="list"></div>
+  <div id="foot"></div>
+ </aside>
+ <section id="view">
+  <canvas id="map" tabindex="0" aria-label="The Long Dark"></canvas>
+  <div id="tools"></div>
+  <canvas id="mini" width="320" height="202" tabindex="0"></canvas>
+  <div id="coords"></div><div id="popup" hidden></div>
+  <div id="status" role="status" aria-live="polite" hidden></div>
+ </section>
+</main>
+<nav id="mobile"></nav>
+<dialog id="dialog"></dialog>
+<input type="file" id="import" accept=".json,application/json" hidden>
+<noscript><section style="position:fixed;inset:0;z-index:20;background:#101c25;color:#effaf8;padding:10vw;line-height:1.55">
+<h2>BPS MAPS · The Long Dark</h2>
+<p lang="ru" style="margin-top:24px">Для работы карты нужен JavaScript. Сохраните файл на компьютер и откройте в браузере. На телефоне используйте версию по ссылке.</p>
+<p lang="en" style="margin-top:24px">The map requires JavaScript. Save the file to your computer and open it in a browser. On mobile, use the online edition.</p>
+</section></noscript>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="geography.js"></script>
+<script src="icons.js"></script>
+<script src="signs.js"></script>
+<script src="map.js"></script>
+<script src="ui.js"></script>
+<script src="build.js"></script>
+<script src="offline.js"></script>
+<script src="journal.js"></script>
+<script src="explore.js"></script>
+<script src="app.js"></script>
+</body></html>

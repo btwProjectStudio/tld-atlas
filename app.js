@@ -1,0 +1,208 @@
+'use strict';
+function changeRegion(k,preserve=false){
+ if(!K.includes(k))return;
+ region=k;mode=mode==='detail'?'detail':'map';selected=null;placing=false;
+ if(!preserve){page='map';search='';if(!route.length)meridian=k}
+ mobileOpen=false;$('popup').hidden=true;resetCamera(true);render();
+}
+function pickPage(id){
+ closePopup();placing=false;search='';
+ mobileOpen=!(mobile()&&page===id&&mobileOpen);collapsed=false;page=id;
+ if(id==='route'&&!route.length){meridian=region;if(destination===region)destination=region===3?4:3}
+ render();
+}
+function setMode(m){
+ if(m==='world'&&page==='regions')page='map';
+ if(m==='world'&&page==='results')page='map';
+ search='';mobileOpen=false;placing=false;closePopup();
+ const fitAgain=mode==='world'||m==='world';
+ mode=m;if(fitAgain)resetCamera();render();
+}
+function flip(a,id){const i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1)}
+function filterChanged(){
+ closePopup();toolbar();list(true);syncURL();
+}
+function renameRun(isNew){
+ if(isNew&&book.runs.length>=30)return toast(t('Достигнут лимит прохождений.','Playthrough limit reached.'));
+ dialog(isNew?t('Новое прохождение','New playthrough'):t('Переименовать','Rename'),`<form id="rename"><label class="field">${t('Название','Name')}<input maxlength="50" name="title" value="${isNew?'':esc(run().title)}" required></label><button class="accent" type="submit">${t('Сохранить','Save')}</button></form>`);
+ const form=$('rename');form.elements.title.focus();
+ form.onsubmit=e=>{
+  e.preventDefault();const title=form.elements.title.value.trim();if(!title)return;
+  if(isNew){book.runs.push(blank());book.current=book.runs.length-1}
+  run().title=title;$('dialog').close();commit();closePopup();render();
+ };
+}
+function exportBook(){
+ const data=JSON.stringify(book,null,2);
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='BPS-MAPS-'+new Date().toISOString().slice(0,10)+'.json';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+$('import').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+  if(file.size>5500000)throw Error();
+  const next=validate(JSON.parse(await file.text()));
+  if(book.runs.length+next.runs.length>30)return toast(t('Нельзя добавить больше 30 прохождений.','Only 30 playthroughs are supported.'));
+  dialog(t('Импорт журнала','Import journal'),note(t('Текущие записи сохранятся. Будет добавлено прохождений','Existing notes will be kept. Playthroughs to add')+' — '+next.runs.length)+btn('append','plus',t('Добавить','Add'),'accent'));
+  $('dialog').querySelector('[data-a="append"]').onclick=()=>{
+    const old=book;
+    book={schema:old.schema,current:old.runs.length+next.current,runs:old.runs.concat(next.runs)};
+    if(!commit()){book=old;toast(t('Не удалось сохранить импорт. Прежний журнал сохранён.','Import not saved. Your old journal is intact.'),5200)}
+    $('dialog').close();closePopup();render();
+  };
+ }catch{toast(t('Не удалось прочитать журнал BPS MAPS.','Invalid BPS MAPS journal.'))}
+};
+async function share(){
+ if(!location.protocol.startsWith('http')){
+  dialog(t('Локальная карта','Local map'),note(t('Эта копия открыта с устройства. Для ссылки нужен опубликованный адрес. Параметры вида можно перенести в другую копию. Личные записи в них не входят.','This file is open locally. A shareable link needs a published address. View parameters can be transferred to another copy. They exclude personal notes.'))+`<input readonly value="${esc(new URL(linkURL(true)).search)}">`);
+  return;
+ }
+ try{await navigator.clipboard.writeText(linkURL(true));toast(t('Ссылка скопирована','Link copied'))}
+ catch{dialog(t('Скопируйте ссылку','Copy this link'),`<input readonly value="${esc(linkURL(true))}">`);$('dialog').querySelector('input').select()}
+}
+function focusSearch(){
+ mobileOpen=true;collapsed=false;page='map';placing=false;closePopup();render();$('search').focus();
+}
+function focusNote(){
+ const p=get(selected);if(!p)return;
+ const [x,y,a,b]=A.boxes[p.k];
+ editNote(null,clamp(p.x,x,x+a),clamp(p.y,y,y+b),label(p));
+}
+function action(raw){
+ const [a,v]=raw.split(':'),j=+v;
+ switch(a){
+  case 'levels':levels();return;
+  case 'site-level':levels(true);return;
+  case 'level':chooseLevel(j);return;
+  case 'buildings':siteList();return;
+  case 'enter':openInterior(v);return;
+  case 'floor':showInterior(j);return;
+  case 'probe':observe(j,raw.split(':')[2]==='yes');return;
+  case 'page':pickPage(v);return;
+  case 'mode':setMode(v);return;
+  case 'region':case 'step':changeRegion(j,a==='step');return;
+  case 'regions':pickPage('regions');return;
+  case 'collapse':collapsed=!collapsed;break;
+  case 'hide':mobileOpen=false;break;
+  case 'search':focusSearch();return;
+  case 'in':zoom(1.33);return;
+  case 'out':zoom(1/1.33);return;
+  case 'fit':resetCamera();closePopup();return;
+  case 'lang':lang=1-lang;save('lang',t('ru','en'));break;
+  case 'presets':presets();return;
+  case 'usePreset':
+   active=new Set(run().presets[j].ids);$('dialog').close();mobileOpen=false;closePopup();break;
+  case 'forgetPreset':
+   confirmErase(run().presets[j].title,()=>{run().presets.splice(j,1);presets()});return;
+  case 'supplies':supplies();return;
+  case 'stock':supplyForm(v);return;
+  case 'clearStock':
+   confirmErase(run().stock[j].title,()=>{run().stock.splice(j,1);supplies()});return;
+  case 'inc':case 'dec':{
+   const it=run().stock[j],top=$('dialog').querySelector('.body').scrollTop;
+   it.total=clamp(it.total+(a==='inc'?1:-1),0,9999);commit();supplies();$('dialog').querySelector('.body').scrollTop=top;return;
+  }
+  case 'theme':$('dialog').close();day=!day;save('palette',day?'day':'night');toolbar();return;
+  case 'legend':legend();return;
+  case 'info':about();return;
+  case 'copy':share();return;
+  case 'offline':offlineDialog();return;
+  case 'download':cacheAll();return;
+  
+  case 'names':if(mode==='detail'){setMode('map');return}namesOn=!namesOn;toolbar();return;
+  case 'close':$('dialog').close();return;
+  case 'dismiss':closePopup();return;
+  case 'group':
+   openGroup=openGroup===j?-1:j;list(true);
+   if(openGroup>=0)$('list').querySelector('[aria-expanded=true]').scrollIntoView({block:'nearest'});
+   return;
+  case 'toggle':if(active.has(j))active.delete(j);else active.add(j);filterChanged();return;
+  case 'bulk':{
+   const ids=A.groups[j][1].filter(allowed),remove=ids.every(id=>active.has(id));
+   for(const id of ids)remove?active.delete(id):active.add(id);filterChanged();return;
+  }
+  case 'none':case 'clear':case 'all':
+   active=a==='all'?new Set(visibleTypes()):new Set();
+   if(a!=='all'&&mode==='detail')mode='map';
+   filterChanged();return;
+  case 'visited':hideDone=!hideDone;save('hide',hideDone?'1':'0');filterChanged();return;
+  case 'results':if(mode==='world'){pickPage('regions');return}resultPage=0;pickPage('results');return;
+  case 'prev':case 'next':resultPage+=a==='prev'?-1:1;list();return;
+  case 'select':$('dialog').close();selectItem(v);return;
+  case 'done':case 'star':flip(run()[a==='star'?'stars':'done'],selected);commit();list(true);popup();toolbar();return;
+  case 'place':
+   closePopup();if(mode==='world'){mode='map';resetCamera()}
+   placing=!placing;mobileOpen=false;break;
+  case 'cancel':placing=false;break;
+  case 'note':focusNote();return;
+  case 'edit':{const o=get(selected);editNote(o,o.x,o.y);return}
+  case 'remove':dialog(t('Удалить метку?','Delete pin?'),note(esc(get(selected).title))+btn('confirmRemove','trash',t('Удалить','Delete'),'accent'));return;
+  case 'confirmRemove':
+   $('dialog').close();run().notes=run().notes.filter(n=>n.id!==selected);
+   for(const set of ['done','stars'])run()[set]=run()[set].filter(id=>id!==selected);
+   commit();closePopup();break;
+  case 'tab':journalTab=v;list(true);return;
+  case 'newrun':case 'rename':renameRun(a==='newrun');return;
+  case 'export':exportBook();return;
+  case 'import':$('import').click();return;
+  case 'swap':[meridian,destination]=[destination,meridian];route=[];break;
+  case 'trace':route=shortest(meridian,destination);setMode('world');return;
+  case 'untrace':route=[];break;
+  default:return;
+ }
+ render();
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-a]');
+ if(button&&!button.disabled)action(button.dataset.a);
+});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='search'){search=el.value;list()}
+ if(el.id==='pace'){pace=+el.value||'';save('pace',pace);$('eta').textContent=estimate()}
+ if(el.id==='log'){run().journal=el.value;commit()}
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.id==='from'||el.id==='to'){
+  if(el.id==='from')meridian=+el.value;else destination=+el.value;
+  route=[];render();
+ }
+ if(el.id==='run'){book.current=+el.value;commit();closePopup();render()}
+});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||$('dialog').open)return;
+ if(e.key==='Escape'){
+  if(search){search='';render();return}
+  mobileOpen=placing=false;closePopup();render();return;
+ }
+ if(e.target.matches('input,textarea,select'))return;
+ if(e.key==='/'){e.preventDefault();focusSearch()}
+ if(e.key==='+'||e.key==='=')zoom(1.25);
+ if(e.key==='-')zoom(.8);
+ if(e.key==='0')resetCamera();
+});
+$('dialog').onclose=()=>{if(placing){placing=false;toolbar()}};
+window.addEventListener('storage',e=>{if(e.key===prefix+'book'){book=loadBook();closePopup();render(true)}});
+// Native scrolling belongs to the actual scroll container. Over fixed areas
+// forward the wheel to its own scrollport only. Never change the map zoom.
+for(const [host,target] of [['dialog','.body'],['panel','#list']]){
+ $(host).addEventListener('wheel',e=>{
+  if(e.ctrlKey||!e.deltaY||e.target.closest(target)||e.target.closest('textarea,select'))return;
+  const box=$(host).querySelector(target);if(!box)return;
+  e.preventDefault();box.scrollTop+=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?box.clientHeight:1);
+ },{passive:false});
+}
+function boot(){
+ const r=(params.get('route')||'').split(',').map(idOf);
+ if(r.length===2&&r.every(Boolean)&&r[0]!==r[1]){
+  [meridian,destination]=r;route=shortest(...r);
+ }
+ render();measure();
+ new ResizeObserver(measure).observe(canvas);
+ window.matchMedia('(max-width: 800px), (max-height: 510px)').addEventListener('change',()=>{mobileOpen=false;render()});
+ if(items.has(params.get('point')))selectItem(params.get('point'));
+ document.fonts.ready.then(frame);startOffline();
+}
+boot();

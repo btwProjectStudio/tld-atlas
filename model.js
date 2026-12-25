@@ -1,0 +1,150 @@
+'use strict';
+// A playthrough only references the stable IDs in this edition of the index.
+const A=atlas, K=A.keys, items=new Map(), types=A.groups.flatMap(g=>g[1]);
+const normalize=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,' ').replace(/\s+/g,' ').trim();
+const byRegion={}, regions={}, categories={}, typeIndex={};
+const color=['#f5b66e','#6ad9c4','#f0847b','#8bce86','#7dbafe','#be9af2'];
+const symbols=['tools','fire','paw','leaf','mountain','bag'];
+for(const [g,[,ids]] of A.groups.entries()) for(const id of ids) {
+  categories[id]=g;
+  typeIndex[id]=normalize(A.legend[id].join(' ')+' '+(A.extra[id]||''));
+}
+function register(o){
+  items.set(o.id,o);byRegion[o.k].push(o);return o;
+}
+for(const k of K){
+  regions[k]=normalize(A.names[k].join(' ')+' '+(A.alias[k]||''));
+  byRegion[k]=[];
+  A.hits[k].forEach(([j,x,y],i)=>register({id:'m'+k+'-'+i,k,j,x,y,name:A.legend[j],kind:'item'}));
+}
+const landmarks=A.places.map(([k,x,y,name,rank,show],i)=>register({
+  id:'l'+i,k,x,y,name,rank,show,kind:'place',terms:normalize(name.join(' '))
+}));
+const inside=(k,x,y)=>{
+  const b=A.boxes[k];return !!b&&x>=b[0]&&y>=b[1]&&x<=b[0]+b[2]&&y<=b[1]+b[3];
+};
+const links=k=>[...new Set(A.edges.flatMap(([a,b])=>k===a?[b]:k===b?[a]:[]))];
+const crossings=(k,n)=>A.edges.filter(([a,b])=>(a===k&&b===n)||(b===k&&a===n)).map(e=>e[2]);
+function shortest(start,end){
+  const paths=[[start]],seen=new Set([start]);
+  for(const path of paths){
+    const u=path.at(-1);
+    if(u===end)return path;
+    for(const n of links(u)) if(!seen.has(n)){paths.push([...path,n]);seen.add(n)}
+  }
+  return [];
+}
+const blank=()=>({title:'',done:[],stars:[],notes:[],stock:[],presets:[],journal:'',level:1,probes:{}});
+const fresh=()=>({schema:'bps-tld-1',current:0,runs:[blank()]});
+function validate(v){
+  const check=x=>{if(!x)throw Error('Invalid BPS data')};
+  const text=(s,n)=>typeof s==='string'&&s.length<=n;
+  check(v?.schema==='bps-tld-1'&&Array.isArray(v.runs)&&v.runs.length>0&&v.runs.length<=30&&Number.isInteger(v.current)&&!!v.runs[v.current]);
+  let runs=v.runs.map(r=>{
+    check(text(r.title,50)&&text(r.journal,20000)&&Array.isArray(r.notes)&&r.notes.length<=3000);
+    let known=new Set();
+    const notes=r.notes.map(n=>{
+      check(text(n.id,55)&&/^n[a-z0-9_-]+$/.test(n.id)&&!known.has(n.id)&&K.includes(n.k)&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&inside(n.k,n.x,n.y));
+      check(text(n.title,80)&&n.title.trim()&&text(n.body,2000)&&[0,1,2,3].includes(n.tint));
+      known.add(n.id);
+      return {id:n.id,k:n.k,x:n.x,y:n.y,title:n.title,body:n.body,tint:n.tint};
+    });
+    function refs(a){
+      check(Array.isArray(a)&&a.every(x=>typeof x==='string'&&(items.has(x)||known.has(x))));
+      return [...new Set(a)];
+    }
+    const supplies=r.stock??[],sets=r.presets??[];
+    check(Array.isArray(supplies)&&supplies.length<=500&&Array.isArray(sets)&&sets.length<=25);
+    const stock=supplies.map(s=>{
+      check(K.includes(s.k)&&text(s.title,70)&&text(s.spot,80)&&Number.isInteger(s.total)&&s.total>=0&&s.total<=9999);
+      return {k:s.k,title:s.title,spot:s.spot,total:s.total};
+    });
+    const presets=sets.map(s=>{
+      check(text(s.title,45)&&Array.isArray(s.ids)&&s.ids.every(id=>types.includes(id))&&s.ids.length<=types.length);
+      return {title:s.title,ids:[...new Set(s.ids)]};
+    });
+    const level=r.level??1, probes=r.probes??{};
+    check(Number.isInteger(level)&&level>=0&&level<=4);
+    check(typeof probes==='object'&&!Array.isArray(probes)&&Object.keys(probes).length<=12000);
+    for(const [key,value] of Object.entries(probes)){
+      const [lv,site,area,j]=key.split(':');
+      check(/^[0-4]:(?:l\d+|m\d+-\d+):[0-9]:\d{1,3}$/.test(key)&&items.has(site)&&[true,false].includes(value)&&+j>=10&&+j<=110);
+    }
+    return {title:r.title,level,probes:{...probes},notes,stock,presets,done:refs(r.done),stars:refs(r.stars),journal:r.journal};
+  });
+  return {schema:v.schema,current:v.current,runs};
+}
+function searchFor(query,k){
+  const q=normalize(query).split(' ').filter(Boolean);
+  if(!q.length)return {regions:[],types:[],places:[]};
+  const match=term=>q.every(word=>term.includes(word));
+  return {
+    regions:K.filter(r=>match(regions[r])),
+    types:types.filter(j=>match(typeIndex[j])),
+    places:landmarks.filter(p=>match(p.terms)).sort((a,b)=>(b.k===k)-(a.k===k))
+  };
+}
+const $=id=>document.getElementById(id);
+const esc=val=>String(val??'').replace(/[<>"'&]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
+const prefix='bps.tld.edition1.';
+function read(key){
+  try{return localStorage.getItem(prefix+key)}catch{return null}
+}
+function save(key,value){
+  try{localStorage.setItem(prefix+key,value);return true}catch{return false}
+}
+function loadBook(){
+  const raw=read('book');
+  if(raw)try{return validate(JSON.parse(raw))}catch{locked=true}
+  return fresh();
+}
+let locked=false, book=loadBook();
+const run=()=>book.runs[book.current], done=()=>new Set(run().done);
+const get=id=>items.get(id)||run().notes.find(n=>n.id===id);
+const label=o=>o.name?o.name[lang]:o.title;
+function commit(){
+  if(locked||!save('book',JSON.stringify(book))){
+    toast(t('Журнал хранится только до закрытия. Экспортируйте копию.','Session only. Export your journal before closing.'),6000);
+    return false;
+  }
+  return true;
+}
+const params=new URLSearchParams(location.search);
+const requestedLang=params.get('lang')||read('lang')||navigator.language;
+let lang=/^ru/i.test(requestedLang)?0:1;
+const t=(ru,en)=>lang?en:ru, nameOf=k=>A.names[k][lang], typeOf=j=>A.legend[j][lang];
+const idOf=slug=>K.find(n=>A.slugs[n]===slug);
+let region=idOf(params.get('region'))||(!params.has('region')&&idOf(read('region')))||3;
+let mode=['world','detail'].includes(params.get('view'))?params.get('view'):'map';
+let active=new Set((params.get('types')||'').split(',').map(Number).filter(x=>types.includes(x)));
+let page='map', openGroup=-1, search='', mobileOpen=false, collapsed=false;
+let selected=null, placing=false, hideDone=read('hide')==='1', namesOn=true;
+let day=read('palette')==='day', meridian=region, destination=region===4?3:4, route=[], pace=+read('pace')||'';
+let journalTab='notes', resultPage=0;
+const mobile=()=>window.matchMedia('(max-width: 800px), (max-height: 510px)').matches;
+const hardExclusions=new Set([46,47,48,49,52,53]);
+const allowed=j=>run().level<3||!hardExclusions.has(j);
+function mapItems(k=region){
+ const checks=hideDone?done():null;
+ return byRegion[k].filter(p=>p.j&&allowed(p.j)&&(active.size?active.has(p.j):mode==='detail')&&!checks?.has(p.id));
+}
+const visibleTypes=()=>types.filter(allowed);
+
+const isCustom=o=>o?.id?.startsWith('n');
+const personalColors=['#ffaf58','#61dfc7','#ff8583','#b39bff'];
+function linkURL(includePoint=false){
+  let url=new URL(location.href);
+  url.hash='';url.search='';
+  const q=url.searchParams;
+  q.set('region',A.slugs[region]);q.set('lang',t('ru','en'));
+  if(mode!=='map')q.set('view',mode);
+  if(active.size)q.set('types',[...active].join(','));
+  if(route.length)q.set('route',[route[0],route.at(-1)].map(k=>A.slugs[k]).join(','));
+  if(includePoint&&selected&&items.has(selected))q.set('point',selected);
+  return url.href;
+}
+function syncURL(){
+  save('region',A.slugs[region]);
+  if(location.protocol.startsWith('http'))history.replaceState(null,'',linkURL(true));
+}

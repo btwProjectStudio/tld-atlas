@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b2936"/><stop offset=".55" stop-color="#327b85"/><stop offset="1" stop-color="#f9b979"/></linearGradient>
+ <linearGradient id="north" x2=".2" y2="1"><stop stop-color="#28c79f" stop-opacity="0"/><stop offset="1" stop-color="#3dffba" stop-opacity=".85"/></linearGradient>
+ <linearGradient id="ice" x1="0" x2=".3" y1="0" y2="1"><stop stop-color="#e4f6e0"/><stop offset="1" stop-color="#6fb8b4"/></linearGradient>
+ <path id="pine" d="M0 0-3-60-20-54-12-66-27-64-12-83-24-77-10-99-18-94-8-111-13-108-4-128-7-125 0-152 7-125 4-128 15-105 8-109 18-94 10-98 24-76 12-82 27-63 14-66 20-54 3-60Z"/>
+ <g id="wood"><use href="#pine" transform="translate(0 25) scale(.8)"/><use href="#pine" transform="translate(15 5) scale(.7)"/><use href="#pine" transform="translate(31 35) scale(1.05)"/><use href="#pine" transform="translate(46 20) scale(.7)"/><use href="#pine" transform="translate(62 28) scale(.9)"/><use href="#pine" transform="translate(75 30) scale(.66)"/></g>
+ <filter id="blur"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H640V280H0Z"/>
+<g filter="url(#blur)" fill="url(#north)"><path d="M-60-20H560C392-1 365 86 262 73S49 187-60 144Z"/><path d="M0-15H377Q203 8 155 43T0 75Z"/><path d="M372 123Q423 22 610 10L675-30H490Z"/></g>
+<g fill="#eaffeb"><path d="m96 40 1 4 5 1-5 1-1 5-1-5-5-1 5-1zm280-16 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="49" cy="71" r="2"/><circle cx="159" cy="18" r="1"/><circle cx="233" cy="59" r="2"/><circle cx="349" cy="47" r="1.6"/><circle cx="213" cy="30" r=".9"/><circle cx="311" cy="22" r="1.1"/><circle cx="443" cy="12" r="1.8"/><circle cx="493" cy="25" r="1.3"/><circle cx="579" cy="38" r="2"/><circle cx="174" cy="69" r="1.6"/></g>
+<path fill="#377881" d="m0 142 44-56 35 23 12-4 44 14 43-34 40 35 62-34 89 40 119-55 59 11 93-58v256H0Z"/>
+<path fill="#205362" d="m0 117 63 17 64-37 33 12 53-32 44 30 40-19 31 16 31-37 33 5 48-40 44 46 20-7 58 47 78-50v212H0Z"/>
+<path fill="url(#ice)" d="m148 127 65-50 44 30-45-18-29 31 13-27Z M283 149l76-82 33 5 48-40 44 46 20-7 58 47-56-32 28 40-68-42-9-18-17-20-47 66 8-28-60 48 19-51Z"/>
+<path fill="#103849" d="m0 137 154 18 95-30 27 9 44-9 24 11 42-11 60-50-14 40 9-9 33 33 41-9 125-38v188H0Z"/>
+<path fill="#33818b" d="m0 173 641-10v117H0Z"/><path fill="#70c8bc" d="m277 182 124-9 102 2-92 5 43 2-63 7 28 7-70-2 18-6Z"/>
+<g fill="#0c2b38"><use href="#wood" transform="translate(0 229) scale(1.1)"/><use href="#wood" transform="translate(70 228) scale(.92)"/><use href="#wood" transform="translate(143 215) scale(.77)"/><use href="#wood" transform="translate(202 203) scale(.52)"/><use href="#wood" transform="translate(244 200) scale(.43)"/><use href="#wood" transform="translate(277 187) scale(.27)"/><use href="#wood" transform="translate(512 190) scale(.55)"/><use href="#wood" transform="translate(553 189) scale(.73)"/></g>
+<path fill="#091f2c" d="m0 133 152 33 248 47 84-36 156-37v140H0Z"/>
+<g fill="#081d28"><use href="#wood" transform="translate(-60 248) scale(1.65)"/><use href="#wood" transform="translate(567 231) scale(1.5)"/><use href="#pine" transform="translate(560 209) scale(.96)"/></g>
+<g transform="translate(427,136)"><path fill="#12242d" d="m0 19 24-19h52l21 22-4 1v25H4V19Z"/><path fill="#abd8d6" d="m-4 20 24-23h57l22 24-54-3L22 1 0 22Z"/><path fill="#efb265" d="M12 23h10v12H12zm16 0h8v12h-8zm26 1h11v10H54zm18 0h11v10H72z"/><ellipse fill="#ffb135" opacity=".58" cx="30" cy="29" rx="26" ry="10" filter="url(#blur)"/></g>
+</svg>

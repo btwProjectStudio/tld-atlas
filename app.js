@@ -155,6 +155,7 @@ function action(raw){
   case 'buildings':siteList();return;
   case 'enter':openInterior(v);return;
   case 'checkStop':checkStop();return;
+  case 'nextStop':nextStop();return;
   case 'fixture':inspectFixture(j);return;
   case 'still':showCapture(viewing,j);return;
   case 'site-copy':copySite();return;

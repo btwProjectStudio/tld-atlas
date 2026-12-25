@@ -33,9 +33,10 @@ function about(){
  `<details><summary>${t('Координаты и точность','Coordinates and accuracy')}</summary>${note(t('X растёт вправо, Y вниз от верхнего левого угла исходного листа. У мира и каждого региона своя сетка. На сенсорном экране показан центр.','X increases right and Y down from the original sheet’s top left. The world and each region use separate grids. Touchscreens show the centre.'))}${note(t('Рельеф схематичный. Границы показывают охват карты. Шесть участков Железной дороги показаны на отдельной схеме без масштаба. Наличие добычи зависит от прохождения, дополнений и версии игры.','Schematic terrain. Outlines show map coverage. The six track sections are on a separate diagram without scale. Loot depends on the run, expansions and game version.'))}</details>`+
  title(t('Авторство','Credits'))+link('https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813','fatalist_btw / btw Project Studio · Steam')+
  link('https://github.com/btwProjectStudio','GitHub · btwProjectStudio')+
+ link('https://github.com/btwProjectStudio/tld-atlas/issues/1',t('Сообщить о рывках карты','Report map stutter'))+
  `<div class="credits">${t('Неофициальный фанатский проект.','Unofficial fan project.')}<br>${t('The Long Dark — игра Hinterland Studio.','The Long Dark is a game by Hinterland Studio.')}</div>`+
  title(t('Поддержать BPS MAPS','Support BPS MAPS'))+
- note(t('Добровольная поддержка помогает обновлять карты и оставлять их бесплатными, без подписок, рекламы и платных функций.','Voluntary support keeps the maps updated and free, without subscriptions, ads or paid features.'))+
+ note(t('Пожертвования помогают оплачивать инструменты разработки, хостинг и обновления карт. Поддержка добровольная. BPS Maps остаётся бесплатным проектом без рекламы и обязательных подписок.','Optional donations help pay for development tools, hosting and map updates. BPS Maps stays free, with no ads or required subscriptions.'))+
  `<div class="social">${link('https://www.donationalerts.com/r/fatalist_btw','DonationAlerts')}${link('https://www.twitch.tv/fatalist_btw','Twitch')}${link('https://www.youtube.com/@fatalist_btw','YouTube')}</div>`);
 }
 function legend(){

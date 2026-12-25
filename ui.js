@@ -318,6 +318,28 @@ function dialog(title,content){
  // This scrollport was just created and starts at zero. Avoid a synchronous layout.
  syncURL();
 }
+function dialogRowPosition(body,button){
+ return {action:button.dataset.a,offset:button.getBoundingClientRect().top-body.getBoundingClientRect().top,top:body.scrollTop};
+}
+function restoreDialogRow(body,back){
+ const button=body.querySelector(`button[data-a="${CSS.escape(back.action)}"]`);
+ if(!button){body.scrollTop=back.top;return}
+ button.focus({preventScroll:true});
+ // Nearby rows replace their intrinsic heights after the first paint.
+ // Stop as soon as the user scrolls, changes focus or replaces the list.
+ function align(frames){
+  const box=button.getBoundingClientRect(),view=body.getBoundingClientRect();
+  const y=back.offset+box.height<1||back.offset>=view.height?0:back.offset;
+  const delta=box.top-view.top-y;
+  if(Math.abs(delta)>.5)body.scrollTop+=delta;
+  if(!frames)return;
+  const top=body.scrollTop;
+  requestAnimationFrame(()=>{
+   if(document.activeElement===button&&body.scrollTop===top)align(frames-1);
+  });
+ }
+ align(2);
+}
 function editNote(prev,x,y,defaultTitle=''){
  if(!prev&&run().notes.length>=3000)return toast(t('Достигнут лимит меток.','Pin limit reached.'));
  dialog(prev?t('Изменить метку','Edit pin'):t('Своя метка','New pin'),`<form id="editNote">

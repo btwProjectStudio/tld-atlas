@@ -98,7 +98,7 @@ function specialRate(j,l){
  if(j===124)return t('С дополнением','With DLC');
  if(j===125&&l>=3)return t('Нет в обычной добыче','Outside standard loot');
  if(j===67||j===cougarHide){
-  return l===0?'0%':l===1?t('После 30 дней','After 30 days'):l===4?t('От 5 дней¹','From 5 days¹'):l===3?t('От 10 дней¹','From 10 days¹'):t('20–30 дней¹','20–30 days¹');
+  return l===0?'0%':l===1?t('После 30 дней¹','After 30 days¹'):l===4?t('От 5 дней¹','From 5 days¹'):l===3?t('От 10 дней¹','From 10 days¹'):t('20–30 дней¹','20–30 days¹');
  }
  if(sourceByItem.has(j))return sourceByItem.get(j)[lang];
  return '';
@@ -435,15 +435,16 @@ function oddsCatalog(from,restore=false){
  dialog(t('Шансы по категориям','Spawn guide'),`<div class="oddsTop">${btn('levels','back',t('Сложность','Difficulty'),'link')}${from==='site'&&viewing?btn('returnfloor','map',t('К объекту','Back to site'),'link'):''}</div>
  <input id="oddsSearch" type="search" aria-label="${t('Поиск по категориям','Find a category')}" placeholder="${t('Ножовка, лось, спички…','Hacksaw, moose, matches…')}"><div id="oddsGroups" class="segments floors">${[t('Все','All'),t('Есть числа','With figures'),t('Животные','Wildlife'),t('Мои записи','My records')].map((x,i)=>`<button type="button" class="${i?'':'active'}" aria-pressed="${i===0}">${x}</button>`).join('')}</div><div id="oddRows"></div>`);
  let group=back?.group||0;
- const recorded=new Set();
+ const recorded=new Set(),level=run().level,prefix=level+':';
  for(const r of book.runs){
-  for(const f of r.finds)recorded.add(gearByTitle.get(normalize(f.title)));
-  for(const id of Object.keys(r.tallies))recorded.add(get(id.slice(2))?.j);
+  for(const f of r.finds)if(f.level===level)recorded.add(gearByTitle.get(normalize(f.title)));
+  for(const key of Object.keys(r.tallies))if(key.startsWith(prefix))recorded.add(get(key.slice(prefix.length))?.j);
  }
  const populate=()=>{
   const keys=normalize($('oddsSearch').value).split(' ').filter(Boolean);
   const hits=all.filter(j=>(group===0||group===1&&(monitored.includes(j)||[19,65,66,67,88,89,107,115].includes(j))||group===2&&animals.has(j)||group===3&&recorded.has(j))&&keys.every(word=>normalize((extNames[j]||A.legend[j]).join(' ')+' '+(typeIndex[j]||'')).includes(word)));
-  $('oddRows').innerHTML=title(experience[run().level][lang],hits.length)+(group===1?note(t('В выборке есть числа хотя бы для одного режима или отдельной механики. Откройте строку для сравнения.','At least one preset or mechanic has reported figures. Open a row to compare.')):'')+(!hits.length?note(t('Нет записей по этому фильтру.','No matching records.')):'')+hits.map(j=>row('compare:'+j+':'+from,oddsIcon(j),`<b>${lootName(j)}</b><small>${factFor(j,run().level,k)}${j===19?t(' · полные',' · stocked'):run().level===3&&regionRolls[k]?.[j]?' · '+nameOf(k):''}</small>`,ico('next',16))).join('');
+  const scope=group===3?note(t('Находки и проверки меток из всех прохождений на выбранной сложности, включая проверки без находок.','Finds and pin checks across all runs on this difficulty, including checks with no finds.')):'';
+  $('oddRows').innerHTML=title(experience[run().level][lang],hits.length)+scope+(group===1?note(t('В выборке есть числа хотя бы для одного режима или отдельной механики. Откройте строку для сравнения.','At least one preset or mechanic has reported figures. Open a row to compare.')):'')+(!hits.length?note(t('Нет записей по этому фильтру.','No matching records.')):'')+hits.map(j=>row('compare:'+j+':'+from,oddsIcon(j),`<b>${lootName(j)}</b><small>${factFor(j,run().level,k)}${j===19?t(' · полные',' · stocked'):run().level===3&&regionRolls[k]?.[j]?' · '+nameOf(k):''}</small>`,ico('next',16))).join('');
  };
  const buttons=[...$('oddsGroups').children];
  buttons.forEach((b,i)=>b.onclick=()=>{
@@ -452,10 +453,31 @@ function oddsCatalog(from,restore=false){
  });
  const field=$('oddsSearch'),body=field.closest('.body');
  field.oninput=populate;field.value=back?.q||'';
- if(back){buttons[group].onclick();body.scrollTop=back.top}else populate();
+ if(back){buttons[group].onclick();restoreDialogRow(body,back)}else populate();
  body.addEventListener('click',e=>{
-  if(e.target.closest('[data-a^="compare:"]'))lastOdds={q:field.value,top:body.scrollTop,group,from,lang};
+  const button=e.target.closest('button[data-a^="compare:"]');
+  if(button)lastOdds={q:field.value,...dialogRowPosition(body,button),group,from,lang};
  },{capture:true});
+}
+function pendingFloorFinds(j){
+ const level=run().level,rows=new Map();
+ for(const r of book.runs){
+  const complete=new Set(r.surveys);
+  for(const f of r.finds){
+   if(f.level!==level||gearByTitle.get(normalize(f.title))!==j)continue;
+   const key=f.site+':'+f.zone;
+   if(rows.has(key)||complete.has(level+':'+key))continue;
+   const p=get(f.site),layout=profiles[f.site]?.layout;
+   if(!siteFor(p)||f.zone>=(layout?.length??1))continue;
+   const zone=zones[layout?.[f.zone]?.key||'site'][lang];
+   rows.set(key,row('gearFloor:'+key+':'+j,ico('bag',16),`<b>${esc(label(p))}</b><small>${nameOf(p.k)} · ${zone}</small>`,ico('next',16)));
+  }
+ }
+ if(!rows.size)return '';
+ const list=[...rows.values()];
+ return title(t('Находки при незавершённых осмотрах','Finds from unfinished inspections'),levelName())+
+  note(t('По всем прохождениям. Эти осмотры пока не входят в статистику. Выбор зоны откроет её в текущем прохождении.','Across all runs. These inspections are excluded from statistics until completed. Select an area to open it in your current run.'))+
+  list.slice(0,4).join('')+(list.length>4?`<details><summary>${t('Ещё','More')} · ${list.length-4}</summary>${list.slice(4).join('')}</details>`:'');
 }
 function compareOdds(j,from){
  if(!oddsTypes.includes(j))return;
@@ -465,7 +487,7 @@ function compareOdds(j,from){
  const status=experience.map((x,l)=>`<div class="split intel ${l===run().level?'isMode':''}"><b>${x[lang]}</b><strong>${factFor(j,l,k)}</strong></div>`).join('');
  const caption=j===88||j===89?t('Фиксированная находка в Золотой шахте. Это правило для указанного места в стандартном выживании.','Fixed find in Gold Mine. Applies to this location in standard Survival.'):j in species?t('Относительная численность в настройках выживания. Она не определяет, сколько животных окажется у знака.','Relative abundance in survival settings. Actual numbers at a pin vary.'):j===19?cacheNote(run().level):monitored.includes(j)?t('Проценты в сравнении приведены для поиска по всему региону','Comparison percentages refer to a complete search of')+' · '+nameOf(k):t('Стандартные режимы выживания. Если замеров нет, вероятность остаётся неизвестной.','Standard survival presets. Missing samples leave the probability unknown.');
  dialog(lootName(j),`<div class="oddsTop">${btn('catalog:'+from,'back',t('Все категории','All categories'),'link')}${point?btn('observe:'+point.id,'target',t('Моя проверка','My check'),'link'):from==='site'&&viewing?btn('returnfloor','map',t('К объекту','Back to site'),'link'):''}</div>`+
- siteComparison(focus,j)+note(caption)+status+(gearRules[j]?note(gearRules[j][lang]):'')+reportLinks(j)+(j===87&&k===13?layoutTable():'')+recordsFor(j)+myFloors(j,from)+wildRoll(j,k)+animalEvidence(j)+(j===64?btn('compare:107','paw',lootName(107),'link'):'')+sampleList(j,k)+
+ siteComparison(focus,j)+note(caption)+status+(gearRules[j]?note(gearRules[j][lang]):'')+reportLinks(j)+(j===87&&k===13?layoutTable():'')+pendingFloorFinds(j)+recordsFor(j)+myFloors(j,from)+wildRoll(j,k)+animalEvidence(j)+(j===64?btn('compare:107','paw',lootName(107),'link'):'')+sampleList(j,k)+
  (sites.length?title(t('Объекты для осмотра','Sites to check'))+sites.map(id=>row((siteFor(get(id))?'enter:':'select:')+id,ico('target',15),`<b>${label(get(id))}</b><small>${nameOf(get(id).k)}</small>`,ico('next',15))).join(''):'')+
  (j<82&&allowed(j)?`<details><summary>${t('Метки на карте','Pins on map')}</summary>${surveyRows(j)}</details>`:''));
 }

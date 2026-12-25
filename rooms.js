@@ -78,12 +78,31 @@ function stationList(p,zone){
  return [...(samplePlans[p.id]?.points.map(q=>q.id)||extraStations[key]||[]),...zone.fixed,...(supplementaryStops[key]||[])].sort((a,b)=>!!fieldTips[key+'.'+b]-!!fieldTips[key+'.'+a]);
 }
 function stopNumber(p,zone,id){return run().level+':'+p.id+':'+zone.key+':'+id}
+const stopChecks=(p,zone,ids)=>ids.map(id=>run().stops.includes(stopNumber(p,zone,id)));
+function nextStopState(checked,current){
+ // Start after the selected stop and never loop back to it.
+ for(let step=1;step<checked.length;step++){
+  const index=(current+step)%checked.length;
+  if(!checked[index])return {index,text:t('Следующая','Next'),label:t('Следующая непроверенная точка в этой зоне','Next unchecked stop in this area')};
+ }
+ return checked[current]
+  ?{index:-1,text:t('Все проверены','All checked'),label:t('Все точки в этой зоне проверены','All stops in this area are checked')}
+  :{index:-1,text:t('Осталась одна','One left'),label:t('Осталась одна точка, она уже выбрана','One stop left, already selected')};
+}
+function nextStop(){
+ const target=$('roomSlot');if(!target||!viewing)return;
+ const zone=currentZone(),ids=stationList(viewing,zone);
+ const current=Math.max(0,ids.findIndex(id=>String(id)===target.dataset.stop));
+ const {index}=nextStopState(stopChecks(viewing,zone,ids),current);
+ if(index>=0)inspectFixture(index);
+}
 function room(p,zone,current=0){
  const ids=stationList(p,zone);if(!ids.length)return '';
  const selected=ids[current],tip=fieldTips[p.id.slice(1)+'.'+zone.key+'.'+selected]||inspection[selected].slice(2);
- const checked=ids.map(id=>run().stops.includes(stopNumber(p,zone,id)));
+ const checked=stopChecks(p,zone,ids),next=nextStopState(checked,current);
  return floorDrawing(p,zone,selected,ids,checked)+`<div class="room">
  <div aria-live="polite">${note(tip[lang])}</div><div class="stopActions">${btn('checkStop','check',t('Проверил · ','Checked · ')+inspection[selected][lang],checked[current]?'active':'secondary',`aria-pressed="${checked[current]}"`)}
+ ${btn('nextStop',null,next.text,'secondary',`title="${next.label}" aria-label="${next.label}"${next.index<0?' disabled':''}`)}
  <small aria-live="polite">${stopCount(checked)}</small></div>
  <div class="segments stations">${ids.map((id,i)=>chips('fixture:'+i,`<svg viewBox="-4 -30 100 106" aria-hidden="true"><g class="fixture">${fixtures[id]}</g></svg>`+(guideOf(p,zone)?(i+1)+' · ':'')+inspection[id][lang]+`<span class="stopTick" ${checked[i]?'':'hidden'}>✓</span>`,current===i)).join('')}</div>
 </div>`;
@@ -105,7 +124,15 @@ function inspectFixture(i){
  }
  const hint=fieldTips[viewing.id.slice(1)+'.'+area.key+'.'+id]||inspection[id].slice(2);
  target.querySelector('.room .note').textContent=hint[lang];
- const button=target.querySelector('[data-a="checkStop"]'),done=run().stops.includes(stopNumber(viewing,area,id));
+ const checked=stopChecks(viewing,area,ids),next=nextStopState(checked,i);
+ const advance=target.querySelector('[data-a="nextStop"]');
+ advance.disabled=next.index<0;
+ advance.textContent=next.text;
+ advance.title=next.label;
+ advance.setAttribute('aria-label',next.label);
+ const count=target.querySelector('.stopActions small'),summary=stopCount(checked);
+ if(count.textContent!==summary)count.textContent=summary;
+ const button=target.querySelector('[data-a="checkStop"]'),done=checked[i];
  button.className=done?'active':'secondary';
  button.setAttribute('aria-pressed',String(done));
  button.lastChild.textContent=t('Проверил · ','Checked · ')+inspection[id][lang];
@@ -118,7 +145,6 @@ function checkStop(){
  if(was>=0)record.stops.splice(was,1);else record.stops.push(key);
  target.querySelectorAll('.stopTick')[i].hidden=was>=0;
  target.querySelector('.node[data-a="fixture:'+i+'"]')?.classList.toggle('visitedStop',was<0);
- target.querySelector('.stopActions small').textContent=stopCount(ids.map(id=>record.stops.includes(stopNumber(viewing,zone,id))));
  inspectFixture(i);commit();
 }
 async function copySite(){

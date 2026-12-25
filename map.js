@@ -68,9 +68,18 @@ function measure(){
  if(first)resetCamera(true);
  else{fit=baseScale();z=clamp(ratio*fit,fit*.72,5);constrain();if(footpath&&selected&&autoTrail)fitWalk(true);frame()}
 }
-function zoom(f,x=w/2,y=h/2){
+function zoom(f,x=w/2,y=h/2,repositioned=false){
+ const next=clamp(z*f,.72*fit,mode==='world'?.45:5);
+ // A wheel or button at the limit need not switch to the motion sheet.
+ // A pinch or a cluster tap may have already moved the centre.
+ if(next===z&&!repositioned){
+  const u=cx,v=cy;
+  constrain();autoTrail=false;
+  if(cx!==u||cy!==v)duringMove();
+  return;
+ }
  const [a,b]=pointAt(x,y);
- z=clamp(z*f,.72*fit,mode==='world'?.45:5);
+ z=next;
  const [dx,dy]=unrotate(x-w/2,y-h/2);cx=a-dx/z;cy=b-dy/z;
  constrain();duringMove();
 }
@@ -590,7 +599,7 @@ canvas.onpointermove=e=>{
   constrain();duringMove();
  }else{
   const [u,v,d]=pair();hands.set(e.pointerId,[x,y]);
-  const [a,b,D]=pair();const [dx,dy]=unrotate(a-u,b-v);cx-=dx/z;cy-=dy/z;zoom(D/d,a,b);
+  const [a,b,D]=pair();const [dx,dy]=unrotate(a-u,b-v);cx-=dx/z;cy-=dy/z;zoom(D/d,a,b,true);
  }
 };
 canvas.onpointerup=canvas.onpointercancel=e=>{
@@ -610,7 +619,7 @@ canvas.onpointerup=canvas.onpointercancel=e=>{
  const o=hit(x,y);
  if(o?.pack){
   if(z>=3.9)showPack(o.pack);
-  else{cx=o.pack[0].x;cy=o.pack[0].y;zoom(2.2)}
+  else{cx=o.pack[0].x;cy=o.pack[0].y;zoom(2.2,w/2,h/2,true)}
  }else if(o?.to)changeRegion(o.to);
  else if(o){
   selectItem(o.id,false);

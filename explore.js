@@ -168,9 +168,10 @@ function siteList(){
  const field=$('siteQuery');
  field.value=back?.q||'';field.oninput=populate;populate();
  const body=field.closest('.body');
- if(back)body.scrollTop=back.top;
+ if(back)restoreDialogRow(body,back);
  body.addEventListener('click',e=>{
-  if(e.target.closest('[data-a^="enter:"]'))siteReturn={q:field.value,top:body.scrollTop,tab,region};
+  const button=e.target.closest('button[data-a^="enter:"]');
+  if(button)siteReturn={q:field.value,...dialogRowPosition(body,button),tab,region};
  },{capture:true});
 }
 function openInterior(id,requested=0){

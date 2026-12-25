@@ -59,6 +59,25 @@ floorGuide([165,166],'entrance',square,'M104 20V64M104 96V198 M182 19V94H229M265
 floorGuide([165,166],'machine','M139 197H22V19H316V197H188','M22 98H84 M121 98H316 M102 123H235V174H102Z M226 19V65','26,276,51 turbine,167,147',upstairs);
 floorGuide([165,166],'bench',hut,'M58 103H106 M171 104H281','28,138,52 shelves,250,138,90');
 floorGuide([166],'spillway','M77 198H23V19H319V198H260','M106 20V110H235V146 M106 149V198 M237 19V69 M33 125H72','door,69,163 window,279,163');
+// Carter Hydro Dam, Survival mode. Directions are relative to the player.
+// https://hinterlandforums.com/forums/topic/23296-aurora-carter-hydro-dam/
+// https://steamcommunity.com/sharedfiles/filedetails/?id=937442672
+for(const n of [165,166]){
+ floorGuides[n+'.entrance'].tip=[
+  'Во время сияния провода на полу в коридоре к машинному залу могут оказаться под напряжением. Переждите сияние вдали от проводов.',
+  'During an aurora, wires on the floor of the corridor to the turbine hall can become live. Wait out the aurora away from the wires.'
+ ];
+ floorGuides[n+'.machine'].tip=[
+  'В дальнем конце машинного зала пройдите через дверь в нижнюю часть ГЭС и спуститесь по лестнице. В первой комнате слева найдите дверь к Извилистой реке. Она открывается только изнутри.',
+  'The door at the far end of the turbine hall leads to the Lower Dam. Go downstairs. The Winding River exit in the first room on the left opens only from inside.'
+ ];
+}
+// https://steamcommunity.com/app/305620/discussions/0/596276966209906413/
+// https://www.reddit.com/r/thelongdark/comments/1059som/
+floorGuides['166.spillway'].tip=[
+ 'Снаружи встаньте лицом к запертой двери и поверните направо. Через пролом в ограде выйдите на узкий уступ. На другом конце поднимитесь по лестнице к разбитому окну. Через него можно только войти.',
+ 'Outside, face the locked door and turn right. Go through the gap in the fence and cross the narrow ledge. At the far end, climb the stairs to the broken window. The window is an entrance only.'
+];
 floorGuide([168],'site','M72 96H21V25H291V96H114 M206 192H51V124H319V192H245','M159 26V56 M148 191V156','locker,247,60 table,107,153');
 floorGuide([116],'main','M147 196H66V52H133V21H207V52H274V196H193','M81 86H148M193 86H260 M81 111H148M193 111H260 M81 136H148M193 136H260','25,108,168');
 floorGuide([617],'shop',square,'M117 20V71 M117 105V196 M207 119H317 M207 84V19','28,68,48 26,280,158 25,267,59');

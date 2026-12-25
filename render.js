@@ -72,9 +72,10 @@ function terrainSurface(x,y,a,b,resolution,raster){
 // Reuse the same geography and drawing routines in both builds. A worker
 // receives only the public map geometry. It never has the journal or DOM.
 let painter=null,painterDisabled=false,painting=false,painterTimer=0;
-function stopPainter(){
+function stopPainter(redraw=true){
  clearTimeout(painterTimer);painter?.terminate();painter=null;
- painterDisabled=true;painting=false;frame();
+ painterDisabled=true;painting=false;
+ if(redraw&&!moving)frame();
 }
 function requestCrop(job){
  if(painterDisabled||typeof OffscreenCanvas==='undefined'||typeof Worker==='undefined')return false;
@@ -117,14 +118,16 @@ self.onmessage=({data})=>{
      // Turned back before this crop finished. Never evict either useful layer.
      priorTurn=data;
     }else releaseLayer(data);
-    frame();
+    // The gesture already has a pending frame or a settle timer. A worker
+    // reply must not restart that timer and postpone the full detail view.
+    if(!moving)frame();
    };
    const points=Object.fromEntries(K.map(k=>[k,byRegion[k].map(({x,y,id,j})=>({x,y,id,j}))]));
    painter.postMessage({init:true,K,A:{boxes:A.boxes,hits:A.hits},byRegion:points,landforms,survey});
   }
   painting=true;painterTimer=setTimeout(stopPainter,6000);
   painter.postMessage(job);return true;
- }catch{stopPainter();return false}
+ }catch{stopPainter(false);return false} // The caller paints synchronously.
 }
 function bake(world,bounds,resolution,detail,key,raster=null){
  const [x,y,a,b]=bounds;

@@ -40,14 +40,19 @@ const walks=[
  [[368,372,[82,61],379,380],'В прибрежном посёлке найдите гараж. Далее ориентируйтесь на коттеджи и конец дороги.','Find the garage in the townsite. Follow the road past the cottages to Commuter’s Lament.'],
  [[391,[39.8,39],388],'От каменной церкви ищите вход в заброшенную шахту к северо-западу.','Look northwest of the Stone Church for the abandoned mine entrance.'],
  [[222,221,224],'От домов рабочих выйдите к длинному мосту. За ним держитесь к консервному заводу.','From the residences, take the long bridge towards the cannery.'],
- [[95,96],'Пройдите через ремонтный двор в сторону мастерской.','Cross the maintenance yard towards the shed.']
+ [[95,96],'Пройдите через ремонтный двор в сторону мастерской.','Cross the maintenance yard towards the shed.'],
+ // Keep existing indices stable for shared ?walk= links. Only these two map positions are known.
+ [[620,297],
+  'От Логова рыбака идите вверх по реке мимо бочки для огня. У Широкого водопада ищите подъём к скрытому проходу за потоком. Осторожно, уступ узкий.',
+  'Head upstream from Angler’s Den past the burn barrel. At Broad Falls, look for the climb to the hidden passage behind the water. Take care on the narrow ledge.',
+  {landmarksOnly:true}]
 ];
 const walkAt=new Map(),trailList=[];
-for(const [nodes,ru,en] of walks){
+for(const [nodes,ru,en,options] of walks){
  const stops=nodes.filter(Number.isInteger).map(i=>get('l'+i));
  const k=stops[0].k,[x,y,a,b]=A.boxes[k];
  const path=nodes.map(v=>Array.isArray(v)?{x:x+v[0]*a/100,y:y+v[1]*b/100}:get('l'+v));
- const walk={stops,path,k,text:[ru,en],index:trailList.length};
+ const walk={stops,path,k,text:[ru,en],index:trailList.length,landmarksOnly:!!options?.landmarksOnly};
  trailList.push(walk);
  for(const p of stops){
   const paths=walkAt.get(p.id)||[];
@@ -58,15 +63,15 @@ let footpath=null,autoTrail=false;
 const trackSample=()=>`<svg width="62" height="23" viewBox="0 0 62 23" aria-hidden="true"><path d="M5 18L32 5 57 16" stroke="#092934" fill="none" stroke-width="6"/><path d="M5 18L32 5 57 16" stroke="#56f5da" fill="none" stroke-width="3" stroke-dasharray="8 3"/><g stroke="#053130" fill="#6ef2d4"><circle cx="5" cy="18" r="4"/><circle cx="32" cy="5" r="4"/><circle cx="57" cy="16" r="4"/></g></svg>`;
 function localWalks(){
  const list=trailList.slice().sort((a,b)=>(b.k===region)-(a.k===region)||a.k-b.k);
- return `<details class="localOdds"><summary>${t('Пути по ориентирам','Local trails')} · ${list.length}</summary>${list.map(v=>row('trail:'+v.index,ico('route',16),`<b>${v.stops.map(o=>esc(label(o))).join(' → ')}</b><small>${nameOf(v.k)}</small>`,ico('next',16))).join('')}</details>`;
+ return `<details class="localOdds"><summary>${t('Пути по ориентирам','Local trails')} · ${list.length}</summary>${list.map(v=>row('trail:'+v.index,ico('route',16),`<b>${v.stops.map(o=>esc(label(o))).join(' → ')}</b><small>${nameOf(v.k)}${v.landmarksOnly?t(' · Только ориентиры',' · Landmarks only'):''}</small>`,ico('next',16))).join('')}</details>`;
 }
 function walkDetails(p){
  const paths=walkAt.get(p.id);if(!paths)return '';
  const i=Math.max(0,paths.indexOf(footpath)),route=paths[i];
  return `<section class="walkguide">${paths.length>1?'<div class="segments">'+paths.map((v,n)=>chips('walk:'+n,t('Путь ','Path ')+(n+1),n===i)).join('')+'</div>':''}
  <div class="itinerary">${route.stops.map((o,n)=>`<span class="${p===o?'here':''}"><b>${n+1}</b> ${esc(label(o))}</span>`).join('')}</div>
- <p>${route.text[lang]}</p><button type="button" class="link" data-a="showwalk">${trackSample()}${t('Показать весь путь','Show full path')}</button>
- <small>${t('По ориентирам · обходы уточняйте в игре','Landmarks only · check detours in game')}</small></section>`;
+ <p>${route.text[lang]}</p><button type="button" class="link" data-a="showwalk">${route.landmarksOnly?ico('target',16)+t('Показать обе точки','Show both points'):trackSample()+t('Показать весь путь','Show full path')}</button>
+ <small>${route.landmarksOnly?t('Схема условная. Точное положение бочки и путь за водопадом неизвестны.','Schematic only. The exact barrel location and the route behind the falls are unknown.'):t('По ориентирам · обходы уточняйте в игре','Landmarks only · check detours in game')}</small></section>`;
 }
 function fitWalk(keep=false){
  if(!footpath||region!==footpath.k)return;
@@ -92,17 +97,19 @@ function fitWalk(keep=false){
 }
 function drawWalk(){
  const s=footpath;if(!s||s.k!==region||mode==='world')return;
- const pts=s.path.map(p=>screen(p.x,p.y));
  const bounds=$('popup').getBoundingClientRect(),base=canvas.getBoundingClientRect();
  ctx.save();
- const path=new Path2D();
- for(const [x,y] of pts)path.lineTo(x,y);
- line(path,'#07212df2',7);line(path,'#59f7d8',3.3,[9,5]);
- for(let i=1;i<pts.length;i++){
-  const [a,b]=pts[i-1],[x,y]=pts[i];
-  if(Math.hypot(x-a,y-b)<48)continue;
-  ctx.save();ctx.translate((x+a)/2,(y+b)/2);ctx.rotate(Math.atan2(y-b,x-a));
-  fill('M-6-6L7 0-6 6-3 0Z','#71ffe8');line('M-6-6L7 0-6 6-3 0Z','#09272d',1.25);ctx.restore();
+ if(!s.landmarksOnly){
+  const pts=s.path.map(p=>screen(p.x,p.y));
+  const path=new Path2D();
+  for(const [x,y] of pts)path.lineTo(x,y);
+  line(path,'#07212df2',7);line(path,'#59f7d8',3.3,[9,5]);
+  for(let i=1;i<pts.length;i++){
+   const [a,b]=pts[i-1],[x,y]=pts[i];
+   if(Math.hypot(x-a,y-b)<48)continue;
+   ctx.save();ctx.translate((x+a)/2,(y+b)/2);ctx.rotate(Math.atan2(y-b,x-a));
+   fill('M-6-6L7 0-6 6-3 0Z','#71ffe8');line('M-6-6L7 0-6 6-3 0Z','#09272d',1.25);ctx.restore();
+  }
  }
  for(const [i,p] of s.stops.entries()){
   const [a,b]=screen(p.x,p.y);

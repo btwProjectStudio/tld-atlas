@@ -97,7 +97,7 @@ function action(raw){
  const [a,v]=raw.split(':'),j=+v;
  switch(a){
   case 'tallies':tallyList();return;
-  case 'catalog':oddsCatalog(v||'');return;
+  case 'catalog':oddsCatalog(v||'',true);return;
   case 'compare':compareOdds(j,raw.split(':')[2]||'');return;
   case 'observe':observe(v);return;
   case 'record':case 'unrecord':saveObservation(v,a==='record');return;
@@ -107,7 +107,7 @@ function action(raw){
    const input=$('finding').elements.nameOfItem;
    input.value=lootName(+item);input.focus();input.scrollIntoView({block:'center'});return;
   }
-  case 'returnfloor':if(viewing)showInterior(floorIndex);return;
+  case 'returnfloor':returnSite=false;if(viewing)showInterior(floorIndex);return;
   case 'cachePhotos':cachePhotographs();return;
   case 'home':goHome();return;
   case 'rail':railway(j);return;
@@ -154,6 +154,7 @@ function action(raw){
   case 'level':chooseLevel(j);return;
   case 'buildings':siteList();return;
   case 'enter':openInterior(v);return;
+  case 'checkStop':checkStop();return;
   case 'fixture':inspectFixture(j);return;
   case 'still':showCapture(viewing,j);return;
   case 'site-copy':copySite();return;
@@ -179,7 +180,7 @@ function action(raw){
   case 'in':zoom(1.33);return;
   case 'out':zoom(1/1.33);return;
   case 'fit':resetCamera();closePopup();return;
-  case 'lang':$('hover').hidden=true;lang=1-lang;save('lang',t('ru','en'));break;
+  case 'lang':$('hover').hidden=true;lang=1-lang;save('lang',t('ru','en'));render(true);return;
   case 'presets':presets();return;
   case 'usePreset':
    revealedRegion=null;active=new Set(run().presets[j].ids);$('dialog').close();mobileOpen=false;closePopup();break;
@@ -207,6 +208,14 @@ function action(raw){
    openGroup=openGroup===j?-1:j;list(true);
    if(openGroup>=0)$('list').querySelector('[aria-expanded=true]').scrollIntoView({block:'nearest'});
    return;
+  case 'quick':{
+   if(mode!=='detail'||!quickGroups[j])return;
+   const ids=quickGroups[j][2].filter(allowed);
+   active=new Set(matchesQuick(ids)?[]:ids);
+   revealedRegion=null;
+   if(mobile()){mobileOpen=false;document.body.classList.remove('opened')}
+   filterChanged();return;
+  }
   case 'toggle':if(active.has(j))active.delete(j);else active.add(j);filterChanged();return;
   case 'bulk':{
    const ids=A.groups[j][1].filter(allowed),remove=ids.every(id=>active.has(id));
@@ -277,17 +286,19 @@ document.addEventListener('keydown',e=>{
  if(e.key==='-')zoom(.8);
  if(e.key==='0')resetCamera();if(e.key==='Home'){e.preventDefault();goHome()}
 });
-$('dialog').onclose=()=>{syncURL();if(placing){placing=false;toolbar()}};
+$('dialog').onclose=()=>{if(!$('dialog').open){lastOdds=null;siteReturn=null}syncURL();if(placing){placing=false;toolbar()}};
 window.addEventListener('storage',e=>{if(e.key===prefix+'book'){book=loadBook();closePopup();render(true)}});
-// Native scrolling belongs to the actual scroll container. Over fixed areas
-// forward the wheel to its own scrollport only. Never change the map zoom.
-for(const [host,target] of [['dialog','.body'],['panel','#list']]){
- $(host).addEventListener('wheel',e=>{
-  if(e.ctrlKey||!e.deltaY||e.target.closest(target)||e.target.closest('textarea,select'))return;
-  const box=$(host).querySelector(target);if(!box)return;
-  e.preventDefault();box.scrollTop+=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?box.clientHeight:1);
- },{passive:false});
+// Keep cancellable wheel events off the scrollports and their ancestors.
+// The fixed title and side panel controls forward only their own wheel events.
+function forwardWheel(e){
+ if(e.ctrlKey||!e.deltaY||e.defaultPrevented)return;
+ const box=e.currentTarget.closest('dialog')?.querySelector('.body')||$('list');
+ if(!box)return;
+ e.preventDefault();
+ const unit=e.deltaMode===1?18:e.deltaMode===2?box.clientHeight:1;
+ box.scrollBy(0,e.deltaY*unit);
 }
+for(const id of ['cover','query','foot'])$(id).addEventListener('wheel',forwardWheel,{passive:false});
 function boot(){
  const r=(params.get('route')||'').split(',').map(idOf);
  if(r.length===2&&r.every(Boolean)&&r[0]!==r[1]){
@@ -301,7 +312,13 @@ function boot(){
  if(items.has(params.get('point')))selectItem(params.get('point'));
  else if(footpath)fitWalk();
  const requestedSite=get(params.get('site')),fl=Number(params.get('floor'));
- if(siteFor(requestedSite)&&Number.isInteger(fl)&&fl>=0&&fl<10&&requestedSite.k===region)openInterior(requestedSite.id,fl);
+ if(siteFor(requestedSite)&&Number.isInteger(fl)&&fl>=0&&fl<10&&requestedSite.k===region){
+  openInterior(requestedSite.id,fl);
+  if(params.has('stop')&&fl===floorIndex){
+   const i=stationList(requestedSite,currentZone()).findIndex(id=>String(id)===params.get('stop'));
+   if(i>=0)inspectFixture(i);
+  }
+ }
  if(/^[0-6]$/.test(params.get('rail')||''))railway(+params.get('rail'));
  new ResizeObserver(()=>{if(footpath&&selected&&autoTrail&&!$('popup').hidden)fitWalk(true)}).observe($('popup'));
  document.fonts.ready.then(frame);startOffline();

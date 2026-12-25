@@ -2,6 +2,53 @@
 // A single bounded terrain sheet plus a sharp crop when zoomed in.
 // UI, routes, filters, bearings and hit testing remain live while panning.
 let previousSheet=null,basemap=null,sharp=null,miniLayer=null;
+// Keep at most one previous orientation on desktop. A layer contains only terrain.
+// The 4.1 MP ceiling adds at most 15.7 MiB of RGBA pixels, excluding GPU overhead.
+let priorTurn=null;
+function clearPriorTurn(){
+ releaseLayer(priorTurn);priorTurn=null;
+}
+function canKeepTurn(layer){
+ return !mobile()&&!window.matchMedia('(pointer: coarse)').matches&&
+        (navigator.deviceMemory??4)>=4&&layer.c.width*layer.c.height<=4100000;
+}
+function acceptCrop(next){
+ if(sharp&&sharp.key===next.key&&sharp.degrees!==next.degrees){
+  clearPriorTurn();
+  if(canKeepTurn(sharp)){
+   priorTurn=sharp;sharp=null;
+  }
+ }
+ releaseLayer(sharp);sharp=next;
+}
+const terrainKey=(large,small)=>[large?'o'+lang:region,day,small].join(':');
+const cropScale=(vw,vh)=>Math.min(z*px,3300*z/Math.max(vw,vh),Math.sqrt(3000000/(vw*vh))*z);
+const cropExtra=.16;
+// Keep the original map bounds for culling. At oblique angles rasterize only
+// the viewport plus the entire allowed pan range projected onto screen axes.
+function rasterForView(vw,vh,scale){
+ const {rad,c,s}=orientation(),u=Math.abs(c),v=Math.abs(s);
+ const width=Math.ceil((w+cropExtra*(u*vw+v*vh))*scale/z)+4;
+ const height=Math.ceil((h+cropExtra*(v*vw+u*vh))*scale/z)+4;
+ const original=vw*vh*((1+cropExtra)*scale/z)**2;
+ if(width*height>=original*.95||Math.max(width,height)>3300*(1+cropExtra))return null;
+ return {rad,c,s,width,height};
+}
+function coversView(layer,key,vw,vh){
+ if(!layer||layer.key!==key)return false;
+ const dx=cx-layer.x-layer.a/2,dy=cy-layer.y-layer.b/2;
+ if(Math.abs(dx)+vw*.5/z>layer.a/2||Math.abs(dy)+vh*.5/z>layer.b/2)return false;
+ const r=layer.raster;
+ if(!r)return true;
+ // A different bearing can fit the map bounds but cross a trimmed corner.
+ const angle=orientation().rad-r.rad,u=Math.abs(Math.cos(angle)),v=Math.abs(Math.sin(angle));
+ const a=w+overscan*2,b=h+overscan*2;
+ return (2*Math.abs(r.c*dx-r.s*dy)+(a*u+b*v)/z)*layer.resolution<=r.width-2&&
+        (2*Math.abs(r.s*dx+r.c*dy)+(a*v+b*u)/z)*layer.resolution<=r.height-2;
+}
+function usableScale(layer,scale){
+ return scale>=.7*layer.resolution&&scale<=1.22*layer.resolution;
+}
 const surface=(a,b)=>{
  const c=document.createElement('canvas');
  c.width=Math.ceil(a);c.height=Math.ceil(b);return c;
@@ -9,6 +56,18 @@ const surface=(a,b)=>{
 function releaseLayer(layer){
  if(layer?.c?.close)layer.c.close();
  else if(layer?.c)layer.c.width=layer.c.height=1;
+}
+// Shared by the worker and synchronous fallback. Keep world visibility tests
+// on the old axis-aligned box and apply the rotation only to the bitmap.
+function terrainSurface(x,y,a,b,resolution,raster){
+ z=resolution;cx=x+a/2;cy=y+b/2;w=Math.ceil(a*z);h=Math.ceil(b*z);
+ const c=raster?surface(raster.width,raster.height):surface(w,h);
+ ctx=c.getContext('2d');ctx.lineJoin='round';ctx.lineCap='round';
+ if(raster){
+  ctx.translate(c.width/2,c.height/2);ctx.rotate(raster.rad);
+  ctx.scale(z,z);ctx.translate(-cx,-cy);
+ }else ctx.setTransform(z,0,0,z,-x*z,-y*z);
+ return c;
 }
 // Reuse the same geography and drawing routines in both builds. A worker
 // receives only the public map geometry. It never has the journal or DOM.
@@ -23,7 +82,7 @@ function requestCrop(job){
  try{
   if(!painter){
    const code=[path,fill,line,circle,font,words,forest,paintLand,roundedSurvey,buildSurvey,
-    shadeCliffs,rng,mountain,coastline,paintOcean,relief,settlement,inFrame,overland].join('\n');
+    shadeCliffs,rng,mountain,coastline,paintOcean,relief,settlement,inFrame,overland,terrainSurface].join('\n');
    const defs=`'use strict';
 let ctx,w,h,cx,cy,z,day,lang,small,terrain,landforms,survey,K,A,byRegion;
 const clamp=${clamp},mobile=()=>small,t=(a,b)=>lang?b:a;
@@ -34,11 +93,9 @@ self.onmessage=({data})=>{
  if(data.init){
   ({landforms,survey,K,A,byRegion}=data);terrain=buildSurvey();return;
  }
- const {x,y,a,b,resolution,world,k}=data;
- ({day,lang,small}=data);z=resolution;
- const c=surface(a*z,b*z);w=c.width;h=c.height;cx=x+a/2;cy=y+b/2;
- ctx=c.getContext('2d');ctx.lineJoin='round';ctx.lineCap='round';
- ctx.setTransform(z,0,0,z,-x*z,-y*z);
+ const {x,y,a,b,resolution,world,k,raster}=data;
+ ({day,lang,small}=data);
+ const c=terrainSurface(x,y,a,b,resolution,raster);
  if(world){
   paintOcean();
   for(const n of K)if(inFrame(...A.boxes[n],100))overland(n);
@@ -51,8 +108,14 @@ self.onmessage=({data})=>{
    painter.onerror=e=>{e.preventDefault();stopPainter()};
    painter.onmessage=({data})=>{
     clearTimeout(painterTimer);painting=false;
-    if(data.key===basemap?.key){
-     releaseLayer(sharp);sharp=data;
+    const [vw,vh]=viewSize(),scale=cropScale(vw,vh);
+    const current=data.key===basemap?.key&&data.key===terrainKey(mode==='world',mobile());
+    const fitsNow=layer=>coversView(layer,data.key,vw,vh)&&usableScale(layer,scale);
+    if(current&&fitsNow(data)&&!fitsNow(sharp)){
+     acceptCrop(data);
+    }else if(current&&!priorTurn&&sharp&&sharp.degrees!==data.degrees&&canKeepTurn(data)){
+     // Turned back before this crop finished. Never evict either useful layer.
+     priorTurn=data;
     }else releaseLayer(data);
     frame();
    };
@@ -63,28 +126,31 @@ self.onmessage=({data})=>{
   painter.postMessage(job);return true;
  }catch{stopPainter();return false}
 }
-function bake(world,bounds,resolution,detail,key){
+function bake(world,bounds,resolution,detail,key,raster=null){
  const [x,y,a,b]=bounds;
- const c=surface(a*resolution,b*resolution);
  const state=[ctx,w,h,z,cx,cy,turns];
+ let c;
  try{
-  ctx=c.getContext('2d');ctx.lineJoin='round';ctx.lineCap='round';
-  ctx.setTransform(resolution,0,0,resolution,-x*resolution,-y*resolution);
-  w=c.width;h=c.height;z=resolution;cx=x+a/2;cy=y+b/2;turns=0;angleCache={key:world?'world':region,turns:0,deg:0,c:1,s:0,rad:0};
+  c=terrainSurface(x,y,a,b,resolution,raster);
+  turns=0;angleCache={key:world?'world':region,turns:0,deg:0,c:1,s:0,rad:0};
   if(world){
    paintOcean();
    for(const k of K)if(inFrame(...A.boxes[k],100))overland(k);
   }else paintLand(region);
  }finally{[ctx,w,h,z,cx,cy,turns]=state;angleCache={}}
- return {key,c,resolution,x,y,a,b};
+ return {key,c,resolution,x,y,a,b,raster};
 }
 function blitLayer(layer){
- ctx.drawImage(layer.c,layer.x,layer.y,layer.c.width/layer.resolution,layer.c.height/layer.resolution);
+ const a=layer.c.width/layer.resolution,b=layer.c.height/layer.resolution;
+ if(!layer.raster){ctx.drawImage(layer.c,layer.x,layer.y,a,b);return}
+ ctx.save();ctx.translate(layer.x+layer.a/2,layer.y+layer.b/2);ctx.rotate(-layer.raster.rad);
+ ctx.drawImage(layer.c,-a/2,-b/2,a,b);ctx.restore();
 }
 function landscape(){
  const large=mode==='world',s=mobile();
- const key=[large?'o'+lang:region,day,s].join(':');
+ const key=terrainKey(large,s);
  if(!basemap||key!==basemap.key){
+  clearPriorTurn();
   releaseLayer(sharp);sharp=null;
   const reuse=!s&&previousSheet?.key===key?previousSheet:null;
   if(!reuse)releaseLayer(previousSheet);
@@ -97,13 +163,20 @@ function landscape(){
  }
  const ratio=z*px/basemap.resolution;
  const [vw,vh]=viewSize();
- const scale=Math.min(z*px,3300*z/Math.max(vw,vh),Math.sqrt(3000000/(vw*vh))*z);
- const inside=sharp&&sharp.key===key&&Math.abs(cx-sharp.x-sharp.a/2)+vw*.5/z<=sharp.a/2&&Math.abs(cy-sharp.y-sharp.b/2)+vh*.5/z<=sharp.b/2;
- if(ratio>1.17&&!moving&&(!inside||scale/sharp.resolution>1.22||scale/sharp.resolution<.7)){
-  const a=vw*1.16/z,b=vh*1.16/z;
-  if(!requestCrop({key,k:region,world:large,x:cx-a/2,y:cy-b/2,a,b,resolution:scale,day,lang,small:s})){
-   releaseLayer(sharp);
-   sharp=bake(large,[cx-a/2,cy-b/2,a,b],scale,true,key);
+ const scale=cropScale(vw,vh);
+ let inside=coversView(sharp,key,vw,vh);
+ if(ratio>1.17&&!moving&&(!inside||!usableScale(sharp,scale))){
+  if(coversView(priorTurn,key,vw,vh)&&usableScale(priorTurn,scale)){
+   [sharp,priorTurn]=[priorTurn,sharp];inside=true;
+   if(!canKeepTurn(priorTurn))clearPriorTurn();
+  }else if(!painting){
+   const a=vw*(1+cropExtra)/z,b=vh*(1+cropExtra)/z,degrees=orientation().deg;
+   const raster=rasterForView(vw,vh,scale);
+   if(sharp&&sharp.degrees!==degrees)clearPriorTurn();
+   if(!requestCrop({key,k:region,world:large,x:cx-a/2,y:cy-b/2,a,b,resolution:scale,day,lang,small:s,degrees,raster})){
+    acceptCrop({...bake(large,[cx-a/2,cy-b/2,a,b],scale,true,key,raster),degrees});
+    inside=true;
+   }
   }
  }
 

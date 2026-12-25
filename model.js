@@ -37,7 +37,7 @@ function shortest(start,end){
   return [];
 }
 const runId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,'0')).join('');
-const blank=()=>({uid:runId(),tallies:{},surveys:[],title:'',done:[],stars:[],notes:[],stock:[],presets:[],journal:'',level:1,probes:{},finds:[]});
+const blank=()=>({uid:runId(),tallies:{},stops:[],surveys:[],title:'',done:[],stars:[],notes:[],stock:[],presets:[],journal:'',level:1,probes:{},finds:[]});
 const fresh=()=>({schema:'bps-tld-1',current:0,runs:[blank()]});
 function validate(v){
   const check=x=>{if(!x)throw Error('Invalid BPS data')};
@@ -81,13 +81,16 @@ function validate(v){
       return {site:f.site,zone:f.zone,level:f.level,title:f.title.trim(),qty:f.qty};
     });
     const uid=typeof r.uid==='string'&&/^[a-f0-9]{32}$/.test(r.uid)?r.uid:runId();
+    const stops=r.stops??[];
+    check(Array.isArray(stops)&&stops.length<=18000);
+    check(stops.every(k=>typeof k==='string'&&/^[0-4]:(?:l\d+|m\d+-\d+):[a-zA-Z0-9_-]{1,28}:[a-zA-Z0-9_-]{1,28}$/.test(k)&&items.has(k.split(':')[1])));
     const surveys=r.surveys??[];
     check(Array.isArray(surveys)&&surveys.length<=12000);
     check(surveys.every(k=>typeof k==='string'&&/^[0-4]:(?:l\d+|m\d+-\d+):[0-9]$/.test(k)&&items.has(k.split(':')[1])));
     const tallies=r.tallies??{};
     check(typeof tallies==='object'&&!Array.isArray(tallies)&&Object.keys(tallies).length<=items.size*5);
     for(const [key,n] of Object.entries(tallies))check(/^[0-4]:m\d+-\d+$/.test(key)&&items.get(key.slice(2))?.j&&Number.isInteger(n)&&n>=0&&n<=9999);
-    return {uid,tallies:{...tallies},surveys:[...new Set(surveys)],title:r.title,level,finds,probes:{...probes},notes,stock,presets,done:refs(r.done),stars:refs(r.stars),journal:r.journal};
+    return {uid,stops:[...new Set(stops)],tallies:{...tallies},surveys:[...new Set(surveys)],title:r.title,level,finds,probes:{...probes},notes,stock,presets,done:refs(r.done),stars:refs(r.stars),journal:r.journal};
   });
   return {schema:v.schema,current:v.current,runs};
 }
@@ -175,6 +178,7 @@ function linkURL(includePoint=false){
     if(viewing&&$('findSlot')){
       q.set('region',A.slugs[viewing.k]);q.delete('view');q.set('site',viewing.id);
       q.set('floor',String(floorIndex));q.set('point',viewing.id);
+      if($('roomSlot')?.dataset.stop)q.set('stop',$('roomSlot').dataset.stop);
       return url.href;
     }
   }

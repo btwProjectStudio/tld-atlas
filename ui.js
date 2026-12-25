@@ -59,14 +59,35 @@ function regionRow(k){
  const cnt=regionTotal(k);
  return row('region:'+k,`<em>${String(n).padStart(2,'0')}</em>`,nameOf(k),`<small>${cnt}</small>`+ico('next',15),region===k&&mode!=='world'?'current':'');
 }
-function count(j,all=mode==='world'){
- if(!allowed(j))return 0;
- let n=0;for(const k of all?K:[region])for(const p of byRegion[k])if(p.j===j&&!(hideDone&&run().done.includes(p.id)))n++;
- return n;
+// One pass per filter list, including checked pins from the active run.
+function pinTotals(){
+ const totals=new Map(),local=new Map(),checked=done();
+ let found=0,available=0;
+ for(const p of items.values()){
+  if(!p.j||!allowed(p.j))continue;
+  const here=mode==='world'||p.k===region,seen=checked.has(p.id);
+  if(here){available++;if(seen)found++}
+  if(hideDone&&seen)continue;
+  totals.set(p.j,(totals.get(p.j)||0)+1);
+  if(here)local.set(p.j,(local.get(p.j)||0)+1);
+ }
+ return {local,totals,found,available};
 }
-function filterRow(j,all=false){
+const quickGroups=[
+ ['Ночлег','Rest',[14,15,17,19,25,40]],
+ ['Тепло','Heat',[26,76,79]],
+ ['Ремонт','Repair',[28,80,81,54]],
+ ['Тросы','Rope climbs',[20,21,22,23]]
+];
+const matchesQuick=ids=>active.size===ids.length&&ids.every(id=>active.has(id));
+function quickFilters(stats){
+ const count=t('Проверено','Checked')+' · '+stats.found+' / '+stats.available;
+ return `<div class="quickChoices" role="group" aria-label="${t('Быстрые фильтры','Quick filters')}">${quickGroups.map(([ru,en,ids],i)=>chips('quick:'+i,t(ru,en),matchesQuick(ids))).join('')}</div>
+ <div class="localProgress"><span>${count}</span><progress aria-label="${count}" value="${stats.found}" max="${stats.available||1}"></progress></div>`;
+}
+function filterRow(j,stats,all=false){
  if(!allowed(j))return row('levels',glyph(j),typeOf(j),'<small>0%</small>','excluded');
- const on=active.has(j),local=count(j),total=count(j,true);
+ const on=active.has(j),local=stats.local.get(j)||0,total=stats.totals.get(j)||0;
  return row('toggle:'+j,glyph(j),typeOf(j),`<small>${all&&mode!=='world'?local+' / '+total:local}</small><i class="check">${on?ico('check',14):''}</i>`,on?'marked':'');
 }
 const objIcon=o=>isCustom(o)?`<i style="color:${personalColors[o.tint]}">${ico('pin')}</i>`:o.j?glyph(o.j):under(o)?glyph(12):siteFor(o)?glyph(14):ico('target',17);
@@ -74,13 +95,15 @@ function itemRow(o,label2=nameOf(o.k)){
  return row('select:'+o.id,objIcon(o),`${esc(label(o))}<small>${esc(label2)}</small>`,run().done.includes(o.id)?ico('check',16):ico('next',15));
 }
 function filters(){
+ const stats=pinTotals();
  let s=title(toolsTitle(),btn('clear','clear',t('Сбросить','Reset'),'link',spoilerFree()?'disabled':''));
  s+=`<div class="segments filterActions">${chips('none',t('Без спойлеров','Spoiler-free'),spoilerFree())}${chips('all',t('Все метки','All pins'),allPinsShown())}</div>`;
+ if(mode==='detail')s+=quickFilters(stats);
  if(allPinsShown())s+=note(t('Видны все доступные метки. Выберите тип, чтобы оставить только его.','All available pins are visible. Choose a type to show only those pins.'));
  for(const [i,[names,ids]] of A.groups.entries()){
-  const enabled=ids.filter(j=>active.has(j)).length,n=ids.reduce((sum,id)=>sum+count(id),0),open=openGroup===i;
+  const enabled=ids.filter(j=>active.has(j)).length,n=ids.reduce((sum,id)=>sum+(stats.local.get(id)||0),0),open=openGroup===i;
   s+=`<div class="group" style="--swatch:${color[i]}">${btn('group:'+i,null,`<i>${ico(symbols[i],20)}</i><span>${names[lang]}</span>${enabled?`<b>${enabled}</b>`:''}<small>${n}</small>${ico(open?'down':'next',16)}`,'row major',`aria-expanded="${open}"`)}
-  ${open?`<div class="types">${btn('bulk:'+i,null,enabled===ids.filter(allowed).length?t('Снять группу','Clear category'):t('Выбрать группу','Select category'),'link')}${ids.map(j=>filterRow(j)).join('')}</div>`:''}</div>`;
+  ${open?`<div class="types">${btn('bulk:'+i,null,enabled===ids.filter(allowed).length?t('Снять группу','Clear category'):t('Выбрать группу','Select category'),'link')}${ids.map(j=>filterRow(j,stats)).join('')}</div>`:''}</div>`;
  }
  s+=row('presets',ico('filter',17),t('Наборы фильтров','Filter presets'),(run().presets.length?'<small>'+run().presets.length+'</small>':'')+ico('next',16),'presets');
  s+=row('visited',ico('check',17),t('Скрывать проверенные','Hide checked pins'),`<i class="switch ${hideDone?'on':''}"></i>`,'visited');
@@ -91,7 +114,7 @@ function searchPanel(){
  const gear=normalize(search);
  const matchingSites=gear.length<2?[]:Object.entries(profiles).filter(([id,pr])=>{
   const n=+id.slice(1);
-  const likelihood=[...(run().level<3?ordinaryLoot[n]||[]:[]),...(run().level>=3?pr.poss:[]),...(run().level===3?Object.keys(sampledSites[id]||{}).map(Number):[]),...(n===292?[88,89]:[]),...(variants[n]&&run().level<3?[variants[n]]:[])];
+  const likelihood=[...findReports.filter(([site,j,levels])=>n===site&&levels.includes(run().level)).map(r=>r[1]),...(run().level<3?ordinaryLoot[n]||[]:[]),...(run().level>=3?pr.poss:[]),...(run().level===3?Object.keys(sampledSites[id]||{}).map(Number):[]),...(n===292?[88,89]:[]),...(variants[n]&&run().level<3?[variants[n]]:[])];
   const matches=ns=>normalize(ns.join(' ')).includes(gear);
   return likelihood.some(j=>matches(extNames[j]||A.legend[j]))||recipeSites[n]&&matches([...recipeSites[n],...extNames[103]]);
  }).map(([id])=>get(id));
@@ -100,7 +123,8 @@ function searchPanel(){
  if(result.regions.length)s+=title(t('Регионы','Regions'),result.regions.length)+result.regions.map(regionRow).join('');
  if(localNotes.length)s+=title(t('Свои метки','My pins'))+localNotes.map(n=>itemRow(n)).join('');
  if(result.types.length){
-  s+=title(t('Типы меток','Pin types'))+note(mode==='world'?t('Количество по острову','Island totals'):t('В регионе / на острове','In region / on island'))+result.types.map(j=>filterRow(j,true)).join('');
+  const stats=pinTotals();
+  s+=title(t('Типы меток','Pin types'))+note(mode==='world'?t('Количество по острову','Island totals'):t('В регионе / на острове','In region / on island'))+result.types.map(j=>filterRow(j,stats,true)).join('');
   const matching=K.filter(k=>result.types.some(j=>active.has(j)&&byRegion[k].some(p=>p.j===j)));
   if(matching.length)s+=btn('totals','world',t('Показать на острове','Show island totals'),'accent');
  }
@@ -109,6 +133,8 @@ function searchPanel(){
   if(found.length)s+=title(t('Шансы на пяти сложностях','Chances on five presets'),found.length)+found.map(j=>row('compare:'+j,oddsIcon(j),lootName(j),ico('next',16))).join('');
  }
  if(matchingSites.length)s+=title(t('Находки в зданиях','Site finds'),matchingSites.length)+matchingSites.map(p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+'</small>',ico('next',16))).join('');
+ const interiors=gear.length>=3?result.places.filter(p=>profiles[p.id]?.layout.some(a=>guideOf(p,a))).slice(0,5):[];
+ if(interiors.length)s+=title(t('Открыть план','Open floor plan'))+interiors.map(p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+siteBadges(p)+'</small>',ico('next',16))).join('');
  if(result.places.length)s+=title(t('Места','Places'),result.places.length)+result.places.map(p=>itemRow(p)).join('');
  return s||note(t('Ничего не найдено. Проверьте название на русском или английском.','Nothing found. Try a Russian or English place name.'));
 }
@@ -201,13 +227,41 @@ function list(keep=false){
  $('foot').innerHTML=page==='map'?(active.size?btn('results','target',t('Показать метки','Browse pins')+' · '+countHere,'accent')+tip('clear','clear',t('Сбросить','Reset'),'secondary'):btn('place','pin',t('Добавить метку','Add a pin'),'accent')):(mobile()?btn('hide','map',t('Вернуться к карте','Back to map'),'secondary'):'');
  $('foot').hidden=!$('foot').innerHTML;
 }
+// Capture the visible action before translation changes line wrapping.
+function languageAnchor(el){
+ if(el.scrollTop<=0)return;
+ const view=el.getBoundingClientRect(),buttons=el.querySelectorAll('button[data-a]');
+ // Rows are in visual order. Avoid measuring every result in a long list.
+ let lo=0,hi=buttons.length;
+ while(lo<hi){
+  const mid=(lo+hi)>>1;
+  if(buttons[mid].getBoundingClientRect().bottom<=view.top)lo=mid+1;
+  else hi=mid;
+ }
+ const first=buttons[lo];
+ if(!first)return;
+ const offset=first.getBoundingClientRect().top-view.top;
+ if(offset>=view.height)return;
+ // Excluded types and some site links share a data-a value.
+ const selector=`button[data-a="${CSS.escape(first.dataset.a)}"]`;
+ const index=[...el.querySelectorAll(selector)].indexOf(first);
+ return ()=>{
+  const target=el.querySelectorAll(selector)[index];
+  if(!target)return; // Keep list(true)'s scrollTop fallback.
+  const box=target.getBoundingClientRect(),next=el.getBoundingClientRect();
+  const y=offset+box.height<1||offset>=next.height?0:offset;
+  el.scrollTop+=box.top-next.top-y;
+ };
+}
 function render(keep=false){
  for(const j of active)if(!allowed(j))active.delete(j);
  if(active.size)revealedRegion=null;
- document.documentElement.lang=t('ru','en');
+ const locale=t('ru','en');
+ const restore=keep&&document.documentElement.lang!==locale&&['map','regions','results'].includes(page)?languageAnchor($('list')):null;
+ document.documentElement.lang=locale;
  document.body.classList.toggle('opened',mobileOpen);
  document.body.classList.toggle('collapsed',collapsed);
- header();cover();list(keep);toolbar();syncURL();
+ header();cover();list(keep);restore?.();toolbar();syncURL();
  if(selected&&get(selected))popup();
 }
 function closePopup(){
@@ -225,7 +279,8 @@ function selectItem(id,move=true){
 
  if(hideDone&&run().done.includes(p.id)){hideDone=false;save('hide','0')}
  const paths=walkAt.get(id);
- footpath=origin()?null:paths?.includes(footpath)?footpath:paths?.[0]||null;
+ // A landmark pair has no surveyed line. Frame it only after an explicit choice.
+ footpath=origin()?null:paths?.includes(footpath)?footpath:paths?.find(p=>!p.landmarksOnly)||null;
  selected=id;mobileOpen=placing=false;
  if(move||jump){z=Math.max(z,fit*2,.68);const [dx,dy]=unrotate(0,mobile()?85:25);cx=p.x+dx/z;cy=p.y+dy/z;constrain()}
  render(true);
@@ -255,11 +310,13 @@ function popup(){
 function dialog(title,content){
  const d=$('dialog');d.classList.remove('widePlan');d.setAttribute('aria-labelledby','dialogHeading');
  d.innerHTML=`<div class="split dialogTitle"><h2 id="dialogHeading">${title}</h2>${tip('close','close',t('Закрыть','Close'))}</div><div class="body">${content}</div>`;
+ d.querySelector('.dialogTitle').addEventListener('wheel',forwardWheel,{passive:false});
  const warning=d.querySelector('.spoilerNotice');
  if(warning){warning.id='spoilerExplanation';d.setAttribute('aria-describedby',warning.id)}
  else d.removeAttribute('aria-describedby');
  if(!d.open)d.showModal();
- d.querySelector('.body').scrollTop=0;syncURL();
+ // This scrollport was just created and starts at zero. Avoid a synchronous layout.
+ syncURL();
 }
 function editNote(prev,x,y,defaultTitle=''){
  if(!prev&&run().notes.length>=3000)return toast(t('Достигнут лимит меток.','Pin limit reached.'));

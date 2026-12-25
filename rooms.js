@@ -77,20 +77,54 @@ function stationList(p,zone){
  const key=p.id.slice(1)+'.'+zone.key;
  return [...(samplePlans[p.id]?.points.map(q=>q.id)||extraStations[key]||[]),...zone.fixed,...(supplementaryStops[key]||[])].sort((a,b)=>!!fieldTips[key+'.'+b]-!!fieldTips[key+'.'+a]);
 }
+function stopNumber(p,zone,id){return run().level+':'+p.id+':'+zone.key+':'+id}
 function room(p,zone,current=0){
  const ids=stationList(p,zone);if(!ids.length)return '';
  const selected=ids[current],tip=fieldTips[p.id.slice(1)+'.'+zone.key+'.'+selected]||inspection[selected].slice(2);
- return floorDrawing(p,zone,selected,ids)+title(t('Где искать','Where to look'))+`<div class="room">
- <div class="segments stations">${ids.map((id,i)=>chips('fixture:'+i,`<svg viewBox="-4 -30 100 106" aria-hidden="true"><g class="fixture">${fixtures[id]}</g></svg>`+(guideOf(p,zone)?(i+1)+' · ':'')+inspection[id][lang],current===i)).join('')}</div>
- ${note(tip[lang])}</div>`;
+ const checked=ids.map(id=>run().stops.includes(stopNumber(p,zone,id)));
+ return floorDrawing(p,zone,selected,ids,checked)+`<div class="room">
+ <div aria-live="polite">${note(tip[lang])}</div><div class="stopActions">${btn('checkStop','check',t('Проверил · ','Checked · ')+inspection[selected][lang],checked[current]?'active':'secondary',`aria-pressed="${checked[current]}"`)}
+ <small aria-live="polite">${stopCount(checked)}</small></div>
+ <div class="segments stations">${ids.map((id,i)=>chips('fixture:'+i,`<svg viewBox="-4 -30 100 106" aria-hidden="true"><g class="fixture">${fixtures[id]}</g></svg>`+(guideOf(p,zone)?(i+1)+' · ':'')+inspection[id][lang]+`<span class="stopTick" ${checked[i]?'':'hidden'}>✓</span>`,current===i)).join('')}</div>
+</div>`;
 }
+const stopCount=flags=>t('Проверено','Checked')+' · '+flags.filter(Boolean).length+' / '+flags.length;
+function currentZone(){return profiles[viewing.id]?.layout[floorIndex]||{key:'site',fixed:[]}}
 function inspectFixture(i){
- const area=profiles[viewing.id]?.layout[floorIndex]||{key:'site',fixed:[]},target=$('roomSlot');
- target.innerHTML=room(viewing,area,i);
+ const area=currentZone(),target=$('roomSlot'),ids=stationList(viewing,area),id=ids[i];
+ if(!target||id===undefined)return;
+ target.dataset.stop=selectedStop=String(id);
+ for(const button of target.querySelectorAll('[data-a^="fixture:"]')){
+  const on=button.dataset.a==='fixture:'+i;
+  button.setAttribute('aria-pressed',String(on));
+  button.classList.toggle(button.classList.contains('node')?'here':'active',on);
+ }
+ for(const path of target.querySelectorAll('[data-part]')){
+  const on=+path.dataset.part===i;
+  path.setAttribute('stroke',on?'#85ffde':'#f3c27b');path.setAttribute('fill',on?'#287562':'#7b5736');
+ }
+ const hint=fieldTips[viewing.id.slice(1)+'.'+area.key+'.'+id]||inspection[id].slice(2);
+ target.querySelector('.room .note').textContent=hint[lang];
+ const button=target.querySelector('[data-a="checkStop"]'),done=run().stops.includes(stopNumber(viewing,area,id));
+ button.className=done?'active':'secondary';
+ button.setAttribute('aria-pressed',String(done));
+ button.lastChild.textContent=t('Проверил · ','Checked · ')+inspection[id][lang];
+ if($('findSlot'))syncURL();
+}
+function checkStop(){
+ const target=$('roomSlot');if(!target)return;
+ const zone=currentZone(),ids=stationList(viewing,zone),i=Math.max(0,ids.findIndex(id=>String(id)===target.dataset.stop));
+ const record=run(),key=stopNumber(viewing,zone,ids[i]),was=record.stops.indexOf(key);
+ if(was>=0)record.stops.splice(was,1);else record.stops.push(key);
+ target.querySelectorAll('.stopTick')[i].hidden=was>=0;
+ target.querySelector('.node[data-a="fixture:'+i+'"]')?.classList.toggle('visitedStop',was<0);
+ target.querySelector('.stopActions small').textContent=stopCount(ids.map(id=>record.stops.includes(stopNumber(viewing,zone,id))));
+ inspectFixture(i);commit();
 }
 async function copySite(){
  const url=new URL(location.protocol==='file:'?'https://btwprojectstudio.github.io/tld-atlas/':new URL('./',location.href));
  url.search=new URLSearchParams({region:A.slugs[viewing.k],lang:t('ru','en'),point:viewing.id,site:viewing.id,floor:String(floorIndex)});
+ if($('roomSlot')?.dataset.stop)url.searchParams.set('stop',$('roomSlot').dataset.stop);
  if(footpath?.stops.includes(viewing))url.searchParams.set('walk',String(footpath.index));
  const button=document.querySelector('[data-a="site-copy"]');
  try{
@@ -158,7 +192,7 @@ drawArea([188,...Array.from({length:21},(_,i)=>495+i)],'main',hut,'M58 93H88V31 
 drawArea(cacheIDs,'main',square,'M119 19V81H21 M209 19V91H317 M119 137V198','hatch,68,158 floor,165,104 shelves,263,51 chest,258,155',typical,['Пустой и обжитой варианты различаются. Сначала осмотрите спуск, затем боковые ниши и дальнюю стену.','Stocked and abandoned variants differ. Search the ladder, side alcoves and far wall.'],'M25 42H115M25 60H115M226 115H315M226 125H315');
 drawArea([167,172,355,356,362,363,366,387,392,217,223,226,254,257,66,77,673,46,240],'main',longShed,'M181 52V96 M181 141V161','locker,55,93 table,137,81 floor,205,127 25,274,94,90',typical,['У вагончиков с общей площадкой обходите каждый вход отдельно. Вариант со спальными местами.','Inspect each trailer entrance separately. This example shows a sleeping trailer.'],'M96 160V126A34 34 0 0 1 130 160 M206 69H247 M205 151H247');
 drawArea([177,186,189,195,197,357,359,360,369,371,136,207,225,294,299,301,306,76,623,620,75,43],'main',smallShed,'M181 36V95M182 145V179','25,243,80,90 table,107,81 floor,159,137 chest,248,144',typical,['Для группы домиков показан один жилой вариант. Проверьте, какие двери доступны в вашем мире.','One inhabited example is shown for a group of cabins. Check which doors are accessible in your run.'],'M138 179v-33a33 33 0 0 1 33 33M56 116h54v56H56Z');
-drawArea([364,374,376,128,600,30,327],'main',square,'M121 19V100H23 M201 198V135M201 91V19 M201 108H318','table,71,63 25,263,64 counter,80,154 locker,277,154 floor,159,121',typical,['Вариант жилого дома. Часть зданий может быть разрушена или закрыта. Этажность конкретного варианта не установлена.','Residential example. Some buildings can be ruined or locked. Storey count for this variant is unknown.'],threshold);
+drawArea([364,374,376,128,600,30],'main',square,'M121 19V100H23 M201 198V135M201 91V19 M201 108H318','table,71,63 25,263,64 counter,80,154 locker,277,154 floor,159,121',typical,['Вариант жилого дома. Часть зданий может быть разрушена или закрыта. Этажность конкретного варианта не установлена.','Residential example. Some buildings can be ruined or locked. Storey count for this variant is unknown.'],threshold);
 drawArea([373,375],'site',square,'M126 19V97H23 M188 19V96H318 M187 198V153','counter,68,65 table,247,60 floor,151,119 shelves,254,162',typical,['Нижний уровень дома на острове. Для готовки заранее присмотрите место снаружи.','Island house, lower level. Consider an outdoor cooking spot before settling in.'],threshold,upstairs);
 drawArea([373,375],'upper',loft,'M139 23V105H25 M230 23V78 M230 128V181','25,83,62 locker,270,66 chest,273,145 floor,153,131',typical,null,'',upstairs);
 drawArea([379,222],'site',smallShed,'M182 37V79 M181 125V178','25,240,74,90 floor,167,119 table,98,72',typical,['Посёлок. Схема для осмотра одного уцелевшего дома.','Settlement. Search guide for one surviving house.']);
@@ -281,3 +315,87 @@ stopsAt([308],'main','floor,99,66 entry,152,163');
 stopsAt([405],'site','entry,150,159');
 stopsAt([126],'yard','rim,75,147 sight,142,70');
 stopsAt([13],'main','entry,150,163 floor,118,78');
+
+// Revision 6. Preserve existing journal zone indices and append all new zones.
+Object.assign(zones,{
+ shelter:['Под навесом','Covered workshop'],hayloft:['Сеновал','Hayloft'],backroom:['Подсобка','Back room'],
+ landingTop:['Верхняя площадка','Upper landing'],outer:['Подход снаружи','Outside approach']
+});
+marker('barrel','Бочка для огня','Burn barrel','Осмотрите землю у основания и поверхность рядом.','Check around the base and nearby surfaces.','M-12 -9H12V12H-12Z M-12 -4H12M-12 6H12 M-12 -9Q0 -18 12 -9','26');
+marker('plank','Неплотная доска','Loose board','Присядьте и наведите курсор на доску у нижних ступенек.','Crouch and aim at the board by the bottom steps.','M-19 -5L18 -9L19 5L-18 9Z M-14 1L12 -2 M-15 -1h1 M14 1h1');
+marker('box','Коробка','Cardboard box','Проверьте коробку и пол за ней.','Check the box and the floor behind it.','M-14 -9H14V10H-14Z M0 -9V10M-14 -9L-19 -14H9L14 -9','chest');
+marker('seat','Скамья','Bench','Проверьте пол под сиденьем с обеих сторон.','Check the floor under the seat from both sides.','M-20 -6H20V6H-20Z M-16 -6V6M16 -6V6');
+marker('mantel','Камин','Fireplace','Осмотрите каминную полку и пол перед очагом.','Inspect the mantel and floor in front of the hearth.','M-19 -10H19V12H10V-2H-10V12H-19Z M-19 -6H19','26');
+marker('boards','Наклонные доски','Sloping boards','Двигайтесь по доскам пригнувшись. Сначала осмотрите край настила.','Crouch to follow the planks. Inspect the edge of the platform first.','M-18 -9H18V9H-18Z M-17 -3H17M-17 3H17');
+marker('rope','Уступ','Ledge','Уточните путь обратно до спуска. На склоне проверьте, закреплена ли верёвка.','Plan your return before descending. Check whether a rope is attached.','M-17 -6L-9 -12H7L18 -5L7 3H-8Z M0 0V15l5 -5m-5 5l-5 -5');
+marker('cells','Ячейки','Deposit boxes','Проверьте номера ячеек и ключи в инвентаре.','Check the box numbers against your keys.','M-17 -12H17V12H-17Z M-17 -4H17M-17 4H17M-6 -12V12M6 -12V12','locker');
+const hearthTip=['На схеме отмечены зоны поиска. У камина проверьте полку и пространство по бокам.','Check the mantel and both sides of the hearth. The diagram shows search areas.'];
+const pairHut='M148 188H38V26H300V188H188';
+const wallIn='M148 188V148A40 40 0 0 1 188 188 M66 26h46 M226 188h35';
+function resurvey(id,key,fixed,props,walls,tip,shape=pairHut,detail=wallIn,kind=schematic){
+ const slot=profiles['l'+id].layout.find(z=>z.key===key);
+ if(slot)slot.fixed=fixed;else profiles['l'+id].layout.push({key,fixed});
+ delete supplementaryStops[id+'.'+key];
+ drawArea([id],key,shape,walls,props,kind,tip,detail);
+}
+resurvey(620,'main',[25,26,28],'28,91,53 box,59,103 26,273,58 chest,272,104 shelves,177,49 seat,83,156 table,170,112 25,243,156 entry,154,169',
+ 'M133 27V70M218 26V78 M214 136V187',
+ ['Проверьте четыре места для спичек возле верстака, печки, горшка на полке и под скамьёй. Ночью внутри темно.','Search by the workbench, stove, the pot on the shelf and under the bench for matches. The room is dark at night.']);
+resurvey(620,'yard',[],'entry,64,140 barrel,169,100 sight,276,55','M37 118V66H96V118H79 M52 118H37',
+ ['От Логова рыбака идите вверх по реке мимо бочки. У Широкого водопада поднимитесь по склону к уступу за водой.','Head upstream from Angler’s Den past the fire barrel. Climb the slope at Broad Falls to the ledge behind the water.'],
+ walkRound,'M87 133L145 110 M191 90L250 64 M91 124L102 127L97 137 M232 61L242 67L238 77 M248 97q9 -8 18 0t18 0t18 0 M248 108q9 -8 18 0t18 0t18 0',
+ ['Порядок ориентиров · без масштаба','Landmarks in order · not to scale']);
+resurvey(296,'site',[],'entry,88,83 rim,179,156 barrel,178,78 sight,260,106','M54 128V47H126V128H98 M68 128H54 M218 64H285V141H245',
+ ['Найдите хижину, затем бочку и открытый сарай. Укрытый верстак отмечен на соседней вкладке.','Locate the cabin, barrel and open shed. The covered workbench has a separate tab.'],walkRound,'M194 135L233 155M210 161L254 178',circuit);
+resurvey(296,'shelter',[28],'28,164,58 shelves,81,66 floor,172,111 chest,262,68 entry,170,167','M115 33V104H45 M221 33V92',
+ ['Крытый верстак находится в глубине сарая. Осмотрите пространство под ним и вернитесь к бочке во дворе.','The workbench is inside the open shed. Check below it, then return to the barrel in the yard.'],
+ 'M99 181H44V33H298V181H241','M57 132H109 M229 132H287 M65 38V54M275 38V54');
+resurvey(298,'main',[25],'table,136,105 mantel,182,50 25,257,132,90 shelves,79,54 floor,76,150 entry,164,168','M214 186V90H260 M112 27V66',
+ ['У стола проверьте рецепт рагу рейнджера. После осмотра спальни загляните в соседний шахтёрский лагерь.','Check the dining table for the Ranger Stew recipe. After the sleeping area, visit the neighbouring miners’ camp.']);
+resurvey(308,'main',[],'mantel,249,54 shelves,89,51 table,166,108 floor,249,151 locker,76,130 entry,165,170','M129 27V84H61 M209 27V83 M210 124V185',hearthTip);
+resurvey(308,'approach',[],'rope,73,137 entry,223,105 sight,157,60','M181 126V51H270V126H246 M205 126H181',
+ ['От руин рыбацкого домика ищите подъём к дому над обрывом. Заранее проверьте путь вниз.','From the ruined fishing hut look for an ascent to the house above the cliff. Check the descent before leaving.'],walkRound,'M54 113L104 106 124 148 161 153 177 169 M59 91L119 85 143 115',circuit);
+resurvey(292,'mine',[28,25],'entry,62,151 barrel,130,66 seat,68,71 chest,133,126 28,250,57 25,254,144 shelves,190,103','M165 26V78M165 142V187 M213 26V74',
+ ['Сначала вход и стул возле бочки, затем металлический контейнер. Возле верстака проверьте рюкзак и кошки.','Start at the entrance and the chair by the barrel, then the metal container. Check for the backpack and crampons by the workbench.'],
+ 'M38 124V56L78 26H285L310 63V178L194 190H91L38 173','M110 32V48M105 35H118 M270 101L306 96 M86 181L110 161',circuit);
+resurvey(56,'main',[26],'entry,156,169 steps,83,115 plank,83,162 table,171,101 26,261,53 shelves,136,48 floor,246,148',
+ 'M119 187V82H38 M210 27V78',['Под лестницей осмотрите доску у нижних ступеней. В галерее есть общий и крупный планы.','Inspect the loose board at the foot of the stairs. The gallery shows a wide shot and a close-up.'],
+ pairHut,wallIn+' M52 93H111V135H52Z M52 103H111M52 113H111M52 123H111');
+resurvey(56,'upper',[25],'steps,78,149 25,257,72,90 floor,171,130 sight,83,62','M122 22V110H38 M199 27V96',
+ ['От лестницы осмотрите площадку, затем спальное место и пол возле него. Подлестничное укрытие внизу.','From the landing check the bed and the floor around it. The space under the stairs is downstairs.'],loft,upstairs,circuit);
+define([327],'yard');
+resurvey(327,'yard',[],'rim,75,139 debris,127,82 floor,227,111 sight,268,62','M75 132V43H132M168 43V100H116 M184 139V78H246 M243 150H274',
+ ['Дом сгорел. Обойдите уцелевшие стены со стороны берёзовой рощи и осмотрите обломки.','The homestead burned down. Approach from the birch grove and check the remaining walls and debris.'],walkRound,'M71 66L82 48 89 66 M237 98L212 137 M226 133L214 116',exteriorScope);
+resurvey(333,'main',[],'boards,244,99 aisle,166,109 entry,166,166 floor,78,68 chest,77,144','M115 30V125H39 M218 26V75 M214 122V184',
+ ['Осмотрите проход возле сена. Вариант амбара у фермы с наклонными досками показан на вкладке сеновала.','Check the hay aisle. The hayloft tab shows the farm barn variant with sloped planks.'],pairHut,wallIn+' M226 74L282 120M222 79L277 126',circuit);
+resurvey(333,'hayloft',[],'boards,247,139 floor,130,66 rim,79,146','M122 104H219V181 M121 105V181',
+ ['По наклонным доскам можно подняться пригнувшись. Наличие добычи наверху не подтверждено.','Crouch to climb the slanted boards. Loot on this platform is unconfirmed.'],loft,'M218 181L278 110 M232 181L290 116',circuit);
+resurvey(343,'store',[],'counter,89,124 shelves,178,64 aisle,181,119 floor,262,149 entry,164,169','M40 89H113V188 M222 26V92H255',
+ ['Начните со стойки и торговых полок. Отдельно проверьте подсобное помещение.','Start at the counter and shop shelves. Check the back room separately.']);
+resurvey(343,'backroom',[],'shelves,170,62 floor,240,126 entry,150,155','M74 82H115 M237 36V81',
+ ['Осмотрите нижние полки. На «Незваном госте» здесь отмечали спички.','Check the lower shelves. Interloper players have reported matches here.'],smallShed,'M128 46H210V77H128Z',circuit);
+resurvey(390,'upper',[],'steps,77,147 seat,96,60 counter,183,55 table,259,135 shelves,264,58 floor,166,133','M218 23V102H317 M126 24V91H26',
+ ['Проверьте скамью, стойку и письменный стол в офисе. Осмотрите каждое место до спуска.','Inspect the bench, counter and office desk before going downstairs.'],loft,upstairs);
+resurvey(118,'vault',[],'locker,109,91 cells,233,91 entry,162,140','M90 64H251M156 65V121',
+ ['Для отдельных ячеек нужны ключи. Номера на плане обозначают места для осмотра.','Individual boxes require keys. Plan numbers identify inspection stops.'],'M145 166H65V41H273V166H183','M84 56H135 M192 56H245',circuit);
+resurvey(256,'main',[25],'25,256,141 mantel,173,49 table,155,111 shelves,76,50 floor,76,137 entry,159,168','M213 187V100 M117 27V68',hearthTip);
+resurvey(96,'shop',[28,79],'28,251,48 79,86,57 aisle,160,103 shelves,76,145 boards,257,125 entry,169,165',
+ 'M125 27V84H38 M217 27V84H300 M221 181V100',['От прохода сверните к горну, затем осмотрите верстак и доски у верхнего настила.','From the aisle inspect the forge, then the workbench and planks near the upper platform.']);
+resurvey(96,'landingTop',[],'boards,250,144 floor,126,56 rim,65,136','M117 93H217V181M117 93V181',['Осмотрите край площадки над цехом. Схема охватывает только доступную часть.','Check the platform edge above the shed. Only the accessible area is shown.'],loft,'M216 181L283 98 M229 181L296 98',circuit);
+Object.assign(nearbyCards,{l620:[296,308],l296:[298,620],l298:[296],l308:[621],l621:[308],l333:[329,324],l343:[342]});
+Object.assign(fieldTips,{
+ '620.yard.entry':['Начните от хижины. Двигайтесь вдоль реки к Широкому водопаду.','Start at the cabin and follow the river towards Broad Falls.'],
+ '620.yard.barrel':['Ищите бочку по дороге к подъёму. На схеме показан порядок ориентиров.','Look for the fire barrel on the way to the climb. The diagram shows the order of the landmarks.'],
+ '620.yard.sight':['У водопада найдите подъём к узкому уступу за потоком.','At the falls, look for the uphill approach to the narrow ledge behind the water.'],
+ '620.main.shelves':['Проверьте полку рядом с цветочным горшком. Здесь находили спички.','Check beside the flowerpot on the shelf for matches.'],
+ '620.main.box':['У верстака осмотрите картонную коробку. Это один из вариантов для спичек.','Check the cardboard box near the workbench for matches.'],
+ '620.main.chest':['Осмотрите ящик у печки. Возле него находили спички.','Check beside the crate near the stove for matches.'],
+ '620.main.seat':['Посмотрите под скамьёй. Спички бывают у самого пола.','Look under the bench. Matches may be close to the floor.'],
+ '620.main.26':['У печки одно место для готовки. Осмотрите зазор у ящика.','This stove has a single cooking slot. Check the gap beside the crate.'],
+ '620.main.28':['Осмотрите рабочую поверхность и коробку рядом с верстаком.','Check the worktop and the box next to it.'],
+ '308.main.mantel':['Проверьте спички на каминной полке. Находку отмечали в серии из 100 поисков по дому.','Look for matches on the mantel. They were recorded in a survey of 100 searches of the house.'],
+ '292.mine.seat':['Осмотрите стул у бочки и пространство под ним.','Inspect the chair by the burn barrel and the space underneath.'],
+ '292.mine.chest':['Проверьте землю рядом с металлическим контейнером у бочки.','Check beside the metal container by the burn barrel.'],
+ '390.upper.table':['На рабочем столе в офисе находили спички. Ещё два места на этом уровне — скамья и стойка.','Check the office desk for matches, then the bench and counter on the same level.'],
+ '256.main.mantel':['Проверьте спички на каминной полке, затем рабочее место.','Check the mantel for matches, then the work area.']
+});

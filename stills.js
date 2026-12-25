@@ -208,6 +208,74 @@ for(const [id,index,targets,ru,en] of [
   if(!frames.some(q=>q[0]===captures['l'+id][index][0]))frames.push([...captures['l'+id][index].slice(0,3),ru,en]);
  }
 }
+// Matched areas and views. Keep explicit examples distinct from floor documentation.
+for(const [id,index,zone] of [
+ [181,1,'lower'],[181,4,'upper'],[166,1,'machine'],[165,0,'machine'],[68,1,'radio'],
+ [71,1,'hangar'],[71,2,'hangar'],[372,1,'garage'],[22,1,'main'],[224,1,'pier'],
+ [192,1,'main'],[192,2,'main'],[196,1,'main'],[196,2,'main'],[390,0,'site']
+]){const k='l'+id;captures[k][index]=[...captures[k][index].slice(0,5),zone]}
+for(const k of ['l324','l329']){
+ const shot=captures[k][1];
+ captures[k][1]=[...shot.slice(0,3),'Холл у лестницы наверху','Upstairs landing','upper'];
+}
+for(const [ids,photo] of [
+ ["620", ["https://media.invisioncic.com/g266965/monthly_2025_03/screen_78a0a4ac-1253-44d5-9d0e-3c84c5b7abf2_hi.jpg.cb8594f6e46495104254b1c342921171.jpg", "https://hinterlandforums.com/forums/topic/46945-discovering-ash-canyon-blind/", "Hinterland Forums", "Хижина в каньоне ночью", "Canyon cabin at night", "area"]],
+ ["620", ["https://media.invisioncic.com/g266965/monthly_2020_12/screen_69e63165-f6e0-4933-a48f-9710c94a92fc_hi.png.ca3a57303f118dcccf3788d3974caa1b.png", "https://hinterlandforums.com/forums/topic/38550-exploring-ash-canyon-thoughtspics/", "Hinterland Forums", "Бочка в каньоне · ориентир", "Burn barrel in the canyon", "area"]],
+ ["296,298,304", ["https://media.invisioncic.com/g266965/monthly_2025_04/cablelift.jpg.8778762f8e31244006e056e1682eef5c.jpg", "https://hinterlandforums.com/forums/topic/46945-discovering-ash-canyon-blind/", "Hinterland Forums", "Высоты каньона · панорама", "Upper canyon panorama", "area"]],
+ ["116", ["https://images.steamusercontent.com/ugc/1003683443039176861/CADD920B1E4A57E71E5AF8DE37C4014937863C17/", "https://steamcommunity.com/sharedfiles/filedetails/?id=2072587986", "Steam", "Церковь и кладбище", "Church and graveyard", "area"]],
+ ["322", ["https://vignette.wikia.nocookie.net/intothelongdark/images/f/f3/Draft_Dodger%27s_Cabin.jpg/revision/latest?cb=20151009085212", "https://thelongdark.fandom.com/wiki/Draft_Dodger%27s_Cabin", "The Long Dark Wiki", "Вид на крыльцо из леса", "Porch from the woods", "area"]],
+ ["343", ["https://www.thelongdark.com/wp-content/uploads/JuneDevDiary4_768x432-comp.jpg", "https://www.thelongdark.com/news/dev-diary-june-2019/", "Hinterland", "Въезд в посёлок", "Approach to town", "area"]],
+ ["56", ["https://media.invisioncic.com/g266965/monthly_2023_04/image.png.67795dfe1134bbd371c6b5460f531b68.png", "https://hinterlandforums.com/forums/topic/43159-quite-hidden-forsaken-airfield/", "Hinterland Forums", "Лестница снизу", "Base of the stairs", "main"]],
+ ["56", ["https://media.invisioncic.com/g266965/monthly_2023_04/image.png.63473926535392d01f232ab11a9068e8.png", "https://hinterlandforums.com/forums/topic/43159-quite-hidden-forsaken-airfield/", "Hinterland Forums", "Доска под ступенями", "Board below the stairs", "main"]],
+ ["192,196", ["https://www.thelongdark.com/img/tld-dev-diary-oct-2024-support-assets-safehouse-custom-before-comp.jpg", "https://www.thelongdark.com/news/dev-diary-october-2024/", "Hinterland", "Пример · до обустройства", "Example · before decorating", "example"]],
+ ["192,196", ["https://clan.akamai.steamstatic.com/images/6767060/af4403ce16bf86fce300d2feda901a1b2cb591f0.jpg", "https://steamcommunity.com/games/305620/announcements/detail/4527898322544301002", "Hinterland", "Пример · после обустройства", "Example · after decorating", "example"]],
+ ["32,33,38", ["https://media.invisioncic.com/g266965/monthly_2023_11/screen_d5b623bf-acb8-4b9d-aa5f-5d809220d8a2_hi.png.b35843c59b6459c5ad0edbd706981991.png", "https://hinterlandforums.com/forums/topic/44291-part-4-langston-minezone-of-contamination-zc-how-to-get-there/", "Hinterland Forums", "Указатель к шахте", "Sign to the mine", "area"]],
+ ["68", ["https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2091330/ss_b0cff4a326a18a6fb4cdbf0112892ef929e8c0b8.1920x1080.jpg?t=1745525196", "https://www.keymailer.co/g/games/efd63681", "Keymailer", "Из окна на полосу", "View down the runway", "radio"]],
+ ["192,196", ["https://pbs.twimg.com/media/ElHt6ODXEAQJEE_.jpg", "https://x.com/HinterlandGames/status/1320097758255157249", "Hinterland", "Пример · печка на рассвете", "Example · stove at dawn", "example"]],
+ ["174", ["https://media.invisioncic.com/g266965/monthly_2016_03/20160315213434_1.jpg.9c20d18d64d260335c0bdcaece994c4b.jpg", "https://hinterlandforums.com/forums/topic/10080-living-in-the-forestry-lookout/", "Hinterland Forums", "С балкона над озером", "Balcony overlooking the lake", "area"]],
+ ["181", ["https://media.invisioncic.com/g266965/monthly_2025_10/20251006135522_1.jpg.c221903da522bd866fc2b5444332f687.jpg", "https://hinterlandforums.com/forums/topic/47552-suggestions-for-improving-a-camp-office-replica/", "Hinterland Forums", "Подход от вывески", "Approach from the sign", "area"]],
+ ["189", ["https://media.invisioncic.com/g266965/monthly_2024_10/Lone_Lake_Cabin.thumb.webp.6a039613f0522945ec239c02f3e28d1b.webp", "https://hinterlandforums.com/forums/topic/45548-favorite-small-cabin/", "Hinterland Forums", "Одинокий домик у причала", "Lone cabin by the dock", "area"]],
+ ["224,228,229", ["https://media.invisioncic.com/g266965/monthly_2023_08/image.jpeg.1672869bf7c6535a5be76f43ff42efac.jpeg", "https://hinterlandforums.com/forums/topic/43923-region-lock-challenge-bleak-inlet/", "Hinterland Forums", "Цеха и проходы сверху", "Factory and walkways from above", "area"]],
+ ["324,329", ["https://vignette.wikia.nocookie.net/thelongdark/images/f/f8/Pleasant_valley_farmstead.png/revision/latest?cb=20200123123848&path-prefix=fr", "https://thelongdark.fandom.com/fr/wiki/Ferme_de_la_Vall%C3%A9e_Charmante", "The Long Dark Wiki", "Дом со стороны силосной башни", "Farmhouse from the silo", "area"]],
+ ["327", ["https://vignette.wikia.nocookie.net/intothelongdark/images/1/19/Lonely_Homestead.jpg/revision/latest?cb=20180129011156", "https://thelongdark.fandom.com/wiki/Lonely_Homestead", "The Long Dark Wiki", "Обгоревшие стены", "Charred walls", "yard"]],
+ ["328", ["https://images.steamusercontent.com/ugc/112983518037795963/C6B8F45736EEE4A82C8630912015DA290678E331/?ima=fit&imcolor=%23000000&imh=576&impolicy=Letterbox&imw=1024&letterbox=true", "https://steamcommunity.com/sharedfiles/filedetails/?id=805135199", "Steam", "Амбар в долине · общий вид", "Valley barn from the field", "area"]],
+ ["334,336", ["https://media.invisioncic.com/g266965/monthly_2018_05/5ae888170ed3a_screen_%281928202624%29_bd0ed569-ccfc-4c28-a1d8-2e1eb8920fe5.png.d5321d4b2a050adecb255816c8c3a022.png", "https://hinterlandforums.com/forums/topic/19389-graphic-issue-objects-flickering-or-appearing-suddenly/", "Hinterland Forums", "Здание у подножия мачты", "Building below the tower", "area"]],
+ ["334,336", ["https://steamuserimages-a.akamaihd.net/ugc/1649971635815077214/DFB7097CB41558F4C4C85CF059F942B7C9DADB53/", "https://steamcommunity.com/sharedfiles/filedetails/?id=2067179613", "Steam", "Мачта на фоне неба", "Tower on the skyline", "area"]],
+ ["173", ["https://vignette.wikia.nocookie.net/intothelongdark/images/b/b4/Destroyed_lookout.jpg/revision/latest?cb=20170801004353", "https://thelongdark.fandom.com/wiki/Destroyed_Lookout", "The Long Dark Wiki", "Обломки вышки", "Lookout wreckage", "site"]],
+ ["390", ["https://images.steamusercontent.com/ugc/860610549949118312/0536A4A00AB6D084EABE715F0BA9F22059C2DC97/?ima=fit&imcolor=%23000000&imh=576&impolicy=Letterbox&imw=1024&letterbox=true", "https://steamcommunity.com/sharedfiles/filedetails/?id=1170005223", "Steam", "Внутри цеха · пример находки", "Inside the plant · example find", "area"]],
+ ["333", ["https://media.invisioncic.com/g266965/monthly_2021_12/MollysBarn.jpg.fcd76755b276660da5fe86b6fc520b41.jpg", "https://hinterlandforums.com/forums/topic/40839-loft-in-mollys-barn/", "Hinterland Forums", "Доски, ведущие на сеновал", "Boards leading to the hayloft", "main"]],
+ ["192,196", ["https://simhost.org/uploads/posts/2017-08/1501807915_the-long-dark-trappers-cabin.jpg", "https://simhost.org/articles/7214-gayd-the-long-dark-luchshie-mesta-dlya-ubezhischa-ili-doma.html", "Simhost", "Верстак крупным планом", "Workbench close-up", "main"]],
+ ["437", ["https://www.yekbot.com/wp-content/uploads/2025/02/1099693320_preview_Blackrock-Blues-7.webp", "https://www.yekbot.com/the-long-dark-blackrock-blues-walkthrough/", "Yekbot", "Вход в тюрьму · сюжет", "Prison entrance · story", "area"]],
+ ["621,620", ["https://media.invisioncic.com/g266965/monthly_2025_03/Ashstart.jpg.dfa28f43953428f85c8afa3e1d7b5d3e.jpg", "https://hinterlandforums.com/forums/topic/46945-discovering-ash-canyon-blind/", "Hinterland Forums", "Пепелище · нижний каньон", "Burned forest · lower canyon", "area"]],
+ ["394", ["https://steamuserimages-a.akamaihd.net/ugc/794237560595613428/8CF72E9D4D51D3634F80DA7B20EB80CD54F70284/", "https://steamcommunity.com/sharedfiles/filedetails/?id=1771105034", "Steam", "Пример · горн изнутри", "Example · close-up of a forge", "example"]],
+ ["357,359,371", ["https://media.invisioncic.com/g266965/monthly_2022_10/screen_179b66e4-6a55-4d7a-9175-ba50a98eb42d_hi.png.55ce576465a63597ceb4967caa08088d.png", "https://hinterlandforums.com/forums/topic/42212-unofficial-location-names/", "Hinterland Forums", "Пример · хижина на Прибрежном шоссе", "Example · Coastal Highway cabin", "example"]],
+ ["118", ["https://www.yekbot.com/wp-content/uploads/2025/05/1099693320_preview_Deposit-Boxes-1.webp", "https://www.yekbot.com/the-long-dark-milton-deposit-box-keys-walkthrough/", "Yekbot", "Стойка банка · сюжет", "Bank counter · story", "office"]],
+ ["118", ["https://www.yekbot.com/wp-content/uploads/2025/05/1099693320_preview_Deposit-Boxes-4.webp", "https://www.yekbot.com/the-long-dark-milton-deposit-box-keys-walkthrough/", "Yekbot", "Диск на двери · сюжет", "Combination dial · story", "vault"]],
+ ["130", ["https://vignette.wikia.nocookie.net/thelongdark/images/e/e5/Orca_Gas_Station1.jpg/revision/latest/scale-to-width-down/2000?cb=20200412103851&path-prefix=fr", "https://thelongdark.fandom.com/fr/wiki/Station_Essence_Orca", "The Long Dark Wiki", "Заправка у дороги", "Gas station from the road", "area"]],
+ ["173", ["https://images.steamusercontent.com/ugc/767147583908078075/AC44E5CFFE83043356007E89C23F9141A3D81736/", "https://steamcommunity.com/sharedfiles/filedetails/?id=314178187&l=danish", "Steam", "Руины на закате", "Ruins at sunset", "site"]],
+ ["173", ["https://images.steamusercontent.com/ugc/831325531948807638/B2091D66DC9EE74A480A435CDC920685590BC0C0/", "https://steamcommunity.com/sharedfiles/filedetails/?id=937442672&l=polish", "Steam", "Вышка в метель", "Lookout in a blizzard", "site"]],
+ ["344", ["https://steamuserimages-a.akamaihd.net/ugc/775115016202879965/0B914D72934F524B770DDD1F2E2C04C8116882CF/", "https://steamcommunity.com/sharedfiles/filedetails/?id=1948554440", "Steam", "Главный зал · сюжет", "Main hall · story", "hall"]],
+ ["344", ["https://media.invisioncic.com/g266965/monthly_2022_05/image.png.c3ba65fa565c0a225f67ead1d826b017.png", "https://hinterlandforums.com/forums/topic/41851-where-are-all-the-people-from-thomsons-crossing-in-ep3/", "Hinterland Forums", "Спальные места · сюжет", "Bedding · story", "hall"]],
+ ["398", ["https://www.trueachievements.com/customimages/048309.png", "https://www.trueachievements.com/n22681/the-long-dark-hands-on-preview", "TrueAchievements", "Подход к маяку", "Approaching the lighthouse", "area"]],
+ ["288", ["https://cdn.mos.cms.futurecdn.net/501f28f2e984cc0bd11cdb55a4e907da.png", "https://www.pcgamer.com/the-long-dark-climbing-timberwolf-mountain/", "PC Gamer", "Подход со стороны озера", "Approach from the lake", "area"]],
+ ["288", ["https://media.invisioncic.com/g266965/monthly_2024_05/screen_e159cdfe-86b8-441c-9d85-33bfc667d25d_hi.thumb.png.4443a64d34ac6fc2bc249a8c6a3a80f5.png", "https://hinterlandforums.com/forums/topic/44979-update-on-the-horders-hut-aka-mountaineers-hut/", "Hinterland Forums", "У камина · обжитая хижина", "Hearth in a furnished hut", "main"]],
+ ["272", ["https://i.imgur.com/96dcEsI.jpg", "https://hinterlandforums.com/forums/topic/8583-game-breaking-bug-stuck-in-tail-section/", "Hinterland Forums", "Внутри хвоста самолёта", "Inside the tail section", "site"]],
+ ["224,228,229", ["https://cdn.cgmagonline.com/wp-content/uploads/2020/10/the-long-dark-switch-screenshot05.jpg", "https://www.cgmagonline.com/review/game/the-long-dark-nintendo-switch-review/", "CGMagazine", "Промзона у берега", "Cannery from the shore", "area"]],
+ ["68,69,71", ["https://images.hive.blog/0x0/https%3A/files.peakd.com/file/peakd-hive/wayward-dreams/23xyNd2hhL1d9FGHpvNnhChNo5kWqHJ4cHuaWzzpuUABxNLx6TewAhaH98j2yKJgY3jG7.jpg", "https://peakd.com/hive-140217/%40wayward-dreams/the-long-dark-far-territory-dlc-and-how-it-almost-killed-me", "PeakD", "Вид через лётное поле", "Across the airfield", "area"]],
+ ["96", ["https://media.invisioncic.com/g266965/monthly_2022_11/12.png.6121e92e95cf6ea62c1d5e7f79c622f4.png", "https://hinterlandforums.com/forums/topic/42314-maintenance-yard-%C2%BFbest-interloper-base/", "Hinterland Forums", "Запасы у верстака · пример", "Workbench supplies · example", "shop"]]
+]){
+ for(const n of ids.split(',')){
+  const frames=captures['l'+n]??=[];
+  if(!frames.some(q=>q[0]===photo[0]))frames.push(photo);
+ }
+}
+function matchingFrame(p,zone){
+ const list=captures[p.id]||[];
+ const i=list.findIndex(a=>a[5]===zone);
+ if(i>=0)return i;
+ const candidates=list.findIndex(a=>a[5]==='area'||(!a[5]&&!/пример/i.test(a[3])));
+ return Math.max(0,candidates);
+}
 function photoCard(p){
  const list=captures[p.id];if(!list)return '';
  return `<details id="photos" class="photos"><summary>
@@ -218,19 +286,22 @@ function photoCard(p){
 async function showCapture(p,i){
  const list=captures[p.id],host=$('shotBody');
  if(!host||p.id!==viewing?.id||!list?.[i])return;
- const [url,source,credit,ru,en]=list[i];
+ const [url,source,credit,ru,en,area]=list[i];
+ const scope=p.id==='l620'&&area==='area'?t('Окрестности хижины','Cabin surroundings'):area==='example'||/пример/i.test(ru)?t('Пример','Example'):zones[area]?.[lang]||t('Объект и окрестности','Site and surroundings');
  const caption=t(ru,en);
  const link=(target,txt)=>`<a href="${esc(target)}" target="_blank" rel="noopener noreferrer">${esc(txt)} ↗</a>`;
  host.innerHTML=`${list.length>1?'<div class="segments stations">'+list.map((v,j)=>chips('still:'+j,v[lang+3].replace(/^(Пример|Example) · /,''),j===i)).join('')+'</div>':''}
+ <small class="photoScope">${scope} · ${esc(caption)}</small>
  <div class="photoFrame"><p role="status">${t('Загружаю кадр…','Loading screenshot…')}</p></div>
  <div class="split">${link(source,credit)}${link(url,t('Полный размер','Full size'))}</div>`;
  const frame=host.querySelector('.photoFrame'),status=frame.querySelector('p');
- const picture=new Image();picture.referrerPolicy='no-referrer';picture.alt=label(p)+' · '+caption;
+ const picture=new Image();picture.decoding='async';picture.referrerPolicy='no-referrer';picture.alt=label(p)+' · '+caption;
  const lost=()=>{status.textContent=t('Кадр недоступен. Проверьте подключение или откройте источник.','Image unavailable. Check your connection or visit the source.')};
  if(!navigator.onLine&&!window.offlinePictures){
    try{if(!supported()||!(await knownPictures()).has(url)){lost();return}}catch{lost();return}
  }
  picture.onload=()=>{
+  if(!frame.isConnected)return;
   const a=document.createElement('button');a.type='button';a.className='shotExpand';
   a.onclick=()=>lightbox(p,i,picture.src,caption);
   a.append(picture);frame.replaceChildren(a);
@@ -242,8 +313,7 @@ function enablePhotos(p){
  const target=$('photos');if(!target)return;
  target.ontoggle=()=>{
   if(target.open&&!target.querySelector('.photoFrame')){
-   const preferred={l181:[1,4],l166:[0,1,2],l372:[0,1],l344:[0,1,0],l398:[1,1,0],l224:[0,1],l68:[0,1]};
-   showCapture(p,preferred[p.id]?.[floorIndex]||0);
+   showCapture(p,matchingFrame(p,currentZone().key));
   }
  };
 }

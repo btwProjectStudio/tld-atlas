@@ -73,7 +73,10 @@ sourceGroup('Сбор','Foraging','Stick|Crow feather|Acorn|Cattail stalk|Stone'
 const gearRules={
  115:['¹ По наблюдениям игроков, готовая сумка лежит у горящего сигнального костра в Долине Тихой реки. Активен один из двух ориентиров. На двух самых сложных режимах сумку можно сшить.','¹ Reported by players at the smoking signal fire in Hushed River Valley. Only one of the two sites is active. On the hardest two presets the satchel can be crafted.'],
  116:['У горящего сигнального костра на «Незваном госте» и «Страданиях» игроки отмечают куртку и тяжёлый молот.','Players report a jacket and a heavy hammer by the active signal fire on Interloper and Misery.'],
- 117:['Проверьте тюремный комплекс Чёрного камня.','Search Blackrock Prison.'],
+ 117:['В тюрьме Чёрного камня осмотрите блок камер. На «Незваном госте» бронежилет находили внутри. Отдельных замеров по режимам нет.','Check the cell block in Blackrock Prison. The vest has been reported on Interloper. No measured rates by mode.'],
+ 233:['В Приюте поселенца брюки находили на «Незваном госте» и «Страданиях». На «Страданиях» есть также сообщение о находке в Золотой шахте.','Reports place these at Homesteader’s Respite on Interloper and Misery. There is also a Misery report from the Gold Mine.'],
+ 239:['Есть сообщение о находке в Приюте поселенца на «Страданиях». Объём выборки неизвестен.','Reported at Homesteader’s Respite on Misery. Sample size unknown.'],
+ 228:['На «Страданиях» рабочие ботинки находили в Приюте бригадира.','Work boots were reported in Foreman’s Retreat on Misery.'],
  118:['Пепельный каньон. Проверьте обзорные площадки и окрестности горняцкого лагеря.','Ash Canyon. Check the overlooks and the area around the mining camp.'],
  119:['Бледная бухта. Проверьте вышку «Эхо-1», грузовик рядом и Тихую вышку.','Bleak Inlet. Search Echo One, the nearby truck and Pensive Lookout.'],
  120:['Чёрный камень. Осмотрите вход в тюрьму, кабинет начальника и доступную сторожевую башню.','Blackrock. Check the prison entrance, warden’s office and accessible guard tower.'],
@@ -89,12 +92,13 @@ const gearStops={88:[292],89:[292],115:[144,157],116:[144,157],117:[437],118:[30
 function specialRate(j,l){
  if(j===115)return l<3?t('100% у активного костра¹','100% at lit fire¹'):t('0% у костра','0% at fire');
  if(j===116&&l>=3)return t('У активного костра','At the lit fire');
+ if(j===233&&l>=3||[239,228].includes(j)&&l===4)return t('Есть наблюдение','Reported find');
  if(j===117)return t('Тюрьма','Prison');
  if(j>=118&&j<=123)return l>=3?'0%':t('С дополнением','With DLC');
  if(j===124)return t('С дополнением','With DLC');
  if(j===125&&l>=3)return t('Нет в обычной добыче','Outside standard loot');
  if(j===67||j===cougarHide){
-  return l===0?'0%':l===1?t('После 30 дней','After 30 days'):l===4?t('После 5 дней','After 5 days'):t('Если включена','If enabled');
+  return l===0?'0%':l===1?t('После 30 дней','After 30 days'):l===4?t('От 5 дней¹','From 5 days¹'):l===3?t('От 10 дней¹','From 10 days¹'):t('20–30 дней¹','20–30 days¹');
  }
  if(sourceByItem.has(j))return sourceByItem.get(j)[lang];
  return '';
@@ -103,7 +107,7 @@ const animals=new Set([61,62,63,64,65,66,67,107,108,114,...['Smallmouth bass','L
 const timberAreas={4:1,5:1,7:3,9:1,11:1,13:1};
 function packGuide(k){
  const use=k in timberAreas;
- const noteHere=use?t('Возможных стай','Potential packs')+' · '+timberAreas[k]:[12,14].includes(k)?t('Часть стай могут заменить обычные волки.','Regular wolves may replace some packs.'):t('Отдельный замер для региона не указан.','No regional value reported.');
+ const noteHere=use?t('Возможных стай','Potential packs')+' · '+timberAreas[k]:k===18?t('Стаи встречались здесь до обновления фауны. Отдельный процент не указан.','Packs preceded the wildlife refresh. No separate rate reported.'):[12,14].includes(k)?t('Часть стай могут заменить обычные волки.','Regular wolves may replace some packs.'):t('Отдельный замер для региона не указан.','No regional value reported.');
  return title(nameOf(k))+note(noteHere)+
   `<details><summary>${t('Смена стай по регионам','Pack rotation by region')}</summary>${note(t('Данные Hinterland за декабрь 2024 года. Для каждой возможной стаи в перечисленных зонах проверка проходит каждые 96 игровых часов. Значения по сложностям отдельно не указаны.','Hinterland, December 2024. The roll applies to each possible pack every 96 in-game hours in these locations. No separate preset rates are reported.'))}
   <table class="rateGrid"><thead><tr><th>${t('Регион','Region')}</th><th>${t('Стай','Packs')}</th><th>${t('За проверку','Per roll')}</th></tr></thead><tbody>
@@ -233,27 +237,108 @@ Object.assign(sampleScope,{
  l240:['вагончик и машины','trailer and cars'],l236:['пещера под мостом','cave below the bridge'],
  l381:['подвал и машина','basement and car'],l657:['пещера','cave'],l233:['вагон на дне ущелья','railcar at the bottom']
 });
+// Kycko, Ash Canyon, 2024-02-07. Each entry counts saves with a find at the entire site.
+Object.assign(sampledSites,{l620:{87:17,93:100},l307:{87:28,93:36}});
+sampleScope.l620=['Вся хижина. Учитывается хотя бы одна находка за осмотр.','Entire cabin. At least one find per search.'];
+sampleScope.l307=['Пещера без участка под скальным навесом к югу.','Cave only. Excludes the overhang to the south.'];
+// Rare finds in the study methodology, omitted from the table.
+sampledSites.l129[104]=1;
+sampledSites.l136[104]=2;
 const monitored=[...new Set([...Object.values(regionRolls),...Object.values(sampledSites)].flatMap(x=>Object.keys(x).map(Number)))];
 const oddsTypes=[...types,...Object.keys(extNames).map(Number)];
 const oddsIcon=j=>j<82?glyph(j,18):ico(animals.has(j)?'paw':'bag',17);
-const sampleText=()=>note(t('Незваный гость · 100 сохранений на место. Доля поисков хотя бы с одной находкой. Замеры Kycko в версиях 2.26–2.27 и 2.44. Пропуски не означают 0%.','Interloper · 100 saves per location. Share of searches with at least one find. Kycko, versions 2.26–2.27 and 2.44. Missing data does not mean 0%.'));
+const surveyPatch={
+ 3:['2.27','2024-04-24'],4:['2.27','2024-02-21'],5:['2.26','2024-01-19'],6:['2.27','2024-03-07'],
+ 7:['2.27','2024-01-29'],8:['2.27','2024-04-24'],9:['2.27','2024-04-24'],10:['2.27','2024-04-24'],
+ 11:['2.27','2024-04-24'],12:['2.27','2024-04-09'],13:['2.27','2024-02-07'],14:['2.26','2024-01-29'],
+ 15:['2.27','2024-04-24'],16:['2.27','2024-05-02'],17:['2.27','2024-04-30'],18:['2.44','2025-10-11'],
+ 21:['2.27','2024-04-09'],22:['2.26','2024-01-19'],23:['2.27','2024-02-21'],24:['2.26','2024-01-19'],25:['2.27','2024-04-24']
+};
+const sampleURL='https://steamcommunity.com/sharedfiles/filedetails/?id=3027092241';
+const refLink=(url,name)=>`<a class="fieldRef" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`;
+// These survey rows are all based on 100 saves. Preserve the observed denominator.
+const sampleLabel=n=>n===100?'100 / 100':'≈ '+n+'%';
+function sampleText(k){
+ const meta=surveyPatch[k];
+ return note(t('Незваный гость · 100 сохранений. Хотя бы одна находка за осмотр. Даже 100 из 100 не гарантируют находку. Пропуск не означает 0%.','Interloper · 100 saves. At least one find per search. Even 100 out of 100 is no guarantee. Missing data does not imply 0%.')+' '+refLink(sampleURL,'Kycko')+' · '+(meta?'v'+meta[0]+' · '+meta[1]:'v2.26–2.27, v2.44'));
+}
+// Survey sites without a matching point in this edition. Never use these
+// keys for map clicks or in totals for the nearest named building.
+const surveyAreas=[
+ ['ac-hut',13,['Рыбацкая хижина на Горьком болоте','Fishing hut on Bitter Marsh'],{85:22,23:41}],
+ ['ac-ruins',13,['Развалины дома возле рыбацкой хижины','House ruins by the fishing hut'],{104:5,93:6}],
+ ['ac-mine',13,['Развалины перед входом в Золотую шахту','Ruins outside the Gold Mine entrance'],{54:16}],
+ ['ac-fire',13,['Костёр за мостом со стороны Высокого луга','Campfire across the bridge from High Meadow'],{23:38}],
+ ['ac-pass',13,['Проход между двумя тросами ниже Высокого луга','Passage between the rope climbs below High Meadow'],{54:8,23:37}]
+];
+const ashStudyURL='https://images.steamusercontent.com/ugc/2348133277475265964/3FAC57ACF5C18AB77461B8E1A8B2B0641D5429EB/';
+function areaEvidence(k,j=0){
+ const areas=surveyAreas.filter(([,region,,items])=>region===k&&(!j||Object.hasOwn(items,j)));
+ if(!areas.length)return '';
+ const heading=t('Места без точной привязки','Sites without map pins');
+ return '<details class="localOdds"><summary>'+heading+' · '+nameOf(k)+' · '+areas.length+'</summary>'+
+ note(t('Незваный гость · v2.27 · 100 сохранений. Числа относятся к указанным местам. Точные координаты пока неизвестны.',
+        'Interloper · v2.27 · 100 saves. Each result applies to the place named below. Exact coordinates are unverified.'))+
+ areas.map(([,,names,items])=>title(esc(names[lang]))+Object.entries(items).filter(([id])=>!j||+id===j).map(([id,n])=>
+  '<div class="split intel"><span>'+esc(lootName(+id))+'</span><strong>'+n+' / 100</strong></div>').join('')).join('')+
+ note(refLink(ashStudyURL,t('Kycko · исходная таблица','Kycko · source table'))+' · '+refLink(sampleURL,t('Методика','Method')))+'</details>';
+}
+const variantsSource='https://code-red-crew.github.io/TLDInteractiveMap/?region=ash-canyon&marker=building-57-179&floor=ground&item=tool-m16-24';
+const findReports=[
+ [620,93,[3],'https://www.youtube.com/watch?v=e81pDv4hbWY&t=13s','Bashrobe · 0:13'],
+ [308,233,[3],'https://onematchinterloper.github.io/unofficial_long_dark_maps/starting-locations/interloper/ash-canyon/','OneMatchInterloper'],
+ ...[[308,233],[292,233],[308,239],[298,228]].map(([site,item])=>[site,item,[4],'https://www.reddit.com/r/thelongdark/comments/1fgryj9/','r/thelongdark · 2024']),
+ [437,117,[3],'https://www.youtube.com/watch?v=m3vFZmdgvng','Blackrock · 2021']
+];
+function reportLinks(j){
+ const reports=findReports.filter(r=>r[1]===j);
+ if(!reports.length)return '';
+ return `<details><summary>${t('Находки без процента','Finds without a measured rate')} · ${reports.length}</summary>${reports.map(([n,,l,url,name])=>note(label(get('l'+n))+' · '+experience[l[0]][lang]+' · '+refLink(url,name))).join('')}</details>`;
+}
+// A selection count describes the group, not how many layouts contain the tool.
+const pryGroup={total:6,active:[3,2,2,1,1]};
+function layoutEvidence(i){
+ const n=pryGroup.active[i],total=pryGroup.total;
+ return t('По данным Code Red Crew, активно '+n+' из '+total+'. Метка монтировки есть в одном варианте.',
+          'Code Red Crew lists '+n+' active layouts out of '+total+'. One layout includes the prybar marker.');
+}
+function layoutTable(){
+ const count=sampledSites.l620[87];
+ return `<details id="anglerRoll"><summary>${t('Логово рыбака · монтировка','Angler’s Den · prybar')}</summary>`+
+ note(t('Из шести вариантов добычи один содержит метку монтировки. Количество активных вариантов зависит от сложности. Вес каждого неизвестен.',
+        'One of six loot layouts lists this prybar. Difficulty sets how many layouts are active. Their weights are unknown.'))+
+ `<table class="rateGrid"><thead><tr><th>${t('Сложность','Mode')}</th><th>${t('Выбрано','Active')}</th><th>${t('Находки','Finds')}</th></tr></thead><tbody>${experience.map((x,i)=>`<tr class="${i===run().level?'isMode':''}"><td>${x[lang]}</td><td>${pryGroup.active[i]} / ${pryGroup.total}</td><td>${i===3?count+' / 100':t('Нет замера','No sample')}</td></tr>`).join('')}</tbody></table>`+
+ note(t('Замер по всей хижине на «Незваном госте», версия 2.27. Частота находок зависит от версии игры.',
+        'Interloper searches of the whole cabin in v2.27. Observed rates can change between builds.')+' '+refLink(sampleURL,'Kycko'))+
+ note(refLink(variantsSource,t('Варианты добычи со спойлерами · Code Red Crew','Loot layouts with spoilers · Code Red Crew')))+'</details>';
+}
+function animalEvidence(j){
+ const citations={
+ 107:[['https://hinterlandforums.com/topic/46031-quick-development-hotfixing-update-for-tld-leading-into-the-holidays-2024-edition/','Hinterland · 2024']],
+ 66:[['https://steamcommunity.com/app/305620/discussions/0/560232350276958344/','Steam'],['https://www.reddit.com/r/thelongdark/comments/1vqa5gf/','r/thelongdark']],
+ 65:[['https://steamcommunity.com/app/305620/discussions/0/560232350276958344/','Steam']],
+ 67:[['https://hinterlandforums.com/forums/topic/46024-cougar-tips-tricks/?comment=304377&do=findComment','Hinterland Forums'],['https://www.reddit.com/r/thelongdark/comments/1lx0ofv/','r/thelongdark']]
+ };
+ const list=citations[j===cougarHide?67:j];
+ return list?note(list.map(v=>refLink(...v)).join(' · ')):'';
+}
 const oddsButton=(ret='')=>btn('catalog:'+ret,'bag',t('Шансы по предметам и животным','Loot and wildlife chances'),'secondary oddsBtn');
 function regionSample(k,from=''){
  const data=regionRolls[k];
  if(!data)return '';
- return `<details><summary>${t('Поиск по всему региону','Whole-region search')} · ${nameOf(k)}</summary>${sampleText()}${Object.entries(data).map(([j,n])=>row('compare:'+j+':'+from,oddsIcon(+j),lootName(j),'<strong>≈ '+n+'%</strong>','rate')).join('')}</details>`;
+ return `<details><summary>${t('Поиск по всему региону','Whole-region search')} · ${nameOf(k)}</summary>${sampleText(k)}${Object.entries(data).map(([j,n])=>row('compare:'+j+':'+from,oddsIcon(+j),lootName(j),'<strong>'+sampleLabel(n)+'</strong>','rate')).join('')}</details>`+areaEvidence(k);
 }
 function wildRoll(j,k=region){
  const tips={
  107:['В отдельных зонах смены стай действует шанс 12–20% на стаю раз в 96 игровых часов. Шанс встретить зверя у конкретной метки неизвестен.','Some rotating zones use a 12–20% roll per pack every 96 game hours. The probability of an encounter at a pin is unknown.'],
- 66:['В старых наблюдениях игроков встречается оценка 25–35% на проверку активной зоны раз в 48 игровых часов. Для нынешней версии и отдельных режимов точность неизвестна.','Earlier player reports suggest 25–35% per active zone check every 48 game hours. Accuracy on current builds and individual presets is unknown.'],
+ 66:['Игроки сообщают о 25–35% на проверку активной зоны. Интервал в источниках расходится от двух до четырёх суток. Срок следующего появления у метки предсказать нельзя.','Players report 25–35% per active zone roll. Sources disagree on intervals of two to four days. The next sighting at a pin cannot be predicted.'],
  65:['Старые наблюдения игроков для активных берлог дают 70% или 100% на суточную проверку вне периода восстановления после убийства. Это не вероятность встречи у значка. После обновления фауны цифры требуют проверки.','Old reports for active dens give 70% or 100% per daily check outside the post-kill cooldown. This is separate from the chance to see a bear at the pin. The figures predate wildlife changes.'],
  67:['Территория зависит от включённой пумы и её активности. Цифры у меток обозначают зоны.','Territory depends on cougar settings and activity. Numbers identify zones.'],
  64:['В ряде регионов обычных волков может сменить стая лесных. Сравните их отдельно.','Timberwolf packs can replace wolves in some regions. Compare the two separately.']
  };
  return (tips[j]?note(t(...tips[j])):'')+
  ([64,107].includes(j)?packGuide(k):'')+
- (j===67?note(t('Период ожидания указан в полных днях выживания, если пума включена. Его окончание открывает возможность появления. Точные шансы встречи неизвестны.','Grace periods are measured in full days survived with cougars enabled. Arrival becomes possible after that period. Exact encounter rates are unknown.')):'');
+ ((j===67||j===cougarHide)?note(t('¹ При включённой пуме это ориентиры по наблюдениям игроков. На «Сталкере» есть разные оценки. Отсчёт идёт в полных днях выживания. Даже после отсрочки встреча не гарантирована.','¹ With cougars enabled these are community estimates in full days survived. Reports on Stalker differ. A sighting is still uncertain after the grace period.')):'');
 }
 function factFor(j,l,k=region){
  const special=specialRate(j,l);if(special)return special;
@@ -276,11 +361,11 @@ function scopeOf(from){
 function sampleList(j,k=region){
  const rows=Object.entries(sampledSites).filter(([id,data])=>data[j]).sort(([a],[b])=>(get(b).k===k)-(get(a).k===k));
  const regions=Object.entries(regionRolls).filter(([k,data])=>data[j]).sort(([a,x],[b,y])=>(+b===k)-(+a===k)||y[j]-x[j]);
- const siteRows=rows.map(([id,data])=>row((siteFor(get(id))?'enter:':'select:')+id,ico('target',16),`<b>${label(get(id))}</b><small>${nameOf(get(id).k)}${sampleScope[id]?' · '+sampleScope[id][lang]:''}</small>`,'<strong>≈ '+data[j]+'%</strong>','rate')).join('');
+ const siteRows=rows.map(([id,data])=>row((siteFor(get(id))?'enter:':'select:')+id,ico('target',16),`<b>${label(get(id))}</b><small>${nameOf(get(id).k)} · v${surveyPatch[get(id).k][0]}${sampleScope[id]?' · '+sampleScope[id][lang]:''}</small>`,'<strong>'+sampleLabel(data[j])+'</strong>','rate')).join('');
  if(!regions.length&&!rows.length)return '';
  return title(t('Незваный гость · наблюдения','Interloper · field data'))+sampleText()+
- siteRows+(j===82?extraRates.map(([kn,n,ru,en])=>row(`region:${kn}`,ico("map",15),`<b>${t(ru,en)}</b><small>${nameOf(kn)}</small>`,`<strong>≈ ${n}%</strong>`,"rate")).join(""):"")+regionalRates()+
- regions.map(([k,data])=>row('region:'+k,ico('map',16),nameOf(k),'<strong>≈ '+data[j]+'%</strong>','rate')).join('');
+ siteRows+areaEvidence(13,j)+(j===82?extraRates.map(([kn,n,ru,en])=>row(`region:${kn}`,ico("map",15),`<b>${t(ru,en)}</b><small>${nameOf(kn)}</small>`,`<strong>≈ ${n}%</strong>`,"rate")).join(""):"")+regionalRates()+
+ regions.map(([k,data])=>row('region:'+k,ico('map',16),nameOf(k),'<strong>'+sampleLabel(data[j])+'</strong>','rate')).join('');
 }
 function personalPin(p,l){
  const checked=new Map();
@@ -318,36 +403,38 @@ function regionalRates(){
 function samplePanel(o,from){
  const data=sampledSites[o.id];if(!data)return '';
  const keys=Object.keys(data);
- return `<details class="localOdds"><summary>${t('Шансы в этом месте','Chances at this site')} · ${keys.length}</summary>${sampleScope[o.id]?note(sampleScope[o.id][lang]):''}${sampleText()}
- ${keys.map(j=>row('compare:'+j+':'+from,oddsIcon(+j),lootName(j),'<strong>≈ '+data[j]+'%</strong>','rate')).join('')}</details>`;
+ return `<details class="localOdds"><summary>${t('Шансы в этом месте','Chances at this site')} · ${keys.length}</summary>${sampleScope[o.id]?note(sampleScope[o.id][lang]):''}${sampleText(o.k)}
+ ${keys.map(j=>row('compare:'+j+':'+from,oddsIcon(+j),lootName(j),'<strong>'+sampleLabel(data[j])+'</strong>','rate')).join('')}</details>`;
 }
 function sampleIndex(k=0){
  const found=Object.entries(sampledSites).filter(([id])=>!k||get(id).k===k);
  if(!found.length)return '';
- return `<details><summary>${t('Замеры по местам','Samples by site')} · ${found.length}</summary>${sampleText()}
- ${found.sort(([a],[b])=>get(a).k-get(b).k).map(([id,d])=>row((siteFor(get(id))?'enter:':'select:')+id,ico('target',15),`<b>${label(get(id))}</b><small>${nameOf(get(id).k)} · ${Object.keys(d).map(j=>lootName(j)+' '+d[j]+'%').join(' · ')}</small>`,ico('next',16))).join('')}</details>`;
+ return `<details><summary>${t('Замеры по местам','Samples by site')} · ${found.length}</summary>${sampleText(k)}
+ ${found.sort(([a],[b])=>get(a).k-get(b).k).map(([id,d])=>row((siteFor(get(id))?'enter:':'select:')+id,ico('target',15),`<b>${label(get(id))}</b><small>${nameOf(get(id).k)} · ${Object.keys(d).map(j=>lootName(j)+' '+sampleLabel(d[j])).join(' · ')}</small>`,ico('next',16))).join('')}</details>`;
 }
 function siteComparison(obj,j){
  if(!obj)return '';
  const site=sampledSites[obj.id]?.[j],personal=obj.j===j;
- if(!personal&&!site)return '';
+ if(!personal&&!site&&!findReports.some(([n,id])=>obj.id==='l'+n&&id===j))return '';
  const rows=experience.map(([ru,en],l)=>{
    const n=personal?personalPin(obj,l):'0/0';
-   let value=l===3&&site?'≈ '+site+'%':l>=3&&hardExclusions.has(j)?'0%':t('Нет замера','No sample');
+   let value=l===3&&site?sampleLabel(site):findReports.some(([n,item,levels])=>obj.id==='l'+n&&item===j&&levels.includes(l))?t('Находили','Reported'):l>=3&&hardExclusions.has(j)?'0%':t('Нет замера','No sample');
    return `<tr class="${l===run().level?'isMode':''}"><td>${t(ru,en)}</td><td>${value}</td>${personal?'<td>'+(n==='0/0'?'—':n)+'</td>':''}</tr>`;
  }).join('');
  return title(esc(label(obj)))+note([nameOf(obj.k),coords(obj),sampleScope[obj.id]?.[lang]].filter(Boolean).join(' · '))+
  `<table class="rateGrid"><thead><tr><th>${t('Сложность','Difficulty')}</th><th>${t('Здесь','Here')}</th>${personal?'<th>'+t('Мои проверки','My checks')+'</th>':''}</tr></thead><tbody>${rows}</tbody></table>`+
- (site?sampleText():'')+(personal?note(t('В последней колонке указаны находки и проверки. Личный процент появится после трёх проверенных прохождений.','The final column shows hits over checks. Your percentage appears after three checked runs.')):'')+
+ (site?sampleText(obj.k)+note(t('Успешные поиски','Successful searches')+' · '+site+'/100 · '+t('95% интервал Уилсона','95% Wilson interval')+' · '+Wilson(site,100)):'')+(personal?note(t('В последней колонке указаны находки и проверки. Личный процент появится после трёх проверенных прохождений.','The final column shows hits over checks. Your percentage appears after three checked runs.')):'')+
  title(t('По региону и режимам','Region and presets'));
 }
-function oddsCatalog(from){
+let lastOdds;
+function oddsCatalog(from,restore=false){
+ const back=restore&&$('dialog').open&&$('dialog').querySelector('.oddsTop [data-a^="catalog:"]')&&lastOdds?.from===from&&lastOdds?.lang===lang?lastOdds:null;
  const k=scopeOf(from)?.k||region;
  const groups=[...monitored,19,88,89,107,65,66,64,61,62,63,67,108,...oddsTypes];
  const all=[...new Set(groups)];
  dialog(t('Шансы по категориям','Spawn guide'),`<div class="oddsTop">${btn('levels','back',t('Сложность','Difficulty'),'link')}${from==='site'&&viewing?btn('returnfloor','map',t('К объекту','Back to site'),'link'):''}</div>
  <input id="oddsSearch" type="search" aria-label="${t('Поиск по категориям','Find a category')}" placeholder="${t('Ножовка, лось, спички…','Hacksaw, moose, matches…')}"><div id="oddsGroups" class="segments floors">${[t('Все','All'),t('Есть числа','With figures'),t('Животные','Wildlife'),t('Мои записи','My records')].map((x,i)=>`<button type="button" class="${i?'':'active'}" aria-pressed="${i===0}">${x}</button>`).join('')}</div><div id="oddRows"></div>`);
- let group=0;
+ let group=back?.group||0;
  const recorded=new Set();
  for(const r of book.runs){
   for(const f of r.finds)recorded.add(gearByTitle.get(normalize(f.title)));
@@ -363,17 +450,22 @@ function oddsCatalog(from){
   group=i;
   buttons.forEach((v,k)=>{v.classList.toggle('active',i===k);v.setAttribute('aria-pressed',String(i===k))});populate();
  });
- $('oddsSearch').oninput=populate;populate();
+ const field=$('oddsSearch'),body=field.closest('.body');
+ field.oninput=populate;field.value=back?.q||'';
+ if(back){buttons[group].onclick();body.scrollTop=back.top}else populate();
+ body.addEventListener('click',e=>{
+  if(e.target.closest('[data-a^="compare:"]'))lastOdds={q:field.value,top:body.scrollTop,group,from,lang};
+ },{capture:true});
 }
 function compareOdds(j,from){
  if(!oddsTypes.includes(j))return;
  const source=scopeOf(from),focus=source?.j&&source.j!==j?null:source,k=source?.k||region;
  const point=from==='pin'&&get(selected)?.j===j?get(selected):null;
- const sites=[...new Set([...(gearStops[j]||[]).map(n=>'l'+n),...Object.keys(profiles).filter(id=>profiles[id].poss.includes(j)||profiles[id].layout.some(z=>z.fixed.includes(j)))])];
+ const sites=[...new Set([...findReports.filter(r=>r[1]===j).map(r=>'l'+r[0]),...(gearStops[j]||[]).map(n=>'l'+n),...Object.keys(profiles).filter(id=>profiles[id].poss.includes(j)||profiles[id].layout.some(z=>z.fixed.includes(j)))])];
  const status=experience.map((x,l)=>`<div class="split intel ${l===run().level?'isMode':''}"><b>${x[lang]}</b><strong>${factFor(j,l,k)}</strong></div>`).join('');
  const caption=j===88||j===89?t('Фиксированная находка в Золотой шахте. Это правило для указанного места в стандартном выживании.','Fixed find in Gold Mine. Applies to this location in standard Survival.'):j in species?t('Относительная численность в настройках выживания. Она не определяет, сколько животных окажется у знака.','Relative abundance in survival settings. Actual numbers at a pin vary.'):j===19?cacheNote(run().level):monitored.includes(j)?t('Проценты в сравнении приведены для поиска по всему региону','Comparison percentages refer to a complete search of')+' · '+nameOf(k):t('Стандартные режимы выживания. Если замеров нет, вероятность остаётся неизвестной.','Standard survival presets. Missing samples leave the probability unknown.');
  dialog(lootName(j),`<div class="oddsTop">${btn('catalog:'+from,'back',t('Все категории','All categories'),'link')}${point?btn('observe:'+point.id,'target',t('Моя проверка','My check'),'link'):from==='site'&&viewing?btn('returnfloor','map',t('К объекту','Back to site'),'link'):''}</div>`+
- siteComparison(focus,j)+note(caption)+status+(gearRules[j]?note(gearRules[j][lang]):'')+recordsFor(j)+myFloors(j,from)+wildRoll(j,k)+(j===64?btn('compare:107','paw',lootName(107),'link'):'')+sampleList(j,k)+
+ siteComparison(focus,j)+note(caption)+status+(gearRules[j]?note(gearRules[j][lang]):'')+reportLinks(j)+(j===87&&k===13?layoutTable():'')+recordsFor(j)+myFloors(j,from)+wildRoll(j,k)+animalEvidence(j)+(j===64?btn('compare:107','paw',lootName(107),'link'):'')+sampleList(j,k)+
  (sites.length?title(t('Объекты для осмотра','Sites to check'))+sites.map(id=>row((siteFor(get(id))?'enter:':'select:')+id,ico('target',15),`<b>${label(get(id))}</b><small>${nameOf(get(id).k)}</small>`,ico('next',15))).join(''):'')+
  (j<82&&allowed(j)?`<details><summary>${t('Метки на карте','Pins on map')}</summary>${surveyRows(j)}</details>`:''));
 }

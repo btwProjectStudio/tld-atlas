@@ -8,7 +8,8 @@ const experience=[
 ];
 const levelName=()=>experience[run().level][lang];
 const levelButton=()=>btn('levels','mountain',`<span>${levelName()}</span>`,'level',`aria-label="${t('Сложность','Difficulty')} · ${levelName()}" title="${levelName()}"`);
-let viewing=null, floorIndex=0,returnSite=false;
+let optionList,siteReturn;
+let viewing=null, floorIndex=0,returnSite=false,selectedStop=null;
 function siteCount(){return Object.keys(profiles).length}
 function chooseLevel(n){
  run().level=n;commit();if(!returnSite)closePopup();render(true);
@@ -137,7 +138,8 @@ function siteBadges(p){
  return (count?' · '+t('Схемы','Plans')+' '+count:'')+(photos?' · '+label+' '+photos:'');
 }
 function siteList(){
- let tab=0;
+ const back=$('findSlot')&&siteReturn?.region===region?siteReturn:null;
+ let tab=back?.tab||0;
  const options=[t('Все','All'),t('Несколько зон','Multi-zone'),t('С фото','Photos'),t('Планы','Plans')];
  const named=sites[region],remote=K.filter(k=>k!==region).flatMap(k=>sites[k]);
  dialog(t('Здания и пещеры','Buildings and caves'),`<input type="search" autocomplete="off" id="siteQuery" placeholder="${t('Поиск по острову','Search island')}" aria-label="${t('Поиск зданий','Search buildings')}">`+note(t('Сначала показан выбранный регион. Введите название места или региона для поиска по всей карте.','The current region appears first. Search for a location or region to look across the map.'))+'<div id="siteRows"></div>');
@@ -155,7 +157,7 @@ function siteList(){
  const bar=document.createElement('div');bar.className='segments floors';bar.id='siteFilters';
  options.forEach((v,i)=>{
   const b=document.createElement('button');b.type='button';b.textContent=v;
-  b.classList.toggle('active',i===0);b.setAttribute('aria-pressed',String(i===0));
+  b.classList.toggle('active',i===tab);b.setAttribute('aria-pressed',String(i===tab));
   b.onclick=()=>{
    tab=i;[...bar.children].forEach((el,k)=>{el.classList.toggle('active',k===i);el.setAttribute('aria-pressed',String(k===i))});
    populate();
@@ -163,11 +165,18 @@ function siteList(){
   bar.append(b);
  });
  $('siteQuery').after(bar);
- $('siteQuery').oninput=populate;populate();
+ const field=$('siteQuery');
+ field.value=back?.q||'';field.oninput=populate;populate();
+ const body=field.closest('.body');
+ if(back)body.scrollTop=back.top;
+ body.addEventListener('click',e=>{
+  if(e.target.closest('[data-a^="enter:"]'))siteReturn={q:field.value,top:body.scrollTop,tab,region};
+ },{capture:true});
 }
 function openInterior(id,requested=0){
+ if(!$('siteRows')&&!$('findSlot'))siteReturn=null;
  const p=get(id);if(!siteFor(p))return;
- viewing=p;floorIndex=0;showInterior(requested);
+ viewing=p;floorIndex=0;selectedStop=null;showInterior(requested);
 }
 
 function habitat(p){
@@ -241,12 +250,14 @@ function siteLoot(o,spec){
  if(lv>=3&&spec)for(const j of new Set(spec.poss))if(allowed(j)&&!rates.some(r=>r.includes(`data-a="compare:${j}:site"`))){
   add(j,j===82&&spec.pct&&lv===3?'≈ '+spec.pct+'%':lv===4?t('Ориентир','Reference'):t('Возможен','Possible'));
  }
+ for(const [id,j,levels] of findReports)if(id===n&&levels.includes(lv)&&!rates.some(r=>r.includes(`data-a="compare:${j}:site"`)))add(j,t('Находили','Reported'));
  const sampled=sampledSites[o.id];
  if(lv===3&&sampled){
   for(const [key,n] of Object.entries(sampled)){
    const existing=rates.findIndex(html=>html.includes('<b>'+lootName(+key)+'</b>'));
    if(existing>=0)rates.splice(existing,1);
-   rates.push(row('compare:'+key+':site',oddsIcon(+key),lootName(+key),'<strong>≈ '+n+'%</strong>','rate'));
+   const stat=sampleLabel(n);
+   rates.push(row('compare:'+key+':site',oddsIcon(+key),lootName(+key),'<strong>'+stat+'</strong>','rate'));
   }
  }
  const cave=habitat(o);
@@ -255,9 +266,9 @@ function siteLoot(o,spec){
  let out=(side?note(side):'')+(cave?`<div class="wildnote">${ico(under(o)?'mountain':'paw',19)}<span>${cave}</span></div>`:'');
  if(exits.length)out+=title(t('Переходы','Exits'))+exits.map(k=>row('region:'+k,swatch(crossings(o.k,k)[0]),nameOf(k),ico('next'))).join('');
  if(o.k===19||n===390)out+=railButton();
- out+=title(t('Добыча','Loot'),levelName())+rates.join('');
+ out+=title(t('Добыча','Loot'),levelName())+rates.join('')+(n===620?layoutTable():'');
  if(!rates.length)out+=note(t('Для этой точки нет отдельной оценки. Ниже — данные по региону и общим правилам режима.','No site-specific rate. See the regional data and preset rules below.'));
- if(lv===3&&sampled)out+=(sampleScope[o.id]?note(sampleScope[o.id][lang]):'')+sampleText();
+ if(lv===3&&sampled)out+=(sampleScope[o.id]?note(sampleScope[o.id][lang]):'')+sampleText(o.k);
  else if(spec?.pct&&lv===3)out+=note(t('Оценка игроков для спальника на всём объекте.','Community bedroll estimate for this whole site.'));
  if(spec?.poss.length&&lv===4)out+=note(t('Ориентир по расположению предметов на «Незваном госте». Шансы на «Страданиях» отдельно не проверены.','Interloper locations as a reference. Misery rates have not been independently verified.'));
  const potential=byRegion[o.k].filter(p=>p.j&&[11,12,13,14,15,17,18,19].includes(p.j)).length;
@@ -274,17 +285,26 @@ function siteLoot(o,spec){
  return out;
 }
 function showInterior(i=0,maintainPhotos=false){
- const showPhotos=maintainPhotos&&$('photos')?.open;
+ const showPhotos=maintainPhotos&&$('photos')?.open,wide=maintainPhotos&&$('dialog').classList.contains('widePlan');
  $('dialog').classList.remove('widePlan');
  const o=viewing,spec=profiles[o.id],areas=spec?.layout||[{key:'site',fixed:[]}];
- floorIndex=clamp(i,0,areas.length-1);
+ const nextFloor=clamp(i,0,areas.length-1);
+ if(nextFloor!==floorIndex)selectedStop=null;
+ floorIndex=nextFloor;
  const area=areas[floorIndex];
  const header=`<div class="insideTop">${btn('buildings','back',t('Все объекты','All sites'),'link')}${btn('site-level','mountain',levelName()+ico('down',14),'link')}</div>
  <div class="split"><small>${nameOf(o.k)}</small><div class="split">${tip('site-copy','share',t('Ссылка на зону','Link to area'),'link')}${btn('select:'+o.id,'target',t('На карту','Locate'),'link')}</div></div>`;
  const detail=(areas.length>1?`<div class="segments floors">${areas.map((a,n)=>chips('floor:'+n,zones[a.key][lang],floorIndex===n)).join('')}</div>`:'')+
  (area.fixed.length?title(t('Оснащение','Facilities'))+`<div class="fixtures">${area.fixed.map(j=>`<span>${glyph(j,18)} ${typeOf(j)}</span>`).join('')}</div>`:'');
- const scene=stationList(o,area).length?`<div id="roomSlot">${room(o,area)}</div>`:'';
- dialog(esc(label(o)),header+detail+photoCard(o)+scene+linkedCards(o)+vicinityCard()+walkDetails(o)+siteLoot(o,spec)+'<div id="findSlot"></div>');
+ // Rebuilding a card after a difficulty change should keep the selected fixture,
+ // but checked state always comes from the current playthrough and difficulty.
+ const stops=stationList(o,area);
+ const at=selectedStop===null?-1:stops.findIndex(v=>String(v)===selectedStop);
+ const attr=at<0?'':` data-stop="${esc(selectedStop)}"`;
+ const scene=stops.length?`<div id="roomSlot"${attr}>${room(o,area,Math.max(0,at))}</div>`:'';
+ const falls=o.id==='l620'&&area.key==='yard'?btn('select:l297','target',t('Широкий водопад на карте','Locate Broad Falls'),'link'):'';
+ dialog(esc(label(o)),header+detail+photoCard(o)+scene+falls+linkedCards(o)+vicinityCard()+walkDetails(o)+siteLoot(o,spec)+'<div id="findSlot"></div>');
+ if(wide)$("dialog").classList.add("widePlan");
  enablePhotos(o);if(showPhotos&&$('photos'))$('photos').open=true;findForm();
  enableVicinity(o);
 }
@@ -347,12 +367,22 @@ function findForm(index=-1){
  box.innerHTML=title(t('Мои находки','My finds'),qty+' '+t('шт.','items'))+
  note(t('Укажите вещь и количество. Повторный ввод прибавляет штуки. Ваши записи не меняют шансы выпадения.','Enter an item and quantity. Adding the same item increases its count. Personal records do not change spawn rates.'))+
  `<form id="finding"><label>${t('Предмет','Item')}<input name="nameOfItem" autocomplete="off" required maxlength="80" placeholder="${t('Чипсы, крекеры…','Chips, crackers…')}" value="${esc(edit?.title)}" list="gearOptions"></label>
- <datalist id="gearOptions">${gearOptions()}</datalist>
+
  <label>${t('Шт.','Qty')}<input type="number" inputmode="numeric" name="qty" value="${edit?.qty||1}" min="1" max="9999" required></label>
  <button type="submit" class="accent">${ico(edit?'check':'plus',17)}${edit?t('Изменить','Update'):t('Добавить','Add')}</button></form>`+
  r.finds.map((f,i)=>here(f)?findRow(f,i):'').join('')+surveyReport()+
  (old.length?`<details><summary>${t('Старые отметки без количества','Legacy checks without quantities')}</summary>${old.map(([key,v])=>{const [lev,,,j]=key.split(':');return note(experience[lev][lang]+' · '+(extNames[j]||A.legend[j]||['Предмет','Item'])[lang]+' · '+(v?t('Найдено','Found'):t('Не найдено','Not found')))}).join('')}</details>`:'');
- const form=$('finding');if(edit)form.elements.nameOfItem.focus();
+ const form=$('finding');
+ // Reuse a single list across floors. It is needed only for a manual entry.
+ const field=form.elements.nameOfItem;
+ field.addEventListener('focus',()=>{
+  if(!optionList||optionList.langKey!==lang){
+   optionList=document.createElement('datalist');optionList.langKey=lang;
+   optionList.id='gearOptions';optionList.innerHTML=gearOptions();
+  }
+  form.append(optionList);
+ },{once:true});
+ if(edit)field.focus();
  form.onsubmit=e=>{
   e.preventDefault();const title=form.elements.nameOfItem.value.trim().replace(/\s+/g,' '),qty=+form.elements.qty.value;
   if(!title||!Number.isInteger(qty)||qty<1||qty>9999)return;

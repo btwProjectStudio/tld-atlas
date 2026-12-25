@@ -9,7 +9,14 @@ function around(o){
  const rows=byRegion[o.k].filter(p=>p.j&&p!==o).map(p=>[p,Math.hypot(p.x-o.x,p.y-o.y)]).filter(([p,d])=>d<=(categories[p.j]===2?245:148)).sort((a,b)=>a[1]-b[1]);
  surveyNeighbors.set(o.id,rows);return rows;
 }
+const vicinityCache=new Map();
 function vicinityName(p){
+ if(!p.j)return nameOf(p.k);
+ const id=lang+':'+p.id;
+ if(!vicinityCache.has(id))vicinityCache.set(id,describeVicinity(p));
+ return vicinityCache.get(id);
+}
+function describeVicinity(p){
  if(!p.j)return nameOf(p.k);
  const named=byRegion[p.k].filter(o=>o.kind==='place'&&o.rank===2&&o.show&&!/^(cave|house|cabin|trailers?|bridge|car|tunnel|tree|exit|camp)$/i.test(o.name[1]));
  let best,dist=Infinity;
@@ -43,7 +50,7 @@ function neighborhood(o){
  return `<details class="vicinity"><summary>${t('В окрестностях','Surroundings')} · ${seen.size}</summary>${note(t('Ближайшая метка каждого типа. Угол отсчитывается от объекта по часовой стрелке. Метки могут быть снаружи или за скалой.','Nearest pin of each type. Bearings run clockwise from the site. Pins may be outside or behind a cliff.'))}${sections.map((group,i)=>group.length?title(sub[i])+group.join(''):'').join('')}</details>`;
 }
 function commonChances(l){
- return l>=3?`<div class="split intel"><b>${t('Непустой контейнер','Nonempty container')}</b><strong>≈ 10%</strong></div>`+note(t('Грубая оценка игроков для сложных режимов. У отдельных ящиков свои правила. Процент не относится к конкретному предмету.','Rough player estimate for high difficulty. Some containers have special rules. This is not a specific item rate.')):'';
+ return l>=3?note(t('Вероятность зависит от типа контейнера. Единый процент для всех ящиков не подтверждён.','Availability varies by container. No single rate has been verified across all containers.')):'';
 }
 function regionalSurvey(){
  const lv=run().level;

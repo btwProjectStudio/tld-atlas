@@ -16,7 +16,8 @@ function behavior(l){
  ][l];
 }
 function wildlife(l){
- const rows=density[Math.min(3,l)];
+ const rows=density[l];
+ if(!rows)return title(t('Дикие животные','Wildlife'))+note(behavior(l))+note(t('Для этого режима отдельной шкалы численности пока нет.','A separate population scale for this mode is unavailable.'));
  return title(t('Дикие животные','Wildlife'))+note(behavior(l))+
  `<div class="densities">${rows.map((n,i)=>`<div><span>${animalName()[i]}</span><i aria-hidden="true">${[1,2,3,4].map(v=>`<b class="${v<=n?'lit':''}"></b>`).join('')}</i><strong>${densityName(n)}</strong></div>`).join('')}</div>`+
  note(t('Шкала показывает частоту появления в обычных настройках. Число животных в конкретной зоне зависит от дня и мира. У пумы свои территории, если она включена.','The bars compare standard settings. Actual numbers vary with the day and the save. Cougars have their own territories if enabled.'));
@@ -45,7 +46,7 @@ function levels(returnTo=false){
  const l=run().level;
  dialog(t('Сложность','Difficulty'),note(t('Режим сохраняется для текущего прохождения. Выберите строку, чтобы сравнить добычу и животных.','The setting is saved per run. Pick a row to compare loot and wildlife.'))+
  experience.map((x,i)=>row('level:'+i,'<em>'+('I II III IV V'.split(' ')[i])+'</em>',`<b>${x[lang]}</b><small>${x[lang+2]}</small>`,l===i?ico('check'):'',l===i?'current':'')).join('')+
- (returnTo?btn('enter:'+viewing.id,'back',label(viewing),'link'):'')+
+ (returnTo?btn('returnfloor','back',label(viewing),'link'):'')+
  oddsButton(returnTo?'site':'')+(l===3?regionSample(returnTo&&viewing?viewing.k:region,returnTo?'site':''):'')+insights(l)+commonChances(l)+regionalSurvey()+wildlife(l)+btn('close','check',t('Готово','Done'),'accent'));
 }
 function pointFacts(o){
@@ -64,7 +65,7 @@ function pointFacts(o){
  if([61,62,64,65,66].includes(o.j)){
   const l=run().level;
   if(l===4)return note(behavior(l));
-  return note(levelName()+' · '+t('частота появления','spawn frequency')+' — '+densityName(density[Math.min(l,3)][({61:5,62:4,64:0,65:2,66:3})[o.j]])+'. '+behavior(l));
+  return note(levelName()+' · '+t('частота появления','spawn frequency')+' — '+densityName(density[l][({61:5,62:4,64:0,65:2,66:3})[o.j]])+'. '+behavior(l));
  }
  if(cacheAt(o))return note(cacheNote(run().level)+' · '+(run().level>=3?'0%':'≈ 33%'));
  if(o.j===19||o.id==='l314')return note(t('Заброшенный бункер у подъёма на Волчью гору. В число девяти случайных тайников не входит.','The abandoned bunker below the Timberwolf climb is separate from the nine random caches.'));

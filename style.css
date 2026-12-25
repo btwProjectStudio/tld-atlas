@@ -129,7 +129,8 @@ h2{font-size:19px;letter-spacing:-.35px;display:flex;align-items:center;gap:9px;
 .choose,.warn{background:#ffd096;color:#2d2421;border:none}
 .warn{bottom:88px;padding:4px 10px}
 dialog{color:var(--fg);background:var(--panel);width:min(440px,93%);border:1px solid #394d58;padding:0;border-radius:17px;max-height:86dvh;box-shadow:0 22px 85px #050f17a3;scrollbar-width:thin;scrollbar-color:#374e5a transparent}
-dialog::backdrop{background:#061218b0;backdrop-filter:blur(4px)}
+/* Static tint keeps the full map out of the scroll compositing pass. */
+dialog::backdrop{background:#061218c2}
 .dialogTitle{background:var(--panel);padding:14px 14px 14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}
 .body{padding-top:12px}
 .colors{display:flex;gap:12px;margin:18px 0}
@@ -529,3 +530,39 @@ dialog:has(#pinRegions) .body{flex:1;scroll-padding-top:170px}
 #pinRegionRows .note{grid-column:1/-1}
 @media(max-width:620px){#pinRegionRows{grid-template-columns:1fr}}
 @media(max-width:370px){dialog:has(#pinRegions) h2{font-size:16px}}
+
+/* Only visible scroll surfaces request a scrolling layer. */
+dialog[open]>.body,#list,#popup{contain:layout paint;will-change:scroll-position;scroll-behavior:auto}
+dialog[open]>.body,#list{background:var(--panel)}
+.body button,#list button,#popup button{transition:none}
+.quickChoices{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+.quickChoices button{background:#192d39;border:1px solid #334956;font-size:12px;padding:8px 4px;min-height:37px}
+.quickChoices button:hover{border-color:var(--teal)}
+.quickChoices button.active{background:#183e3b;border-color:#50c4ac;color:var(--teal)}
+.localProgress{display:flex;align-items:center;gap:12px;color:#b1c7d0;font-size:12px;margin:10px 0 12px}
+.localProgress progress{flex:1;min-width:40px;width:50px;height:5px;border:none;border-radius:4px;overflow:hidden;background:#2c414e;accent-color:var(--teal)}
+.localProgress progress::-webkit-progress-bar{background:#2c414e}
+.localProgress progress::-webkit-progress-value{background:var(--teal)}
+.localProgress progress::-moz-progress-bar{background:var(--teal)}
+@media(pointer:coarse){.quickChoices button{min-height:44px}}
+
+.stopActions{display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:6px;padding:3px 0 7px}
+.stopActions button{min-height:36px;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.stopActions button.active{background:#83e5cd;color:#0c222b}
+.stopActions button:not(.active) svg{opacity:.35}
+.stopTick{font-weight:bold;margin-left:4px}
+
+.photoScope{display:block;color:var(--muted);padding:4px 0 10px}
+.stopActions button{overflow-wrap:anywhere;max-width:100%}
+
+.fieldRef{color:var(--teal);font-weight:600;text-underline-offset:3px}
+
+.plan .node.visitedStop::before{content:'✓';position:absolute;top:-9px;right:-9px;width:15px;height:15px;font-size:11px;font-weight:800;line-height:15px;border-radius:50%;background:#76e3ca;color:#101e26;box-shadow:0 0 0 2px #112331}
+.room .stopActions{margin:0 10px 6px}
+.room .note{padding:7px 12px 9px;margin:0;line-height:1.55;min-height:56px}
+.room .stations button{position:relative}
+.room .stopTick{position:absolute;right:5px;top:3px;color:var(--teal)}
+.floor figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.floor .planZoom{padding:3px 4px;line-height:18px}
+.room .stations{border-radius:0}
+@media(max-width:420px){.room .stations button{min-width:76px;padding:8px 3px}.stopActions button{font-size:12px;padding:5px 7px}.stopActions small{font-size:11px}}

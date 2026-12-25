@@ -87,7 +87,7 @@ const overhead={
 };
 const samplePlans={};
 const guideOf=(p,zone)=>floorGuides[p.id.slice(1)+'.'+zone.key]||samplePlans[p.id];
-function floorDrawing(p,zone,active,ids){
+function floorDrawing(p,zone,active,ids,checked=[]){
  const plan=guideOf(p,zone);
  if(!plan)return '';
  const places=plan.points.filter(q=>ids.includes(q.id));
@@ -102,8 +102,8 @@ function floorDrawing(p,zone,active,ids){
  <path d="${plan.partitions}" stroke="#9cb1b8" stroke-width="4" fill="none"/>
  ${plan.detail?`<path d="${plan.detail}" stroke="#96bec2" stroke-width="1.5" fill="none"/>`:''}
  ${plan.stairs?`<path d="${plan.stairs}" fill="#142833" stroke="#8bacb1" stroke-width="1.5"/><path d="M40 157H88M77 150L89 157L77 164" stroke="#bce0e0" fill="none" stroke-width="1.5"/>`:''}
- ${places.map(({id,x,y,angle})=>`<path transform="translate(${x},${y}) rotate(${angle})" d="${overhead[id]}" stroke="${id===active?'#85ffde':'#f3c27b'}" fill="${id===active?'#287562':'#7b5736'}" stroke-linejoin="round" stroke-width="2"/>`).join('')}</svg>
- ${places.map(({id,x,y})=>btn('fixture:'+ids.indexOf(id),null,String(ids.indexOf(id)+1),'node'+(id===active?' here':''),`aria-label="${inspection[id][lang]}" title="${inspection[id][lang]}" aria-pressed="${id===active}" style="left:${x/3.4}%;top:${y/2.16}%"`)).join('')}</div>
- <figcaption><button type="button" class="link planZoom" data-a="expandPlan"><span>${t('Увеличить','Enlarge')}</span><span>${t('Свернуть','Collapse')}</span></button>${t('Нажмите номер, чтобы осмотреть точку. Расстановка условная, без масштаба.','Select a number to inspect it. Approximate arrangement, not to scale.')}</figcaption></figure>`;
+ ${places.map(({id,x,y,angle=0})=>`<path data-part="${ids.indexOf(id)}" transform="translate(${x},${y}) rotate(${angle})" d="${overhead[id]}" stroke="${id===active?'#85ffde':'#f3c27b'}" fill="${id===active?'#287562':'#7b5736'}" stroke-linejoin="round" stroke-width="2"/>`).join('')}</svg>
+ ${places.map(({id,x,y})=>btn('fixture:'+ids.indexOf(id),null,String(ids.indexOf(id)+1),'node'+(id===active?' here':'')+(checked[ids.indexOf(id)]?' visitedStop':''),`aria-label="${inspection[id][lang]}" title="${inspection[id][lang]}" aria-pressed="${id===active}" style="left:${x/3.4}%;top:${y/2.16}%"`)).join('')}</div>
+ <figcaption><button type="button" class="link planZoom" data-a="expandPlan"><span>${t('Увеличить','Enlarge')}</span><span>${t('Свернуть','Collapse')}</span></button>${t('Нажмите номер · схема без масштаба','Select a number · not to scale')}</figcaption></figure>`;
 }
 

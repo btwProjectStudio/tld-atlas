@@ -92,3 +92,46 @@ Pack rolls refer to the region changes described by Hinterland in December 2024.
 - https://hinterlandforums.com/topic/45756-curious-about-stocked-prepper-caches/
 
 Personal samples only include completed inspections with a matching playthrough ID, site, floor and difficulty. A hit matches either catalogue language after punctuation, case and spacing normalization. Quantities do not multiply hits. The 95% Wilson score interval for the observed share assumes independent searches and cannot correct for missed items, changing game versions or player selection bias. It does not modify the community data.
+
+## Field guide · build 6
+
+The Ash Canyon diagrams are original schematic inspection sequences. Exact distances, wall geometry and item coordinates have not been surveyed. The two floor checklists for the farm barn and the shed outline an elevated platform. A floor checkbox is a navigation aid only. No private observations are distributed.
+
+- https://xice.cx/en/posts/thelongdark/
+- https://hinterlandforums.com/topic/38937-where-can-i-live-in-an-ash-canyon/
+- https://www.youtube.com/watch?v=e81pDv4hbWY (historic match locations, 2023)
+- https://hinterlandforums.com/forums/topic/43159-quite-hidden-forsaken-airfield/
+- https://hinterlandforums.com/forums/topic/40839-loft-in-mollys-barn/
+- https://hinterlandforums.com/forums/topic/37491-pleasant-valley-farmstead-something-is-wrong/
+- https://onematchinterloper.github.io/unofficial_long_dark_maps/starting-locations/interloper/ash-canyon/
+- https://www.reddit.com/r/thelongdark/comments/1fgryj9/ (one Misery run)
+- https://www.youtube.com/watch?v=m3vFZmdgvng (Blackrock)
+- https://steamcommunity.com/sharedfiles/filedetails/?id=3027092241 (Kycko. Two rare Mountain Town can opener counts also appear in the methods section.)
+- https://steamcommunity.com/app/305620/discussions/0/560232350276958344/
+- https://www.reddit.com/r/thelongdark/comments/1vqa5gf/ (conflicting reports on moose intervals)
+- https://www.reddit.com/r/thelongdark/comments/1lx0ofv/ (cougar grace period estimates)
+- https://code-red-crew.github.io/TLDInteractiveMap/?region=ash-canyon&marker=building-57-179&floor=ground&item=tool-m16-24 (Code Red Crew. Each preset selects a number of layouts from the group. A single layout carries this marker.)
+
+Frame credits and original URLs are in stills.js. Unless a matching area is identified, the gallery presents the site, its surroundings or a labelled example. A frame taken in story mode or an older save may differ from the current Survival interior.
+
+## Ash Canyon · build 7
+
+Kycko’s Interloper data for 7 February 2024 covers 100 saves in game version 2.27. The Angler’s Den rows report 17 searches with a prybar and 100 with matches. Climber’s Cave has 28 and 36 respectively. The southern overhang is listed separately in the source. These are counts of successful searches, independent of the number of items found. A perfect sample does not guarantee future finds.
+
+- [Study design and column key](https://steamcommunity.com/sharedfiles/filedetails/?id=3027092241)
+- [Ash Canyon table](https://images.steamusercontent.com/ugc/2348133277475265964/3FAC57ACF5C18AB77461B8E1A8B2B0641D5429EB/)
+
+Code Red Crew describes a six-layout group for the cabin. Depending on the preset, the active counts are 3, 2, 2, 1 and 1. Marker `tool-m16-24` occurs in one layout. Selection weights and any separate item roll are unknown. The atlas never derives percentages from these counts.
+
+- [Layout fields](https://github.com/Code-Red-Crew/TLDInteractiveMap/blob/6820a99e0b50fdfd13b00ba1b73397e7e3593dd9/src/data/schema.ts)
+- [Cabin data](https://github.com/Code-Red-Crew/TLDInteractiveMap/blob/6820a99e0b50fdfd13b00ba1b73397e7e3593dd9/src/data/interiors/ash-cabin-f.json)
+
+The outdoor sequence from the den to Broad Falls is a schematic. Player accounts support the order of the landmarks. The three existing images show the surrounding area. No dimensions, precise barrel coordinates or indoor photographs are inferred from them.
+
+- [Ash Canyon discussion](https://hinterlandforums.com/topic/46902-ash-canyon/)
+- [Approach to the falls](https://hinterlandforums.com/topic/47858-technical-backpack/)
+- [Historic match locations, Bashrobe](https://www.youtube.com/watch?v=e81pDv4hbWY&t=13s)
+
+### Observations without a confirmed map pin
+
+The separate areas tables record eight Interloper counts across five Ash Canyon search areas in the same Kycko survey. The fishing hut, nearby ruins, ruins outside the mine, campfire and passage are kept distinct. The corresponding survey keys are private to the data tables and do not point to any map landmark. The percentages for a whole region already account for multiple sites. Do not add these observations to a regional percentage.

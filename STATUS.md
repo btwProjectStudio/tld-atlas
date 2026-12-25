@@ -4,31 +4,39 @@
 
 ## RU
 
-**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r16](https://github.com/btwProjectStudio/tld-atlas/commit/9c96a0bc400c63cad3249946ff0ccb34755ee8ac) · `5168acee53c4ebab`**
+**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r17](https://github.com/btwProjectStudio/tld-atlas/commit/a0625168d6dff118729e40220f5de716550cad3b) · `277522183612db50`**
 
-[Инструкция](UPDATES.md#ru) · [Обратная связь](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Очередь](ROADMAP.md#ru) · [До r15 включительно](https://github.com/btwProjectStudio/tld-atlas/blob/598b3b06363ecb89fa740fcb6ca3e078825cd39a/STATUS.md)
+[Инструкция](UPDATES.md#ru) · [Обратная связь](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Очередь](ROADMAP.md#ru) · [До r16 включительно](https://github.com/btwProjectStudio/tld-atlas/blob/8eb4edc8191e8f095db2335826ed45ba065f465b/STATUS.md)
 
-- GitHub Pages обновлён с r15. В русском интерфейсе запрос lake → Озеро странника → два нажатия Enter вернули фокус исходной строке, затем Tab перешёл к Боковому озеру.
-- При открытии места клавишей Enter фокус переходит на «Закрыть», а после закрытия возвращается на ту же строку. Удержание Enter не переключает карточку по кругу. Клавиша / и лупа используют уже раскрытый список.
-- Chromium 158, программная отрисовка. В сравнении с r15 при 96 местах в выдаче и 18 повторных открытиях в каждой конфигурации медиана до следующего rAF снизилась со 186,95 до 22 мс при ширине 1366 и замедлении CPU в 4 раза. В эмуляции при ширине 390 она снизилась с 24,75 до 17,9 мс. Это вызов функции возврата, без времени ввода запроса и показа на экране. Замер проведён до двух поправок для удержания Enter и свёрнутой панели.
-- В финальной сборке проверены три порции результатов, клавиатура и касания, два языка, 320, 390 и 1366 пикселей, переход в другой регион, возврат из карточки, Esc, маршруты, два журнала и обновление с r15. Автономная проверка охватила 22 региона, 143 кадра и пять сложностей. Физические телефоны и GPU ещё требуют проверки.
-- Два варианта постоянных ориентиров между прохождениями представлены в ROADMAP.md. Личные метки по-прежнему раздельны.
+- На GitHub Pages после штатного обновления с r16 проверены запрос l, переход End к тоннелю у Эстакады изобилия, открытие через Enter и возврат к той же строке.
+- «Здания и пещеры» показывает по 24 результата. Список пополняется при прокрутке и по кнопке «Показать ещё». End на строке переносит к последнему объекту. Возврат из карточки восстанавливает запрос, фильтр и позицию.
+- С r16 сверены порядок, названия и идентификаторы всех результатов для 11 сочетаний фильтров и запросов. На Загадочном озере доступны 323 объекта при открытии и 566 после ввода l с учётом других регионов. После 26 сдвигов и возврата смещение строки не превысило 0,313 пикселя.
+- Chromium 158, программная отрисовка, по шесть наблюдений на версию и размер окна. Медиана до второго rAF при 1366 × 820 и замедлении CPU в 4 раза составила 165,15 → 95 мс при открытии, 230,4 → 67,05 мс при вводе l и 132,05 → 64 мс при выборе планов. В эмуляции 390 × 820 открытие заняло 33,9 → 33,4 мс, ввод l 38,25 → 33,4 мс. Замер первой порции сделан до поправки клавиши End. Физические дисплеи, телефоны и GPU не измерялись.
+- Проверены автономный HTML, 22 региона, перенос двух тестовых журналов с r16, 143 кадра галереи, 1407 интерактивных точек и пять сложностей. SHA-256 ниже относятся к автономным файлам.
+
+### Длинная прокрутка
+
+В трёх сериях по 328 сдвигов до конца списка p95 интервала rAF равен 16,8 мс в обеих версиях. В r17 зарегистрировано 6 интервалов свыше 50 мс против 2 в r16, максимумы 233,2 и 116,6 мс соответственно. После смены фильтров и закрытия в третьей серии JS-куча выросла с 4,85 до 5,38 МиБ. Проверить добавление строк на ходу и освобождение содержимого скрытого окна. Причина отдельных пауз пока не определена.
 
 ## EN
 
-**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r16](https://github.com/btwProjectStudio/tld-atlas/commit/9c96a0bc400c63cad3249946ff0ccb34755ee8ac) · `5168acee53c4ebab`**
+**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r17](https://github.com/btwProjectStudio/tld-atlas/commit/a0625168d6dff118729e40220f5de716550cad3b) · `277522183612db50`**
 
-[Instructions](UPDATES.md#en) · [Feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Next steps](ROADMAP.md#en) · [Through r15](https://github.com/btwProjectStudio/tld-atlas/blob/598b3b06363ecb89fa740fcb6ca3e078825cd39a/STATUS.md)
+[Instructions](UPDATES.md#en) · [Feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Next steps](ROADMAP.md#en) · [Through r16](https://github.com/btwProjectStudio/tld-atlas/blob/8eb4edc8191e8f095db2335826ed45ba065f465b/STATUS.md)
 
-- Live GitHub Pages upgrade from r15 passed. With lake as the query, two Enter presses opened and closed the first place across regions and Tab moved to the next place.
-- Enter on a place moves focus to Close. Closing the card with the keyboard restores the same row. Holding Enter no longer repeatedly opens and closes it. The / shortcut and magnifier reuse the expanded results.
-- Chromium 158, software rendering, 96 places, 18 returns per configuration. Compared with r15, median time from calling the search return function to the next animation callback fell from 186.95 to 22 ms at 1366 px with 4× CPU throttling, and from 24.75 to 17.9 ms at 390 px in emulation. This excludes typing and physical display latency. Measurement preceded the held-key and collapsed-panel fixes.
-- Final checks covered three batches, keyboard, touch emulation, RU and EN, 320, 390 and 1366 px, switching regions, returning from a card, Esc, routes, two journals and upgrade from r15. Offline coverage included 22 regions, 143 gallery images and five difficulties. Phones and hardware GPU testing remain open.
-- ROADMAP.md describes two options for permanent landmarks. Personal pins remain separate per playthrough.
+- Live Pages verification after upgrading from r16 covered query l, End, opening the last tunnel with Enter and returning to the same row.
+- Sites & caves loads 24 results at a time when scrolling or choosing Show more. Press End on a result to reach the last site. Returning from a card restores the query, filter and position.
+- All labels, IDs and ordering matched r16 across 11 combinations of filters and queries. Mystery Lake includes 323 entries on open and 566 after typing l, including other regions. After 26 scroll steps and a return, maximum row drift was 0.313 px.
+- Chromium 158 software rendering, six observations per build and viewport. At 1366 × 820 with 4× CPU throttling, median time to the second animation callback fell from 165.15 to 95 ms on open, 230.4 to 67.05 ms on typing l and 132.05 to 64 ms on selecting Plans. At 390 × 820 in emulation, opening took 33.9 → 33.4 ms and typing l took 38.25 → 33.4 ms. First-batch timing preceded the End key fix. Physical displays, phones and GPU load remain untested.
+- Checks covered standalone HTML, 22 regions, two test journals upgraded from r16, 143 gallery images, 1407 interactive stops and five difficulties. Checksums below cover the offline files.
+
+### Sustained scrolling
+
+Over three runs of 328 scroll steps, p95 was 16.8 ms in both builds. Six intervals exceeded 50 ms in r17 versus two in r16. Maxima were 233.2 and 116.6 ms respectively. After filtering and closing the dialog in the third run, sampled JS heap increased from 4.85 to 5.38 MiB. Check row insertion and releasing hidden dialog contents. The spikes have no confirmed cause yet.
 
 ## SHA-256
 
 ```text
-41f6e4c11106aa5bfb5f848b166b27b29af663a8547a358e075aa3364a7dd55f  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r16.html
-791fe848dc7bb325497f5e96b634a07db20082d60d2e64200986378c009a1867  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r16.zip
+5f0931e531fbfbbc10fda0df54111896bc8ba3496ebb32edada4043764d57f2f  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r17.html
+ef9d8398e39c25d8d861fbfe39461fb9cd6695d2c0f74c7fd4074570ae7a31f7  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r17.zip
 ```

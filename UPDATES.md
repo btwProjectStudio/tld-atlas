@@ -4,6 +4,10 @@
 
 ## RU
 
+### Как быстро найти здание
+
+На [Загадочном озере](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=mystery-lake) откройте «Здания и пещеры». Выберите «С фото» или «Планы». Первыми идут места текущего региона. Прокрутите список вниз или нажмите «Показать ещё». Если пользуетесь клавиатурой, нажмите End на строке, чтобы сразу перейти к последнему объекту. Вернувшись из карточки через «Все объекты», вы увидите ту же строку и фильтр.
+
 ### Как продолжить поиск с клавиатуры
 
 Введите `lake` в поиске и перейдите клавишей Tab к названию в разделе «Места». Нажмите Enter, чтобы открыть карточку. Фокус перейдёт на «Закрыть». Отпустите Enter и нажмите ещё раз, чтобы вернуться к выбранной строке. Tab перейдёт к следующей. Клавиша / возвращает к запросу, а Esc открывает карту мира.
@@ -51,6 +55,10 @@
 Если карта пригодилась, добавьте руководство в избранное или поставьте звезду на GitHub. Честная оценка и описание ошибок помогают понять, что улучшить. [Добровольная поддержка](https://www.donationalerts.com/r/fatalist_btw) помогает оплачивать инструменты разработки, хостинг и дальнейшую работу. BPS Maps остаётся бесплатным проектом без рекламы и обязательных подписок.
 
 ## EN
+
+### Find a building
+
+Open Sites & caves in [Mystery Lake](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=mystery-lake) and choose Photos or Plans. Local sites appear first. Scroll down or select Show more. Press End on a row to reach the last site. Returning from a card restores your row and filter.
 
 ### Continue searching with the keyboard
 

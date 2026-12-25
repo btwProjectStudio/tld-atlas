@@ -4,6 +4,12 @@
 
 ## RU
 
+### Где именно дёргается карта?
+
+На [Загадочном озере](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=mystery-lake) откройте «О карте» → «Проверить плавность» → «Начать замер». Подождите две секунды. По подсказке двигайте карту восемь секунд. Повторите замер отдельно для прокрутки списка.
+
+В результате видны самый долгий интервал и p95. Если p95 равен 18 мс, то 95% интервалов между вызовами браузера заняли до 18 мс включительно. Реальная задержка экрана может отличаться. Отправки нет. Если заметили рывок, можно скопировать результат в [обсуждение](https://github.com/btwProjectStudio/tld-atlas/issues/1) и указать, какое действие его вызвало.
+
 ### Как вернуться к выбранной строке
 
 Выберите в поиске место из другого региона. На телефоне снова нажмите лупу, на компьютере — клавишу `/`. Результат останется на прежнем месте. При новом запросе первыми снова пойдут места из текущего региона.
@@ -31,6 +37,12 @@
 Если карта пригодилась, добавьте руководство в избранное или поставьте звезду на GitHub. Честная оценка и описание ошибок помогают понять, что улучшить. [Добровольная поддержка](https://www.donationalerts.com/r/fatalist_btw) помогает оплачивать инструменты разработки, хостинг и дальнейшую работу. BPS Maps остаётся бесплатным проектом без рекламы и обязательных подписок.
 
 ## EN
+
+### When does the map stutter?
+
+Open [Mystery Lake](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=mystery-lake) and choose About the map → Check smoothness → Start check. Wait two seconds. When prompted, pan for eight seconds. Run a separate check while scrolling a list.
+
+Look for the longest interval and p95. A p95 of 18 ms means 95% of browser animation intervals took 18 ms or less. Actual display latency can differ. Nothing is sent automatically. If you noticed a hitch, you can paste the result into [the feedback thread](https://github.com/btwProjectStudio/tld-atlas/issues/1) and describe the action that triggered it.
 
 ### Return to the same search result
 

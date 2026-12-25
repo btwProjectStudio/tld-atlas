@@ -109,33 +109,76 @@ function filters(){
  s+=row('visited',ico('check',17),t('Скрывать проверенные','Hide checked pins'),`<i class="switch ${hideDone?'on':''}"></i>`,'visited');
  return s;
 }
+// Keep full result counts. Build long lists in small batches as they are requested.
+const searchParts=new Map(), searchDepth=new Map(), termIndex=new Map();
+let previousQuery;
+function searchRows(group,items,format){
+ const chunk=24;
+ let offset=0;
+ function batch(){
+  const end=offset ? offset+chunk : searchDepth.get(group)||chunk;
+  const rows=items.slice(offset,end).map(format).join('');
+  offset=end;
+  searchDepth.set(group,offset);
+  if(offset>=items.length){searchParts.delete(group);return rows}
+  searchParts.set(group,batch);
+  return rows+btn('moreSearch:'+group,'next',t('Показать ещё','Show more')+' · '+Math.min(items.length-offset,chunk),'secondary');
+ }
+ return batch();
+}
+function expandSearch(group){
+ const button=$('list').querySelector('[data-a="moreSearch:'+CSS.escape(group)+'"]');
+ const batch=searchParts.get(group);
+ if(!button||!batch)return;
+ const before=button.previousElementSibling,focused=document.activeElement===button;
+ button.insertAdjacentHTML('beforebegin',batch());
+ button.remove();
+ if(focused)before.nextElementSibling?.focus({preventScroll:true});
+}
+function itemTerms(id){
+ if(!termIndex.has(id))termIndex.set(id,normalize((extNames[id]||A.legend[id]).join(' ')));
+ return termIndex.get(id);
+}
 function searchPanel(){
+ searchParts.clear();
+ if(previousQuery!==search){previousQuery=search;searchDepth.clear()}
  const result=searchFor(search,region);
- const gear=normalize(search);
+ const gear=normalize(search),words=gear.split(' '),level=run().level;
+ const matchesItem=(text,required)=>{
+  return required.every(word=>text.includes(word));
+ };
  const matchingSites=gear.length<2?[]:Object.entries(profiles).filter(([id,pr])=>{
+  // A place name alone must not reveal loot. One item must cover all remaining words.
+  const place=get(id).terms,required=words.filter(word=>!place.includes(word));
+  if(!required.some(word=>word.length>=2))return false;
   const n=+id.slice(1);
-  const likelihood=[...findReports.filter(([site,j,levels])=>n===site&&levels.includes(run().level)).map(r=>r[1]),...(run().level<3?ordinaryLoot[n]||[]:[]),...(run().level>=3?pr.poss:[]),...(run().level===3?Object.keys(sampledSites[id]||{}).map(Number):[]),...(n===292?[88,89]:[]),...(variants[n]&&run().level<3?[variants[n]]:[])];
-  const matches=ns=>normalize(ns.join(' ')).includes(gear);
-  return likelihood.some(j=>matches(extNames[j]||A.legend[j]))||recipeSites[n]&&matches([...recipeSites[n],...extNames[103]]);
+  const likelihood=[
+   ...findReports.filter(([site,j,levels])=>n===site&&levels.includes(level)).map(r=>r[1]),
+   ...(level<3?ordinaryLoot[n]||[]:pr.poss),
+   ...(level===3?Object.keys(sampledSites[id]||{}).filter(j=>sampledSites[id][j]>0).map(Number):[]),
+   ...(n===292?[88,89]:[]),...(variants[n]&&level<3?[variants[n]]:[])
+  ];
+  return likelihood.some(j=>allowed(j)&&matchesItem(itemTerms(j),required))||
+   recipeSites[n]&&matchesItem(normalize([...recipeSites[n],...extNames[103]].join(" ")),required);
  }).map(([id])=>get(id));
- const localNotes=run().notes.filter(n=>normalize(n.title+' '+n.body).includes(normalize(search)));
+ const localNotes=run().notes.filter(n=>normalize(n.title+' '+n.body).includes(gear));
  let s=railMatch(gear)?railButton():'';
  if(result.regions.length)s+=title(t('Регионы','Regions'),result.regions.length)+result.regions.map(regionRow).join('');
- if(localNotes.length)s+=title(t('Свои метки','My pins'))+localNotes.map(n=>itemRow(n)).join('');
+ if(localNotes.length)s+=title(t('Свои метки','My pins'))+searchRows('notes',localNotes,n=>itemRow(n));
  if(result.types.length){
   const stats=pinTotals();
-  s+=title(t('Типы меток','Pin types'))+note(mode==='world'?t('Количество по острову','Island totals'):t('В регионе / на острове','In region / on island'))+result.types.map(j=>filterRow(j,stats,true)).join('');
+  s+=title(t('Типы меток','Pin types'))+note(mode==='world'?t('Количество по острову','Island totals'):t('В регионе / на острове','In region / on island'))+searchRows('pins',result.types,j=>filterRow(j,stats,true));
   const matching=K.filter(k=>result.types.some(j=>active.has(j)&&byRegion[k].some(p=>p.j===j)));
   if(matching.length)s+=btn('totals','world',t('Показать на острове','Show island totals'),'accent');
  }
- if(gear.length>=3){
-  const found=oddsTypes.filter(j=>normalize((extNames[j]||A.legend[j]).join(' ')).includes(gear));
-  if(found.length)s+=title(t('Шансы на пяти сложностях','Chances on five presets'),found.length)+found.map(j=>row('compare:'+j,oddsIcon(j),lootName(j),ico('next',16))).join('');
+ if(gear.length>=3&&words.some(word=>word.length>=2)){
+  const found=oddsTypes.filter(j=>matchesItem(itemTerms(j),words));
+  if(found.length)s+=title(t('Шансы на пяти сложностях','Chances on five presets'),found.length)+searchRows('odds',found,j=>row('compare:'+j,oddsIcon(j),lootName(j),ico('next',16)));
  }
- if(matchingSites.length)s+=title(t('Находки в зданиях','Site finds'),matchingSites.length)+matchingSites.map(p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+'</small>',ico('next',16))).join('');
+ if(matchingSites.length)s+=title(t('Находки в зданиях','Site finds'),matchingSites.length)+searchRows('sites',matchingSites,p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+'</small>',ico('next',16)));
  const interiors=gear.length>=3?result.places.filter(p=>profiles[p.id]?.layout.some(a=>guideOf(p,a))).slice(0,5):[];
  if(interiors.length)s+=title(t('Открыть план','Open floor plan'))+interiors.map(p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+siteBadges(p)+'</small>',ico('next',16))).join('');
- if(result.places.length)s+=title(t('Места','Places'),result.places.length)+result.places.map(p=>itemRow(p)).join('');
+ if(result.places.length)s+=title(t('Места','Places'),result.places.length)+searchRows('places',result.places,p=>itemRow(p));
  return s||note(t('Ничего не найдено. Проверьте название на русском или английском.','Nothing found. Try a Russian or English place name.'));
 }
 function spoilerNotice(message){
@@ -220,6 +263,8 @@ function bookPanel(){
  `<div class="split">${btn('export','save',t('Экспорт','Export'),'secondary')}${btn('import','upload',t('Импорт','Import'),'secondary')}</div>${btn('transfer','i',t('Как перенести журнал','How to transfer a journal'),'link tutorial')}`;
 }
 function list(keep=false){
+ searchParts.clear();
+ if(!search)searchDepth.clear();
  const el=$('list'),old=el.scrollTop;
  el.innerHTML=page==='book'?bookPanel():page==='regions'?regionsPanel():page==='route'?routePanel():page==='results'?resultsPanel():search?searchPanel():filters();
  el.scrollTop=keep?old:0;

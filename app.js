@@ -177,6 +177,7 @@ function action(raw){
   case 'regions':pickPage('regions');return;
   case 'collapse':collapsed=!collapsed;break;
   case 'hide':mobileOpen=false;break;
+  case 'moreSearch':expandSearch(v);return;
   case 'search':focusSearch();return;
   case 'in':zoom(1.33);return;
   case 'out':zoom(1/1.33);return;

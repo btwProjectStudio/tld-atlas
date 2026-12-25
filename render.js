@@ -120,7 +120,8 @@ function landscape(){
  graticule();
 }
 function mini(){
- preview.hidden=!!footpath||mode==='world'||mobile()||w<650||h<645;
+ const hide=!!footpath||mode==='world'||mobile()||w<650||h<645;
+ if(preview.hidden!==hide)preview.hidden=hide;
  if(preview.hidden)return;
  const m=preview.getContext('2d'),[x,y,a,b]=targetBox(),s=Math.min(298/a,182/b),x0=160-a*s/2,y0=101-b*s/2;
  if(miniLayer?.region!==region){
@@ -132,12 +133,17 @@ function mini(){
   for(let i=2;i<5;i++)if(src[i]){brush.strokeStyle=['','','#4ba9ac','#f9bd88','#dfede3'][i];brush.lineWidth=1.6/s;brush.stroke(src[i])}
   miniLayer={region,c};
  }
- m.setTransform(1,0,0,1,0,0);m.drawImage(miniLayer.c,0,0);m.strokeStyle='#ffbb78';m.lineWidth=3;
- m.save();m.beginPath();m.rect(3,3,314,196);m.clip();m.beginPath();
- for(const [u,v] of [[0,0],[w,0],[w,h],[0,h]]){
-  const [a,b]=pointAt(u,v);m.lineTo(x0+(a-x)*s,y0+(b-y)*s);
- }
- m.closePath();m.fillStyle='#8de8d821';m.fill();m.stroke();m.restore();
+ // Ignore changes smaller than one pixel of the 320 × 202 backing bitmap.
+ const x1=x0+(cx-x)*s,y1=y0+(cy-y)*s,angle=orientation().rad;
+ const width=w*s/z,height=h*s/z;
+ const last=miniLayer.view;
+ if(moving&&last&&angle===last.angle&&Math.abs(width-last.width)<1&&Math.abs(height-last.height)<1&&
+   Math.abs(x1-last.x1)<1&&Math.abs(y1-last.y1)<1)return;
+ miniLayer.view={x1,y1,width,height,angle};
+ m.drawImage(miniLayer.c,0,0);m.strokeStyle='#ffbb78';m.lineWidth=3;
+ m.save();m.beginPath();m.rect(3,3,314,196);m.clip();
+ m.translate(x1,y1);m.rotate(-angle);m.fillStyle='#8de8d821';
+ m.fillRect(-width/2,-height/2,width,height);m.strokeRect(-width/2,-height/2,width,height);m.restore();
 }
 const cacheTotals={};
 function noFiltersCount(k){

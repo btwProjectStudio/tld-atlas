@@ -111,7 +111,7 @@ function filters(){
 }
 // Keep full result counts. Build long lists in small batches as they are requested.
 const searchParts=new Map(), searchDepth=new Map(), termIndex=new Map();
-let previousQuery;
+let previousQuery,searchRegion,restoreSearch;
 function searchRows(group,items,format){
  const chunk=24;
  let offset=0;
@@ -141,8 +141,9 @@ function itemTerms(id){
 }
 function searchPanel(){
  searchParts.clear();
- if(previousQuery!==search){previousQuery=search;searchDepth.clear()}
- const result=searchFor(search,region);
+ // Opening a distant result must not reorder the rest of the current search.
+ if(previousQuery!==search){previousQuery=search;searchRegion=region;restoreSearch=null;searchDepth.clear()}
+ const result=searchFor(search,searchRegion);
  const gear=normalize(search),words=gear.split(' '),level=run().level;
  const matchesItem=(text,required)=>{
   return required.every(word=>text.includes(word));
@@ -176,6 +177,13 @@ function searchPanel(){
   if(found.length)s+=title(t('Шансы на пяти сложностях','Chances on five presets'),found.length)+searchRows('odds',found,j=>row('compare:'+j,oddsIcon(j),lootName(j),ico('next',16)));
  }
  if(matchingSites.length)s+=title(t('Находки в зданиях','Site finds'),matchingSites.length)+searchRows('sites',matchingSites,p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+'</small>',ico('next',16)));
+ // Keep the outside survey separate from interior matches and the map pins.
+ if(level===3&&gear.length>=2){
+  const outside=get('l292'),terms=outside.terms;
+  const required=words.filter(word=>!terms.includes(word));
+  if(required.some(word=>word.length>=2)&&matchesItem(itemTerms(54),required))
+   s+=title(t('Возле входа','Near the entrance'))+row('enter:l292',glyph(14),esc(label(outside))+'<small>'+t('Развалины снаружи','Ruins outside')+'</small>',ico('next',16));
+ }
  const interiors=gear.length>=3?result.places.filter(p=>profiles[p.id]?.layout.some(a=>guideOf(p,a))).slice(0,5):[];
  if(interiors.length)s+=title(t('Открыть план','Open floor plan'))+interiors.map(p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+siteBadges(p)+'</small>',ico('next',16))).join('');
  if(result.places.length)s+=title(t('Места','Places'),result.places.length)+searchRows('places',result.places,p=>itemRow(p));
@@ -266,13 +274,15 @@ function bookPanel(){
 }
 function list(keep=false){
  searchParts.clear();
- if(!search)searchDepth.clear();
+ if(!search||page!=='map'){previousQuery=restoreSearch=null;searchDepth.clear()}
  const el=$('list'),old=el.scrollTop;
  el.innerHTML=page==='book'?bookPanel():page==='regions'?regionsPanel():page==='route'?routePanel():page==='results'?resultsPanel():search?searchPanel():filters();
  el.scrollTop=keep?old:0;
  const countHere=mode==='world'?K.reduce((n,k)=>n+mapItems(k).length,0):mapItems().length;
  $('foot').innerHTML=page==='map'?(active.size?btn('results','target',t('Показать метки','Browse pins')+' · '+countHere,'accent')+tip('clear','clear',t('Сбросить','Reset'),'secondary'):btn('place','pin',t('Добавить метку','Add a pin'),'accent')):(mobile()?btn('hide','map',t('Вернуться к карте','Back to map'),'secondary'):'');
  $('foot').hidden=!$('foot').innerHTML;
+ // On phones the panel stays hidden until the magnifier is tapped again.
+ if(restoreSearch&&el.clientHeight){restoreSearch();restoreSearch=null}
 }
 // Capture the visible action before translation changes line wrapping.
 function languageAnchor(el){
@@ -285,8 +295,9 @@ function languageAnchor(el){
   if(buttons[mid].getBoundingClientRect().bottom<=view.top)lo=mid+1;
   else hi=mid;
  }
- const first=buttons[lo];
- if(!first)return;
+ if(buttons[lo])return listAnchor(el,buttons[lo],view);
+}
+function listAnchor(el,first,view=el.getBoundingClientRect()){
  const offset=first.getBoundingClientRect().top-view.top;
  if(offset>=view.height)return;
  // Excluded types and some site links share a data-a value.

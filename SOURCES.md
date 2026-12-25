@@ -139,3 +139,7 @@ The separate areas tables record six Interloper counts across four Ash Canyon se
 ## Bitter Marsh · r11
 
 The Ice Fishing Hut (Bitter Marsh) row in the [Kycko table](https://images.steamusercontent.com/ugc/2348133277475265964/3FAC57ACF5C18AB77461B8E1A8B2B0641D5429EB/) matches the existing destroyed fishing hut l621. The table lists the ruined house separately. The [starting locations guide](https://onematchinterloper.github.io/unofficial_long_dark_maps/starting-locations/interloper/ash-canyon/) locates the hut below Homesteader’s Respite. A [community discussion](https://steamcommunity.com/app/305620/discussions/0/3001052356445927154/) distinguishes the only fishing hut in the region from Angler’s Den. No coordinates were added. The samples describe Interloper v2.27 only.
+
+## Gold Mine · r12
+
+Kycko’s [Ash Canyon table](https://images.steamusercontent.com/ugc/2348133277475265964/3FAC57ACF5C18AB77461B8E1A8B2B0641D5429EB/) distinguishes the ruined building in front of the mine from the underground area. A [community report](https://www.reddit.com/r/thelongdark/comments/1lz5dk5/) also places the hammer outside. The count 16/100 stays with ac-mine, with no assigned pin, floor or exact building.

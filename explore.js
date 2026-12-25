@@ -58,7 +58,7 @@ define([256],'main',[84,85,87]);
 define([265],'main',[85]);
 define([617],'shop 28 26 25',[84,87]);
 define([288],'main 25 26 28',[84,54]);
-define([292],'mine 28 25 26',[54]);
+define([292],'mine 28 25 26');
 define([324,329],'lower 26|upper 25|cellar 28');
 define([325],'cellar 28',[86]);
 define([344],'hall 25|kitchen 26|office');
@@ -267,6 +267,14 @@ function siteLoot(o,spec){
  let out=(side?note(side):'')+(cave?`<div class="wildnote">${ico(under(o)?'mountain':'paw',19)}<span>${cave}</span></div>`:'');
  if(exits.length)out+=title(t('Переходы','Exits'))+exits.map(k=>row('region:'+k,swatch(crossings(o.k,k)[0]),nameOf(k),ico('next'))).join('');
  if(o.k===19||n===390)out+=railButton();
+ if(n===292){
+  // The counted location is outside. Never assign this rate to the mine itself.
+  const ruins=surveyAreas.find(([id])=>id==='ac-mine');
+  if(ruins)out+=title(t('Перед входом','Outside the entrance'))+
+   note(t('Осмотрите развалины снаружи, прежде чем войти в шахту. Точная постройка не установлена.','Check the ruins outside before entering the mine. The exact building is unconfirmed.'))+
+   row('compare:54:site',oddsIcon(54),'<b>'+lootName(54)+'</b><small>'+experience[3][lang]+' · v'+surveyPatch[13][0]+'</small>','<strong>'+ruins[3][54]+' / 100</strong>','rate')+
+   note(refLink(ashStudyURL,t('Kycko · исходная таблица','Kycko · source table')));
+ }
  out+=title(t('Добыча','Loot'),levelName())+rates.join('')+(n===620?layoutTable():'');
  if(!rates.length)out+=note(t('Для этой точки нет отдельной оценки. Ниже — данные по региону и общим правилам режима.','No site-specific rate. See the regional data and preset rules below.'));
  if(lv===3&&sampled)out+=(sampleScope[o.id]?note(sampleScope[o.id][lang]):'')+sampleText(o.k);

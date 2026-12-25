@@ -167,8 +167,12 @@ function landscape(){
  const ratio=z*px/basemap.resolution;
  const [vw,vh]=viewSize();
  const scale=cropScale(vw,vh);
+ // At oblique angles the crop pixel budget can make a new raster less
+ // detailed than the existing regional map. Keep the higher resolution
+ // and retain the previous crop for a return turn or a deeper zoom.
+ const needsCrop=ratio>1.17&&(large||scale>basemap.resolution);
  let inside=coversView(sharp,key,vw,vh);
- if(ratio>1.17&&!moving&&(!inside||!usableScale(sharp,scale))){
+ if(needsCrop&&!moving&&(!inside||!usableScale(sharp,scale))){
   if(coversView(priorTurn,key,vw,vh)&&usableScale(priorTurn,scale)){
    [sharp,priorTurn]=[priorTurn,sharp];inside=true;
    if(!canKeepTurn(priorTurn))clearPriorTurn();
@@ -187,7 +191,7 @@ function landscape(){
   ctx.fillStyle=day?'#76aebc':'#143a4b';
   ctx.fillRect(cx-vw/(2*z)-5,cy-vh/(2*z)-5,vw/z+10,vh/z+10);
  }
- if(ratio>1.17&&sharp&&(inside&&scale/sharp.resolution>.6||!moving&&!painting))blitLayer(sharp);
+ if(needsCrop&&sharp&&(inside&&scale/sharp.resolution>.6||!moving&&!painting))blitLayer(sharp);
  else blitLayer(basemap);
  if(large){
   connections();

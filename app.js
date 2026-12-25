@@ -86,14 +86,15 @@ async function share(){
  catch{dialog(t('Скопируйте ссылку','Copy this link'),`<input readonly value="${esc(linkURL(true))}">`);$('dialog').querySelector('input').select()}
 }
 function focusSearch(){
- mobileOpen=true;collapsed=false;page='map';placing=false;closePopup();render();$('search').focus();
+ const keep=page==='map'&&!!search;
+ mobileOpen=true;collapsed=false;page='map';placing=false;closePopup();render(keep);$('search').focus({preventScroll:true});
 }
 function focusNote(){
  const p=get(selected);if(!p)return;
  const [x,y,a,b]=A.boxes[p.k];
  editNote(null,clamp(p.x,x,x+a),clamp(p.y,y,y+b),label(p));
 }
-function action(raw){
+function action(raw,source){
  const [a,v]=raw.split(':'),j=+v;
  switch(a){
   case 'tallies':tallyList();return;
@@ -230,7 +231,9 @@ function action(raw){
   case 'visited':hideDone=!hideDone;save('hide',hideDone?'1':'0');filterChanged();return;
   case 'results':if(mode==='world'){pickPage('regions');return}resultPage=0;pickPage('results');return;
   case 'prev':case 'next':resultPage+=a==='prev'?-1:1;list();return;
-  case 'select':$('dialog').close();selectItem(v);return;
+  case 'select':
+   if(search&&page==='map'&&source&&$('list').contains(source))restoreSearch=listAnchor($('list'),source);
+   $('dialog').close();selectItem(v);return;
   case 'done':case 'star':flip(run()[a==='star'?'stars':'done'],selected);commit();list(true);popup();toolbar();return;
   case 'place':
    closePopup();if(mode==='world'){mode='detail';turns=0;resetCamera()}
@@ -256,7 +259,7 @@ function action(raw){
 }
 document.addEventListener('click',e=>{
  const button=e.target.closest('button[data-a]');
- if(button&&!button.disabled)action(button.dataset.a);
+ if(button&&!button.disabled)action(button.dataset.a,button);
 });
 document.addEventListener('input',e=>{
  const el=e.target;

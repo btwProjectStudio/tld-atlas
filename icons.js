@@ -33,6 +33,7 @@ const strokes={
  trash:'M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7',
  target:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM2 12h4m12 0h4M12 2v4m0 12v4M12 12h.1',
  menu:'M3 6h18M3 12h18M3 18h18',
+ timing:'M2 12h5l3-8 4 16 3-8h5',
  save:'M5 16v5h14v-5M12 3v13l-4-4m4 4 4-4',
  upload:'M4 15v6h16v-6M12 16V3L8 7m4-4 4 4'
 };

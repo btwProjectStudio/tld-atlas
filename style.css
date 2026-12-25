@@ -566,3 +566,12 @@ dialog[open]>.body,#list{background:var(--panel)}
 .floor .planZoom{padding:3px 4px;line-height:18px}
 .room .stations{border-radius:0}
 @media(max-width:420px){.room .stations button{min-width:76px;padding:8px 3px}.stopActions button{font-size:12px;padding:5px 7px}.stopActions small{font-size:11px}}
+
+/* The optional local check must not intercept gestures while sampling. */
+#frameMeter{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 20px);width:max-content;padding:9px 14px;font-size:13px;border:1px solid #40646b;border-radius:12px;background:#10252f;color:#e3f6f7;box-shadow:var(--shadow);pointer-events:none}
+#frameMeter.ready{display:flex;align-items:center;padding:2px;gap:2px}
+#frameMeter.ready button{pointer-events:auto;min-height:42px;padding:8px 12px;color:var(--teal)}
+#frameMeter[hidden]{display:none}
+#timingReport{font:13px/1.5 Inter,sans-serif;resize:vertical;min-height:120px;overflow-wrap:anywhere}
+#timingActions{display:flex;flex-wrap:wrap;gap:8px}
+#timingActions button{flex:1 1 130px}

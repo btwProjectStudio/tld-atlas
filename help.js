@@ -18,9 +18,10 @@ function controls(){
 function about(){
  const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
  dialog(t('О карте','About the map'),
- `<div class="calling"><img src="assets/explorer.webp" width="79" height="79" alt="BPS MAPS"><div><strong>THE LONG DARK</strong><small>BPS MAPS · v2.0.0 stable · ${t('сборка 6','build 6')}</small>${link('https://github.com/btwProjectStudio','fatalist_btw / btw Project Studio')}</div></div>`+
+ `<div class="calling"><img src="assets/explorer.webp" width="79" height="79" alt="BPS MAPS"><div><strong>THE LONG DARK</strong><small>BPS MAPS · v2.0.0 stable · ${t('сборка','build')} ${PACK.revision}</small>${link('https://github.com/btwProjectStudio','fatalist_btw / btw Project Studio')}</div></div>`+
  note(t('22 региона и переходные зоны Большого Медведя. Нажмите Esc или логотип, чтобы вернуться к карте мира. Ваши заметки, метки и находки сохранятся.','Explore 22 regions and connecting zones on Great Bear. Press Esc or select the logo to return to the world map. Your notes, pins and finds stay saved.'))+
  `<div class="split">${btn('legend','list',t('Обозначения','Legend'),'secondary')}${btn('theme',day?'moon':'sun',t('Тема','Theme'),'secondary')}</div>`+
+ row('timing',ico('timing'),t('Проверить плавность','Check smoothness'),ico('next'))+
  railButton()+title(t('Быстрый старт','Quick start'))+
  row('tutorial:search',ico('search'),t('Найти регион и метки','Find a region and pins'),ico('next'))+
  row('tutorial:finds',ico('bag'),t('Записать находки','Log your finds'),ico('next'))+

@@ -200,6 +200,11 @@ function action(raw,source){
   case 'theme':$('dialog').close();day=!day;save('palette',day?'day':'night');toolbar();return;
   case 'legend':legend();return;
   case 'info':about();return;
+  case 'timing':frameCheck.open();return;
+  case 'timingStart':frameCheck.start();return;
+  case 'timingCancel':frameCheck.cancel();return;
+  case 'timingCopy':frameCheck.copy();return;
+  case 'timingHide':$('frameMeter').hidden=true;return;
   case 'copy':share();return;
   case 'offline':offlineDialog();return;
   case 'download':cacheAll();return;

@@ -506,3 +506,15 @@ button.endwalk{position:absolute;left:18px;top:82px;padding:8px 11px;background:
 @media (max-width:420px){.rateGrid{font-size:11px}.rateGrid td,.rateGrid th{padding:7px 3px;overflow-wrap:anywhere}}
 
 #coords,#mini{contain:layout paint style;transform:translateZ(0)}
+
+/* All pins · select a region without leaving the world map. */
+.maptop [data-a="mode:detail"].active{background:#78e7c7;color:#092d32}
+dialog:has(#pinRegions){width:min(650px,94vw);height:670px}
+dialog:has(#pinRegions) .body{flex:1;scroll-padding-top:62px}
+#pinRegions>.input{position:sticky;top:0;z-index:1;box-shadow:0 -12px 0 var(--panel),0 6px 0 var(--panel)}
+#pinRegionRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;margin-top:12px}
+#pinRegionRows .row{min-height:44px;gap:8px;border-bottom:1px solid var(--line);border-radius:4px}
+#pinRegionRows .row>svg:first-child,#pinRegionRows .row small{color:var(--teal)}
+#pinRegionRows .note{grid-column:1/-1}
+@media(max-width:620px){#pinRegionRows{grid-template-columns:1fr}}
+@media(max-width:370px){dialog:has(#pinRegions) h2{font-size:16px}}

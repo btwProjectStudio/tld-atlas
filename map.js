@@ -331,7 +331,7 @@ function landmarkLabels(primary=false){
 // Group on a fixed map grid. Panning and rotation only move the centres.
 let pinCache={};
 function pinGroups(){
- if(mode!=='detail'&&!active.size)return;
+ if(spoilerFree&&!active.size)return;
  const progress=done();
  const size=active.size===1?(mobile()?37:33):z<fit*2.15?(mobile()?51:49):(mobile()?45:39);
  const level=Math.round(Math.log2(z)*16);
@@ -363,11 +363,11 @@ function pinGroups(){
   if(x<-22-overscan||x>w+22+overscan||y<-22-overscan||y>h+22+overscan)continue;
   const multi=pack.length>1,mixed=!!palette;
   const c=mixed?'#bce3d8':pinColor(p.j);
-  if(!fits(x,y,26,26)&&!active.size&&mode==='detail'&&z<fit*2)continue;
+  if(!fits(x,y,26,26)&&!active.size&&z<fit*2)continue;
   circle(x,y+2,15,'#0e203687');
   circle(x,y,13.3,multi?'#172d37':'#10252d',c,2.4);
   if(multi){
-    if(!mixed&&mode==='detail'&&!active.size){
+    if(!mixed&&!active.size){
      ctx.save();ctx.translate(x-8,y-8);ctx.scale(.65,.65);line(markPaths[p.j],c,2.2);ctx.restore();
      circle(x+10,y-10,8,c,'#10252d',1.3);font(10);words(String(pack.length),x+10,y-9.5,'#12262a');
     }else{
@@ -408,7 +408,7 @@ function paintScene(){
   if(footpath)for(const p of footpath.stops){
    const [a,b]=screen(p.x,p.y);occupied.push([a,b,40,40]);
   }
-  if(!active.size&&mode==='detail'&&z<fit*2)landmarkLabels(true);
+  if(!active.size&&!spoilerFree&&z<fit*2)landmarkLabels(true);
   pinGroups();drawNotes();
   landmarkLabels(false);
   plotBearing();drawWalk();
@@ -443,7 +443,7 @@ function primeMotion(){
  });
 }
 function panScene(prime=false){
- const current=run(),key=[mode,region,w,h,day,lang,orientation().deg,namesOn,selected,originPin,
+ const current=run(),key=[mode,region,w,h,day,lang,orientation().deg,namesOn,spoilerFree,selected,originPin,
   route.join(','),[...active].join(','),hideDone,book.current,current.level,current.done.length].join('/');
  const pad=clamp(Math.round(Math.max(w,h)*.19),144,272),a=w+pad*2,b=h+pad*2;
  if(!prime&&!motion&&readyMotion){

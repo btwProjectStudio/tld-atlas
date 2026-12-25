@@ -132,8 +132,11 @@ const requestedLang=params.get('lang')||read('lang')||navigator.language;
 let lang=/^ru/i.test(requestedLang)?0:1;
 const t=(ru,en)=>lang?en:ru, nameOf=k=>A.names[k][lang], typeOf=j=>A.legend[j][lang];
 const idOf=slug=>K.find(n=>A.slugs[n]===slug);
-let region=idOf(params.get('region'))||(!params.has('region')&&idOf(read('region')))||3;
-let mode=['world','detail'].includes(params.get('view'))?params.get('view'):params.has('region')||params.has('point')||params.has('site')||params.has('types')?'map':'world';
+const linkedRegion=idOf(params.get('region'))||items.get(params.get('point'))?.k||items.get(params.get('site'))?.k;
+let region=linkedRegion||idOf(read('region'))||3;
+// Remembering the last region never counts as selecting one on the world map.
+let mode=linkedRegion&&params.get('view')!=='world'?'detail':'world';
+let spoilerFree=params.get('pins')==='none';
 let active=new Set((params.get('types')||'').split(',').map(Number).filter(x=>types.includes(x)));
 let page='map', openGroup=-1, search='', mobileOpen=false, collapsed=mode==='world'&&!params.has('types')&&!params.has('route');
 let selected=null, placing=false, hideDone=read('hide')==='1', namesOn=true;
@@ -144,7 +147,7 @@ const hardExclusions=new Set([46,47,48,49,52,53,102]);
 const allowed=j=>run().level<3||!hardExclusions.has(j);
 function mapItems(k=region){
  const checks=hideDone?done():null;
- return byRegion[k].filter(p=>p.j&&allowed(p.j)&&(active.size?active.has(p.j):mode==='detail')&&!checks?.has(p.id));
+ return byRegion[k].filter(p=>p.j&&allowed(p.j)&&(active.size?active.has(p.j):!spoilerFree)&&!checks?.has(p.id));
 }
 const visibleTypes=()=>types.filter(allowed);
 
@@ -155,7 +158,8 @@ function linkURL(includePoint=false){
   url.hash='';url.search='';
   const q=url.searchParams;
   q.set('region',A.slugs[region]);q.set('lang',t('ru','en'));
-  if(mode!=='map')q.set('view',mode);
+  q.set('view',mode);
+  if(spoilerFree&&!active.size)q.set('pins','none');
   if(active.size)q.set('types',[...active].join(','));
   if(route.length)q.set('route',[route[0],route.at(-1)].map(k=>A.slugs[k]).join(','));
   if(includePoint&&footpath&&mode!=='world')q.set('walk',String(footpath.index));

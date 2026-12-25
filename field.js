@@ -277,13 +277,13 @@ const fieldSigns={
 };
 const signsByRegion={};
 function siteIndex(k){
- if(z<.065||mode==='detail'&&z<.42)return;
+ if(z<.065||!spoilerFree&&z<.42)return;
  ctx.save();
  const signs=signsByRegion[k]||(signsByRegion[k]=byRegion[k].filter(p=>fieldSigns[p.j]));
  const [vw,vh]=viewSize(),dx=(vw/2+30)/z,dy=(vh/2+30)/z;
  for(const p of signs){
   if(Math.abs(p.x-cx)>dx||Math.abs(p.y-cy)>dy)continue;
-  if(mode==='map'&&!active.size&&siteFor(p)&&allowed(p.j)&&(!hideDone||!run().done.includes(p.id))){
+  if(spoilerFree&&!active.size&&siteFor(p)&&allowed(p.j)&&(!hideDone||!run().done.includes(p.id))){
    const [sx,sy]=screen(p.x,p.y);
    const rr=clamp(12*z,mobile()?10:8,16);
    hits.push([sx,sy,rr,rr,p]);

@@ -2,13 +2,13 @@
 function goHome(){
  $('dialog').close();$('popup').hidden=true;$('hover').hidden=true;
  selected=viewing=originPin=footpath=null;search='';active.clear();openGroup=-1;resultPage=0;
- page='map';mode='world';collapsed=true;placing=mobileOpen=hideDone=false;
+ page='map';mode='world';collapsed=true;placing=mobileOpen=hideDone=spoilerFree=false;
  namesOn=true;route=[];storeAngle('world',0);angleCache={};turns=0;position=null;meridian=region;destination=region===4?3:4;
  render();measure();resetCamera();
 }
 function changeRegion(k,preserve=false){
  if(!K.includes(k))return;
- footpath=originPin=null;turns=0;position=null;region=k;mode=mode==='detail'?'detail':'map';selected=null;placing=false;
+ footpath=originPin=null;turns=0;position=null;region=k;mode='detail';selected=null;placing=false;
  if(!preserve){page='map';search='';if(!route.length)meridian=k}
  mobileOpen=false;$('popup').hidden=true;resetCamera(true);render();
 }
@@ -18,10 +18,16 @@ function pickPage(id){
  if(id==='route'&&!route.length){meridian=region;if(destination===region)destination=region===3?4:3}
  render();
 }
+function showAllPins(){
+ active.clear();spoilerFree=false;namesOn=true;
+ hideDone=false;save('hide','0');
+}
 function setMode(m){
+ if(m!=='world'&&m!=='detail')return;
+ if(m==='detail'&&mode==='world')return choosePinRegion();
  cancelWheel();
  footpath=null;
- if(m!=='world'){active.clear();namesOn=true;if(m==='detail'){hideDone=false;save('hide','0')}}
+ if(m==='detail')showAllPins();
  if(m==='world'&&page==='regions')page='map';
  if(m==='world'&&page==='results')page='map';
  search='';mobileOpen=false;placing=false;closePopup();
@@ -30,6 +36,7 @@ function setMode(m){
 }
 function flip(a,id){const i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1)}
 function filterChanged(){
+ if(active.size)spoilerFree=false;
  footpath=null;
  closePopup();toolbar();list(true);syncURL();
 }
@@ -149,6 +156,9 @@ function action(raw){
   case 'floor':showInterior(j,true);return;
   case 'page':pickPage(v);return;
   case 'mode':setMode(v);return;
+  case 'pinsIn':
+   if(!K.includes(j))return;
+   $('dialog').close();showAllPins();changeRegion(j);return;
   case 'region':case 'step':$('dialog').close();changeRegion(j,a==='step');return;
   case 'regions':pickPage('regions');return;
   case 'collapse':collapsed=!collapsed;break;
@@ -178,7 +188,7 @@ function action(raw){
   case 'offline':offlineDialog();return;
   case 'download':cacheAll();return;
   
-  case 'names':if(mode==='detail'){setMode('map');return}namesOn=!namesOn;toolbar();return;
+  case 'names':namesOn=!namesOn;toolbar();return;
   case 'close':$('dialog').close();return;
   case 'dismiss':closePopup();return;
   case 'group':
@@ -190,9 +200,11 @@ function action(raw){
    const ids=A.groups[j][1].filter(allowed),remove=ids.every(id=>active.has(id));
    for(const id of ids)remove?active.delete(id):active.add(id);filterChanged();return;
   }
-  case 'none':case 'clear':case 'all':
-   active=a==='all'?new Set(visibleTypes()):new Set();
-   if(a!=='all'&&mode==='detail')mode='map';
+  case 'all':
+   if(mode==='world')return choosePinRegion();
+   showAllPins();filterChanged();return;
+  case 'none':case 'clear':
+   active.clear();spoilerFree=a==='none';namesOn=true;
    filterChanged();return;
   case 'visited':hideDone=!hideDone;save('hide',hideDone?'1':'0');filterChanged();return;
   case 'results':if(mode==='world'){pickPage('regions');return}resultPage=0;pickPage('results');return;
@@ -200,7 +212,7 @@ function action(raw){
   case 'select':$('dialog').close();selectItem(v);return;
   case 'done':case 'star':flip(run()[a==='star'?'stars':'done'],selected);commit();list(true);popup();toolbar();return;
   case 'place':
-   closePopup();if(mode==='world'){mode='map';turns=0;resetCamera()}
+   closePopup();if(mode==='world'){mode='detail';turns=0;resetCamera()}
    placing=!placing;mobileOpen=false;break;
   case 'cancel':placing=false;break;
   case 'note':focusNote();return;
@@ -243,6 +255,7 @@ document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.key==='Escape'){
   if(document.querySelector('dialog.lightbox[open]'))return;
+  if($('dialog').open&&$('pinRegions')){e.preventDefault();$('dialog').close();return}
   if($('dialog').open&&$('dialog').querySelector('#editNote,#preset,#supply'))return;
   e.preventDefault();if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
   goHome();return;

@@ -4,7 +4,7 @@ const tip=(a,ic,title,cls='')=>btn(a,ic,'',cls,`title="${esc(title)}" aria-label
 const row=(a,icon,text,meta='',cls='')=>btn(a,null,`${icon}<span>${text}</span>${meta}`,'row '+cls);
 const note=s=>`<p class="note">${s}</p>`;
 const title=(s,side='')=>`<div class="sect"><h3>${s}</h3>${side}</div>`;
-const chips=(a,s,on)=>btn(a,null,s,on?'active':'',`aria-pressed="${on}"`);
+const chips=(a,s,on)=>btn(a,null,s,on?'active':'',`aria-pressed="${on}"${a==='all'&&mode==='world'?' aria-haspopup="dialog"':''}`);
 const toolsTitle=()=>t('Фильтры','Filters');
 const area=()=>mode==='world'?t('Остров Большого Медведя','Great Bear Island'):nameOf(region);
 const sections=()=>[['map','map',t('Карта','Map')],['route','route',t('Маршрут','Route')],['book','book',t('Журнал','Journal')]];
@@ -24,11 +24,12 @@ function header(){
 }
 function toolbar(){
  const world=mode==='world';
- const switcher=[['map','map',t('Регион','Region')],['detail','layers',t('Все метки','All pins')],['world','world',t('Карта мира','World map')]];
+ const showAll=!world&&!spoilerFree&&(!active.size||active.size===visibleTypes().length);
+ const switcher=[['detail','layers',t('Все метки','All pins'),showAll],['world','world',t('Карта мира','World map'),world]];
  $('tools').innerHTML=`<div class="maptop">
   ${tip('collapse',collapsed?'next':'back',t('Боковая панель','Side panel'),'float sidebtn')}
   ${btn('regions',null,esc(area())+ico('down',15),'float mregion')}
-  <div class="segments float">${switcher.map(([m,icon,s])=>btn('mode:'+m,icon,s,m===mode?'active':'',`aria-pressed="${m===mode}"`)).join('')}</div>
+  <div class="segments float">${switcher.map(([m,icon,s,on])=>btn('mode:'+m,icon,s,on?'active':'',`aria-pressed="${on}"${world&&m==='detail'?' aria-haspopup="dialog"':''}`)).join('')}</div>
   ${tip('search','search',t('Поиск','Search'),'float msearch')}
  </div>
  ${footpath&&!world&&!selected?btn('endwalk','close',t('Убрать путь','Hide trail'),'float endwalk'):''}
@@ -36,7 +37,7 @@ function toolbar(){
   <div class="float">${tip('in','plus',t('Приблизить','Zoom in'))}<output id="zoom"></output>${tip('out','minus',t('Отдалить','Zoom out'))}${tip('fit','fit',t('Показать целиком','Fit map'))}</div>
   <div class="float">${tip('theme',day?'moon':'sun',t('Переключить тему','Switch theme'))}${tip('legend','list',t('Условные обозначения','Legend'))}${tip('copy','share',t('Скопировать ссылку','Copy link'))}</div>
  </div>
- <div class="corner">${world?'':sitesButton()+tip('exits','route',t('Переходы','Exits'),'float exits')}${world?btn('regions','layers',t('Все регионы','All regions'),'float'):(active.size?btn('results','target',t('Метки','Pins')+' · '+mapItems().length,'float'):btn('names','eye',mode==='detail'?t('Скрыть спойлеры','Hide spoilers'):namesOn?t('Названия','Labels'):t('Показать названия','Show labels'),'float '+(namesOn&&mode==='map'?'enabled':'')))}
+ <div class="corner">${world?'':sitesButton()+tip('exits','route',t('Переходы','Exits'),'float exits')}${world?btn('regions','layers',t('Все регионы','All regions'),'float'):(active.size?btn('results','target',t('Метки','Pins')+' · '+mapItems().length,'float'):spoilerFree?btn('names','eye',namesOn?t('Названия','Labels'):t('Показать названия','Show labels'),'float '+(namesOn?'enabled':'')):btn('none','eye',t('Скрыть спойлеры','Hide spoilers'),'float'))}
  </div>
  ${placing?btn('cancel','close',t('Укажите точку на карте','Pick a spot on the map'),'choose'):''}`;
  $('map').setAttribute('aria-label',area());
@@ -74,8 +75,8 @@ function itemRow(o,label2=nameOf(o.k)){
 }
 function filters(){
  let s=title(toolsTitle(),btn('clear','clear',t('Сбросить','Reset'),'link',active.size?'':'disabled'));
- s+=`<div class="segments filterActions">${chips('none',t('Без спойлеров','Spoiler-free'),!active.size&&mode!=='detail')}${chips('all',t('Все метки','All pins'),active.size===visibleTypes().length||(!active.size&&mode==='detail'))}</div>`;
- if(mode==='detail')s+=note(t('Без фильтра видны все доступные метки. Выберите тип, чтобы оставить только его.','All eligible pins appear by default. Choose a type to isolate it.'));
+ s+=`<div class="segments filterActions">${chips('none',t('Без спойлеров','Spoiler-free'),!active.size&&spoilerFree)}${chips('all',t('Все метки','All pins'),mode==='detail'&&(active.size===visibleTypes().length||(!active.size&&!spoilerFree)))}</div>`;
+ if(mode==='detail'&&!spoilerFree)s+=note(t('Без фильтра видны все доступные метки. Выберите тип, чтобы оставить только его.','All eligible pins appear by default. Choose a type to isolate it.'));
  for(const [i,[names,ids]] of A.groups.entries()){
   const enabled=ids.filter(j=>active.has(j)).length,n=ids.reduce((sum,id)=>sum+count(id),0),open=openGroup===i;
   s+=`<div class="group" style="--swatch:${color[i]}">${btn('group:'+i,null,`<i>${ico(symbols[i],20)}</i><span>${names[lang]}</span>${enabled?`<b>${enabled}</b>`:''}<small>${n}</small>${ico(open?'down':'next',16)}`,'row major',`aria-expanded="${open}"`)}
@@ -110,6 +111,29 @@ function searchPanel(){
  if(matchingSites.length)s+=title(t('Находки в зданиях','Site finds'),matchingSites.length)+matchingSites.map(p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+'</small>',ico('next',16))).join('');
  if(result.places.length)s+=title(t('Места','Places'),result.places.length)+result.places.map(p=>itemRow(p)).join('');
  return s||note(t('Ничего не найдено. Проверьте название на русском или английском.','Nothing found. Try a Russian or English place name.'));
+}
+function choosePinRegion(){
+ const prompt=t('Сначала выберите регион','Choose a region first');
+ const hint=t('Найти регион','Search regions');
+ dialog(prompt,`<div id="pinRegions">
+  <label class="input">${ico('search',17)}<input type="search" id="pinRegionQuery" aria-label="${hint}" placeholder="${hint}" autocomplete="off"></label>
+  <div id="pinRegionRows"></div>
+ </div>`);
+ const query=$('pinRegionQuery'),rows=$('pinRegionRows');
+ const order=K.slice().sort((a,b)=>nameOf(a).localeCompare(nameOf(b),t('ru','en')));
+ function refresh(){
+  const words=normalize(query.value).split(' ');
+  rows.innerHTML=order.filter(k=>words.every(word=>regions[k].includes(word))).map(k=>
+   row('pinsIn:'+k,ico('layers',17),esc(nameOf(k)),`<small>${noFiltersCount(k)}</small>`+ico('next',14))
+  ).join('')||note(t('Регион не найден. Проверьте название.','No regions found. Check the name.'));
+  $('dialog').querySelector('.body').scrollTop=0;
+ }
+ query.oninput=refresh;
+ query.onkeydown=e=>{
+  if(e.key==='Enter'&&!e.isComposing&&rows.querySelectorAll('button').length===1)rows.querySelector('button').click();
+ };
+ refresh();
+ if(!mobile())query.focus();
 }
 function regionsPanel(){
  const result=search?searchFor(search,region).regions:K;
@@ -164,6 +188,7 @@ function list(keep=false){
 }
 function render(keep=false){
  for(const j of active)if(!allowed(j))active.delete(j);
+ if(active.size)spoilerFree=false;
  document.documentElement.lang=t('ru','en');
  document.body.classList.toggle('opened',mobileOpen);
  document.body.classList.toggle('collapsed',collapsed);
@@ -179,9 +204,9 @@ function selectItem(id,move=true){
  if(p.j&&!allowed(p.j))return levels();
  const jump=region!==p.k||mode==='world';
  region=p.k;
- if(mode==='world')mode='map';
+ mode='detail';
  if(jump){originPin=null;turns=0;position=null;resetCamera()}
- if(p.j)active.add(p.j);
+ if(p.j&&(active.size||spoilerFree))active.add(p.j);
  if(hideDone&&run().done.includes(p.id)){hideDone=false;save('hide','0')}
  const paths=walkAt.get(id);
  footpath=origin()?null:paths?.includes(footpath)?footpath:paths?.[0]||null;
@@ -212,8 +237,8 @@ function popup(){
  $('popup').hidden=false;$('popup').scrollTop=0;
 }
 function dialog(title,content){
- const d=$('dialog');d.classList.remove('widePlan');
- d.innerHTML=`<div class="split dialogTitle"><h2>${title}</h2>${tip('close','close',t('Закрыть','Close'))}</div><div class="body">${content}</div>`;
+ const d=$('dialog');d.classList.remove('widePlan');d.setAttribute('aria-labelledby','dialogHeading');
+ d.innerHTML=`<div class="split dialogTitle"><h2 id="dialogHeading">${title}</h2>${tip('close','close',t('Закрыть','Close'))}</div><div class="body">${content}</div>`;
  if(!d.open)d.showModal();
  d.querySelector('.body').scrollTop=0;syncURL();
 }

@@ -31,6 +31,7 @@ function toolbar(){
   <div class="segments float">${switcher.map(([m,icon,s])=>btn('mode:'+m,icon,s,m===mode?'active':'',`aria-pressed="${m===mode}"`)).join('')}</div>
   ${tip('search','search',t('Поиск','Search'),'float msearch')}
  </div>
+ ${footpath&&!world&&!selected?btn('endwalk','close',t('Убрать путь','Hide trail'),'float endwalk'):''}
  <div class="rail">${compass()}
   <div class="float">${tip('in','plus',t('Приблизить','Zoom in'))}<output id="zoom"></output>${tip('out','minus',t('Отдалить','Zoom out'))}${tip('fit','fit',t('Показать целиком','Fit map'))}</div>
   <div class="float">${tip('theme',day?'moon':'sun',t('Переключить тему','Switch theme'))}${tip('legend','list',t('Условные обозначения','Legend'))}${tip('copy','share',t('Скопировать ссылку','Copy link'))}</div>
@@ -89,12 +90,12 @@ function searchPanel(){
  const gear=normalize(search);
  const matchingSites=gear.length<2?[]:Object.entries(profiles).filter(([id,pr])=>{
   const n=+id.slice(1);
-  const likelihood=[...(run().level>=3?pr.poss:[]),...(n===292?[88,89]:[]),...(variants[n]&&run().level<3?[variants[n]]:[])];
+  const likelihood=[...(run().level<3?ordinaryLoot[n]||[]:[]),...(run().level>=3?pr.poss:[]),...(n===292?[88,89]:[]),...(variants[n]&&run().level<3?[variants[n]]:[])];
   const matches=ns=>normalize(ns.join(' ')).includes(gear);
   return likelihood.some(j=>matches(extNames[j]||A.legend[j]))||recipeSites[n]&&matches([...recipeSites[n],...extNames[103]]);
  }).map(([id])=>get(id));
  const localNotes=run().notes.filter(n=>normalize(n.title+' '+n.body).includes(normalize(search)));
- let s='';
+ let s=railMatch(gear)?railButton():'';
  if(result.regions.length)s+=title(t('Регионы','Regions'),result.regions.length)+result.regions.map(regionRow).join('');
  if(localNotes.length)s+=title(t('Свои метки','My pins'))+localNotes.map(n=>itemRow(n)).join('');
  if(result.types.length){
@@ -108,7 +109,7 @@ function searchPanel(){
 }
 function regionsPanel(){
  const result=search?searchFor(search,region).regions:K;
- return btn('mode:world','world',t('Весь остров','Island overview'),'accent')+title(t('Регионы и переходы','Regions and passages'),result.length)+result.map(regionRow).join('');
+ return btn('mode:world','world',t('Весь остров','Island overview'),'accent')+(!search||railMatch(normalize(search))?railButton():'')+title(t('Регионы и переходы','Regions and passages'),result.length)+result.map(regionRow).join('');
 }
 function resultsPanel(){
  const entries=mapItems(),pages=Math.max(1,Math.ceil(entries.length/60));
@@ -127,11 +128,11 @@ function routePanel(){
  (trail.length>1?btn('trace','route',t('Показать маршрут','Show route'),'accent')+
  title(t('Переходы','Transitions'),trail.length-1)+trail.map((k,i)=>{
   const segment=i?crossings(trail[i-1],k).map(j=>[t('Пешком','On foot'),t('Железная дорога','Railway'),t('Пещера или шахта','Cave or mine'),t('Катер «Фулмар»','Fulmar boat')][j]).join(' / '):t('Старт','Start');
-  return row('step:'+k,`<em>${i+1}</em>`,`<small>${segment}</small>${nameOf(k)}`,ico('next',16));
+  return row('step:'+k,`<em>${i+1}</em>`,`<small>${segment}</small>${nameOf(k)}`,ico('next',16))+(i?legInfo(trail[i-1],k):'');
  }).join('')+
  `<label class="field">${t('Ваш темп в минутах за переход','Your average minutes per link')}<input id="pace" value="${pace||''}" type="number" min="1" max="1440" placeholder="${t('По желанию','Optional')}"></label><strong id="eta">${estimate()}</strong>`+
  note(t('Путь с минимумом переходов. Время оценочное. Проверяйте направление, снаряжение и препятствия в игре.','Fewest connections. Times are estimates. Check direction, equipment and obstacles in game.')):note(t('Выберите два разных региона.','Pick two different regions.')))+
- (route.length?btn('untrace','close',t('Убрать маршрут','Clear route'),'link'):'');
+ railButton()+(route.length?btn('untrace','close',t('Убрать маршрут','Clear route'),'link'):'');
 }
 function bookPanel(){
  const r=run(),groups=[['notes',t('Метки','Pins')],['stars',t('Избранное','Saved')],['done',t('Проверено','Checked')]];
@@ -141,10 +142,11 @@ function bookPanel(){
  `<div class="split"><select id="run" aria-label="${t('Прохождение','Playthrough')}">${book.runs.map((r,i)=>`<option value="${i}" ${book.current===i?'selected':''}>${esc(name(r,i))}</option>`).join('')}</select>${tip('rename','edit',t('Переименовать','Rename'))}</div>
  ${btn('supplies','bag',t('Запасы','Supplies')+' · '+r.stock.length,'stockBtn secondary')}
  ${btn('findlist','list',t('Находки','Finds')+' · '+r.finds.reduce((sum,o)=>sum+o.qty,0),'stockBtn secondary')}
+ ${btn('tallies','target',t('Проверки меток','Pin checks')+' · '+Object.keys(r.tallies).filter(k=>+k[0]===r.level).length,'stockBtn secondary')}
  <label class="field">${t('Записи','Field notes')}<textarea id="log" maxlength="20000" rows="3" placeholder="${t('Где оставлены припасы, что взять с собой…','Where you left supplies, what to bring…')}">${esc(r.journal)}</textarea></label>
  <div class="segments records">${groups.map(([id,n])=>chips('tab:'+id,n,journalTab===id)).join('')}</div>`+
  title(groups.find(g=>g[0]===journalTab)[1],list.length)+(list.length?list.slice().reverse().map(o=>itemRow(o,nameOf(o.k)+' · '+coords(o))).join(''):note(t('Выберите место на карте или поставьте свою метку.','Select a place on the map or add a pin.')))+
- btn('place','pin',t('Добавить метку','Add pin'),'accent')+note(t('Записи хранятся в этом браузере. Для переноса на другое устройство сохраните копию.','Stored in this browser. Export a copy to move your journal to another device.'))+
+ btn('place','pin',t('Добавить метку','Add pin'),'accent')+note(t('Записи видны только в этом профиле браузера. Обновление карты их сохраняет. Другие игроки их не видят. Для переноса на другое устройство сохраните копию.','Saved in this browser profile through map updates. Other players cannot see your entries. Export a copy to move your journal to another device.'))+
  `<div class="split">${btn('export','save',t('Экспорт','Export'),'secondary')}${btn('import','upload',t('Импорт','Import'),'secondary')}</div>${btn('transfer','i',t('Как перенести журнал','How to transfer a journal'),'link tutorial')}`;
 }
 function list(keep=false){
@@ -164,7 +166,7 @@ function render(keep=false){
  if(selected&&get(selected))popup();
 }
 function closePopup(){
- selected=null;$('popup').hidden=true;$('hover').hidden=true;syncURL();frame();
+ selected=null;$('popup').hidden=true;$('hover').hidden=true;if(footpath)toolbar();syncURL();frame();
 }
 function selectItem(id,move=true){
  const p=get(id);if(!p)return;
@@ -172,9 +174,11 @@ function selectItem(id,move=true){
  const jump=region!==p.k||mode==='world';
  region=p.k;
  if(mode==='world')mode='map';
- if(jump){turns=0;position=null;resetCamera()}
+ if(jump){originPin=null;turns=0;position=null;resetCamera()}
  if(p.j)active.add(p.j);
  if(hideDone&&run().done.includes(p.id)){hideDone=false;save('hide','0')}
+ const paths=walkAt.get(id);
+ footpath=origin()?null:paths?.includes(footpath)?footpath:paths?.[0]||null;
  selected=id;mobileOpen=placing=false;
  if(move||jump){z=Math.max(z,fit*2,.68);const [dx,dy]=unrotate(0,mobile()?85:25);cx=p.x+dx/z;cy=p.y+dy/z;constrain()}
  render(true);
@@ -185,22 +189,26 @@ function popup(){
  const o=get(selected),starred=run().stars.includes(o.id),checked=run().done.includes(o.id),next=adjacent(o);
  $('popup').innerHTML=`<div class="split"><small>${nameOf(o.k)} · ${coords(o)}</small>${tip('dismiss','close',t('Закрыть','Close'))}</div>
  <h2>${objIcon(o)} ${esc(label(o))}</h2>
- ${isCustom(o)?`<p>${esc(o.body)}</p>`:pointFacts(o)}
- ${siteFor(o)?btn('enter:'+o.id,'next',under(o)?t('Осмотреть пещеру или тоннель','Explore cave or tunnel'):t('Осмотреть объект','Explore site'),'accent'):''}
- ${destinations(o).map(k=>btn('region:'+k,'route',nameOf(k),'accent')).join('')}
+ ${isCustom(o)?`<p>${esc(o.body)}</p>`:footpath&&walkAt.has(o.id)?walkDetails(o):pointFacts(o)}
+ ${siteFor(o)?btn('enter:'+o.id,'next',outdoors(o)?t('Кадры и сведения','Photos and details'):under(o)?t('Осмотреть пещеру или тоннель','Explore cave or tunnel'):t('Осмотреть объект','Explore site'),'accent'):''}
+ ${pinOdds(o)}
+ <div class="mybearing">${btn('origin:'+o.id,'target',originPin===o.id?t('Снять точку отсчёта','Clear origin'):t('Я здесь','I am here'),'link')}<strong>${bearingTo(o)}</strong></div>
+ ${destinations(o).map(k=>btn('region:'+k,'route',nameOf(k),'accent')+note(passTip(o.k,k))).join('')}
+ ${o.id==='l654'?note(passTip(22,3)):''}
+ ${[6,19].includes(o.k)&&['l626','l627','l628','l448','l449','l390','l404'].includes(o.id)?railButton(o.id==='l448'?1:o.id==='l449'?5:0):''}
  <div class="split">
  ${btn('done','check',checked?t('Проверено','Checked'):t('Отметить','Mark checked'),checked?'secondary marked':'secondary')}
  ${tip('star','star',starred?t('Убрать из избранного','Unsave'):t('В избранное','Save place'),starred?'secondary marked':'secondary')}
  ${isCustom(o)?tip('edit','edit',t('Изменить','Edit'),'secondary'):tip('note','pin',t('Добавить заметку','Attach note'),'secondary')}
  ${isCustom(o)?tip('remove','trash',t('Удалить','Delete'),'secondary'):tip('copy','share',t('Скопировать ссылку','Copy link'),'secondary')}
  </div>`;
- $('popup').hidden=false;
+ $('popup').hidden=false;$('popup').scrollTop=0;
 }
 function dialog(title,content){
  const d=$('dialog');
  d.innerHTML=`<div class="split dialogTitle"><h2>${title}</h2>${tip('close','close',t('Закрыть','Close'))}</div><div class="body">${content}</div>`;
  if(!d.open)d.showModal();
- d.querySelector('.body').scrollTop=0;
+ d.querySelector('.body').scrollTop=0;syncURL();
 }
 function editNote(prev,x,y,defaultTitle=''){
  if(!prev&&run().notes.length>=3000)return toast(t('Достигнут лимит меток.','Pin limit reached.'));

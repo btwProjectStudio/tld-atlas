@@ -412,3 +412,53 @@ body[data-view=world] #stamp{left:50%;transform:translateX(-50%);bottom:12px}
 .room .stations button.active .fixture{stroke:#ffd399}
 .room .note{font-size:13px}
 
+
+.railentry{border:1px solid var(--line);margin:10px 0;border-radius:12px;padding:12px;background:var(--ui)}
+.railmap{position:relative;width:100%;aspect-ratio:340/162;min-height:132px;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#163d46,#10242e);border:1px solid #3e6469}
+.railmap>svg{width:100%;height:100%;position:absolute}
+.railmap .depot{position:absolute;transform:translate(-50%,-50%);border:2px solid #f3c583;border-radius:2rem;color:#ffe7c0;background:#0c202a;height:clamp(32px,10vw,40px);min-width:clamp(32px,10vw,40px);font-size:15px;box-shadow:0 2px 6px #0005;font-weight:bold}
+.railmap button.current,.railmap button:hover{background:#ffcb88;border-color:#fff1ce;color:#0f272c}
+.railkey span{display:inline-flex;align-items:center;gap:4px;font-size:12px}
+.railkey span svg{max-width:37px}.railcard{background:var(--ui);border-radius:14px;padding:15px}.railcard h3{margin:0;color:var(--teal)}
+.leg{margin:0 0 7px 29px}.leg summary{font-size:13px;font-weight:600}
+body.day .railentry>svg:first-child,body.day .railkey span:first-child svg{filter:brightness(.6)}
+
+
+.mybearing{display:flex;justify-content:space-between;align-items:center;color:var(--teal)}
+.mybearing button{min-height:32px}
+@media (max-width:370px){.railmap .depot{height:30px;min-width:30px;font-size:13px}.railmap{min-height:151px}.railkey span{font-size:11px}}
+
+#series button{flex:1;padding:5px 1px;min-height:38px;min-width:0}
+.vicinity .row small{white-space:nowrap}.vicinity .row{padding-block:9px}
+
+.shotExpand{width:100%;padding:0;cursor:zoom-in}.shotExpand img{width:100%;height:auto;object-fit:contain}
+dialog.lightbox{max-width:97vw;width:max-content;max-height:95vh;max-height:95dvh;padding:8px 14px 14px}
+dialog.lightbox img{max-width:92vw;max-height:82vh;max-height:82dvh;width:auto;object-fit:contain;touch-action:pinch-zoom}
+dialog.lightbox .split{padding:3px 0 9px}dialog.lightbox button{width:36px;height:36px;flex-shrink:0}
+
+#offset{display:grid;grid-template-columns:minmax(58px,1fr) max-content max-content;gap:8px}#offset input{width:100%;padding:10px;min-width:0}#offset .accent,#offset .secondary{width:auto;padding-inline:12px}
+
+.walkguide{padding:10px 12px;border-radius:12px;background:var(--ui);margin:9px 0}
+.walkguide p,#popup .walkguide p{font-size:13px;margin:0 0 7px;line-height:1.55}.walkguide .link{min-height:32px;padding:2px 0;justify-content:flex-start}
+.walkguide small{display:block;color:var(--muted);font-size:11px}.walkguide .segments{margin:0 0 10px}
+button.endwalk{position:absolute;left:18px;top:82px;padding:8px 11px;background:#102832;color:#7afce2}
+@media (max-width:800px){button.endwalk{top:auto;bottom:93px;left:10px}}
+
+.floor{margin:14px 0}.floor .split{margin-bottom:7px}.floor b{font-size:14px}.floor figcaption{font-size:12px;color:var(--muted);margin:7px 0}
+.plan{position:relative;background:radial-gradient(ellipse at center,#1d3645,#0b1922);aspect-ratio:340/216;border:1px solid #3c6063;border-radius:12px}
+.plan svg{width:100%;height:100%;position:absolute}
+.plan .node{position:absolute;background:#152733;color:#fce1be;height:24px;width:24px;min-height:0;border:1.6px solid #e6b778;font-size:12px;border-radius:50%;font-weight:700;transform:translate(-50%,-50%);padding:0;box-shadow:0 2px 6px #0007}
+.plan .node:after{content:'';position:absolute;inset:-5px}
+.plan .node.here,.plan .node:hover{background:#74f1d1;color:#0b252f;box-shadow:0 0 0 4px #50dec64b;border-color:#e4ffef}
+.plan .node.here{z-index:1}.room .stations button{white-space:normal;height:auto}
+.photos .stations{flex-wrap:wrap}.photos .stations button{flex:1 1 29%;white-space:normal}
+
+.oddsTop,#observe{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.oddsTop .link{font-size:13px;font-weight:600;min-height:36px}
+.oddsTop .link svg{width:16px;height:16px}
+.oddsBtn{width:100%;margin:12px 0;white-space:normal;height:auto;padding-block:12px}
+#observe input{flex:1;min-width:100px;width:50%}
+#oddsSearch{width:100%;margin:8px 0;font-size:16px}
+.isMode{color:var(--teal);background:var(--ui);border-radius:8px;padding-inline:8px}
+.intel strong{text-align:right;white-space:normal;overflow-wrap:anywhere;max-width:60%}
+

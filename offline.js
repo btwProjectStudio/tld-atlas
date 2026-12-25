@@ -20,7 +20,8 @@ function offlineDialog(){
  note(instructions)+
  (supported()?note(t('Полная копия включает 22 региона и все символы. Не закрывайте карту до окончания загрузки. Браузер может очистить хранилище при нехватке места.','The full copy includes 22 regions and all symbols. Keep the map open while downloading. The browser may clear storage when space is low.'))+
  (offlineReady?note('✓ '+t('Все регионы сохранены на устройстве.','All regions saved on this device.')):btn('download','offline',progress===null?t('Сохранить','Download')+' · '+sizeMb():progress+'%','accent',progress===null?'':'disabled')):'')+
- note(t('Чтобы перенести свои метки, используйте экспорт в журнале.','Use journal export to transfer your pins.')));
+ photographControls()+note(t('Чтобы перенести свои метки, используйте экспорт в журнале.','Use journal export to transfer your pins.')));
+ if($('shotStatus'))knownPictures().then(set=>shotMessage(set.size)).catch(()=>shotMessage(0));
 }
 async function checkCache(){
  const cache=await caches.open(cacheName()),keys=new Set((await cache.keys()).map(x=>x.url));

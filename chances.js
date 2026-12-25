@@ -40,13 +40,13 @@ function cacheNote(l){
 }
 function insights(l,k=0){
  const hard=l>=3;
- const beds=bedTable(k);
+ const beds=l===3?bedTable(k):'';
  return title(t('Шансы и добыча','Loot chances'))+
  (!k?`<div class="split intel"><b>${cacheNote(l)}</b><strong>${hard?'0%':'≈ 33%'}</strong></div>`+
  note(t('Доля среди девяти обычных бункеров при старте. Заброшенный тайник в Отрадной долине в расчёт не входит.','Share of the nine regular bunkers at the start. The abandoned cache in Pleasant Valley is separate.'))+
  `<div class="split intel"><b>${t('Готовые ножи, топоры, винтовки и револьверы','Standard knives, hatchets, rifles and revolvers')}</b><strong>${hard?'0%':t('Возможны','Possible')}</strong></div>`+
  note(t('Ракетница доступна на всех пяти сложностях. Технический рюкзак и кошки в Золотой шахте имеют фиксированное место.','The distress pistol is available on all five presets. The technical backpack and crampons have fixed spawns in the Gold Mine.')):'')+
- (beds?`<details ${l===3?'open':''}><summary>${t('Спальник · оценки для «Незваного гостя»','Bedroll · Interloper estimates')}</summary>${note(t('Оценки игроков для места целиком. Таблицы взаимосвязаны, проценты складывать нельзя. Для остальных сложностей эти числа не проверены.','Community estimates for a whole location. Loot tables are linked. Do not add these percentages or apply them to other modes.'))}${beds}</details>`:'');
+ (l===3&&beds?`<details><summary>${t('Спальник · оценки для «Незваного гостя»','Bedroll · Interloper estimates')}</summary>${note(t('Оценки игроков для места целиком. Таблицы взаимосвязаны, проценты складывать нельзя. Для остальных сложностей эти числа не проверены.','Community estimates for a whole location. Loot tables are linked. Do not add these percentages or apply them to other modes.'))}${beds}</details>`:'');
 }
 function levels(returnTo=false){
  returnSite=returnTo;
@@ -54,7 +54,7 @@ function levels(returnTo=false){
  dialog(t('Сложность','Difficulty'),note(t('Режим сохраняется для текущего прохождения. Выберите строку, чтобы сравнить добычу и животных.','The setting is saved per run. Pick a row to compare loot and wildlife.'))+
  experience.map((x,i)=>row('level:'+i,'<em>'+('I II III IV V'.split(' ')[i])+'</em>',`<b>${x[lang]}</b><small>${x[lang+2]}</small>`,l===i?ico('check'):'',l===i?'current':'')).join('')+
  (returnTo?btn('enter:'+viewing.id,'back',label(viewing),'link'):'')+
- insights(l)+wildlife(l)+btn('close','check',t('Готово','Done'),'accent'));
+ oddsButton(returnTo?'site':'')+(l===3?regionSample(region):'')+insights(l)+commonChances(l)+regionalSurvey()+wildlife(l)+btn('close','check',t('Готово','Done'),'accent'));
 }
 function pointFacts(o){
  const stories={
@@ -63,12 +63,18 @@ function pointFacts(o){
  171:t('Вырубка у лесозаготовительного лагеря. Пни и открытая местность помогают узнать её в игре.','Open ground and stumps mark this clearing near the logging camp.')
  };
  if(stories[o.id.slice(1)]&&o.kind==='place')return note(stories[o.id.slice(1)]);
+ if(o.id==='l654')return '';
+ if(o.id==='l448'||o.id==='l449')return note(t('Откройте схему, чтобы выбрать участок.','Open the diagram to select a track section.'));
+ if(destinations(o).length)return '';
  if(o.rank===3)return note(t('Переход. Проверьте направление и снаряжение перед выходом.','Passage. Check direction and supplies before leaving.'));
  if(o.j===50)return note(t('Короткий сигнальный пистолет со вспышкой. Заряжается сигнальными ракетами. Возможен на всех сложностях.','Short distress pistol with a flare burst. Uses flare shells. Available on all difficulties.'));
  if([61,62,64,65,66].includes(o.j)){
   const l=run().level;
+  if(l===4)return note(behavior(l));
   return note(levelName()+' · '+t('частота появления','spawn frequency')+' — '+densityName(density[Math.min(l,3)][({61:5,62:4,64:0,65:2,66:3})[o.j]])+'. '+behavior(l));
  }
+ if(cacheAt(o))return note(cacheNote(run().level)+' · '+(run().level>=3?'0%':'≈ 33%'));
+ if(o.j===19||o.id==='l314')return note(t('Заброшенный бункер у подъёма на Волчью гору. В число девяти случайных тайников не входит.','The abandoned bunker below the Timberwolf climb is separate from the nine random caches.'));
  if(o.j)return note(t('Возможное место появления. Наличие зависит от прохождения.','Candidate spawn. Availability varies between runs.'));
  return note(siteFor(o)?t('Место для осмотра','Searchable site'):t('Ориентир на местности','Navigation landmark'));
 }

@@ -16,6 +16,13 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 })()));
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);
+ if(req.method==='GET'&&req.destination==='image'&&u.origin!==self.location.origin){
+  event.respondWith((async()=>{
+   const saved=await caches.match(req,{cacheName:'bps-captures:'+new URL(root).pathname});
+   return saved||fetch(req);
+  })());
+  return;
+ }
  if(req.method!=='GET'||!req.url.startsWith(root))return;
  u.search='';u.hash='';
  const url=u.href===root?root+'index.html':u.href;

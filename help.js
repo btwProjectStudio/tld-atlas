@@ -19,15 +19,15 @@ function about(){
  const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
  dialog(t('О карте','About the map'),
  `<div class="calling"><img src="assets/explorer.webp" width="79" height="79" alt="BPS MAPS"><div><strong>THE LONG DARK</strong><small>BPS MAPS · v2.0.0 stable</small>${link('https://github.com/btwProjectStudio','fatalist_btw / btw Project Studio')}</div></div>`+
- note(t('22 региона и переходные зоны Большого Медведя. Нажмите логотип, чтобы вернуться к карте мира. Ваши заметки, метки и находки сохранятся.','Explore 22 regions and connecting zones on Great Bear. Select the logo to return to the world map. Your notes, pins and finds stay saved.'))+
+ note(t('22 региона и переходные зоны Большого Медведя. Нажмите Esc или логотип, чтобы вернуться к карте мира. Ваши заметки, метки и находки сохранятся.','Explore 22 regions and connecting zones on Great Bear. Press Esc or select the logo to return to the world map. Your notes, pins and finds stay saved.'))+
  `<div class="split">${btn('legend','list',t('Обозначения','Legend'),'secondary')}${btn('theme',day?'moon':'sun',t('Тема','Theme'),'secondary')}</div>`+
- title(t('Быстрый старт','Quick start'))+
+ railButton()+title(t('Быстрый старт','Quick start'))+
  row('tutorial:search',ico('search'),t('Найти регион и метки','Find a region and pins'),ico('next'))+
  row('tutorial:finds',ico('bag'),t('Записать находки','Log your finds'),ico('next'))+
  row('transfer',ico('save'),t('Экспорт и импорт журнала','Export and import a journal'),ico('next'))+
  title(t('Управление','Controls'))+controls()+
  row('compass',ico('target'),t('Компас и поворот карты','Compass and rotation'),ico('next'))+
- `<details><summary>${t('Координаты и точность','Coordinates and accuracy')}</summary>${note(t('X растёт вправо, Y вниз от верхнего левого угла исходного листа. У мира и каждого региона своя сетка. На сенсорном экране показан центр.','X increases right and Y down from the original sheet’s top left. The world and each region use separate grids. Touchscreens show the centre.'))}${note(t('Рельеф схематичный. Границы показывают охват карты. На Железной дороге покрытие частичное. Наличие добычи зависит от прохождения, дополнений и версии игры.','Schematic terrain. Outlines show map coverage. Iron Road coverage is partial. Loot depends on the run, expansions and game version.'))}</details>`+
+ `<details><summary>${t('Координаты и точность','Coordinates and accuracy')}</summary>${note(t('X растёт вправо, Y вниз от верхнего левого угла исходного листа. У мира и каждого региона своя сетка. На сенсорном экране показан центр.','X increases right and Y down from the original sheet’s top left. The world and each region use separate grids. Touchscreens show the centre.'))}${note(t('Рельеф схематичный. Границы показывают охват карты. Шесть участков Железной дороги показаны на отдельной схеме без масштаба. Наличие добычи зависит от прохождения, дополнений и версии игры.','Schematic terrain. Outlines show map coverage. The six track sections are on a separate diagram without scale. Loot depends on the run, expansions and game version.'))}</details>`+
  title(t('Авторство','Credits'))+link('https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813','fatalist_btw / btw Project Studio · Steam')+
  link('https://github.com/btwProjectStudio','GitHub · btwProjectStudio')+
  `<div class="credits">${t('Неофициальный фанатский проект.','Unofficial fan project.')}<br>${t('The Long Dark — игра Hinterland Studio.','The Long Dark is a game by Hinterland Studio.')}</div>`+
@@ -40,6 +40,7 @@ function legend(){
  const marks=[['flag','Именной ориентир','Named landmark'],['cave','Вход в пещеру или шахту','Cave or mine entrance'],['cabin','Строение','Building'],['cross','Последний бой Макса','Max’s Last Stand'],['tree','Лес или бурелом','Forest or deadfall']];
  dialog(t('Условные обозначения','Legend'),title(t('Пути и переходы','Travel and connections'))+
  names.map((s,i)=>`<div class="row sample">${swatch(i)}${s}</div>`).join('')+
+ `<div class="row sample">${trackSample()}${t('Путь по описанию · номера задают порядок','Landmark walk · follow numbers in order')}</div>`+
  title(t('Ориентиры','Landmarks'))+
  marks.map(([id,a,b])=>`<div class="row"><svg viewBox="-12 -12 24 24" width="26" height="26"><circle r="11" fill="#132932" stroke="#94e9ce"/><path d="${illustrations[id]}" fill="none" stroke="#94e9ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t(a,b)}</div>`).join('')+
  note(t('Число под названием региона показывает количество меток. Круг с числом объединяет близкие метки.','The number below a region name counts pins. A numbered circle groups nearby pins.'))+

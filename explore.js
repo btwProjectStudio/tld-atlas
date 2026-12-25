@@ -91,6 +91,7 @@ const recipeSites={
  229:['Пирог докера','Dockworker’s Pie'],
  298:['Рагу рейнджера','Ranger Stew'],
  344:['Рагу семьи Томсон','Thomson Family Stew'],
+ 410:['Суп из китового мяса','Whale soup'],
  398:['Рыбные котлеты','Coastal Fishcakes']
 };
 define([385],'main',[82],24);
@@ -108,13 +109,20 @@ define([56],'main 25 26',[82],36);
 define([231],'main 25 26',[82],32);
 define([126],'lower 26|upper 25|yard 28',[54,87]);
 define([130],'store',[84,82],22);
-define([0,21,22,114,134,178,234,391],'site');
+define([0,21,114,134,178,234,391,408,411,413,414,415,651,652,747,748],'site');
+define([22],'main 26|yard 28 26');
+define([399,402,410,632,628],'main 25 26');
+define([405],'site 26');
+define([409,661,437],'site');
+define([124,187,198],'yard');
+profiles.l404.layout.push({key:'upper',fixed:[25,26,28]});
 const cacheIDs=[113,120,162,194,202,244,279,312,316];
 define(cacheIDs,'main');
 define([516],'garage',[54,82]);define([455],'site',[82]);define([102,671,159],"site",[84]);define([98,99,122,133,321,335,336,342,365,379],"site",[87]);define([144,157,176,304,370,625],"site",[54]);define([173],"site",[54,85]);define([9],"main",[54]);define([5],"site",[54,82]);profiles.l168.poss.push(54);profiles.l170.poss.push(87);profiles.l130.poss.push(87);
 const variants={165:46,166:46,372:102};
 const buildings=/\b(office|forestry lookout|house|cabin|cabins|residence|garage|lodge|store|shed|workshop|control tower|weather station|church|dam|warehouse|warehouses|hut|huts|prepper cache|hangar|trailer|trailers|bunkhouse|bunkhouses|barn|barns|lighthouse|terminal|farmhouse|basement|power plant|cottage|bunker|depot|train station|bank|credit union|shelter|homestead)\b/i;
-const under=p=>!!p&&([11,12,13,18].includes(p.j)||p.kind==='place'&&p.rank!==3&&/\b(cave|caves|mine|tunnels?|cavern|coalmine)\b/i.test(p.name[1])&&!/mine road|to the mine|entrance to the mine/i.test(p.name[1]));
+const under=p=>!!p&&(['l401','l403','l411','l412','l413','l414','l415','l651','l652','l747','l748'].includes(p.id)||[11,12,13,18].includes(p.j)||p.kind==='place'&&p.rank!==3&&/\b(cave|caves|mine|tunnels?|cavern|coalmine)\b/i.test(p.name[1])&&!/mine road|to the mine|entrance to the mine/i.test(p.name[1]));
+const outdoors=p=>['l124','l187','l198','l437','l661'].includes(p?.id);
 const siteFor=p=>!!p&&(under(p)||p.id==='l152'||!!profiles[p.id]||[14,15,17,19].includes(p.j)||(p.kind==='place'&&p.rank!==3&&p.show&&buildings.test(p.name[1])&&!/destroyed|derelict|by the |^to |key required|washed out|inside guard|footpath|gate|old schoolhouse|exit|entrance|code/i.test(p.name[1])));
 const sites=Object.fromEntries(K.map(k=>[k,byRegion[k].filter(siteFor).sort((a,b)=>(!!profiles[b.id])-(!!profiles[a.id])||!!a.j-!!b.j)]));
 const sitesButton=()=>btn('buildings',null,glyph(14,17)+t('Здания и пещеры','Sites & caves'),'float');
@@ -124,7 +132,7 @@ function siteList(){
  const populate=()=>{
   const q=normalize($('siteQuery').value);
   const find=s=>(!q?s:s.filter(p=>normalize(p.name.join(' ')+' '+regions[p.k]).includes(q)));
-  const section=(txt,group)=>group.length?title(txt,group.length)+group.map(p=>row('enter:'+p.id,glyph(p.j||(under(p)?12:14)),`<b>${esc(label(p))}</b><small>${nameOf(p.k)} · ${coords(p)}</small>`,ico('next',16),profiles[p.id]?'surveyed':'')).join(''):'';
+  const section=(txt,group)=>group.length?title(txt,group.length)+group.map(p=>row('enter:'+p.id,glyph(p.j||(under(p)?12:14)),`<b>${esc(label(p))}</b><small>${vicinityName(p)}</small>`,ico('next',16),profiles[p.id]?'surveyed':'')).join(''):'';
   $('siteRows').innerHTML=section(nameOf(region),find(named))+section(t('Другие регионы','Other regions'),find(q?remote:remote.filter(p=>profiles[p.id])))||note(t('Нет совпадений','No matches'));
  };
  $('siteQuery').oninput=populate;populate();
@@ -137,7 +145,7 @@ function openInterior(id,requested=0){
 function habitat(p){
  const id=p.id;
  if(id==='l385')return t('В глубине за водопадом может быть волк Скраффи. Проверьте проход при свете.','Scruffy the wolf may be beyond the waterfall. Check the passage with a light.');
- if(id==='l21'||id==='l412')return t('В общей пещере Дальнего края встречается волк Мэйзи. Внутри есть развилки в соседние регионы.','Mazey the wolf can be in the Far Territory cave system. The branches link the neighbouring regions.');
+ if(['l21','l412','l651','l652'].includes(id))return t('В общей пещере Дальнего края встречается волк Мэйзи. Внутри есть развилки в соседние регионы.','Mazey the wolf can be in the Far Territory cave system. The branches link the neighbouring regions.');
  if(id==='l229')return t('В закрытой мастерской возможен волк. Не входите без источника света.','A wolf can be inside the locked workshop. Bring a light.');
  if(p.j===13)return t('Возможная медвежья берлога. Кости у входа — повод проверить окрестности до отдыха.','Possible bear den. Look for bones at the entrance and scan the surroundings before resting.');
  if(under(p)){
@@ -150,6 +158,20 @@ function habitat(p){
 function guidance(p,zone){
  const text={
  5:t('Спальник ищите на подъёме, в развалинах и гараже. Молот также встречается у троса.','Check the approach, ruins and garage for the bedroll. A hammer can also turn up by the rope.'),
+ 399:t('У печки проверьте стол. В хижине смотрителя можно переночевать.','Check the table by the stove and rest at the keeper’s cabin.'),
+ 628:t('Под маяком находится причал. Чтобы выйти, возьмите у окна ключ, карту и цилиндр № 2.','The dock is underneath the lighthouse. Find the door key, map and cylinder 2 near the window.'),
+ 402:t('Можно войти только в один из трёх домиков у дороги. Осмотрите места хранения.','Only one of the three roadside cabins is accessible. Check the storage spots.'),
+ 404:t('В красном здании поднимитесь по настилу на второй этаж. Рядом с верстаком есть печь из бочки и травяная лежанка.','Follow the scaffolding into the upper room of the red building. There is a barrel stove and grass bed near the workbench.'),
+ 405:t('За ограду можно попасть после возвращения на поезде. Осмотрите канистры с китовым жиром и найдите цилиндр № 16.','The fence can be breached after returning by train. Look for whale oil cans and cylinder 16.'),
+ 632:t('Хижина у моста. Есть травяная лежанка и камин, верстака нет.','A cabin by the trestle with a grass bed and fireplace. No workbench here.'),
+ 411:t('Проход к церкви над обрывом. Проверьте кострище и соберите уголь.','This cave leads to the clifftop church. Check the campfire and gather coal.'),
+ 408:t('Возьмите трос перед входом. Внутри ищите цилиндры № 3–5. До ночлега лучше спуститься, здесь нет ни кровати, ни печи.','Collect the climbing rope outside and cylinders 3–5 inside. Head down before dark as there is no bed or stove.'),
+ 410:t('Ищите рецепт супа в уцелевшем доме. Начните со спальни.','Look for the soup recipe inside the intact cabin. Start in the bedroom.'),
+ 409:t('В группе разрушенных домиков один остался доступен. В нём можно обогреться и найти рецепт.','One cabin among the ruins remains accessible. Go inside for warmth and a recipe.'),
+ 403:t('Пещера за восточным святилищем у водопада. Проверьте снежный пол возле костей.','The waterfall cave lies beyond the eastern shrine. Check the snow near the bones.'),
+ 401:t('За севшим на мель судном поднимитесь по тросу, спуститесь к рогозу у моря и ищите вход.','Climb the rope beyond the beached boat and descend to the cattails at the coast to find the entrance.'),
+ 661:t('У святилища за церковью есть карта, самодельный нож и цилиндр № 6. Найдите рядом скалу под трос.','At the shrine beyond the church look for a map, improvised knife and cylinder 6. Find a rope anchor nearby.'),
+ 747:passTip(23,6),748:passTip(6,23),
  22:t('На юге от метеостанции. Проверьте путь к мосту, прежде чем выходить из укрытия.','South of the weather station. Check the approach to the bridge before leaving shelter.'),
  115:t('Вагончик за церковью. Загляните под верстак и на его нижнюю полку.','Trailer beyond the church. Look under the workbench and on its lower shelf.'),
  118:t('Банковские ячейки открываются отдельными ключами. Осмотрите кабинеты и хранилище.','Safety deposit boxes have separate keys. Check the offices and vault.'),
@@ -175,27 +197,39 @@ function guidance(p,zone){
 function siteLoot(o,spec){
  const lv=run().level,n=+o.id.slice(1),rates=[];
  const add=(j,s)=>rates.push(`<div class="split intel"><b>${esc(j===103?recipeSites[n][lang]:lootName(j))}</b><strong>${s}</strong></div>`);
- const cache=cacheIDs.includes(n)||o.j===19&&o.k!==5;
+ const cache=cacheAt(o);
  if(cache)rates.push(`<div class="split intel"><b>${cacheNote(lv)}</b><strong>${lv<3?'≈ 33%':'0%'}</strong></div>`);
+ if(lv<3)for(const j of ordinaryLoot[n]||[])add(j,t('Возможен','Possible'));
  if(n===292){add(88,t('Фиксировано','Fixed'));add(89,t('Фиксировано','Fixed'))}
  if(recipeSites[n])add(103,t('С дополнением','With DLC'));
  if(lv<3&&variants[n])add(variants[n],t('Возможна · DLC','Possible · DLC'));
  if(lv>=3&&spec)for(const j of new Set(spec.poss))if(allowed(j)){
   add(j,j===82&&spec.pct&&lv===3?'≈ '+spec.pct+'%':lv===4?t('Ориентир','Reference'):t('Возможен','Possible'));
  }
+ const sampled=sampledSites[o.id];
+ if(lv===3&&sampled){
+  for(const [key,n] of Object.entries(sampled)){
+   const existing=rates.findIndex(html=>html.includes('<b>'+lootName(+key)+'</b>'));
+   if(existing>=0)rates.splice(existing,1);
+   rates.push(row('compare:'+key+':site',oddsIcon(+key),lootName(+key),'<strong>≈ '+n+'%</strong>','rate'));
+  }
+ }
  const cave=habitat(o);
  const side=guidance(o,spec?.layout?.[floorIndex]?.key);
  const exits=destinations(o);
  let out=(side?note(side):'')+(cave?`<div class="wildnote">${ico(under(o)?'mountain':'paw',19)}<span>${cave}</span></div>`:'');
- if(exits.length)out+=title(t('Переходы','Exits'))+exits.map(k=>row('region:'+k,swatch(2),nameOf(k),ico('next'))).join('');
+ if(exits.length)out+=title(t('Переходы','Exits'))+exits.map(k=>row('region:'+k,swatch(crossings(o.k,k)[0]),nameOf(k),ico('next'))).join('');
+ if(o.k===19||n===390)out+=railButton();
  out+=title(t('Добыча','Loot'),levelName())+rates.join('');
  if(!rates.length)out+=note(t('Для этой точки нет отдельной оценки. Ниже — данные по региону и общим правилам режима.','No site-specific rate. See the regional data and preset rules below.'));
- if(spec?.pct&&lv===3)out+=note(t('Оценка игроков для спальника на всём объекте.','Community bedroll estimate for this whole site.'));
+ if(lv===3&&sampled)out+=(sampleScope[o.id]?note(sampleScope[o.id][lang]):'')+sampleText();
+ else if(spec?.pct&&lv===3)out+=note(t('Оценка игроков для спальника на всём объекте.','Community bedroll estimate for this whole site.'));
  if(spec?.poss.length&&lv===4)out+=note(t('Ориентир по расположению предметов на «Незваном госте». Шансы на «Страданиях» отдельно не проверены.','Interloper locations as a reference. Misery rates have not been independently verified.'));
  const potential=byRegion[o.k].filter(p=>p.j&&[11,12,13,14,15,17,18,19].includes(p.j)).length;
  const ratesHere=lv===3?bedTable(o.k):'';
  const cover=Object.entries(profiles).filter(([id,s])=>get(id).k===o.k&&s.poss.length&&id!==o.id);
- out+=`<details><summary>${t('В регионе','Region')} · ${nameOf(o.k)}</summary>
+ out+=oddsButton('site')+neighborhood(o)+`<details><summary>${t('В регионе','Region')} · ${nameOf(o.k)}</summary>
+ ${lv===3?regionSample(o.k):""}${commonChances(lv)}
  ${note(experience[lv][lang+2]+'. '+behavior(lv))}
  ${lv>=3?note(t('Обычные топоры, ножи, винтовки и револьверы · 0%','Standard hatchets, knives, rifles and revolvers · 0%')):''}
  ${note(t('Метки укрытий и входов','Shelter and entrance pins')+' · '+potential)}
@@ -213,7 +247,7 @@ function showInterior(i=0){
  const detail=(areas.length>1?`<div class="segments floors">${areas.map((a,n)=>chips('floor:'+n,zones[a.key][lang],floorIndex===n)).join('')}</div>`:'')+
  (area.fixed.length?title(t('Оснащение','Facilities'))+`<div class="fixtures">${area.fixed.map(j=>`<span>${glyph(j,18)} ${typeOf(j)}</span>`).join('')}</div>`:'');
  const scene=spec&&stationList(o,area).length?`<div id="roomSlot">${room(o,area)}</div>`:'';
- dialog(esc(label(o)),header+photoCard(o)+detail+scene+siteLoot(o,spec)+'<div id="findSlot"></div>');
+ dialog(esc(label(o)),header+photoCard(o)+walkDetails(o)+detail+scene+siteLoot(o,spec)+'<div id="findSlot"></div>');
  enablePhotos(o);findForm();
 }
 function findRow(f,j,full=false){
@@ -265,7 +299,7 @@ function surveyReport(){
 function findForm(index=-1){
  const box=$('findSlot');if(!box)return;
  const r=run(),l=r.level,site=viewing.id,zone=floorIndex;
- const here=f=>f.site===site&&f.zone===zone;
+ const here=f=>f.site===site&&f.zone===zone&&f.level===l;
  const edit=r.finds[index],qty=r.finds.filter(here).reduce((sum,f)=>sum+f.qty,0);
  const old=Object.entries(r.probes).filter(([key])=>key.split(':')[1]===site&&+key.split(':')[2]===zone);
  box.innerHTML=title(t('Мои находки','My finds'),qty+' '+t('шт.','items'))+

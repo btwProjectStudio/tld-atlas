@@ -1,36 +1,32 @@
 'use strict';
-const regionTotal=k=>active.size?mapItems(k).length:byRegion[k].filter(p=>p.j&&allowed(p.j)&&(!hideDone||!run().done.includes(p.id))).length;
+const regionTotal=k=>active.size?mapItems(k).length:!hideDone?noFiltersCount(k):byRegion[k].filter(p=>p.j&&allowed(p.j)&&(!hideDone||!run().done.includes(p.id))).length;
 const passColor=j=>['#bdebd9','#ffda96','#ff984f','#76dfff'][j];
 const passDash=j=>[[2,4],[],[7,5],[1,5]][j];
-const passName=j=>[t('Пеший переход','Walking connection'),t('Железная дорога','Railway'),t('Пещера или шахта','Cave or mine'),t('Катер «Фулмар»','Fulmar boat')][j];
+const passName=j=>[t('Пеший переход','Walking connection'),t('Железная дорога','Railway'),t('Пещера, шахта или тоннель','Cave, mine or tunnel'),t('Катер «Фулмар»','Fulmar boat')][j];
 function swatch(j){
  const d=passDash(j)||[[],[3,5],[]][j-4];
  return `<svg width="62" height="24" viewBox="0 0 62 24" aria-hidden="true" fill="none" stroke="${passColor(j)||['#f5f2d9','#c4d6c3','#79cbdc'][j-4]}" stroke-width="2.5" stroke-linecap="round">
  ${j===1?'<path stroke-width="1.6" d="M5 10H57M5 14H57"/><path stroke-width="11" stroke-dasharray="1.6 6" stroke-linecap="butt" d="M6 12H58"/>':`<path stroke-dasharray="${d.join(' ')}" d="${j===6?'M4 13Q9 6 16 13T30 13T44 13T58 13':'M5 12H57'}"/>`}
  </svg>`;
 }
-const specialExits={412:[17,16],618:[24],647:[24],651:[16,18],652:[17,18],653:[3],654:[3],114:[11],134:[3],21:[17,16],234:[5],425:[22]};
 function destinations(p){
  if(!p||p.kind!=='place')return [];
  const n=+p.id.slice(1);
  if(specialExits[n])return specialExits[n].filter(k=>links(p.k).includes(k));
- if(p.rank!==3)return [];
+ if(p.rank!==3||n===654)return [];
  return links(p.k).filter(k=>normalize(p.name[1]).includes(normalize(A.names[k][1]))||normalize(p.name[0]).includes(normalize(A.names[k][0])));
 }
 function exitDialog(){
  const routes=links(region).map(k=>{
   const paths=crossings(region,k);
-  const pts=byRegion[region].filter(p=>p.rank===3&&destinations(p).includes(k));
+
   return `<section class="passage">${row('region:'+k,swatch(paths[0]),`<b>${nameOf(k)}</b><small>${paths.map(passName).join(' / ')}</small>`,ico('next'))}
-  ${pts.map((o,i)=>btn('select:'+o.id,'target',t('Показать выход','Locate exit')+(pts.length>1?' '+(i+1):''),'link')).join('')}</section>`
+  ${exitNotes(region,k)}</section>`
  }).join('');
- dialog(t('Переходы','Exits')+' · '+nameOf(region),routes+note(t('Название открывает соседний регион. При наличии координат можно отдельно показать точку выхода. Линии на карте мира обозначают связь регионов.','Select a name to open the adjacent region. If an exit is indexed you can also locate it here. Lines on the world map show connections.')));
-}
-function north(){
- return mode==='world'?0:clamp(Number(read('north.'+region))||0,-180,180);
+ dialog(t('Переходы','Exits')+' · '+nameOf(region),([6,19].includes(region)?railButton():``)+routes+note(t('Название открывает соседний регион. При наличии координат можно отдельно показать точку выхода. Линии на карте мира обозначают связь регионов.','Select a name to open the adjacent region. If an exit is indexed you can also locate it here. Lines on the world map show connections.')));
 }
 function compass(){
- const labels=t('СВЮЗ','NESW'),degrees=turns*90+north();
+ const labels=t('СВЮЗ','NESW'),degrees=orientation().deg;
  return `<button type="button" class="rose" data-a="compass" aria-label="${t('Компас и поворот карты','Compass and map rotation')}" title="${t('Повернуть карту','Rotate map')}"><svg viewBox="-50 -50 100 100" aria-hidden="true">
  <circle r="48" fill="#0c202a" stroke="#8eb8b6" stroke-width="1.4"/>
  <g transform="rotate(${degrees})">
@@ -39,19 +35,29 @@ function compass(){
  <path fill="#609f9d" d="M-25 0-5-5 0-3 5-5 25 0 5 5 0 3-5 5Z"/>
  <path fill="#d3ede6" d="M0 29-8 0H8Z"/><path fill="#71aaa8" d="M0 29V0H8Z"/>
  <path fill="#ffb766" d="M0-29-8 0H8Z"/><path fill="#eb7330" d="M0-29V0H8Z"/>
- <circle r="4.5" fill="#10222b" stroke="#fff6d8" stroke-width="1.5"/></g></svg></button>`;
+ <circle r="4.5" fill="#10222b" stroke="#fff6d8" stroke-width="1.5"/></g>
+ <g class="aim" opacity="0"><path d="M-5-26L0-33L5-26L0-13Z" stroke="#052933" stroke-width="2" fill="#63fff4"/><path d="M-3-26L0-30L3-26L0-18Z" fill="#80ffef"/></g></svg></button>`;
 }
 function navigation(){
- dialog(t('Компас','Compass'),`<div class="navigation">${compass()}<div><b>${area()}</b>${note(t('Верх экрана','Top of screen')+' · '+((720-turns*90-north())%360)+'°')}</div></div>`+
- `<div class="split">${btn('turn:-1',null,'↶ 90°','secondary')}${btn('turn:'+(-turns),null,t('Вернуть вид','Reset view'),'secondary')}${btn('turn:1',null,'90° ↷','secondary')}</div>`+
- note(t('Оранжевая стрелка показывает север карты. Угол рядом с X и Y отсчитывается от севера по часовой стрелке, от центра экрана к курсору.','Orange points to map north. The bearing beside X and Y runs clockwise from north, from the centre of the screen to the pointer.'))+
+ dialog(t('Компас','Compass'),`<div class="navigation">${compass()}<div><b>${area()}</b>${note(t('Верх экрана','Top of screen')+' · '+Math.round((720-orientation().deg)%360)%360+'°')}</div></div>`+
+ `<div class="split">${btn('turn:-1',null,'↶ 90°','secondary')}${btn('northReset',null,t('Вернуть вид','Reset view'),'secondary')}${btn('turn:1',null,'90° ↷','secondary')}</div>`+
+ (origin()?title(t('Я здесь','I am here'))+note(esc(label(origin())))+btn('origin','close',t('Снять точку отсчёта','Clear origin'),'link'):'')+
+ note(t('Бирюзовый указатель ведёт к курсору или выбранной цели. Нажмите «Я здесь» на ориентире или своей метке и выберите цель. При перетаскивании на телефоне целью служит центр экрана.','The teal pointer aims at the cursor or selected target. Choose “I am here” on a landmark or personal pin, then pick a destination. When panning on a phone, aim with the centre of the screen.'))+
+ note(t('Оранжевая стрелка показывает север карты. Угол рядом с X и Y отсчитывается от севера по часовой стрелке, от вашей точки или центра карты.','Orange points to map north. The bearing beside X and Y runs clockwise from north, from your origin or the centre of the map.'))+
  note(t('Карта не видит направление взгляда персонажа. В игре направление брошенной палки и положение солнца могут расходиться с севером карты.','The map cannot read your character’s facing. The in-game stick and sun can differ from map north.'))+
- (mode==='world'?'':title(t('Поправка для региона','Region calibration'))+
- note(t('По умолчанию север наверху исходного листа. Для своего ориентира укажите отклонение вправо со знаком плюс или влево со знаком минус. Поправка запомнится для этого региона.','By default north is up on the original sheet. To use your own reference enter a positive clockwise or negative counterclockwise offset. This setting is saved per region.'))+
- `<form id="offset" class="split"><input type="number" aria-label="${t('Градусы','Degrees')}" min="-180" max="180" required value="${north()}"><button type="submit" class="accent">${t('Применить','Apply')}</button>${btn('orient:0',null,'0°','secondary')}</form>`));
- if($('offset'))$('offset').onsubmit=e=>{e.preventDefault();northOffset(+$('offset').elements[0].value)};
+ title(t('Поворот карты','Map rotation'))+
+ note(t('От −180° до 180°. Положительный угол вращает карту и компас по часовой стрелке. У каждого региона свой угол.','Use −180° to 180°. A positive angle rotates the map and compass clockwise. Each region remembers its own angle.'))+
+ `<form id="offset" class="split"><input type="number" step="1" aria-label="${t('Градусы','Degrees')}" min="-180" max="180" required value="${Math.round((orientation().deg+540)%360-180)}"><button type="submit" class="accent">${t('Применить','Apply')}</button>${btn('northReset',null,'0°','secondary')}</form>`);
+ $('offset').onsubmit=e=>{e.preventDefault();northOffset(+$('offset').elements[0].value)};
 }
-function northOffset(n){save('north.'+region,clamp(n,-180,180));toolbar();navigation()}
+function northOffset(n){
+ turns=0;
+ save('north.'+(mode==='world'?'world':region),clamp(n,-180,180));
+ angleCache={};$('dialog').close();
+ const ratio=z/fit;
+ fit=baseScale();z=clamp(ratio*fit,.72*fit,mode==='world'?.45:5);
+ position=null;constrain();toolbar();frame();
+}
 function worldLabels(){
  const small=w<720,compact=w<590||h<420;
  const ordered=K.filter(k=>inFrame(...A.boxes[k])).map(k=>{
@@ -150,7 +156,20 @@ function mountain(x,y,s){
  fill('M-.65-.29-.46-.46-.4-.4-.06-1 .08-.85 .15-.9 .44-.4 .55-.42 .73-.21 .55-.34 .46-.27 .15-.73 .16-.51-.05-.84-.17-.49-.24-.52-.38-.29-.45-.39Z',day?'#f7f6ed':'#9cbfbd');
  fill('M-.23-.41-.15-.45-.28-.17-.25-.34-.52-.18Z M.12-.46 .25-.3 .13-.38 .1-.31Z',day?'#d8dcc7':'#6d9998');ctx.restore();
 }
-const coast='M-900 9300Q-1500 6100 3000 5180T7900 2750L10600 3250 11500 2580 13000 2910Q14100 1810 16100 2170L17600 100 20000-730 21600 180 22600-500 24900-330 25900 340 28300 80 30100 1690 29700 3750 28100 5030 27400 6820 28500 8230 28200 9370 29800 9280 31400 10500 30900 11430 29830 11140 28800 11510 27100 10900 26600 11310 25400 10480 24800 9940 23000 9990 21400 11140 20700 12660 19300 12400 18100 12000 17400 13720 14700 13520 13300 12270 9900 12600 8300 13580 5000 13350 3500 13940 1030 13400-430 11700Z';
+// Perturb intermediate points only. Leave ports and channel ends fixed.
+function coastline(){
+ const shape=new Path2D(),r=rng(1135);
+ const nodes=[[-900,9300],[180,7240],[3000,5180],[4340,4660],[7900,2750],[10600,3250],[11500,2580],[13000,2910],[14800,2240],[16100,2170],[17600,100],[20000,-730],[21600,180],[22600,-500],[24900,-330],[25900,340],[28300,80],[30100,1690],[29700,3750],[28100,5030],[27400,6820],[28500,8230],[28200,9370],[29800,9280],[31400,10500],[30900,11430],[29830,11140],[28800,11510],[27100,10900],[26600,11310],[25400,10480],[24800,9940],[23000,9990],[21400,11140],[20700,12660],[19300,12400],[18100,12000],[17400,13720],[14700,13520],[13300,12270],[9900,12600],[8300,13580],[5000,13350],[3500,13940],[1030,13400],[-430,11700]];
+ const edge=(x,y,u,v)=>{
+  if(Math.hypot(u-x,v-y)<94){shape.lineTo(u,v);return}
+  const jitter=(r()-.5)*.24,a=(u+x)/2+(v-y)*jitter,b=(v+y)/2+(x-u)*jitter;
+  edge(x,y,a,b);edge(a,b,u,v);
+ };
+ shape.moveTo(...nodes[0]);
+ nodes.forEach((v,i)=>edge(...v,...nodes[(i+1)%nodes.length]));
+ shape.closePath();return shape;
+}
+const coast=coastline();
 function paintOcean(){
  const ink=day?'#76aebc':'#143a4b',accent=day?'#346e7f55':'#5c9ca74d';
  const [vw,vh]=viewSize();
@@ -159,15 +178,15 @@ function paintOcean(){
  ctx.fillStyle=ocean;ctx.fillRect(cx-vw/z/2,cy-vh/z/2,vw/z+1,vh/z+1);
  const r=rng(311);
  for(let i=0;i<580;i++){
-  const x=r()*45000-5500,y=r()*24000-5500;
+  const x=r()*45000-5500,y=r()*24000-5500,wx=.5+r(),wy=.5+r();
   if(!inFrame(x,y,400,80))continue;
-  ctx.save();ctx.translate(x,y);ctx.scale(.5+r(),.5+r());line('M0 0q45-30 90 0t90 0t90 0m-170 42q45 30 90 0',accent,1/z);ctx.restore();
+  ctx.save();ctx.translate(x,y);ctx.scale(wx,wy);line('M0 0q45-30 90 0t90 0t90 0m-170 42q45 30 90 0',accent,1/z);ctx.restore();
  }
- for(const d of [2100,1560,1060,670,396,140]){
+ for(const d of [1750,1130,660,350,140]){
   line(coast,accent,d);line(coast,ink,Math.max(d-2/z,1));
  }
  fill(coast,day?'#afc6af':'#223f42');line(coast,day?'#668883':'#597872',1/z);
- for(const d of [92,186,314,493,750,1110,1696]){
+ for(const d of [115,280,620,1140]){
   ctx.save();ctx.clip(path(coast));line(coast,day?'#31584618':'#a2ccbe0f',d,[1/z,7/z]);ctx.restore();
  }
  for(const [x,y,a,b,n,s] of [[-300,6270,10800,-2330,23,800],[350,8670,4830,-1270,11,490],[8050,4980,8600,-2690,17,660],[15800,6100,2840,-4440,16,480],[9980,10250,3320,-1240,7,450],[19550,4000,2910,-1320,8,425],[26300,5480,2730,-1900,10,420],[21700,8880,910,-4570,12,370],[27720,8390,680,950,5,275],[6950,9960,4760,790,10,410]]){
@@ -191,20 +210,17 @@ function relief(k,land,overview){
  const [x,y,w0,h0]=A.boxes[k];
  if(!topo[k]){
   const r=rng(81*k),lines=new Path2D(),ridges=new Path2D(),rocks=new Path2D(),peaks=[];
-  const data=byRegion[k].map(p=>[p.x-x,p.y-y]);
-  for(let i=0;i<120;i++){
-   const a=r()*w0,b=r()*h0;
-   const d=Math.min(...data.map(([u,v])=>(a-u)**2+(b-v)**2));
-   if(d<5200)continue;
-   const m=clamp(Math.sqrt(d)*.96,50,290),phase=r()*5;
-   if(d>46000&&r()<.32)peaks.push([a,b,m*.57]);
-   for(let j=1;j<=6;j++){
-    const ring=new Path2D();
-    for(let n=0;n<36;n++){
-      const q=n*2*Math.PI/36,R=m*(.27+j*.16)*(1+.12*Math.sin(q*5+phase)+.17*Math.sin(3*q)+.07*Math.sin(q*8-phase));
-      ring[n?'lineTo':'moveTo'](a+R*Math.cos(q),b+R*.6*Math.sin(q)+R*.15*Math.cos(q));
+  // Hachures around mapped ledges and cave mouths, without guessing hill summits.
+  const rock=landforms[k][5];
+  for(const polygon of rock.split('M').slice(1)){
+   const v=polygon.split('Z')[0].split(' ').map(Number);
+   for(let i=0;i<v.length-2;i+=2){
+    let u=v[i],b=v[i+1],dx=v[i+2]-u,dy=v[i+3]-b;
+    const steps=Math.ceil(Math.hypot(dx,dy)/14);
+    for(let n=0;n<steps;n++){
+     const a=u+dx*n/steps,j=b+dy*n/steps;
+     rocks.moveTo(a,j);rocks.lineTo(a+4,j+5);
     }
-    ring.closePath();lines.addPath(ring);if(j===3)ridges.addPath(ring);
    }
   }
   for(const p of byRegion[k]){
@@ -263,3 +279,46 @@ function siteIndex(k,x,y){
  ctx.restore();
 }
 
+
+// Architectural and vegetation symbols. No guessed item or entrance pins.
+const hamlets={};
+function settlement(k,x,y,land,sea){
+ if(!hamlets[k]){
+  const shade=new Path2D(),walls=new Path2D(),snow=new Path2D(),stones=new Path2D(),logs=new Path2D();
+  const r=rng(k*281);
+  for(const p of byRegion[k]){
+   const u=p.x-x,v=p.y-y;
+   if([14,15,16,17,31].includes(p.j)){
+    const half=p.j===31?31:p.j===17?10:p.j===16?14:20,b=p.j===31?8:p.j===17?8:13;
+    shade.rect(u-half+8,v-b+8,2*half,2*b);
+    walls.rect(u-half,v-b,2*half,2*b);
+    if(p.j===16){logs.moveTo(u-half,v-b);logs.lineTo(u+half,v+b);logs.moveTo(u+half,v-b);logs.lineTo(u-half,v+b)}
+    else{
+     snow.rect(u-half+2,v-b+2,2*half-4,b-2);
+     snow.rect(u-5,v+b-1,10,6);
+    }
+   }
+   if([11,12,13,22,76].includes(p.j))for(let i=0;i<6;i++){
+    const a=u+r()*84-42,b=v-21-r()*33,m=2+r()*6;
+    stones.moveTo(a-m,b);stones.lineTo(a,b-m);stones.lineTo(a+m*1.6,b+m*.2);stones.closePath();
+   }
+   if(k===3&&['l187','l171'].includes(p.id)){
+    for(let i=0;i<(p.id==='l171'?32:15);i++){
+     const a=u+r()*180-90,b=v+r()*105-52,m=16+26*r(),d=r()*28-14;
+     logs.moveTo(a,b);logs.lineTo(a+m,b+d);
+     logs.moveTo(a+m*.38,b+d*.38);logs.lineTo(a+m*.29,b+d*.38-7);
+     logs.moveTo(a+m*.65,b+d*.65);logs.lineTo(a+m*.72,b+d*.65+6);
+    }
+   }
+  }
+  hamlets[k]={shade,walls,snow,stones,logs};
+ }
+ const {shade,walls,snow,stones,logs}=hamlets[k];
+ ctx.save();
+ ctx.clip(land,'evenodd');
+ fill(stones,day?'#77928e':'#799994');line(stones,day?'#506f69':'#253c45',1.8);
+ line(logs,day?'#75604c':'#152b30',5);line(logs,day?'#96775b':'#ac9472',2);
+ ctx.restore();
+ fill(shade,'#152c3460');fill(walls,day?'#9d876f':'#926d56');line(walls,day?'#5c685f':'#142936',2);
+ fill(snow,day?'#fff9e2':'#dfccab');
+}

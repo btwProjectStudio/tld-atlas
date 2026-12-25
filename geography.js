@@ -124,18 +124,55 @@ survey[21][3]='M3 54L7 42Q13 23 17 38S27 44 32 46M34 46L45 29 51 27 60 14 M70 24
 survey[12][5]='M47 3Q40 13 43 18 M65 2L68 16 64 25 65 34';
 survey[13][5]='M34 94L30 86 29 76 32 72 39 72 42 66 M92 98L90 89 87 84 82 80';
 survey[7][5]='M7 86L13 81 18 75 31 76 40 78 M42 78L51 74 54 65 M92 17L84 21 82 26 M5 25L12 30';
-function buildSurvey(){
- const rows={},cache=new Map();
- function scaled(d,matrix){
-  if(!d)return null;
-  let p=new Path2D();p.addPath(new Path2D(d),matrix);
-  return p;
+// An independent path per level. Survey positions stay in original regional coordinates.
+const ridgesByRegion={}, shell={}, tinyAreas={};
+function roundedSurvey(s,scale=0.28){
+ if(!s)return null;
+ const shape=new Path2D();
+ for(const path of s.split('M').slice(1)){
+  const a=path.split('Z')[0].trim().split(' ').map(Number),n=a.length;
+  shape.moveTo((a[0]+a[n-2])/2,(a[1]+a[n-1])/2);
+  for(let i=0;i<n;i+=2){
+   const u=a[i],v=a[i+1],x=a[(i+2)%n],y=a[(i+3)%n];
+   shape.lineTo(u+scale*(a[(i+n-2)%n]-u),v+scale*(a[(i+n-1)%n]-v));
+   shape.quadraticCurveTo(u,v,u+scale*(x-u),v+scale*(y-v));
+  }
+  shape.closePath();
  }
+ return shape;
+}
+function buildSurvey(){
+ const rows={};
  for(const k of K){
   const [,,width,height]=A.boxes[k],mx=new DOMMatrix().scale(width/100,height/100);
-  rows[k]=Array.from(survey[k],(d,i)=>scaled(i?d:coverage[k],mx));
+  const local=d=>{if(!d)return null;const p=new Path2D();p.addPath(new Path2D(d),mx);return p};
+  const [base,lake,shelf,high,deep,cliff]=landforms[k];
+  const major=d=>d.split('M').filter(t=>t.length>140).map(t=>'M'+t).join('');
+  const hull=base.split('M').sort((a,b)=>b.length-a.length)[0];
+  const main=roundedSurvey(base),water=roundedSurvey(lake);
+  shell[k]=roundedSurvey('M'+hull);
+  tinyAreas[k]=[roundedSurvey(major(base))||main,roundedSurvey(major(lake))];
+  ridgesByRegion[k]=[roundedSurvey(shelf),roundedSurvey(high),roundedSurvey(deep),roundedSurvey(cliff)];
+  rows[k]=[main,water,...[2,3,4,5].map(i=>local(survey[k][i]))];
  }
  return rows;
 }
 const terrain=buildSurvey();
+function shadeCliffs(k,overview){
+ const [first,second,,steep]=ridgesByRegion[k];
+ if(steep&&!overview){
+  fill(steep,day?'#77938c':'#152b36');
+  ctx.save();ctx.clip(steep,'evenodd');
+  for(const [w0,c] of [[85,'#91afb02b'],[49,'#98aeac43'],[20,'#bfc9be45']])line(steep,c,w0);
+  line(steep,day?'#32596280':'#c3dace63',30,[1.3,6]);
+  ctx.restore();
+ }
+ for(const [d,shade] of [[first,day?'#aac2a6':'#41685c'],[second,day?'#93aba7':'#4c7474']]){
+  if(!d)continue;
+  fill(d,shade);line(d,day?'#638579':'#86b4a9',Math.max(1.5,.9/z));
+  if(!overview){
+   ctx.save();ctx.clip(d,'evenodd');line(d,day?'#2435373d':'#032f394f',30,[1/z,4/z]);ctx.restore();
+  }
+ }
+}
 

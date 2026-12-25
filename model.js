@@ -37,7 +37,7 @@ function shortest(start,end){
   return [];
 }
 const runId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,'0')).join('');
-const blank=()=>({uid:runId(),surveys:[],title:'',done:[],stars:[],notes:[],stock:[],presets:[],journal:'',level:1,probes:{},finds:[]});
+const blank=()=>({uid:runId(),tallies:{},surveys:[],title:'',done:[],stars:[],notes:[],stock:[],presets:[],journal:'',level:1,probes:{},finds:[]});
 const fresh=()=>({schema:'bps-tld-1',current:0,runs:[blank()]});
 function validate(v){
   const check=x=>{if(!x)throw Error('Invalid BPS data')};
@@ -84,7 +84,10 @@ function validate(v){
     const surveys=r.surveys??[];
     check(Array.isArray(surveys)&&surveys.length<=12000);
     check(surveys.every(k=>typeof k==='string'&&/^[0-4]:(?:l\d+|m\d+-\d+):[0-9]$/.test(k)&&items.has(k.split(':')[1])));
-    return {uid,surveys:[...new Set(surveys)],title:r.title,level,finds,probes:{...probes},notes,stock,presets,done:refs(r.done),stars:refs(r.stars),journal:r.journal};
+    const tallies=r.tallies??{};
+    check(typeof tallies==='object'&&!Array.isArray(tallies)&&Object.keys(tallies).length<=items.size*5);
+    for(const [key,n] of Object.entries(tallies))check(/^[0-4]:m\d+-\d+$/.test(key)&&items.get(key.slice(2))?.j&&Number.isInteger(n)&&n>=0&&n<=9999);
+    return {uid,tallies:{...tallies},surveys:[...new Set(surveys)],title:r.title,level,finds,probes:{...probes},notes,stock,presets,done:refs(r.done),stars:refs(r.stars),journal:r.journal};
   });
   return {schema:v.schema,current:v.current,runs};
 }
@@ -155,6 +158,15 @@ function linkURL(includePoint=false){
   if(mode!=='map')q.set('view',mode);
   if(active.size)q.set('types',[...active].join(','));
   if(route.length)q.set('route',[route[0],route.at(-1)].map(k=>A.slugs[k]).join(','));
+  if(includePoint&&$('dialog').open){
+    const train=$('dialog').querySelector('[data-rail]');
+    if(train){q.set('rail',train.dataset.rail);return url.href}
+    if(viewing&&$('findSlot')){
+      q.set('region',A.slugs[viewing.k]);q.delete('view');q.set('site',viewing.id);
+      q.set('floor',String(floorIndex));q.set('point',viewing.id);
+      return url.href;
+    }
+  }
   if(includePoint&&selected&&items.has(selected))q.set('point',selected);
   return url.href;
 }

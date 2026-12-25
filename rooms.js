@@ -31,12 +31,20 @@ const fixtures={
 };
 fixtures[80]=fixtures[28];fixtures[81]='<path class="steel" d="M10 64h70v6H10zM15 11h44v11H31v38H15zM45 22h14v11H45zM34 42h44v6H34zM49 48h10v15H49z"/><path d="M52 33v6M69 51h8v7h-8z"/>';
 const extraStations={
+ '118.office':['table','counter','shelves'],'118.vault':['locker'],'130.store':['counter','shelves'],
+ '119.lower':['table'],'126.lower':['table'],'119.upper':['chest'],'126.upper':['chest'],
+ '93.lower':['table'],'93.upper':['chest'],'324.upper':['chest'],'329.upper':['chest'],
+ '324.cellar':['shelves'],'329.cellar':['shelves'],'372.store':['shelves','counter'],'344.kitchen':['counter'],
+ '399.main':['table'],'410.main':['shelves'],'402.main':['chest'],'628.main':['table'],'22.main':['shelves'],
  '181.lower':['counter'],'181.upper':['chest'],'192.main':['shelves'],'196.main':['shelves'],
  '344.office':['table'],'71.upper':['shelves'],'93.cellar':['shelves'],'229.lounge':['table'],
  '398.main':['board'],'298.main':['table'],'68.site':['shelves','table'],'229.shop':['locker'],
- '372.store':['shelves'],'390.upper':['shelves'],'390.lower':['chest'],'324.lower':['table'],'329.lower':['table']
+ '390.upper':['shelves'],'390.lower':['chest'],'324.lower':['table'],'329.lower':['table']
 };
 const fieldTips={
+ '22.yard.28':['Осмотрите верстак снаружи рядом с бочкой.','Look outside by the barrel for a workbench.'],
+ '399.main.table':['В первых трёх режимах проверяйте стол у печи на наличие ножа.','On the first three presets, check the table by the stove for a knife.'],
+ '410.main.25':['Загляните в углы комнаты с кроватью. Здесь находили рецепт супа.','Check the corners of the bedroom. Players report finding the soup recipe here.'],
  '181.lower.counter':['Игроки находили лупу за книжной полкой и под стойкой. Данные прежних сборок.','Older player reports place a lens behind the bookshelf or below the counter.'],
  '181.upper.25':['В старых прохождениях лупу находили под кроватью у печи.','Older runs recorded a magnifying lens beneath the bed near the stove.'],
  '181.upper.chest':['Проверьте пространство между ящиками и стеной у стола.','Check the gap between the crates and the wall beside the table.'],
@@ -59,8 +67,8 @@ function stationList(p,zone){
 function room(p,zone,current=0){
  const ids=stationList(p,zone);if(!ids.length)return '';
  const selected=ids[current],tip=fieldTips[p.id.slice(1)+'.'+zone.key+'.'+selected]||inspection[selected].slice(2);
- return title(t('Где искать','Where to look'))+`<div class="room">
- <div class="segments stations">${ids.map((id,i)=>chips('fixture:'+i,`<svg viewBox="-4 -30 100 106" aria-hidden="true"><g class="fixture">${fixtures[id]}</g></svg>`+inspection[id][lang],current===i)).join('')}</div>
+ return floorDrawing(p,zone,selected,ids)+title(t('Где искать','Where to look'))+`<div class="room">
+ <div class="segments stations">${ids.map((id,i)=>chips('fixture:'+i,`<svg viewBox="-4 -30 100 106" aria-hidden="true"><g class="fixture">${fixtures[id]}</g></svg>`+(floorGuides[p.id.slice(1)+'.'+zone.key]?(i+1)+' · ':'')+inspection[id][lang],current===i)).join('')}</div>
  ${note(tip[lang])}</div>`;
 }
 function inspectFixture(i){

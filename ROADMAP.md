@@ -6,8 +6,8 @@
 
 ### Ближайшие проверки
 
-1. Выяснить причину длинных кадров при масштабировании на Загадочном озере. Сравнить первое приближение с повторным.
-2. Сохранить фокус при переключении группы и отдельной метки с клавиатуры. Проверить повторное нажатие Enter и пробела, порядок Tab, прокрутку и управление касанием.
+1. Сравнить GPU и время показа кадра при зуме на реальном ПК и телефоне. При DPR 2 и 2,25 сохранить исходную текстуру до совпадения пикселей.
+2. Проверить работу с клавиатурой в маршрутах и журнале. Исключить случайную активацию действий над соседней записью.
 3. Оставить замеры троса у костра за мостом и в проходе между тросами отдельно от Высокого луга до подтверждения привязки. Для планов этажей нужны подтверждённые входы и переходы. Для животных на «Страданиях» нужны независимые данные о численности.
 
 ### Варианты для обсуждения
@@ -19,8 +19,8 @@
 
 ### Next checks
 
-1. Investigate long frames during zoom at Mystery Lake. Compare the first zoom with subsequent attempts.
-2. Preserve keyboard focus when toggling a category or a single pin type. Test repeated Enter and Space, Tab order, scrolling and touch.
+1. Measure GPU load and presentation time during zoom on physical devices. Keep the original texture at DPR 2 and 2.25 pending pixel parity.
+2. Check keyboard navigation in routes and journals. Avoid moving focus to actions on adjacent records.
 3. Keep the rope surveys by the campfire beyond the bridge and between the ropes separate from High Meadow until the link is verified. Floor plans need confirmed entrances and connections. Misery wildlife abundance needs independent evidence.
 
 ### Options for discussion

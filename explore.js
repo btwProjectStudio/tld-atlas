@@ -137,23 +137,73 @@ function siteBadges(p){
  const label=photos&&captures[p.id].every(a=>/пример/i.test(a[3]))?t('Примеры','Examples'):t('Кадры','Shots');
  return (count?' · '+t('Схемы','Plans')+' '+count:'')+(photos?' · '+label+' '+photos:'');
 }
+const siteTerms=new Map();
 function siteList(){
  const back=$('findSlot')&&siteReturn?.region===region?siteReturn:null;
  let tab=back?.tab||0;
  const options=[t('Все','All'),t('Несколько зон','Multi-zone'),t('С фото','Photos'),t('Планы','Plans')];
  const named=sites[region],remote=K.filter(k=>k!==region).flatMap(k=>sites[k]);
  dialog(t('Здания и пещеры','Buildings and caves'),`<input type="search" autocomplete="off" id="siteQuery" placeholder="${t('Поиск по острову','Search island')}" aria-label="${t('Поиск зданий','Search buildings')}">`+note(t('Сначала показан выбранный регион. Введите название места или региона для поиска по всей карте.','The current region appears first. Search for a location or region to look across the map.'))+'<div id="siteRows"></div>');
- const populate=()=>{
-  const q=normalize($('siteQuery').value);
+ const field=$('siteQuery'),body=field.closest('.body'),rows=$('siteRows');
+ const chunk=24,markup=new Map();
+ let local=[],other=[],shown=0,more=null;
+ function append(amount){
+  const end=Math.min(shown+amount,local.length+other.length);
+  let html='';
+  for(let i=shown;i<end;i++){
+   if(!i&&local.length)html+=title(nameOf(region),local.length);
+   if(i===local.length)html+=title(t('Другие регионы','Other regions'),other.length);
+   const p=i<local.length?local[i]:other[i-local.length];
+   if(!markup.has(p.id))markup.set(p.id,row('enter:'+p.id,glyph(p.j||(under(p)?12:14)),`<b>${esc(label(p))}</b><small>${vicinityName(p)}${siteBadges(p)}</small>`,ico('next',16),profiles[p.id]?'surveyed':''));
+   html+=markup.get(p.id);
+  }
+  const keyboard=more&&document.activeElement===more;
+  more?.remove();
+  const prev=rows.lastElementChild;
+  rows.insertAdjacentHTML('beforeend',html);
+  shown=end;
+  const remaining=local.length+other.length-shown;
+  more=null;
+  if(remaining){
+   more=document.createElement('button');
+   more.type='button';more.className='secondary';more.id='moreSites';
+   more.textContent=t('Показать ещё','Show more')+' · '+Math.min(chunk,remaining)+t(' из ',' of ')+remaining;
+   more.onclick=()=>append(chunk);
+   rows.append(more);
+  }
+  if(keyboard){
+   const next=prev.nextElementSibling;
+   (next.matches('button')?next:next.nextElementSibling)?.focus({preventScroll:true});
+  }
+ }
+ function populate(depth=chunk){
+  const q=normalize(field.value);
   const find=s=>s.filter(p=>{
    if(tab===1&&!(profiles[p.id]?.layout.length>1))return false;
    if(tab===2&&!captures[p.id])return false;
    if(tab===3&&!samplePlans[p.id]&&!profiles[p.id]?.layout.some(z=>guideOf(p,z)))return false;
-   return !q||normalize(p.name.join(' ')+' '+regions[p.k]).includes(q);
+   if(!q)return true;
+   if(!siteTerms.has(p.id))siteTerms.set(p.id,normalize(p.name.join(' ')+' '+regions[p.k]));
+   return siteTerms.get(p.id).includes(q);
   });
-  const section=(txt,group)=>group.length?title(txt,group.length)+group.map(p=>row('enter:'+p.id,glyph(p.j||(under(p)?12:14)),`<b>${esc(label(p))}</b><small>${vicinityName(p)}${siteBadges(p)}</small>`,ico('next',16),profiles[p.id]?'surveyed':'')).join(''):'';
-  $('siteRows').innerHTML=section(nameOf(region),find(named))+section(t('Другие регионы','Other regions'),find(q||tab?remote:remote.filter(p=>profiles[p.id])))||note(t('Нет совпадений','No matches'));
- };
+  const here=find(named),away=find(q||tab?remote:remote.filter(p=>profiles[p.id]));
+  // Equivalent queries can share both the rendered prefix and scroll position.
+  if(shown&&here.length===local.length&&away.length===other.length&&
+    here.every((p,i)=>p===local[i])&&away.every((p,i)=>p===other[i]))return;
+  local=here;other=away;
+  rows.replaceChildren();more=null;shown=0;
+  if(local.length+other.length)append(depth);
+  else rows.innerHTML=note(t('Нет совпадений','No matches'));
+ }
+ body.addEventListener('scroll',()=>{
+  if(more&&document.activeElement!==more&&body.scrollHeight-body.clientHeight-body.scrollTop<640)append(chunk);
+ },{passive:true});
+ body.addEventListener('keydown',e=>{
+  if(shown&&e.key==='End'&&e.target!==field){
+   e.preventDefault();if(more)append(local.length+other.length);
+   rows.lastElementChild.focus();
+  }
+ });
  const bar=document.createElement('div');bar.className='segments floors';bar.id='siteFilters';
  options.forEach((v,i)=>{
   const b=document.createElement('button');b.type='button';b.textContent=v;
@@ -165,13 +215,11 @@ function siteList(){
   bar.append(b);
  });
  $('siteQuery').after(bar);
- const field=$('siteQuery');
- field.value=back?.q||'';field.oninput=populate;populate();
- const body=field.closest('.body');
+ field.value=back?.q||'';field.oninput=()=>populate();populate(back?.shown||chunk);
  if(back)restoreDialogRow(body,back);
  body.addEventListener('click',e=>{
   const button=e.target.closest('button[data-a^="enter:"]');
-  if(button)siteReturn={q:field.value,...dialogRowPosition(body,button),tab,region};
+  if(button)siteReturn={q:field.value,...dialogRowPosition(body,button),tab,region,shown};
  },{capture:true});
 }
 function openInterior(id,requested=0){

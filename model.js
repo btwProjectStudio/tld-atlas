@@ -136,8 +136,11 @@ const linkedRegion=idOf(params.get('region'))||items.get(params.get('point'))?.k
 let region=linkedRegion||idOf(read('region'))||3;
 // Remembering the last region never counts as selecting one on the world map.
 let mode=linkedRegion&&params.get('view')!=='world'?'detail':'world';
-let spoilerFree=params.get('pins')==='none';
-let active=new Set((params.get('types')||'').split(',').map(Number).filter(x=>types.includes(x)));
+// The all-pins choice belongs to the current visit only. Legacy view=detail
+// links describe the map viewport, never consent to reveal its contents.
+let revealedRegion=null;
+const allPinsShown=()=>mode==='detail'&&revealedRegion===region;
+const spoilerFree=()=>!active.size&&!allPinsShown();
 let page='map', openGroup=-1, search='', mobileOpen=false, collapsed=mode==='world'&&!params.has('types')&&!params.has('route');
 let selected=null, placing=false, hideDone=read('hide')==='1', namesOn=true;
 let day=read('palette')==='day', meridian=region, destination=region===4?3:4, route=[], pace=+read('pace')||'';
@@ -145,11 +148,14 @@ let journalTab='notes', resultPage=0;
 const mobile=()=>window.matchMedia('(max-width: 800px), (max-height: 510px)').matches;
 const hardExclusions=new Set([46,47,48,49,52,53,102]);
 const allowed=j=>run().level<3||!hardExclusions.has(j);
-function mapItems(k=region){
- const checks=hideDone?done():null;
- return byRegion[k].filter(p=>p.j&&allowed(p.j)&&(active.size?active.has(p.j):!spoilerFree)&&!checks?.has(p.id));
-}
 const visibleTypes=()=>types.filter(allowed);
+let active=new Set((params.get('types')||'').split(',').map(Number).filter(x=>types.includes(x)&&allowed(x)));
+if(params.get('pins')==='none'||active.size===visibleTypes().length)active.clear();
+function mapItems(k=region){
+ if(!active.size&&(!allPinsShown()||k!==region))return [];
+ const checks=hideDone?done():null;
+ return byRegion[k].filter(p=>p.j&&allowed(p.j)&&(!active.size||active.has(p.j))&&!checks?.has(p.id));
+}
 
 const isCustom=o=>o?.id?.startsWith('n');
 const personalColors=['#ffaf58','#61dfc7','#ff8583','#b39bff'];
@@ -159,8 +165,8 @@ function linkURL(includePoint=false){
   const q=url.searchParams;
   q.set('region',A.slugs[region]);q.set('lang',t('ru','en'));
   q.set('view',mode);
-  if(spoilerFree&&!active.size)q.set('pins','none');
-  if(active.size)q.set('types',[...active].join(','));
+  if(active.size&&active.size<visibleTypes().length)q.set('types',[...active].join(','));
+  else q.set('pins','none');
   if(route.length)q.set('route',[route[0],route.at(-1)].map(k=>A.slugs[k]).join(','));
   if(includePoint&&footpath&&mode!=='world')q.set('walk',String(footpath.index));
   if(includePoint&&$('dialog').open){

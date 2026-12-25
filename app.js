@@ -2,13 +2,18 @@
 function goHome(){
  $('dialog').close();$('popup').hidden=true;$('hover').hidden=true;
  selected=viewing=originPin=footpath=null;search='';active.clear();openGroup=-1;resultPage=0;
- page='map';mode='world';collapsed=true;placing=mobileOpen=hideDone=spoilerFree=false;
+ page='map';mode='world';collapsed=true;placing=mobileOpen=hideDone=false;revealedRegion=null;
  namesOn=true;route=[];storeAngle('world',0);angleCache={};turns=0;position=null;meridian=region;destination=region===4?3:4;
  render();measure();resetCamera();
 }
-function changeRegion(k,preserve=false){
+function changeRegion(k,{preserve=false,reveal=false,filter=null}={}){
  if(!K.includes(k))return;
+ // Only a filter deliberately chosen on the world map follows a normal click.
+ if(mode!=='world'||filter!==null)active.clear();
+ if(filter!==null&&allowed(filter))active.add(filter);
+ revealedRegion=null;
  footpath=originPin=null;turns=0;position=null;region=k;mode='detail';selected=null;placing=false;
+ if(reveal)showAllPins();
  if(!preserve){page='map';search='';if(!route.length)meridian=k}
  mobileOpen=false;$('popup').hidden=true;resetCamera(true);render();
 }
@@ -19,24 +24,24 @@ function pickPage(id){
  render();
 }
 function showAllPins(){
- active.clear();spoilerFree=false;namesOn=true;
+ active.clear();revealedRegion=region;namesOn=true;
  hideDone=false;save('hide','0');
 }
-function setMode(m){
- if(m!=='world'&&m!=='detail')return;
- if(m==='detail'&&mode==='world')return choosePinRegion();
- cancelWheel();
- footpath=null;
- if(m==='detail')showAllPins();
- if(m==='world'&&page==='regions')page='map';
- if(m==='world'&&page==='results')page='map';
+function requestAllPins(){
+ if(mode==='world')return choosePinRegion();
+ if(allPinsShown())return;
+ confirmAllPins();
+}
+function showWorld(keepFilters=false){
+ cancelWheel();footpath=null;revealedRegion=null;
+ if(!keepFilters)active.clear();
+ if(page==='regions'||page==='results')page='map';
  search='';mobileOpen=false;placing=false;closePopup();
- const fitAgain=mode==='world'||m==='world';
- mode=m;if(fitAgain){originPin=null;turns=0;position=null;resetCamera()}render();
+ mode='world';originPin=null;turns=0;position=null;resetCamera();render();
 }
 function flip(a,id){const i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1)}
 function filterChanged(){
- if(active.size)spoilerFree=false;
+ if(active.size)revealedRegion=null;
  footpath=null;
  closePopup();toolbar();list(true);syncURL();
 }
@@ -143,7 +148,7 @@ function action(raw){
   case 'findSite':{const f=run().finds[j];openInterior(f.site,f.zone);return}
   case 'findEdit':findForm(j);return;
   case 'distribution':$('seriesRows').innerHTML=surveyRows(j);for(const b of $('series').children)b.classList.toggle('active',b.dataset.a===raw);return;
-  case 'groupMap':active=new Set([+raw.split(':')[2]]);hideDone=false;$('dialog').close();changeRegion(j);return;
+  case 'groupMap':hideDone=false;$('dialog').close();changeRegion(j,{filter:+raw.split(':')[2]});return;
   case 'levels':levels();return;
   case 'site-level':levels(true);return;
   case 'level':chooseLevel(j);return;
@@ -155,11 +160,18 @@ function action(raw){
   case 'expandPlan':$('dialog').classList.toggle('widePlan');$('roomSlot')?.scrollIntoView({block:'nearest'});return;
   case 'floor':showInterior(j,true);return;
   case 'page':pickPage(v);return;
-  case 'mode':setMode(v);return;
+  case 'mode':
+   if(v==='world')showWorld();
+   else if(v==='detail')requestAllPins();
+   return;
+  case 'totals':showWorld(true);return;
   case 'pinsIn':
-   if(!K.includes(j))return;
-   $('dialog').close();showAllPins();changeRegion(j);return;
-  case 'region':case 'step':$('dialog').close();changeRegion(j,a==='step');return;
+   if(!K.includes(j)||mode!=='world'||!$('dialog').open||!$('pinRegions'))return;
+   $('dialog').close();changeRegion(j,{reveal:true});return;
+  case 'confirmPins':
+   if(j!==region||mode!=='detail'||!$('dialog').open||!$('pinConsent'))return;
+   $('dialog').close();showAllPins();mobileOpen=false;placing=false;footpath=null;closePopup();render();return;
+  case 'region':case 'step':$('dialog').close();changeRegion(j,{preserve:a==='step'});return;
   case 'regions':pickPage('regions');return;
   case 'collapse':collapsed=!collapsed;break;
   case 'hide':mobileOpen=false;break;
@@ -170,7 +182,7 @@ function action(raw){
   case 'lang':$('hover').hidden=true;lang=1-lang;save('lang',t('ru','en'));break;
   case 'presets':presets();return;
   case 'usePreset':
-   active=new Set(run().presets[j].ids);$('dialog').close();mobileOpen=false;closePopup();break;
+   revealedRegion=null;active=new Set(run().presets[j].ids);$('dialog').close();mobileOpen=false;closePopup();break;
   case 'forgetPreset':
    confirmErase(run().presets[j].title,()=>{run().presets.splice(j,1);presets()});return;
   case 'supplies':supplies();return;
@@ -200,11 +212,9 @@ function action(raw){
    const ids=A.groups[j][1].filter(allowed),remove=ids.every(id=>active.has(id));
    for(const id of ids)remove?active.delete(id):active.add(id);filterChanged();return;
   }
-  case 'all':
-   if(mode==='world')return choosePinRegion();
-   showAllPins();filterChanged();return;
+  case 'all':requestAllPins();return;
   case 'none':case 'clear':
-   active.clear();spoilerFree=a==='none';namesOn=true;
+   active.clear();revealedRegion=null;namesOn=true;
    filterChanged();return;
   case 'visited':hideDone=!hideDone;save('hide',hideDone?'1':'0');filterChanged();return;
   case 'results':if(mode==='world'){pickPage('regions');return}resultPage=0;pickPage('results');return;
@@ -227,7 +237,7 @@ function action(raw){
   case 'export':$('dialog').close();exportBook();return;
   case 'import':$('dialog').close();$('import').click();return;
   case 'swap':[meridian,destination]=[destination,meridian];route=[];break;
-  case 'trace':route=shortest(meridian,destination);setMode('world');return;
+  case 'trace':route=shortest(meridian,destination);showWorld();return;
   case 'untrace':route=[];break;
   default:return;
  }
@@ -255,7 +265,7 @@ document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.key==='Escape'){
   if(document.querySelector('dialog.lightbox[open]'))return;
-  if($('dialog').open&&$('pinRegions')){e.preventDefault();$('dialog').close();return}
+  if($('dialog').open&&($('pinRegions')||$('pinConsent'))){e.preventDefault();$('dialog').close();return}
   if($('dialog').open&&$('dialog').querySelector('#editNote,#preset,#supply'))return;
   e.preventDefault();if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
   goHome();return;

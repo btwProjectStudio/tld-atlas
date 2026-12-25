@@ -58,6 +58,9 @@ function northOffset(n){
  fit=baseScale();z=clamp(ratio*fit,.72*fit,mode==='world'?.45:5);
  position=null;constrain();toolbar();if(footpath&&autoTrail)fitWalk(!!selected);frame();
 }
+function pinCountText(n){
+ return lang?n+(n===1?' pin':' pins'):n+' '+(n%100>=11&&n%100<=14?'меток':n%10===1?'метка':[2,3,4].includes(n%10)?'метки':'меток');
+}
 function worldLabels(){
  const small=w<720,compact=w<590||h<420;
  const ordered=K.filter(k=>inFrame(...A.boxes[k])).map(k=>{
@@ -139,7 +142,7 @@ function worldLabels(){
    words(str.slice(0,i),x,y-11,col,null,bw-6);words(str.slice(i+1),x,y,col,null,bw-6);
   }else words(str,x,y-bh*.155,col,null,bw-7);
   font(crowded?clamp(bh*.30,8,10):10,false);
-  const countText=lang?n+(n===1?' pin':' pins'):n+' '+(n%100>=11&&n%100<=14?'меток':n%10===1?'метка':[2,3,4].includes(n%10)?'метки':'меток');
+  const countText=pinCountText(n);
   words(countText,x,y+bh*.27,strong?'#15363d':'#92dfcc',null,bw-8);
   hits.push([x,y,bw/2,bh/2,{to:k}]);
  }
@@ -234,7 +237,7 @@ function relief(k,land,overview){
    }
   }
   for(const p of byRegion[k]){
-   if(![11,12,13,20,21,22].includes(p.j))continue;
+   if(![11,12].includes(p.j))continue;
    const a=p.x-x,b=p.y-y;
    for(let i=0;i<6;i++){
     const X=a+i*15-40,Y=b-24-r()*23;
@@ -277,17 +280,13 @@ const fieldSigns={
 };
 const signsByRegion={};
 function siteIndex(k){
- if(z<.065||!spoilerFree&&z<.42)return;
+ if(mode==='world'||spoilerFree()||z<.42)return;
  ctx.save();
  const signs=signsByRegion[k]||(signsByRegion[k]=byRegion[k].filter(p=>fieldSigns[p.j]));
  const [vw,vh]=viewSize(),dx=(vw/2+30)/z,dy=(vh/2+30)/z;
  for(const p of signs){
   if(Math.abs(p.x-cx)>dx||Math.abs(p.y-cy)>dy)continue;
-  if(spoilerFree&&!active.size&&siteFor(p)&&allowed(p.j)&&(!hideDone||!run().done.includes(p.id))){
-   const [sx,sy]=screen(p.x,p.y);
-   const rr=clamp(12*z,mobile()?10:8,16);
-   hits.push([sx,sy,rr,rr,p]);
-  }
+  if(active.size&&!active.has(p.j)||hideDone&&run().done.includes(p.id))continue;
   const s=clamp(1.1,.29/z,1.1/z);
   ctx.save();ctx.translate(p.x,p.y);ctx.scale(s,s);
   const c=[11,12,13,18].includes(p.j);
@@ -334,14 +333,14 @@ function settlement(k,x,y,land,sea){
     inset.roundRect(u-12,v-6,21,12,3);snow.rect(u-8,v-5,12,10);
     for(const d of [-13,9]){inset.rect(u+d,v-9,6,2);inset.rect(u+d,v+7,6,2)}
    }
-   if([11,12,13,18].includes(p.j)){
+   if([11,12,18].includes(p.j)){
     inset.moveTo(u-21,v+9);inset.lineTo(u-13,v-11);inset.lineTo(u+3,v-17);
     inset.lineTo(u+15,v-7);inset.lineTo(u+22,v+9);inset.closePath();
     for(let d=-16;d<19;d+=7){
      trim.moveTo(u+d,v+13);trim.lineTo(u+d+4,v+17);
     }
    }
-   if([11,12,13,22,76].includes(p.j))for(let i=0;i<6;i++){
+   if([11,12].includes(p.j))for(let i=0;i<6;i++){
     const a=u+r()*84-42,b=v-21-r()*33,m=2+r()*6;
     stones.moveTo(a-m,b);stones.lineTo(a,b-m);stones.lineTo(a+m*1.6,b+m*.2);stones.closePath();
    }

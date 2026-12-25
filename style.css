@@ -509,9 +509,20 @@ button.endwalk{position:absolute;left:18px;top:82px;padding:8px 11px;background:
 
 /* All pins · select a region without leaving the world map. */
 .maptop [data-a="mode:detail"].active{background:#78e7c7;color:#092d32}
-dialog:has(#pinRegions){width:min(650px,94vw);height:670px}
-dialog:has(#pinRegions) .body{flex:1;scroll-padding-top:62px}
-#pinRegions>.input{position:sticky;top:0;z-index:1;box-shadow:0 -12px 0 var(--panel),0 6px 0 var(--panel)}
+dialog:has(#pinRegions){width:min(650px,94vw);height:742px}
+dialog:has(#pinRegions) .body{flex:1;scroll-padding-top:170px}
+#pinRegions>.pickerTop{position:sticky;top:0;z-index:1;background:var(--panel);box-shadow:0 -12px 0 var(--panel),0 6px 0 var(--panel)}
+.spoilerNotice{display:flex;align-items:flex-start;gap:10px;background:#302921;color:#f8e6d3;border:1px solid #69503a;border-radius:10px;padding:11px 12px;font-size:13px;line-height:1.55;margin-bottom:12px}
+.spoilerNotice svg{margin-top:1px}
+.spoilerNotice strong,.spoilerNotice svg{color:#ffbd80}
+.spoilerNotice strong{display:block;margin-bottom:2px}
+.pinContext{display:flex;align-items:center;gap:9px;font-size:14px;padding:5px 0 15px}
+.pinContext svg{color:var(--teal)}
+.pinContext span{margin-left:auto;white-space:nowrap;color:var(--muted);font-size:12px}
+#pinConsent .split{display:grid;grid-template-columns:1fr 1.4fr;margin-top:18px}
+#pinConsent .split button{min-height:44px}
+@media(max-height:510px){#pinRegions .spoilerNotice{margin:0 0 6px;padding:6px 9px;font-size:12px}#pinRegions>.pickerTop{position:static}}
+@media(max-width:379px){.pinContext{flex-wrap:wrap}.pinContext span{margin:0 0 0 27px}.spoilerNotice{font-size:12px;padding:9px}#pinConsent .split{grid-template-columns:1fr 1.3fr}}
 #pinRegionRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;margin-top:12px}
 #pinRegionRows .row{min-height:44px;gap:8px;border-bottom:1px solid var(--line);border-radius:4px}
 #pinRegionRows .row>svg:first-child,#pinRegionRows .row small{color:var(--teal)}

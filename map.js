@@ -331,7 +331,7 @@ function landmarkLabels(primary=false){
 // Group on a fixed map grid. Panning and rotation only move the centres.
 let pinCache={};
 function pinGroups(){
- if(spoilerFree&&!active.size)return;
+ if(spoilerFree())return;
  const progress=done();
  const size=active.size===1?(mobile()?37:33):z<fit*2.15?(mobile()?51:49):(mobile()?45:39);
  const level=Math.round(Math.log2(z)*16);
@@ -408,7 +408,7 @@ function paintScene(){
   if(footpath)for(const p of footpath.stops){
    const [a,b]=screen(p.x,p.y);occupied.push([a,b,40,40]);
   }
-  if(!active.size&&!spoilerFree&&z<fit*2)landmarkLabels(true);
+  if(allPinsShown()&&z<fit*2)landmarkLabels(true);
   pinGroups();drawNotes();
   landmarkLabels(false);
   plotBearing();drawWalk();
@@ -443,7 +443,7 @@ function primeMotion(){
  });
 }
 function panScene(prime=false){
- const current=run(),key=[mode,region,w,h,day,lang,orientation().deg,namesOn,spoilerFree,selected,originPin,
+ const current=run(),key=[mode,region,w,h,day,lang,orientation().deg,namesOn,revealedRegion,selected,originPin,
   route.join(','),[...active].join(','),hideDone,book.current,current.level,current.done.length].join('/');
  const pad=clamp(Math.round(Math.max(w,h)*.19),144,272),a=w+pad*2,b=h+pad*2;
  if(!prime&&!motion&&readyMotion){

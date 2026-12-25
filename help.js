@@ -57,7 +57,7 @@ function tutorial(key){
   t('Нажмите «Добавить». Старые записи останутся. Повторный импорт создаст копии. Лимит журнала — 30 прохождений.','Choose Add. Existing entries stay intact. Importing twice creates copies. The limit is 30 runs.')]],
  search:[t('Поиск и фильтры','Search and filters'),t('assets/search-ru.gif','assets/search-en.gif'),[
   t('Нажмите лупу или откройте панель фильтров. Введите название региона или предмета.','Select the magnifier or open the filters panel. Type a region or item name.'),
-  t('Нажмите на регион или выберите его в окне «Все метки». В фильтрах можно оставить нужные значки. Приблизьте карту, чтобы раскрыть группы меток.','Select a region on the map or choose one under All pins. Use filters to narrow the results. Zoom to separate a cluster.'),
+  t('Нажмите на регион, чтобы открыть его без спойлеров. Выберите отдельные типы в фильтрах или нажмите «Все метки» и подтвердите показ. С карты мира регион можно выбрать прямо в окне «Все метки».','Select a region on the map to explore without spoilers. Use the filters for specific types or choose All pins and confirm. From the world map, All pins lets you pick a region to reveal.'),
   t('Для возврата нажмите логотип BPS MAPS.','Use the BPS MAPS logo to return.')]],
  finds:[t('Как записать находки','Recording finds'),t('assets/finds-ru.gif','assets/finds-en.gif'),[
   t('Откройте «Здания и пещеры» и выберите объект. Если есть этажи, переключитесь на нужный.','Open Sites & caves and pick a place. Choose the floor if available.'),

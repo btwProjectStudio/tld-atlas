@@ -238,6 +238,9 @@ Object.assign(sampleScope,{
  l381:['подвал и машина','basement and car'],l657:['пещера','cave'],l233:['вагон на дне ущелья','railcar at the bottom']
 });
 // Kycko, Ash Canyon, 2024-02-07. Each entry counts saves with a find at the entire site.
+// Kycko, Ice Fishing Hut (Bitter Marsh). The adjacent house is ac-ruins.
+sampledSites.l621={23:41,85:22};
+sampleScope.l621=['Рыбацкая хижина на Горьком болоте. Развалины соседнего дома учтены отдельно.','Ice fishing hut on Bitter Marsh. The nearby ruined house is counted separately.'];
 Object.assign(sampledSites,{l620:{87:17,93:100},l307:{87:28,93:36}});
 sampleScope.l620=['Вся хижина. Учитывается хотя бы одна находка за осмотр.','Entire cabin. At least one find per search.'];
 sampleScope.l307=['Пещера без участка под скальным навесом к югу.','Cave only. Excludes the overhang to the south.'];
@@ -260,12 +263,11 @@ const refLink=(url,name)=>`<a class="fieldRef" href="${esc(url)}" target="_blank
 const sampleLabel=n=>n===100?'100 / 100':'≈ '+n+'%';
 function sampleText(k){
  const meta=surveyPatch[k];
- return note(t('Незваный гость · 100 сохранений. Хотя бы одна находка за осмотр. Даже 100 из 100 не гарантируют находку. Пропуск не означает 0%.','Interloper · 100 saves. At least one find per search. Even 100 out of 100 is no guarantee. Missing data does not imply 0%.')+' '+refLink(sampleURL,'Kycko')+' · '+(meta?'v'+meta[0]+' · '+meta[1]:'v2.26–2.27, v2.44'));
+ return note(t('Незваный гость · 100 сохранений. Хотя бы одна находка за осмотр. Даже 100 из 100 не гарантируют находку. Пропуск не означает 0%.','Interloper · 100 saves. At least one find per search. Even 100 out of 100 is no guarantee. Missing data does not imply 0%.')+' '+refLink(k===13?ashStudyURL:sampleURL,'Kycko')+' · '+(meta?'v'+meta[0]+' · '+meta[1]:'v2.26–2.27, v2.44'));
 }
 // Survey sites without a matching point in this edition. Never use these
 // keys for map clicks or in totals for the nearest named building.
 const surveyAreas=[
- ['ac-hut',13,['Рыбацкая хижина на Горьком болоте','Fishing hut on Bitter Marsh'],{85:22,23:41}],
  ['ac-ruins',13,['Развалины дома возле рыбацкой хижины','House ruins by the fishing hut'],{104:5,93:6}],
  ['ac-mine',13,['Развалины перед входом в Золотую шахту','Ruins outside the Gold Mine entrance'],{54:16}],
  ['ac-fire',13,['Костёр за мостом со стороны Высокого луга','Campfire across the bridge from High Meadow'],{23:38}],
@@ -309,7 +311,7 @@ function layoutTable(){
         'One of six loot layouts lists this prybar. Difficulty sets how many layouts are active. Their weights are unknown.'))+
  `<table class="rateGrid"><thead><tr><th>${t('Сложность','Mode')}</th><th>${t('Выбрано','Active')}</th><th>${t('Находки','Finds')}</th></tr></thead><tbody>${experience.map((x,i)=>`<tr class="${i===run().level?'isMode':''}"><td>${x[lang]}</td><td>${pryGroup.active[i]} / ${pryGroup.total}</td><td>${i===3?count+' / 100':t('Нет замера','No sample')}</td></tr>`).join('')}</tbody></table>`+
  note(t('Замер по всей хижине на «Незваном госте», версия 2.27. Частота находок зависит от версии игры.',
-        'Interloper searches of the whole cabin in v2.27. Observed rates can change between builds.')+' '+refLink(sampleURL,'Kycko'))+
+        'Interloper searches of the whole cabin in v2.27. Observed rates can change between builds.')+' '+refLink(ashStudyURL,'Kycko'))+
  note(refLink(variantsSource,t('Варианты добычи со спойлерами · Code Red Crew','Loot layouts with spoilers · Code Red Crew')))+'</details>';
 }
 function animalEvidence(j){
@@ -403,7 +405,7 @@ function regionalRates(){
 function samplePanel(o,from){
  const data=sampledSites[o.id];if(!data)return '';
  const keys=Object.keys(data);
- return `<details class="localOdds"><summary>${t('Шансы в этом месте','Chances at this site')} · ${keys.length}</summary>${sampleScope[o.id]?note(sampleScope[o.id][lang]):''}${sampleText(o.k)}
+ return `<details class="localOdds"><summary>${t('Замеры в этом месте · Незваный гость','Site samples · Interloper')} · ${keys.length}</summary>${sampleScope[o.id]?note(sampleScope[o.id][lang]):''}${sampleText(o.k)}
  ${keys.map(j=>row('compare:'+j+':'+from,oddsIcon(+j),lootName(j),'<strong>'+sampleLabel(data[j])+'</strong>','rate')).join('')}</details>`;
 }
 function sampleIndex(k=0){

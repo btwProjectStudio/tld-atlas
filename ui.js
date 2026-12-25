@@ -179,7 +179,9 @@ function searchPanel(){
  const interiors=gear.length>=3?result.places.filter(p=>profiles[p.id]?.layout.some(a=>guideOf(p,a))).slice(0,5):[];
  if(interiors.length)s+=title(t('Открыть план','Open floor plan'))+interiors.map(p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+siteBadges(p)+'</small>',ico('next',16))).join('');
  if(result.places.length)s+=title(t('Места','Places'),result.places.length)+searchRows('places',result.places,p=>itemRow(p));
- return s||note(t('Ничего не найдено. Проверьте название на русском или английском.','Nothing found. Try a Russian or English place name.'));
+ if(s)return s;
+ const empty=note(t('Ничего не найдено. Попробуйте другое название на русском или английском.','No matches. Try another name in English or Russian.'));
+ return words.length<2?empty:empty+note(t('Для поиска в здании укажите один предмет и место. Учитывается выбранная сложность. Отсутствие данных не означает, что предмета нет.','For site finds, enter one item and a place. Results depend on difficulty. Missing data does not rule out an item.'))+levelButton();
 }
 function spoilerNotice(message){
  return `<div class="spoilerNotice">${ico('eye',18)}<p><strong>${t('Спойлеры','Spoilers')}</strong> ${message}</p></div>`;

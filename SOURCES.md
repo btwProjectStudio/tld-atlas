@@ -134,4 +134,8 @@ The outdoor sequence from the den to Broad Falls is a schematic. Player accounts
 
 ### Observations without a confirmed map pin
 
-The separate areas tables record eight Interloper counts across five Ash Canyon search areas in the same Kycko survey. The fishing hut, nearby ruins, ruins outside the mine, campfire and passage are kept distinct. The corresponding survey keys are private to the data tables and do not point to any map landmark. The percentages for a whole region already account for multiple sites. Do not add these observations to a regional percentage.
+The separate areas tables record six Interloper counts across four Ash Canyon search areas in the same Kycko survey. The house ruins by the fishing hut, ruins outside the mine, campfire and passage are kept distinct. The corresponding survey keys are private to the data tables and do not point to any map landmark. The percentages for a whole region already account for multiple sites. Do not add these observations to a regional percentage.
+
+## Bitter Marsh · r11
+
+The Ice Fishing Hut (Bitter Marsh) row in the [Kycko table](https://images.steamusercontent.com/ugc/2348133277475265964/3FAC57ACF5C18AB77461B8E1A8B2B0641D5429EB/) matches the existing destroyed fishing hut l621. The table lists the ruined house separately. The [starting locations guide](https://onematchinterloper.github.io/unofficial_long_dark_maps/starting-locations/interloper/ash-canyon/) locates the hut below Homesteader’s Respite. A [community discussion](https://steamcommunity.com/app/305620/discussions/0/3001052356445927154/) distinguishes the only fishing hut in the region from Angler’s Den. No coordinates were added. The samples describe Interloper v2.27 only.

@@ -12,12 +12,12 @@ function behavior(l){
   t('Хищники преследуют и атакуют. В начале есть отсрочка их появления. Сырое мясо и кровь привлекают зверей.','Predators stalk and attack. A short grace period applies at the start. Raw meat and blood attract wildlife.'),
   t('Больше всего волков. Хищники чуют добычу издалека. Лесные волки атакуют стаей. Сон под открытым небом опасен.','Wolves are most plentiful. Predators can pick up scent at long range. Timberwolves attack in packs. Sleeping outside is risky.'),
   t('Волков меньше, чем на «Сталкере». Оленей и кроликов мало. Голодные хищники опасны с самого начала. Популяция заметно убывает.','Fewer wolves than on Stalker. Deer and rabbits are scarce. Predators are dangerous from the start. Wildlife declines sharply.'),
-  t('Хищники опасны с первых минут. Недуги осложняют бегство и восстановление. Отдельная шкала численности для этого режима не подтверждена. Ниже дан ориентир по «Незваному гостю».','Predators are dangerous from the start. Afflictions hinder escape and recovery. No verified separate population scale. The table uses Interloper as a reference.')
+  t('Хищники опасны с первых минут. Недуги осложняют бегство и восстановление. Отдельная шкала численности для этого режима не подтверждена.','Predators are dangerous from the start. Afflictions hinder escape and recovery. No verified separate population scale.')
  ][l];
 }
 function wildlife(l){
  const rows=density[l];
- if(!rows)return title(t('Дикие животные','Wildlife'))+note(behavior(l))+note(t('Для этого режима отдельной шкалы численности пока нет.','A separate population scale for this mode is unavailable.'));
+ if(!rows)return title(t('Дикие животные','Wildlife'))+note(behavior(l));
  return title(t('Дикие животные','Wildlife'))+note(behavior(l))+
  `<div class="densities">${rows.map((n,i)=>`<div><span>${animalName()[i]}</span><i aria-hidden="true">${[1,2,3,4].map(v=>`<b class="${v<=n?'lit':''}"></b>`).join('')}</i><strong>${densityName(n)}</strong></div>`).join('')}</div>`+
  note(t('Шкала показывает частоту появления в обычных настройках. Число животных в конкретной зоне зависит от дня и мира. У пумы свои территории, если она включена.','The bars compare standard settings. Actual numbers vary with the day and the save. Cougars have their own territories if enabled.'));
@@ -64,7 +64,7 @@ function pointFacts(o){
  if(o.j===50)return note(t('Короткий сигнальный пистолет со вспышкой. Заряжается сигнальными ракетами. Возможен на всех сложностях.','Short distress pistol with a flare burst. Uses flare shells. Available on all difficulties.'));
  if([61,62,64,65,66].includes(o.j)){
   const l=run().level;
-  if(l===4)return note(behavior(l));
+  if(l===4)return note(levelName()+' · '+behavior(l));
   return note(levelName()+' · '+t('частота появления','spawn frequency')+' — '+densityName(density[l][({61:5,62:4,64:0,65:2,66:3})[o.j]])+'. '+behavior(l));
  }
  if(cacheAt(o))return note(cacheNote(run().level)+' · '+(run().level>=3?'0%':'≈ 33%'));

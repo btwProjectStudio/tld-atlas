@@ -4,6 +4,10 @@
 
 ## RU
 
+### На льду или у соседнего дома?
+
+[Руины рыбацкого домика](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=ash-canyon&point=l621&site=l621&floor=0) и сгоревший дом рядом — два разных места. У хижины на льду в выборке из ста сохранений нашли трос в 41 случае, фонарь в 22. Это наблюдения для «Незваного гостя» версии 2.27. Проверьте сложность перед поиском. При пустой выдаче по нескольким словам можно сменить её прямо под запросом.
+
 ### Как найти предмет в здании
 
 На сложности «Незваный гость» введите **монтировка логово рыбака** или **рыбака prybar**. Порядок слов свободный. В результатах появится карточка здания, если для выбранной сложности есть подходящие данные. Само совпадение не гарантирует находку. Для просмотра следующих строк длинного списка нажмите «Показать ещё».
@@ -21,6 +25,10 @@
 Если карта пригодилась, добавьте руководство в избранное или поставьте звезду на GitHub. Честная оценка и описание ошибок помогают понять, что улучшить. [Добровольная поддержка](https://www.donationalerts.com/r/fatalist_btw) помогает оплачивать инструменты разработки, хостинг и дальнейшую работу. BPS Maps остаётся бесплатным проектом без рекламы и обязательных подписок.
 
 ## EN
+
+### On the ice or at the house?
+
+The [destroyed fishing hut](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=ash-canyon&point=l621&site=l621&floor=0) and the burned house nearby are separate locations. In 100 Interloper saves on v2.27, the hut yielded a rope in 41 saves and a storm lantern in 22. Check your difficulty before searching. An empty multi-word search now offers a shortcut to difficulty settings.
 
 ### Find an item at a specific site
 

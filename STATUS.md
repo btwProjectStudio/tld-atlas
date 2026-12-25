@@ -4,29 +4,29 @@
 
 ## RU
 
-**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r9](https://github.com/btwProjectStudio/tld-atlas/commit/ee2af2eaba71d0744dce12648417447f5788a449) · `3d07fb735e9410c9`**
+**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r10](https://github.com/btwProjectStudio/tld-atlas/commit/73125d0852fd5cb95571893d9d0f1f09de522280) · `4f442c628e34d2f0`**
 
-[Демонстрация](UPDATES.md#ru) · [Оставить отзыв](https://github.com/btwProjectStudio/tld-atlas/issues/1)
+[Демонстрация](UPDATES.md#ru) · [Оставить отзыв](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Предыдущие проверки](https://github.com/btwProjectStudio/tld-atlas/blob/520eee32bba4e48b4128ca7f5fe61611701d4cbf/STATUS.md)
 
-- Сохраняется положение выбранной строки в списках зданий и предметов. В карточке здания можно перейти к следующей непроверенной точке без записи в журнал. «Мои записи» учитывают сложность.
-- Уточнили переходы на ГЭС и пояснение к наблюдениям за пумой. Убрали лишнюю отрисовку на пределе масштаба и повторный запуск таймера после ответа фонового потока.
-- Обновление с r7 сохранило два тестовых профиля. Офлайн проверены 22 региона и 143 изображения. GitHub Pages развернул сайт. В браузере проверены обновление, ссылка на верстак и переход к столу без изменения счётчика.
-- В Chromium без GPU на 16 событий колеса у предела масштаба пришлось 0 отрисовок вместо 17. При замедлении CPU ×4 p95 ввода поиска до второго кадра вырос с 258 до 385 мс. Дальше проверяем длинную выдачу, реальные экраны и мобильные устройства. Тестовые профили не подтверждают плавность на конкретном оборудовании.
+- Поиск сочетает название здания и предмета на двух языках с учётом сложности. Длинные разделы показываются по 24 строки. Смена языка сохраняет раскрытые порции.
+- Для запроса l первая выдача создаёт 64 кнопки вместо 365. Полностью раскрытая выдача совпала по содержимому и порядку в двух профилях. Проверены клавиатура, эмуляция касания, скрытые метки, переход из r9 с двумя тестовыми журналами, автономный HTML и 143 изображения.
+- GitHub Pages развернул сайт. Проверены идентификатор, раскрытие следующих 24 строк и открытие выдачи по названию здания без подсказок добычи.
+- Пять вводов lake на профиль в программном Chromium. Медиана максимальной задержки от input до второго кадра за ввод снизилась с 60,7 до 25,2 мс при ширине 1366, с 348,9 до 79,2 мс при замедлении CPU ×4, с 57,4 до 23,3 мс в эмуляции 390. В последнем профиле наибольшая выборка JS-кучи выросла с 7,8 до 9,3 МиБ.
+- Дальше проверить память после повторных запросов, первый поворот и реальные 60–240 Гц, iPhone и Android. На ГЭС нужны собственные кадры переходов. Для вероятностей нужны наблюдения с указанием сложности и версии игры.
 
 ## EN
 
-**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · r9 · `3d07fb735e9410c9`**
+**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · r10 · `4f442c628e34d2f0`**
 
 [Demo](UPDATES.md#en) · [Send feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1)
 
-- Building and item lists preserve the selected row position. Next moves to an unchecked stop without writing to the journal. My records follows difficulty.
-- Updated dam directions and cougar notes. Removed redundant zoom-limit redraws and an extra settle timer reset.
-- Two test profiles survived an offline upgrade from r7. All 22 regions and 143 images worked offline. Verified the live update and workbench link on Pages.
-- Software Chromium recorded zero redraws for 16 wheel events at the zoom limit, down from 17. With 4× CPU throttling, search p95 to the second animation frame increased from 258 to 385 ms. Next up are large result sets and physical device testing.
+- Search combines item and place names on the selected difficulty. Long sections load in batches of 24. Verified the deployed build, list expansion, hidden loot, both languages, offline HTML and upgrade from r9 with two profiles.
+- Five runs of lake per profile in software Chromium. The median worst input-to-second-frame time per run fell from 60.7 to 25.2 ms at 1366 px, 348.9 to 79.2 ms with 4× CPU throttling and 57.4 to 23.3 ms at an emulated 390 px. The highest sampled JS heap at 390 px rose from 7.8 to 9.3 MiB.
+- Next steps include repeated searches, first rotation, physical displays and phones, original dam reference shots and documented wildlife observations. Hardware performance remains unverified.
 
 ## SHA-256
 
 ```text
-b1ed35d468df46bf7347cc7e16fb34b8f9d642ad74e2a7b1842df1a1110e803f  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r9.html
-8588a4e6976a9e165d31261544213f85691c579ba4f5b93605b3f2aff1b07c53  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r9.zip
+cdc347c2e6c0ca5ea2d45220e742f114b1ed4d849cdd38477d63ab274655ade5  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r10.html
+e41ea0f2d29753c1e3f1ff1dea8e087a809cfc93afcfc710d3d5bceecf1ea6ad  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r10.zip
 ```

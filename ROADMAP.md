@@ -6,7 +6,7 @@
 
 ### Ближайшие проверки
 
-1. Проверить переход из кэша старой версии к r13 на GitHub Pages. Убедиться, что в справке указан номер 13 и доступен локальный замер.
+1. Выяснить причину длинных кадров при масштабировании на Загадочном озере. Сравнить первое приближение с повторным.
 2. Сохранить фокус при переключении группы и отдельной метки с клавиатуры. Проверить повторное нажатие Enter и пробела, порядок Tab, прокрутку и управление касанием.
 3. Оставить замеры троса у костра за мостом и в проходе между тросами отдельно от Высокого луга до подтверждения привязки. Для планов этажей нужны подтверждённые входы и переходы. Для животных на «Страданиях» нужны независимые данные о численности.
 
@@ -19,7 +19,7 @@
 
 ### Next checks
 
-1. Verify the upgrade from an older cached page on GitHub Pages. Check for build 13 and the local smoothness check in About.
+1. Investigate long frames during zoom at Mystery Lake. Compare the first zoom with subsequent attempts.
 2. Preserve keyboard focus when toggling a category or a single pin type. Test repeated Enter and Space, Tab order, scrolling and touch.
 3. Keep the rope surveys by the campfire beyond the bridge and between the ropes separate from High Meadow until the link is verified. Floor plans need confirmed entrances and connections. Misery wildlife abundance needs independent evidence.
 

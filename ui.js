@@ -245,9 +245,21 @@ function estimate(){
 }
 function routePanel(){
  const choose=(id,s,v)=>`<label class="field">${s}<select id="${id}">${[...K].sort((a,b)=>nameOf(a).localeCompare(nameOf(b),t('ru','en'))).map(k=>`<option value="${k}" ${v===k?'selected':''}>${nameOf(k)}</option>`).join('')}</select></label>`;
- const trail=shortest(meridian,destination);
  return localWalks()+choose('from',t('Откуда','From'),meridian)+choose('to',t('Куда','To'),destination)+btn('swap','switch',t('Поменять местами','Swap endpoints'),'link')+
- (trail.length>1?btn('trace','route',t('Показать маршрут','Show route'),'accent')+
+ '<div id="routePlan">'+routePlan()+'</div>';
+}
+function changeEndpoints(from,to){
+ const traced=route.length>0;
+ meridian=from;destination=to;route=[];
+ // Keep the native selectors, open local trails, and swap button intact.
+ $('from').value=String(from);
+ $('to').value=String(to);
+ $('routePlan').innerHTML=routePlan();
+ if(traced){syncURL();frame()}
+}
+function routePlan(){
+ const trail=shortest(meridian,destination);
+ return (trail.length>1?btn('trace','route',t('Показать маршрут','Show route'),'accent')+
  title(t('Переходы','Transitions'),trail.length-1)+trail.map((k,i)=>{
   const segment=i?crossings(trail[i-1],k).map(j=>[t('Пешком','On foot'),t('Железная дорога','Railway'),t('Пещера или шахта','Cave or mine'),t('Катер «Фулмар»','Fulmar boat')][j]).join(' / '):t('Старт','Start');
   return row('step:'+k,`<em>${i+1}</em>`,`<small>${segment}</small>${nameOf(k)}`,ico('next',16))+(i?legInfo(trail[i-1],k):'');
@@ -256,9 +268,24 @@ function routePanel(){
  note(t('Путь с минимумом переходов. Время оценочное. Проверяйте направление, снаряжение и препятствия в игре.','Fewest connections. Times are estimates. Check direction, equipment and obstacles in game.')):note(t('Выберите два разных региона.','Pick two different regions.')))+
  railButton()+(route.length?btn('untrace','close',t('Убрать маршрут','Clear route'),'link'):'');
 }
-function bookPanel(){
- const r=run(),groups=[['notes',t('Метки','Pins')],['stars',t('Избранное','Saved')],['done',t('Проверено','Checked')]];
+function bookTabs(){
+ const r=run();
+ const groups=[['notes',t('Метки','Pins')],['stars',t('Избранное','Saved')],['done',t('Проверено','Checked')]];
  const list=journalTab==='notes'?r.notes:r[journalTab].map(get).filter(Boolean);
+ return `<div class="segments records">${groups.map(([id,n])=>chips('tab:'+id,n,journalTab===id)).join('')}</div>`+
+ title(groups.find(g=>g[0]===journalTab)[1],list.length)+(list.length?list.slice().reverse().map(o=>itemRow(o,nameOf(o.k)+' · '+coords(o))).join(''):note(t('Выберите место на карте или поставьте свою метку.','Select a place on the map or add a pin.')));
+}
+function chooseJournalTab(id){
+ if(journalTab===id||!['notes','stars','done'].includes(id))return;
+ const slot=$('bookTabs');
+ const focused=slot?.contains(document.activeElement)&&document.activeElement.dataset.a==='tab:'+id;
+ journalTab=id;
+ if(!slot)return;
+ slot.innerHTML=bookTabs();
+ if(focused)slot.querySelector(`button[data-a="tab:${id}"]`)?.focus({preventScroll:true});
+}
+function bookPanel(){
+ const r=run();
  const name=(item,i)=>item.title||t('Выживание ','Survival ')+(i+1);
  return title(t('Прохождение','Playthrough'),tip('newrun','plus',t('Новое прохождение','New playthrough')))+
  `<div class="split"><select id="run" aria-label="${t('Прохождение','Playthrough')}">${book.runs.map((r,i)=>`<option value="${i}" ${book.current===i?'selected':''}>${esc(name(r,i))}</option>`).join('')}</select>${tip('rename','edit',t('Переименовать','Rename'))}</div>
@@ -267,8 +294,7 @@ function bookPanel(){
  ${btn('findlist','list',t('Находки','Finds')+' · '+r.finds.reduce((sum,o)=>sum+o.qty,0),'stockBtn secondary')}
  ${btn('tallies','target',t('Проверки меток','Pin checks')+' · '+Object.keys(r.tallies).filter(k=>+k[0]===r.level).length,'stockBtn secondary')}
  <label class="field">${t('Записи','Field notes')}<textarea id="log" maxlength="20000" rows="3" placeholder="${t('Где оставлены припасы, что взять с собой…','Where you left supplies, what to bring…')}">${esc(r.journal)}</textarea></label>
- <div class="segments records">${groups.map(([id,n])=>chips('tab:'+id,n,journalTab===id)).join('')}</div>`+
- title(groups.find(g=>g[0]===journalTab)[1],list.length)+(list.length?list.slice().reverse().map(o=>itemRow(o,nameOf(o.k)+' · '+coords(o))).join(''):note(t('Выберите место на карте или поставьте свою метку.','Select a place on the map or add a pin.')))+
+ <div id="bookTabs">${bookTabs()}</div>`+
  btn('place','pin',t('Добавить метку','Add pin'),'accent')+note(t('Записи видны только в этом профиле браузера. Обновление карты их сохраняет. Другие игроки их не видят. Для переноса на другое устройство сохраните копию.','Saved in this browser profile through map updates. Other players cannot see your entries. Export a copy to move your journal to another device.'))+
  `<div class="split">${btn('export','save',t('Экспорт','Export'),'secondary')}${btn('import','upload',t('Импорт','Import'),'secondary')}</div>${btn('transfer','i',t('Как перенести журнал','How to transfer a journal'),'link tutorial')}`;
 }
@@ -276,11 +302,18 @@ function list(keep=false){
  searchParts.clear();
  if(!search||page!=='map'){previousQuery=restoreSearch=null;searchDepth.clear()}
  const el=$('list'),old=el.scrollTop;
- // Preserve only repeatable filter actions, never steal focus from search or a dialog.
+ // Restore only the same control. Never move to the next record by index.
+ const current=keep&&page==='book'&&el.contains(document.activeElement)?document.activeElement:null;
+ const runSelect=current?.id==='run';
+ const tab=current?.dataset.a;
  const focus=keep&&page==='map'&&el.contains(document.activeElement)&&document.activeElement.dataset.a;
  const repeat=focus&&/^(group:\d+|toggle:\d+|bulk:\d+|quick:\d+|visited|none|all|clear)$/.test(focus);
  el.innerHTML=page==='book'?bookPanel():page==='regions'?regionsPanel():page==='route'?routePanel():page==='results'?resultsPanel():search?searchPanel():filters();
  el.scrollTop=keep?old:0;
+ if(current&&(!mobile()||mobileOpen)){
+  if(runSelect)$('run')?.focus({preventScroll:true});
+  else if(/^tab:(notes|stars|done)$/.test(tab))el.querySelector(`button[data-a="${tab}"]`)?.focus({preventScroll:true});
+ }
  if(repeat&&(!mobile()||mobileOpen)){
   const next=el.querySelector(`button[data-a="${focus}"]`);
   const target=next?.disabled&&focus==='clear'?el.querySelector('[data-a="none"]'):next;

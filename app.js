@@ -251,11 +251,11 @@ function action(raw,source){
    $('dialog').close();run().notes=run().notes.filter(n=>n.id!==selected);
    for(const set of ['done','stars'])run()[set]=run()[set].filter(id=>id!==selected);
    commit();closePopup();break;
-  case 'tab':journalTab=v;list(true);return;
+  case 'tab':chooseJournalTab(v);return;
   case 'newrun':case 'rename':renameRun(a==='newrun');return;
   case 'export':$('dialog').close();exportBook();return;
   case 'import':$('dialog').close();$('import').click();return;
-  case 'swap':[meridian,destination]=[destination,meridian];route=[];break;
+  case 'swap':changeEndpoints(destination,meridian);return;
   case 'trace':route=shortest(meridian,destination);showWorld();return;
   case 'untrace':route=[];break;
   default:return;
@@ -275,10 +275,9 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  const el=e.target;
  if(el.id==='from'||el.id==='to'){
-  if(el.id==='from')meridian=+el.value;else destination=+el.value;
-  route=[];render();
+  changeEndpoints(+$('from').value,+$('to').value);
  }
- if(el.id==='run'){footpath=originPin=null;book.current=+el.value;commit();closePopup();render()}
+ if(el.id==='run'){footpath=originPin=null;book.current=+el.value;commit();closePopup();render(true)}
 });
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;

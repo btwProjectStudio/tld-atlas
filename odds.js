@@ -274,11 +274,11 @@ const surveyAreas=[
  ['ac-pass',13,['Проход между двумя тросами ниже Высокого луга','Passage between the rope climbs below High Meadow'],{54:8,23:37}]
 ];
 const ashStudyURL='https://images.steamusercontent.com/ugc/2348133277475265964/3FAC57ACF5C18AB77461B8E1A8B2B0641D5429EB/';
-function areaEvidence(k,j=0){
- const areas=surveyAreas.filter(([,region,,items])=>region===k&&(!j||Object.hasOwn(items,j)));
+function areaEvidence(k,j=0,nearby=null){
+ const areas=surveyAreas.filter(([id,region,,items])=>region===k&&(!nearby||nearby.includes(id))&&(!j||Object.hasOwn(items,j)));
  if(!areas.length)return '';
- const heading=t('Места без точной привязки','Sites without map pins');
- return '<details class="localOdds"><summary>'+heading+' · '+nameOf(k)+' · '+areas.length+'</summary>'+
+ const heading=nearby?t('Рядом с лугом · костёр и проход','Near the meadow · campfire and passage'):t('Места без точной привязки','Sites without map pins');
+ return '<details class="localOdds"><summary>'+heading+(nearby?'':' · '+nameOf(k)+' · '+areas.length)+'</summary>'+
  note(t('Незваный гость · v2.27 · 100 сохранений. Числа относятся к указанным местам. Точные координаты пока неизвестны.',
         'Interloper · v2.27 · 100 saves. Each result applies to the place named below. Exact coordinates are unverified.'))+
  areas.map(([,,names,items])=>title(esc(names[lang]))+Object.entries(items).filter(([id])=>!j||+id===j).map(([id,n])=>

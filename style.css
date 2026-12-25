@@ -89,7 +89,7 @@ h2{font-size:19px;letter-spacing:-.35px;display:flex;align-items:center;gap:9px;
 .accent{background:var(--teal);color:#09282b;width:100%}
 .secondary{background:#233947;border:1px solid #334855}
 #foot .secondary:only-child,.split .secondary:first-child{flex:1}
-#list>.accent{margin-top:12px}
+#list>.accent,#routePlan>.accent{margin-top:12px}
 .field{display:block;margin:16px 0 9px;color:#b5c8cf;font-size:13px}
 .field input,.field select,.field textarea{margin-top:7px;color:var(--fg)}
 .split{justify-content:space-between;gap:8px}

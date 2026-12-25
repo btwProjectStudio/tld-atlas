@@ -275,6 +275,7 @@ function siteLoot(o,spec){
    row('compare:54:site',oddsIcon(54),'<b>'+lootName(54)+'</b><small>'+experience[3][lang]+' · v'+surveyPatch[13][0]+'</small>','<strong>'+ruins[3][54]+' / 100</strong>','rate')+
    note(refLink(ashStudyURL,t('Kycko · исходная таблица','Kycko · source table')));
  }
+ if(o.id==='l304')out+=areaEvidence(o.k,0,['ac-fire','ac-pass']);
  out+=title(t('Добыча','Loot'),levelName())+rates.join('')+(n===620?layoutTable():'');
  if(!rates.length)out+=note(t('Для этой точки нет отдельной оценки. Ниже — данные по региону и общим правилам режима.','No site-specific rate. See the regional data and preset rules below.'));
  if(lv===3&&sampled)out+=(sampleScope[o.id]?note(sampleScope[o.id][lang]):'')+sampleText(o.k);

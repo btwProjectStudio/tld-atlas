@@ -77,6 +77,8 @@ function action(raw){
   case 'level':chooseLevel(j);return;
   case 'buildings':siteList();return;
   case 'enter':openInterior(v);return;
+  case 'fixture':inspectFixture(j);return;
+  case 'site-copy':copySite();return;
   case 'floor':showInterior(j);return;
   case 'probe':observe(j,raw.split(':')[2]==='yes');return;
   case 'page':pickPage(v);return;
@@ -203,6 +205,8 @@ function boot(){
  new ResizeObserver(measure).observe(canvas);
  window.matchMedia('(max-width: 800px), (max-height: 510px)').addEventListener('change',()=>{mobileOpen=false;render()});
  if(items.has(params.get('point')))selectItem(params.get('point'));
+ const requestedSite=get(params.get('site')),fl=Number(params.get('floor'));
+ if(siteFor(requestedSite)&&Number.isInteger(fl)&&fl>=0&&fl<10&&requestedSite.k===region)openInterior(requestedSite.id,fl);
  document.fonts.ready.then(frame);startOffline();
 }
 boot();

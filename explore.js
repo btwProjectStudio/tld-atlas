@@ -9,6 +9,7 @@ const experience=[
 const levelName=()=>experience[run().level][lang];
 const levelButton=()=>btn('levels','mountain',`<span>${levelName()}</span>`,'level',`aria-label="${t('Сложность','Difficulty')} · ${levelName()}" title="${levelName()}"`);
 let viewing=null, floorIndex=0,returnSite=false;
+function siteCount(){return Object.keys(profiles).length}
 function levels(returnTo=false){
  returnSite=returnTo;
  dialog(t('Сложность','Difficulty'),note(t('Для текущего прохождения. Меняет набор меток и сведения о добыче.','Applies to this playthrough. Adjusts the pin set and loot information.'))+
@@ -23,11 +24,11 @@ function chooseLevel(n){
  returnSite=false;
 }
 const extNames={
- 82:['Спальник','Bedroll'],83:['Огниво','Firestriker'],84:['Ножовка','Hacksaw'],85:['Штормовой фонарь','Storm lantern'],86:['Лупа','Magnifying lens'],87:['Монтировка','Prybar'],88:['Технический рюкзак','Technical backpack'],89:['Альпинистские кошки','Crampons'],90:['Еда','Food'],91:['Питьевая вода','Potable water'],92:['Одежда','Clothing'],93:['Спички','Matches'],94:['Медикаменты','Medicine'],95:['Дрова','Firewood'],96:['Металлолом','Scrap metal'],97:['Ткань','Cloth'],98:['Керосин','Lamp fuel'],99:['Боеприпасы','Ammunition'],100:['Швейный набор','Sewing kit'],101:['Инструменты','Tools']
+ 82:['Спальник','Bedroll'],83:['Огниво','Firestriker'],84:['Ножовка','Hacksaw'],85:['Штормовой фонарь','Storm lantern'],86:['Лупа','Magnifying lens'],87:['Монтировка','Prybar'],88:['Технический рюкзак','Technical backpack'],89:['Альпинистские кошки','Crampons'],90:['Еда','Food'],91:['Питьевая вода','Potable water'],92:['Одежда','Clothing'],93:['Спички','Matches'],94:['Медикаменты','Medicine'],95:['Дрова','Firewood'],96:['Металлолом','Scrap metal'],97:['Ткань','Cloth'],98:['Керосин','Lamp fuel'],99:['Боеприпасы','Ammunition'],100:['Швейный набор','Sewing kit'],101:['Инструменты','Tools'],102:['Винтовка Барб','Barb’s rifle'],103:['Рецепт','Recipe card']
 };
 const lootName=j=>(extNames[j]||A.legend[j])[lang];
 const zones={
- main:['Внутри','Inside'],site:['Весь объект','Full site'],lower:['Первый этаж','Ground floor'],upper:['Второй этаж','Upstairs'],cellar:['Подвал','Basement'],forge:['Горн','Forge'],shop:['Мастерская','Workshop'],kitchen:['Кухня','Kitchen'],cabin:['Жилая зона','Living area'],office:['Кабинет','Office'],garage:['Гараж','Garage'],store:['Магазин','Shop'],hold:['Трюм','Hold'],deck:['Каюта','Cabin'],vault:['Хранилище','Vault'],mine:['Шахта','Mine'],bench:['Верстак','Workbench'],hall:['Зал','Hall'],yard:['Снаружи','Outside'],machine:['Машинный зал','Turbine hall'],locker:['Раздевалка','Locker room'],hangar:['Ангар','Hangar']
+ lounge:['Комната отдыха','Break room'],main:['Внутри','Inside'],site:['Весь объект','Full site'],lower:['Первый этаж','Ground floor'],upper:['Второй этаж','Upstairs'],cellar:['Подвал','Basement'],forge:['Горн','Forge'],shop:['Мастерская','Workshop'],kitchen:['Кухня','Kitchen'],cabin:['Жилая зона','Living area'],office:['Кабинет','Office'],garage:['Гараж','Garage'],store:['Магазин','Shop'],hold:['Трюм','Hold'],deck:['Каюта','Cabin'],vault:['Хранилище','Vault'],mine:['Шахта','Mine'],bench:['Верстак','Workbench'],hall:['Зал','Hall'],yard:['Снаружи','Outside'],machine:['Машинный зал','Turbine hall'],locker:['Раздевалка','Locker room'],hangar:['Ангар','Hangar']
 };
 // Zone checklists show places to search. Only fixed fittings and sourced
 // candidates below are called out explicitly. No synthetic room spawn rates.
@@ -53,19 +54,19 @@ define([126],'lower 26|upper 25|yard',[54,87]);
 define([130],'store',[84,82],22);
 define([222],'site',[82]);
 define([224],'site',[87,82],44);
-define([229],'shop 80 81 28 26');
+define([229],'shop 80 81 28 26|lounge');
 define([231],'site',[82],32);
 define([241],'mine',[82,87],53);
 define([249],'site',[54]);
 define([250],'site',[84,87]);
 define([256],'main',[84,85,87]);
 define([265],'main',[85]);
-define([617],'main',[84,87]);
+define([617],'shop 28 26 25',[84,87]);
 define([288],'main 25 26 28',[84,54]);
 define([292],'mine 28 25 26',[54]);
 define([324,329],'lower 26|upper 25|cellar 28');
 define([325],'cellar 28',[86]);
-define([344],'hall 25|kitchen 26');
+define([344],'hall 25|kitchen 26|office');
 define([372],'store|garage 28 26 25',[84,54,87]);
 define([388],'mine',[83]);
 define([390],'site|upper|lower',[84,87,82],22);
@@ -74,13 +75,32 @@ define([398],'main 25 26');
 define([56],'main',[82],36);
 define([67],'site',[82],32);
 define([68],'site',[82],32);
-define([71],'hangar 28|cellar 79',[87]);
+define([71],'hangar 28|cellar 79|upper',[87]);
 define([73],'cellar 79');
 define([38],'site',[87]);
 define([32],'mine',[83,85]);
 define([404],'site',[82,54]);
 define([403,401],'site',[82]);
 define([672],'site',[83,84,54]);
+define([298],'main 25 26');
+define([308],'main 26',[93]);
+define([353],'main 25 26',[93]);
+define([129],'site',[82],8);
+define([659],'site',[82],29);
+define([260],'site',[93,84,85]);
+define([296],'site',[54]);
+for(const [id,spec] of Object.entries(profiles)){
+ if([68,93,96,229,256,288,292,390,617,672].includes(+id.slice(1)))spec.poss.push(93);
+}
+const recipeSites={
+ 71:['Каша «Камбер»','Camber Flight Porridge'],
+ 93:['Пирог «Брейерхаус»','Breyerhouse Pie'],
+ 229:['Пирог докера','Dockworker’s Pie'],
+ 298:['Рагу рейнджера','Ranger Stew'],
+ 344:['Рагу семьи Томсон','Thomson Family Stew'],
+ 398:['Рыбные котлеты','Coastal Fishcakes']
+};
+const variants={165:46,166:46,372:102};
 const buildings=/\b(office|forestry lookout|house|cabin|cabins|residence|garage|lodge|store|shed|workshop|control tower|weather station|church|dam|warehouse|warehouses|hut|huts|prepper cache|hangar|trailer|trailers|bunkhouse|bunkhouses|barn|barns|lighthouse|terminal|farmhouse|basement|power plant|cottage|bunker|depot|train station|bank|credit union|shelter|homestead)\b/i;
 const siteFor=p=>!!p&&(!!profiles[p.id]||[14,15,17,19].includes(p.j)||(p.kind==='place'&&p.rank!==3&&p.show&&buildings.test(p.name[1])&&!/destroyed|derelict|by the |^to |key required|washed out|inside guard|footpath|gate|old schoolhouse|exit|entrance|code/i.test(p.name[1])));
 const sites=Object.fromEntries(K.map(k=>[k,byRegion[k].filter(siteFor).sort((a,b)=>(!!profiles[b.id])-(!!profiles[a.id])||!!a.j-!!b.j)]));
@@ -96,14 +116,18 @@ function siteList(){
  };
  $('siteQuery').oninput=populate;populate();
 }
-function openInterior(id){
+function openInterior(id,requested=0){
  const p=get(id);if(!siteFor(p))return;
- viewing=p;floorIndex=0;showInterior(0);
+ viewing=p;floorIndex=0;showInterior(requested);
 }
 function sources(){
  return `<details><summary>${t('Источники и ограничения','Sources and limitations')}</summary>${note(t('Индекс мест и координаты унаследованы из беты BPS MAPS на основе карт HokuOwl. Векторная графика и значки разработаны заново. Данные могут устареть после обновлений игры.','Place index and coordinates carried over from the BPS MAPS beta based on HokuOwl maps. Vector artwork and icons were redrawn. Game updates can affect the data.'))}
  <a target="_blank" rel="noopener noreferrer" href="https://hinterlandforums.com/topic/46280-50-days-without-the-bedroll/">${t('Оценки сообщества для спальника','Community bedroll estimates')} ↗</a>
  <a target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1sFqnIM9BPeI3ZitcDRekWeWEWfJL7BLyqyirBT3Y53E/edit?gid=0">${t('Добыча на «Незваном госте»','Interloper loot locations')} · Bashrobe ↗</a>
+ <a target="_blank" rel="noopener noreferrer" href="https://www.bladerunner900.co.uk/tld/special_recipe_loper_finds.htm">${t('Карточки рецептов','Recipe cards')} ↗</a>
+ <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=e81pDv4hbWY">${t('Спички на «Незваном госте»','Interloper matches')} ↗</a>
+ <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=9VpSYekJ3Dw">${t('Особое снаряжение','Unique equipment')} ↗</a>
+ <a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/305620/discussions/0/341537388321796534/">${t('Наблюдения по лупе в старых сборках','Older magnifier reports')} ↗</a>
  <a target="_blank" rel="noopener noreferrer" href="https://survivorincognito.co.uk/the-long-dark/interloper-survival-guide-establishing-a-long-term-base/">${t('Базы и оснащение','Bases and facilities')} ↗</a>
  <a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/305620/discussions/0/589566229677775959/">${t('Наблюдения по сложностям','Difficulty observations')} ↗</a>
  <a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617">${t('Происхождение координат','Coordinate provenance')} ↗</a></details>`;
@@ -138,7 +162,7 @@ function cutaway(areas,index){
  <path stroke="#deefe7" d="${industrial?'M8 20L61 10M61 20L115 10M115 20L175 10':'M5 36L92 4 179 36'}"/>
  <path d="M6 ${44+38*n}H178"/><path d="M203 26h127m-127-6v10m127-10v10" opacity=".3"/></g>${sections}</svg>`;
 }
-const personal=[90,91,92,93,94,95,96,97,98,99,100,101,82,83,84,85,86,87,54,47,49,52,53,50,51,55,88,89];
+const personal=[90,91,92,93,94,95,96,97,98,99,100,101,82,83,84,85,86,87,54,47,49,52,53,50,51,55,88,89,46,102,103];
 function observe(j,found){
  if(!viewing||!personal.includes(j)||!allowed(j))return;
  const k=observationKey(j),v=run().probes,el=$('dialog').querySelector('.body');
@@ -164,19 +188,23 @@ function showInterior(i=0){
  const fixed=o.id==='l292'?[88,89]:[];
  const nearby=byRegion[o.k].filter(p=>p.j&&p!==o&&allowed(p.j)&&![14,15,17,19].includes(p.j)).map(p=>[p,Math.round(Math.hypot(p.x-o.x,p.y-o.y))]).filter(v=>v[1]<=165).sort((a,b)=>a[1]-b[1]).slice(0,10);
  const entries=known.map(j=>[j,j===82&&spec.pct?'≈ '+spec.pct+'% ¹':t('Возможен','Possible')]).concat(fixed.map(j=>[j,t('Фиксировано','Fixed')]));
+ const siteNo=+o.id.slice(1);
+ if(recipeSites[siteNo])entries.push([103,t('Дополнение · возможен','DLC · possible')]);
+ if(lv<3&&variants[siteNo])entries.push([variants[siteNo],t('Дополнение · возможна','DLC · possible')]);
  const header=`<div class="insideTop">${btn('buildings','back',t('Здания','Buildings'),'link')}${btn('site-level','mountain',levelName()+ico('down',14),'link')}</div>
- <div class="split"><small>${nameOf(o.k)} · ${coords(o)}</small>${btn('select:'+o.id,'target',t('На карту','Locate'),'link')}</div>`;
+ <div class="split"><small>${nameOf(o.k)} · ${coords(o)}</small><div class="split">${tip('site-copy','share',t('Ссылка на зону','Link to area'),'link')}${btn('select:'+o.id,'target',t('На карту','Locate'),'link')}</div></div>`;
  const detail=spec?cutaway(areas,floorIndex)+(areas.length>1?`<div class="segments floors">${areas.map((a,n)=>chips('floor:'+n,zones[a.key][lang],floorIndex===n)).join('')}</div>`:'')+`<small>${t('Условная схема зон, без масштаба','Zone selector, not to scale')}</small>`+
  (area.fixed.length?title(t('Оснащение','Facilities'))+`<div class="fixtures">${area.fixed.map(j=>`<span>${glyph(j,18)} ${typeOf(j)}</span>`).join('')}</div>`:''):note(t('Внутренняя планировка не проверена. Здесь можно вести личный список находок.','Interior layout not verified. Track your own finds here.'));
  const loot=title(t('Добыча на объекте','Site loot'))+
- (entries.length?entries.map(([j,rate])=>`<div class="split intel"><b>${lootName(j)}</b><span>${rate}</span></div>`).join('')+
+ (entries.length?entries.map(([j,rate])=>`<div class="split intel"><b>${j===103?recipeSites[siteNo][lang]:lootName(j)}</b><span>${rate}</span></div>`).join('')+
  (spec?.pct&&lv===3?note(t('¹ Оценка игроков для всего объекта на «Незваном госте». Это не шанс в отдельном ящике. После обновлений значение может измениться.','¹ Community estimate for the whole site on Interloper. This is not a per-container drop rate. It can change with updates.')):''):note(t('Проверенных шансов для этого места и сложности пока нет.','No verified rates for this place and difficulty yet.')))+
  (lv>=3?`<div class="split ban"><span>${t('Обычные топоры, ножи, винтовки и револьверы','Standard hatchets, knives, rifles and revolvers')}</span><b>0%</b></div>`:'')+sources();
- const preferred=[...new Set([...fixed,...known,...personal])].filter(allowed);
+ const preferred=[...new Set([...entries.map(q=>q[0]),...personal])].filter(allowed);
  const logs=title(t('Мои находки','My finds')+' · '+zones[area.key][lang])+note(t('Ваши наблюдения на этой сложности. Один ответ на предмет и зону в каждом прохождении. Повторное нажатие снимает ответ.','Your checks on this preset. One response per item and zone for each playthrough. Tap again to undo.'))+preferred.slice(0,4).map(logRow).join('')+
  `<details class="checklist"><summary>${t('Все предметы для осмотра','All checklist items')}</summary>${preferred.slice(4).map(logRow).join('')}</details>`;
  const around=nearby.length?title(t('Рядом на карте','Nearby pins'))+note(t('Близость метки не подтверждает, что предмет лежит внутри.','Nearby pins may be outside this building.'))+nearby.map(([p,d])=>itemRow(p,d+t(' пикс. на схеме',' map px'))).join(''):'';
- dialog(esc(label(o)),header+detail+loot+logs+around);
+ const scene=spec?`<div id="roomSlot">${room(o,area)}</div>`:'';
+ dialog(esc(label(o)),header+detail+scene+loot+logs+around);
  const art=$('dialog').querySelector('.sectionArt');
  if(art)art.onclick=e=>{const el=e.target.closest('[data-zone]');if(el)showInterior(+el.dataset.zone)};
 }

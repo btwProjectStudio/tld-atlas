@@ -123,7 +123,7 @@ let selected=null, placing=false, hideDone=read('hide')==='1', namesOn=true;
 let day=read('palette')==='day', meridian=region, destination=region===4?3:4, route=[], pace=+read('pace')||'';
 let journalTab='notes', resultPage=0;
 const mobile=()=>window.matchMedia('(max-width: 800px), (max-height: 510px)').matches;
-const hardExclusions=new Set([46,47,48,49,52,53]);
+const hardExclusions=new Set([46,47,48,49,52,53,102]);
 const allowed=j=>run().level<3||!hardExclusions.has(j);
 function mapItems(k=region){
  const checks=hideDone?done():null;

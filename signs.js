@@ -80,4 +80,7 @@ function glyph(id,size=20){
 }
 const flagRU='<svg viewBox="0 0 30 20" width="27" height="18" aria-hidden="true"><path fill="#fff" d="M0 0H30V20H0Z"/><path fill="#1550c9" d="M0 6.66H30V20H0Z"/><path fill="#ee384c" d="M0 13.33H30V20H0Z"/></svg>';
 const flagEN='<svg viewBox="0 0 30 20" width="27" height="18" aria-hidden="true"><path fill="#163780" d="M0 0H30V20H0Z"/><path stroke="#fff" stroke-width="5" d="M0 0L30 20M0 20L30 0"/><path stroke="#d92845" stroke-width="2.1" d="M0 0L30 20M0 20L30 0"/><path stroke="#fff" stroke-width="8" d="M15 0V20M0 10H30"/><path stroke="#e02744" stroke-width="4" d="M15 0V20M0 10H30"/></svg>';
-function flags(){return btn('lang',null,`<i class="${lang?'':'on'}">${flagRU}</i><i class="${lang?'on':''}">${flagEN}</i>`,'flags',`title="${t('Переключить на английский','Switch to Russian')}" aria-label="${t('Переключить на английский','Switch to Russian')}"`)}
+function flags(){
+ const option=(n,title,art)=>btn(n===lang?'lang-current':'lang',null,art,n===lang?'on':'',`title="${title}" aria-label="${title}" aria-pressed="${lang===n}"`);
+ return `<div class="flags" role="group" aria-label="${t('Язык','Language')}">${option(0,'Русский',flagRU)}${option(1,'English',flagEN)}</div>`;
+}

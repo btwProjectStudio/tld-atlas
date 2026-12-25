@@ -86,6 +86,13 @@ function filters(){
 }
 function searchPanel(){
  const result=searchFor(search,region);
+ const gear=normalize(search);
+ const matchingSites=gear.length<2?[]:Object.entries(profiles).filter(([id,pr])=>{
+  const n=+id.slice(1);
+  const likelihood=[...(run().level===3?pr.poss:[]),...(n===292?[88,89]:[]),...(variants[n]&&run().level<3?[variants[n]]:[])];
+  const matches=ns=>normalize(ns.join(' ')).includes(gear);
+  return likelihood.some(j=>matches(extNames[j]||A.legend[j]))||recipeSites[n]&&matches([...recipeSites[n],...extNames[103]]);
+ }).map(([id])=>get(id));
  const localNotes=run().notes.filter(n=>normalize(n.title+' '+n.body).includes(normalize(search)));
  let s='';
  if(result.regions.length)s+=title(t('Регионы','Regions'),result.regions.length)+result.regions.map(regionRow).join('');
@@ -95,6 +102,7 @@ function searchPanel(){
   const matching=K.filter(k=>result.types.some(j=>active.has(j)&&byRegion[k].some(p=>p.j===j)));
   if(matching.length)s+=btn('mode:world','world',t('Показать на острове','Show island totals'),'accent');
  }
+ if(matchingSites.length)s+=title(t('Находки в зданиях','Site finds'),matchingSites.length)+matchingSites.map(p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+'</small>',ico('next',16))).join('');
  if(result.places.length)s+=title(t('Места','Places'),result.places.length)+result.places.map(p=>itemRow(p)).join('');
  return s||note(t('Ничего не найдено. Проверьте название на русском или английском.','Nothing found. Try a Russian or English place name.'));
 }

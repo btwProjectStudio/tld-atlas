@@ -4,6 +4,12 @@
 
 ## RU
 
+### Обратный путь без повторного выбора регионов
+
+Во вкладке «Маршрут» выберите начало и конец пути. Нажмите «Поменять местами». Открытые подсказки по ориентирам останутся на месте. Повторный Enter вернёт исходное направление. Если вы меняете уже показанный маршрут, старая линия исчезнет. Нажмите «Показать маршрут», когда закончите выбор.
+
+В [карточке Высокого луга](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=ash-canyon&point=l304&site=l304&floor=0) раскройте «Рядом с лугом». Костёр за мостом и проход между тросами — два разных места. У каждого своя строка наблюдений для «Незваного гостя» версии 2.27.
+
 ### Переключение фильтров с клавиатуры
 
 Откройте группу «Инструменты и оружие» клавишей Enter. Нажмите Tab, чтобы перейти к выбору всей группы, затем ещё раз, чтобы перейти к первой доступной строке. Пробел включает и выключает метку. Фокус остаётся на ней, даже если изменилось число меток на карте.
@@ -41,6 +47,12 @@
 Если карта пригодилась, добавьте руководство в избранное или поставьте звезду на GitHub. Честная оценка и описание ошибок помогают понять, что улучшить. [Добровольная поддержка](https://www.donationalerts.com/r/fatalist_btw) помогает оплачивать инструменты разработки, хостинг и дальнейшую работу. BPS Maps остаётся бесплатным проектом без рекламы и обязательных подписок.
 
 ## EN
+
+### Planning the return trip
+
+Choose your start and destination in Route, then select Swap endpoints. The local trails list stays open. Press Enter again to restore the original direction. Changing a displayed route clears its old line. Select Show route when you are ready.
+
+On the [High Meadow card](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=ash-canyon&point=l304&site=l304&floor=0), expand Near the meadow. The campfire across the bridge and the passage between the rope climbs have separate survey results for Interloper v2.27.
 
 ### Using filters with a keyboard
 

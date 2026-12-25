@@ -7,7 +7,7 @@
 ### Ближайшие проверки
 
 1. Сравнить GPU и время показа кадра при зуме на реальном ПК и телефоне. При DPR 2 и 2,25 сохранить исходную текстуру до совпадения пикселей.
-2. Проверить работу с клавиатурой в маршрутах и журнале. Исключить случайную активацию действий над соседней записью.
+2. Проверить возврат фокуса из карточки в список результатов и порядок обхода клавишей Tab после подгрузки следующей порции.
 3. Оставить замеры троса у костра за мостом и в проходе между тросами отдельно от Высокого луга до подтверждения привязки. Для планов этажей нужны подтверждённые входы и переходы. Для животных на «Страданиях» нужны независимые данные о численности.
 
 ### Варианты для обсуждения
@@ -20,7 +20,7 @@
 ### Next checks
 
 1. Measure GPU load and presentation time during zoom on physical devices. Keep the original texture at DPR 2 and 2.25 pending pixel parity.
-2. Check keyboard navigation in routes and journals. Avoid moving focus to actions on adjacent records.
+2. Check keyboard focus when returning from a site card and tab order after loading another batch of results.
 3. Keep the rope surveys by the campfire beyond the bridge and between the ropes separate from High Meadow until the link is verified. Floor plans need confirmed entrances and connections. Misery wildlife abundance needs independent evidence.
 
 ### Options for discussion

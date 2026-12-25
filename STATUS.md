@@ -4,31 +4,37 @@
 
 ## RU
 
-**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r14](https://github.com/btwProjectStudio/tld-atlas/commit/628912009483cfeb52a2b99377e585cd82b64faa) · `e98cdafa8c91eead`**
+**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r15](https://github.com/btwProjectStudio/tld-atlas/commit/36251a2228cf8e2ca0a948cd0a4c5997eb29d7ea) · `7ef0a7f974de4233`**
 
-[Инструкция](UPDATES.md#ru) · [Обратная связь](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Очередь](ROADMAP.md#ru) · [До r13 включительно](https://github.com/btwProjectStudio/tld-atlas/blob/82372d37b9f9613c3632b9def0aa7cf20d0dc538/STATUS.md)
+[Инструкция](UPDATES.md#ru) · [Обратная связь](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Очередь](ROADMAP.md#ru) · [До r14 включительно](https://github.com/btwProjectStudio/tld-atlas/blob/688fd54197ba54d576f13f8e5e017432a8a47840/STATUS.md)
 
-- На GitHub Pages проверены переход с r13 кнопкой обновления, номер 14 в справке и раскрытие и сворачивание «Инструментов и оружия» двумя нажатиями Enter без потери фокуса.
-- Фокус сохраняется при раскрытии и сворачивании группы, выборе всей группы и переключении одной метки. Пройдены Enter, пробел, Tab, состояние переключателя и возврат к поиску в Chromium при ширине 1366, 390 и 320 пикселей. Узкие экраны и касания эмулировались.
-- При DPR 1,25, 1,5 и 1,75 карта повторно использует подготовленный фрагмент текстуры. На семи проверенных коэффициентах цветовые каналы тестового фрагмента совпали с исходными. Ограничения FPS нет.
-- Загадочное озеро, Chromium 158, программная отрисовка, 1920 × 1080, DPR 1,5. На 20 нажатий масштаба в каждой сборке интервалы rAF свыше 50 мс встречались 14 раз в r13 и 2 раза в r14. Медиана времени задач главного потока в окне наблюдения снизилась с 206 до 156,5 мс. До второго rAF те же 28 мс, JS-куча 8,35 МиБ в обоих случаях. Физические экраны, GPU и мобильные устройства требуют отдельного замера.
-- Сохранены два тестовых журнала при обновлении с r13. Проверены автономная сборка, 22 региона, 143 кадра, пять сложностей, этажи и раздельный учёт двух замеров троса возле Высокого луга.
+- На GitHub Pages проверены переход с r14, три значения у двух соседних мест и двойная смена направления Пепельный каньон ↔ Прибрежное шоссе клавишей Enter.
+- При перестановке точек маршрута список троп и выбранная кнопка остаются на месте. Если маршрут уже нанесён, старая линия и параметр ссылки удаляются. Смена прохождения и вкладок журнала сохраняет фокус.
+- У [Высокого луга](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=ash-canyon&site=l304&point=l304&floor=0) появился отдельный блок для двух соседних мест. Сведения из 100 сохранений на «Незваном госте» версии 2.27 не приписаны лугу и не перенесены на другие сложности.
+- Проверены стрелки, Home, Tab и Enter на ПК, сенсорная эмуляция 320 и 390 пикселей, два тестовых журнала, обновление с r14, автономный HTML, 22 региона, 143 кадра и пять сложностей.
+
+### Замер смены направления
+
+Chromium 158, 1366 × 768, программная отрисовка, CPU замедлен в 4 раза. По 40 программных нажатий «Поменять местами» без нанесённой линии. До следующего rAF медиана составила 92,25 → 23,5 мс, p95 121,6 → 31,7 мс. Перерисовки карты за 20 нажатий 20 → 0. В отдельном тесте после 200 операций и сборки мусора JS-куча составила 4,92 → 4,67 МиБ. Число узлов DOM в ходе каждой серии не росло. Физическая задержка дисплея, загрузка GPU и полная память процесса не измерены.
 
 ## EN
 
-**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r14](https://github.com/btwProjectStudio/tld-atlas/commit/628912009483cfeb52a2b99377e585cd82b64faa) · `e98cdafa8c91eead`**
+**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r15](https://github.com/btwProjectStudio/tld-atlas/commit/36251a2228cf8e2ca0a948cd0a4c5997eb29d7ea) · `7ef0a7f974de4233`**
 
-[Instructions](UPDATES.md#en) · [Feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Next steps](ROADMAP.md#en) · [Through r13](https://github.com/btwProjectStudio/tld-atlas/blob/82372d37b9f9613c3632b9def0aa7cf20d0dc538/STATUS.md)
+[Instructions](UPDATES.md#en) · [Feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Next steps](ROADMAP.md#en) · [Through r14](https://github.com/btwProjectStudio/tld-atlas/blob/688fd54197ba54d576f13f8e5e017432a8a47840/STATUS.md)
 
-- Live GitHub Pages verification passed the upgrade from r13 via the update button, build 14 in About and two Enter presses on the same filter group without losing focus.
-- Filters keep focus when expanding or collapsing categories and switching a group or a single pin type. Enter, Space, Tab, toggle state and search focus passed in Chromium at 1366, 390 and 320 px. Narrow screens and touch were emulated.
-- The map reuses a texture tile at DPR 1.25, 1.5 and 1.75. The test patch matched the original pixels at all seven tested ratios. No FPS cap.
-- Mystery Lake, Chromium 158 software rendering, 1920 × 1080 at DPR 1.5, 20 zoom clicks per build. Intervals above 50 ms fell from 14 to 2. Median main thread task time per observation window fell from 206 to 156.5 ms. Median time to the second animation callback stayed at 28 ms and sampled JS heap at 8.35 MiB. Physical displays, GPU load and phones still need independent testing.
-- Two test journals survived the r13 upgrade. Checks covered standalone HTML, 22 offline regions, 143 gallery images, five difficulties, floors and separate rope observations near High Meadow.
+- Live GitHub Pages checks passed the upgrade from r14, all three values at the two nearby sites and two swaps between Ash Canyon and Coastal Highway using Enter.
+- Swapping endpoints preserves keyboard focus and the expanded local trails list. Changing a displayed route clears its line and URL parameter. Journal tabs and playthrough selection retain focus.
+- The [High Meadow card](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=ash-canyon&site=l304&point=l304&floor=0) separates two nearby locations. Interloper v2.27 observations from 100 saves remain specific to those locations and that difficulty.
+- Checks covered arrow keys, Home, Tab and Enter, touch emulation at 320 and 390 px, two test journals, upgrade from r14, standalone HTML, 22 regions, 143 gallery images and five difficulties.
+
+### Route swap benchmark
+
+Chromium 158, 1366 × 768, software rendering and 4× CPU throttling. Over 40 scripted swaps per build without a displayed line, median time to the next animation callback fell from 92.25 to 23.5 ms and p95 from 121.6 to 31.7 ms. Map paints per 20 swaps fell from 20 to zero. A separate 200-swap check measured 4.92 → 4.67 MiB of JS heap after garbage collection. DOM node counts stayed constant within each run. Physical display latency, GPU load and total process memory remain unmeasured.
 
 ## SHA-256
 
 ```text
-793a30d54cc6f8a3880f94251ace9773bf68bfe3fe8c3c2ea1315c6f39f905af  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r14.html
-f0caa3401e8d757f39c2771715b28e5652e0cc031295ba67a8422212a80b2c3c  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r14.zip
+8269645b524430ae68bce3c05f777b506b49cdc184e909e89013b0bcfc3c617d  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r15.html
+61bb1b15c142834f951819d1b8db787be47199c06a4241985948b223c48e799d  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r15.zip
 ```

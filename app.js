@@ -87,14 +87,23 @@ async function share(){
 }
 function focusSearch(){
  const keep=page==='map'&&!!search;
- mobileOpen=true;collapsed=false;page='map';placing=false;closePopup();render(keep);$('search').focus({preventScroll:true});
+ const reuse=keep&&!collapsed&&!placing&&$('search')?.value===search;
+ mobileOpen=true;collapsed=false;page='map';placing=false;closePopup();
+ if(reuse){
+  // The result list already reflects the current region. Reopening it should
+  // not rebuild hundreds of rows or discard keyboard navigation state.
+  document.body.classList.add('opened');
+  $('mobile').querySelector('[data-a="page:map"]')?.classList.add('active');
+  restoreSearchPosition();
+ }else render(keep);
+ $('search').focus({preventScroll:true});
 }
 function focusNote(){
  const p=get(selected);if(!p)return;
  const [x,y,a,b]=A.boxes[p.k];
  editNote(null,clamp(p.x,x,x+a),clamp(p.y,y,y+b),label(p));
 }
-function action(raw,source){
+function action(raw,source,keyboard=false){
  const [a,v]=raw.split(':'),j=+v;
  switch(a){
   case 'tallies':tallyList();return;
@@ -211,7 +220,16 @@ function action(raw,source){
   
   case 'names':namesOn=!namesOn;toolbar();return;
   case 'close':$('dialog').close();return;
-  case 'dismiss':closePopup();return;
+  case 'dismiss':{
+   const back=keyboard&&page==='map'&&search&&popupReturn;
+   if(back&&back.id===selected&&back.query===search&&back.run===run()){
+    if(collapsed||(mobile()&&!mobileOpen))focusSearch();else closePopup();
+    const row=$('list').querySelector(`button[data-a="select:${CSS.escape(back.id)}"]`);
+    if(row){row.focus({preventScroll:true});row.scrollIntoView({block:'nearest'})}
+    else $('search')?.focus({preventScroll:true});
+   }else closePopup();
+   return;
+  }
   case 'group':
    openGroup=openGroup===j?-1:j;list(true);
    if(openGroup>=0)$('list').querySelector('[aria-expanded=true]').scrollIntoView({block:'nearest'});
@@ -236,9 +254,16 @@ function action(raw,source){
   case 'visited':hideDone=!hideDone;save('hide',hideDone?'1':'0');filterChanged();return;
   case 'results':if(mode==='world'){pickPage('regions');return}resultPage=0;pickPage('results');return;
   case 'prev':case 'next':resultPage+=a==='prev'?-1:1;list();return;
-  case 'select':
-   if(search&&page==='map'&&source&&$('list').contains(source))restoreSearch=listAnchor($('list'),source);
-   $('dialog').close();selectItem(v);return;
+  case 'select':{
+   const result=search&&page==='map'&&source&&$('list').contains(source);
+   if(result)restoreSearch=listAnchor($('list'),source);
+   $('dialog').close();selectItem(v);
+   if(result&&keyboard&&selected===v&&!$('dialog').open){
+    popupReturn={id:v,query:search,run:run()};
+    $('popup').querySelector('[data-a="dismiss"]')?.focus({preventScroll:true});
+   }
+   return;
+  }
   case 'done':case 'star':flip(run()[a==='star'?'stars':'done'],selected);commit();list(true);popup();toolbar();return;
   case 'place':
    closePopup();if(mode==='world'){mode='detail';turns=0;resetCamera()}
@@ -264,7 +289,7 @@ function action(raw,source){
 }
 document.addEventListener('click',e=>{
  const button=e.target.closest('button[data-a]');
- if(button&&!button.disabled)action(button.dataset.a,button);
+ if(button&&!button.disabled)action(button.dataset.a,button,e.detail===0);
 });
 document.addEventListener('input',e=>{
  const el=e.target;
@@ -290,6 +315,12 @@ document.addEventListener('keydown',e=>{
  }
  if($('dialog').open)return;
  if(e.target.matches('input,textarea,select'))return;
+ // Holding Enter must not shuttle between a result and its close button.
+ if(e.repeat&&e.key==='Enter'&&page==='map'&&search&&
+   ((popupReturn&&e.target.dataset.a==='dismiss')||
+    (e.target.dataset.a?.startsWith('select:')&&$('list').contains(e.target)))){
+  e.preventDefault();return;
+ }
  if(e.key==='/'){e.preventDefault();focusSearch()}
  if(e.key==='+'||e.key==='=')zoom(1.25);
  if(e.key==='-')zoom(.8);

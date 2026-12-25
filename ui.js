@@ -111,7 +111,7 @@ function filters(){
 }
 // Keep full result counts. Build long lists in small batches as they are requested.
 const searchParts=new Map(), searchDepth=new Map(), termIndex=new Map();
-let previousQuery,searchRegion,restoreSearch;
+let previousQuery,searchRegion,restoreSearch,popupReturn;
 function searchRows(group,items,format){
  const chunk=24;
  let offset=0;
@@ -142,7 +142,7 @@ function itemTerms(id){
 function searchPanel(){
  searchParts.clear();
  // Opening a distant result must not reorder the rest of the current search.
- if(previousQuery!==search){previousQuery=search;searchRegion=region;restoreSearch=null;searchDepth.clear()}
+ if(previousQuery!==search){popupReturn=null;previousQuery=search;searchRegion=region;restoreSearch=null;searchDepth.clear()}
  const result=searchFor(search,searchRegion);
  const gear=normalize(search),words=gear.split(' '),level=run().level;
  const matchesItem=(text,required)=>{
@@ -300,7 +300,7 @@ function bookPanel(){
 }
 function list(keep=false){
  searchParts.clear();
- if(!search||page!=='map'){previousQuery=restoreSearch=null;searchDepth.clear()}
+ if(!search||page!=='map'){previousQuery=restoreSearch=popupReturn=null;searchDepth.clear()}
  const el=$('list'),old=el.scrollTop;
  // Restore only the same control. Never move to the next record by index.
  const current=keep&&page==='book'&&el.contains(document.activeElement)?document.activeElement:null;
@@ -322,8 +322,13 @@ function list(keep=false){
  const countHere=mode==='world'?K.reduce((n,k)=>n+mapItems(k).length,0):mapItems().length;
  $('foot').innerHTML=page==='map'?(active.size?btn('results','target',t('Показать метки','Browse pins')+' · '+countHere,'accent')+tip('clear','clear',t('Сбросить','Reset'),'secondary'):btn('place','pin',t('Добавить метку','Add a pin'),'accent')):(mobile()?btn('hide','map',t('Вернуться к карте','Back to map'),'secondary'):'');
  $('foot').hidden=!$('foot').innerHTML;
+ restoreSearchPosition();
+}
+function restoreSearchPosition(){
+ if(!restoreSearch)return;
+ const el=$('list');
  // On phones the panel stays hidden until the magnifier is tapped again.
- if(restoreSearch&&el.clientHeight){restoreSearch();restoreSearch=null}
+ if(el.clientHeight){restoreSearch();restoreSearch=null}
 }
 // Capture the visible action before translation changes line wrapping.
 function languageAnchor(el){
@@ -364,10 +369,10 @@ function render(keep=false){
  if(selected&&get(selected))popup();
 }
 function closePopup(){
- selected=null;$('popup').hidden=true;$('hover').hidden=true;if(footpath)toolbar();syncURL();frame();
+ popupReturn=null;selected=null;$('popup').hidden=true;$('hover').hidden=true;if(footpath)toolbar();syncURL();frame();
 }
 function selectItem(id,move=true){
- cancelWheel();
+ popupReturn=null;cancelWheel();
  const p=get(id);if(!p)return;
  if(p.j&&!allowed(p.j))return levels();
  const jump=region!==p.k||mode==='world';

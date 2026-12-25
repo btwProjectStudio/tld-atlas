@@ -108,6 +108,23 @@ function words(text,x,y,col,halo,max=280){
  if(halo){ctx.lineWidth=3.5;ctx.strokeStyle=halo;ctx.strokeText(text,x,y,max)}
  ctx.fillStyle=col;ctx.fillText(text,x,y,max);
 }
+// Cache one repeat only for tested ratios. Other ratios keep the
+// original pattern so there is no phase drift or visible tile boundary.
+let nativeTile=null,tileRatio=0;
+function grain(){
+ const side=160*px;
+ if((px!==1.25&&px!==1.5&&px!==1.75)||typeof DOMMatrix==='undefined'||!texture.setTransform)return texture;
+ if(!nativeTile||tileRatio!==px){
+  const tile=document.createElement('canvas');
+  tile.width=tile.height=side;
+  const brush=tile.getContext('2d');
+  brush.scale(px,px);brush.fillStyle=texture;brush.fillRect(0,0,160,160);
+  nativeTile=ctx.createPattern(tile,'repeat');
+  nativeTile.setTransform(new DOMMatrix().scale(1/px));
+  tileRatio=px;
+ }
+ return nativeTile;
+}
 function background(){
  if(!texture){
   const c=document.createElement('canvas');c.width=c.height=160;
@@ -410,7 +427,7 @@ function paintScene(){
  background();ctx.save();ctx.translate(w/2,h/2);ctx.rotate(orientation().rad);ctx.scale(z,z);ctx.translate(-cx,-cy);
  landscape();
  ctx.restore();
- if(!moving){ctx.fillStyle=texture;ctx.fillRect(0,0,w,h)}
+ if(!moving){ctx.fillStyle=grain();ctx.fillRect(0,0,w,h)}
  reserveControls();
  if(mode==='world')worldLabels();
  else{

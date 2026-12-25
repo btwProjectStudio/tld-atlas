@@ -1,7 +1,7 @@
 'use strict';
 const btn=(a,ic,text='',classes='',attr='')=>`<button type="button" class="${classes}" data-a="${a}" ${attr}>${ic?ico(ic):''}${text}</button>`;
 const tip=(a,ic,title,cls='')=>btn(a,ic,'',cls,`title="${esc(title)}" aria-label="${esc(title)}"`);
-const row=(a,icon,text,meta='',cls='')=>btn(a,null,`${icon}<span>${text}</span>${meta}`,'row '+cls);
+const row=(a,icon,text,meta='',cls='',attr='')=>btn(a,null,`${icon}<span>${text}</span>${meta}`,'row '+cls,attr);
 const note=s=>`<p class="note">${s}</p>`;
 const title=(s,side='')=>`<div class="sect"><h3>${s}</h3>${side}</div>`;
 const chips=(a,s,on)=>btn(a,null,s,on?'active':'',`aria-pressed="${on}"${a==='all'&&!on?' aria-haspopup="dialog"':''}`);
@@ -88,7 +88,7 @@ function quickFilters(stats){
 function filterRow(j,stats,all=false){
  if(!allowed(j))return row('levels',glyph(j),typeOf(j),'<small>0%</small>','excluded');
  const on=active.has(j),local=stats.local.get(j)||0,total=stats.totals.get(j)||0;
- return row('toggle:'+j,glyph(j),typeOf(j),`<small>${all&&mode!=='world'?local+' / '+total:local}</small><i class="check">${on?ico('check',14):''}</i>`,on?'marked':'');
+ return row('toggle:'+j,glyph(j),typeOf(j),`<small>${all&&mode!=='world'?local+' / '+total:local}</small><i class="check">${on?ico('check',14):''}</i>`,on?'marked':'',`aria-pressed="${on}"`);
 }
 const objIcon=o=>isCustom(o)?`<i style="color:${personalColors[o.tint]}">${ico('pin')}</i>`:o.j?glyph(o.j):under(o)?glyph(12):siteFor(o)?glyph(14):ico('target',17);
 function itemRow(o,label2=nameOf(o.k)){
@@ -106,7 +106,7 @@ function filters(){
   ${open?`<div class="types">${btn('bulk:'+i,null,enabled===ids.filter(allowed).length?t('Снять группу','Clear category'):t('Выбрать группу','Select category'),'link')}${ids.map(j=>filterRow(j,stats)).join('')}</div>`:''}</div>`;
  }
  s+=row('presets',ico('filter',17),t('Наборы фильтров','Filter presets'),(run().presets.length?'<small>'+run().presets.length+'</small>':'')+ico('next',16),'presets');
- s+=row('visited',ico('check',17),t('Скрывать проверенные','Hide checked pins'),`<i class="switch ${hideDone?'on':''}"></i>`,'visited');
+ s+=row('visited',ico('check',17),t('Скрывать проверенные','Hide checked pins'),`<i class="switch ${hideDone?'on':''}"></i>`,'visited',`aria-pressed="${hideDone}"`);
  return s;
 }
 // Keep full result counts. Build long lists in small batches as they are requested.
@@ -276,8 +276,16 @@ function list(keep=false){
  searchParts.clear();
  if(!search||page!=='map'){previousQuery=restoreSearch=null;searchDepth.clear()}
  const el=$('list'),old=el.scrollTop;
+ // Preserve only repeatable filter actions, never steal focus from search or a dialog.
+ const focus=keep&&page==='map'&&el.contains(document.activeElement)&&document.activeElement.dataset.a;
+ const repeat=focus&&/^(group:\d+|toggle:\d+|bulk:\d+|quick:\d+|visited|none|all|clear)$/.test(focus);
  el.innerHTML=page==='book'?bookPanel():page==='regions'?regionsPanel():page==='route'?routePanel():page==='results'?resultsPanel():search?searchPanel():filters();
  el.scrollTop=keep?old:0;
+ if(repeat&&(!mobile()||mobileOpen)){
+  const next=el.querySelector(`button[data-a="${focus}"]`);
+  const target=next?.disabled&&focus==='clear'?el.querySelector('[data-a="none"]'):next;
+  target?.focus({preventScroll:true});
+ }
  const countHere=mode==='world'?K.reduce((n,k)=>n+mapItems(k).length,0):mapItems().length;
  $('foot').innerHTML=page==='map'?(active.size?btn('results','target',t('Показать метки','Browse pins')+' · '+countHere,'accent')+tip('clear','clear',t('Сбросить','Reset'),'secondary'):btn('place','pin',t('Добавить метку','Add a pin'),'accent')):(mobile()?btn('hide','map',t('Вернуться к карте','Back to map'),'secondary'):'');
  $('foot').hidden=!$('foot').innerHTML;

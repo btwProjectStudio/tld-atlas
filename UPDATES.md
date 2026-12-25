@@ -4,6 +4,12 @@
 
 ## RU
 
+### Как вернуться к выбранной строке
+
+Выберите в поиске место из другого региона. На телефоне снова нажмите лупу, на компьютере — клавишу `/`. Результат останется на прежнем месте. При новом запросе первыми снова пойдут места из текущего региона.
+
+[В карточке Золотой шахты](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=ash-canyon&point=l292&site=l292&floor=0) вынесли замер тяжёлого молота в раздел «Перед входом». Проверьте развалины снаружи.
+
 ### На льду или у соседнего дома?
 
 [Руины рыбацкого домика](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=ash-canyon&point=l621&site=l621&floor=0) и сгоревший дом рядом — два разных места. У хижины на льду в выборке из ста сохранений нашли трос в 41 случае, фонарь в 22. Это наблюдения для «Незваного гостя» версии 2.27. Проверьте сложность перед поиском. При пустой выдаче по нескольким словам можно сменить её прямо под запросом.
@@ -25,6 +31,12 @@
 Если карта пригодилась, добавьте руководство в избранное или поставьте звезду на GitHub. Честная оценка и описание ошибок помогают понять, что улучшить. [Добровольная поддержка](https://www.donationalerts.com/r/fatalist_btw) помогает оплачивать инструменты разработки, хостинг и дальнейшую работу. BPS Maps остаётся бесплатным проектом без рекламы и обязательных подписок.
 
 ## EN
+
+### Return to the same search result
+
+Open a place in another region. Tap the magnifier on your phone or press `/` on desktop to return to the same row. Starting a new query puts places from your current region first.
+
+The [Gold Mine card](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=ash-canyon&point=l292&site=l292&floor=0) now separates the heavy hammer survey from interior loot. Check the ruins outside the entrance.
 
 ### On the ice or at the house?
 

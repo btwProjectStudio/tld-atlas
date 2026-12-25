@@ -42,12 +42,24 @@ function resetCamera(){
  fit=baseScale();cx=x+a/2;cy=y+b/2;z=fit;
  position=null;$('hover').hidden=true;frame();
 }
+// The visible surface keeps its CSS size. During continuous input, bound
+// the number of pixels painted per frame. Return to full density on idle.
+let restingDpr=1;
+function matchSurface(){
+ const pixels=w*h;
+ const maxDensity=mobile()?1.35:1;
+ const density=moving?Math.min(restingDpr,maxDensity,Math.sqrt(845000/pixels)):restingDpr;
+ const a=Math.round(w*density),b=Math.round(h*density);
+ px=density;
+ if(canvas.width!==a)canvas.width=a;
+ if(canvas.height!==b)canvas.height=b;
+}
 function measure(){
  const box=canvas.getBoundingClientRect();
  const first=!w,ratio=z/fit;
  w=Math.max(100,box.width);h=Math.max(110,box.height);
- px=Math.min(window.devicePixelRatio||1,2.25,Math.sqrt(10000000/(w*h)));
- canvas.width=Math.round(w*px);canvas.height=Math.round(h*px);
+ restingDpr=Math.min(window.devicePixelRatio||1,2.25,Math.sqrt(10000000/(w*h)));
+ matchSurface();
  if(first)resetCamera(true);
  else{fit=baseScale();z=clamp(ratio*fit,fit*.72,5);constrain();frame()}
 }
@@ -341,6 +353,7 @@ function drawNotes(){
 }
 function paint(){
  if(!w||!h)return;
+ matchSurface();
  hits=[];occupied=[];if(mode!=='world'&&document.body.classList.contains('compactWorld'))document.body.classList.remove('compactWorld');
  ctx.setTransform(px,0,0,px,0,0);ctx.lineJoin='round';ctx.lineCap='round';
  background();ctx.save();ctx.translate(w/2,h/2);ctx.rotate(orientation().rad);ctx.scale(z,z);ctx.translate(-cx,-cy);

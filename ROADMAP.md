@@ -7,8 +7,17 @@
 ### Ближайшие проверки
 
 1. Сравнить GPU и время показа кадра при зуме на реальном ПК и телефоне. При DPR 2 и 2,25 сохранить исходную текстуру до совпадения пикселей.
-2. Проверить возврат фокуса из карточки в список результатов и порядок обхода клавишей Tab после подгрузки следующей порции.
+2. Ускорить открытие «Здания и пещеры» и ввод первой буквы. При CPU ×4 до второго rAF проходят 245,3 мс при открытии и 263,1 мс при вводе l. Сохранить сортировку и возврат к выбранной строке.
 3. Оставить замеры троса у костра за мостом и в проходе между тросами отдельно от Высокого луга до подтверждения привязки. Для планов этажей нужны подтверждённые входы и переходы. Для животных на «Страданиях» нужны независимые данные о численности.
+
+### Ориентиры между прохождениями
+
+В Code Red Crew [общие метки](https://github.com/Code-Red-Crew/TLDInteractiveMap/blob/e189de0eb4566d9254f4ba97cea30ee4e186de24/src/utils/ownMarkers.ts#L15-L25) доступны в нескольких прохождениях, а [заметки и статусы](https://github.com/Code-Red-Crew/TLDInteractiveMap/blob/e189de0eb4566d9254f4ba97cea30ee4e186de24/src/hooks/useProgress.ts#L71-L99) сохраняются раздельно. В BPS Maps все личные метки пока относятся к выбранному прохождению.
+
+- **Копирование одной точки.** Переносить только название, цвет и координаты по команде игрока. Проще сохранить совместимость с прежним журналом, но изменения придётся повторять в каждой копии.
+- **Общий слой ориентиров.** По желанию игрока показывать постоянный ориентир во всех прохождениях. Удобно для троп и укрытий. Нужны правила миграции, экспорта и удаления, чтобы не смешать запасы и статусы проверок.
+
+До выбора сохраняем существующее разделение прохождений.
 
 ### Варианты для обсуждения
 
@@ -20,8 +29,17 @@
 ### Next checks
 
 1. Measure GPU load and presentation time during zoom on physical devices. Keep the original texture at DPR 2 and 2.25 pending pixel parity.
-2. Check keyboard focus when returning from a site card and tab order after loading another batch of results.
+2. Reduce time to the second animation callback in Sites & caves. At 4× CPU throttling, opening took 245.3 ms and typing l took 263.1 ms. Preserve order and return position.
 3. Keep the rope surveys by the campfire beyond the bridge and between the ropes separate from High Meadow until the link is verified. Floor plans need confirmed entrances and connections. Misery wildlife abundance needs independent evidence.
+
+### Landmarks across playthroughs
+
+Code Red Crew supports [shared pins](https://github.com/Code-Red-Crew/TLDInteractiveMap/blob/e189de0eb4566d9254f4ba97cea30ee4e186de24/src/utils/ownMarkers.ts#L15-L25) with [notes and checks per run](https://github.com/Code-Red-Crew/TLDInteractiveMap/blob/e189de0eb4566d9254f4ba97cea30ee4e186de24/src/hooks/useProgress.ts#L71-L99). BPS Maps currently keeps personal pins inside the selected playthrough.
+
+- **Copy a single pin.** Copy only its name, colour and coordinates on request. This preserves the existing format, but edits must be repeated across copies.
+- **Shared landmarks.** Let players opt into showing a permanent landmark across all runs. Useful for trails and shelters. Migration, export and deletion rules must keep supplies and checks separate.
+
+Keep existing runs independent pending a decision.
 
 ### Options for discussion
 

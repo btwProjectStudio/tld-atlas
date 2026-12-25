@@ -163,8 +163,8 @@ function shadeCliffs(k,overview){
  if(steep&&!overview){
   fill(steep,day?'#77938c':'#152b36');
   ctx.save();ctx.clip(steep,'evenodd');
-  for(const [w0,c] of [[85,'#91afb02b'],[49,'#98aeac43'],[20,'#bfc9be45']])line(steep,c,w0);
-  line(steep,day?'#32596280':'#c3dace63',30,[1.3,6]);
+  for(const [w0,c] of [[85,'#91afb01a'],[49,'#98aeac28'],[20,'#bfc9be28']])line(steep,c,w0);
+  line(steep,day?'#32596280':'#c3dace63',3);
   ctx.restore();
  }
  for(const [d,shade] of [[first,day?'#aac2a6':'#41685c'],[second,day?'#93aba7':'#4c7474']]){

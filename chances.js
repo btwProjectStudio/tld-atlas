@@ -27,26 +27,18 @@ const bedArea={
 const extraRates=[
  [14,47,'Внутренний блок тюрьмы','Prison interior'],[12,24,'Пещера на острове','Island cave'],[11,100,'Ледяная пещера с волком','Ice cave with the wolf'],[3,9,'Пещера у тайника выживальщика','Cave near the prepper cache'],[5,7,'Засидка у места крушения','Hunter’s blind near the crash']
 ];
-function bedTable(k){
- const data=Object.entries(profiles).filter(([id,s])=>s.pct&&(!k||get(id).k===k)).map(([id,s])=>{
-  const p=get(id);return [p.k,s.pct,bedArea[+id.slice(1)]?.[lang]||label(p),id];
- });
- for(const [kn,p,ru,en] of extraRates)if(!k||k===kn)data.push([kn,p,t(ru,en)]);
- return data.sort((a,b)=>(b[0]===region)-(a[0]===region)||a[0]-b[0]||b[1]-a[1]).map(([kn,rate,name,id])=>
- row(id?'enter:'+id:'region:'+kn,ico(id?'target':'map',15),`<b>${name}</b><small>${nameOf(kn)}</small>`,`<strong>≈ ${rate}%</strong>`,'rate')).join('');
-}
 function cacheNote(l){
  return t(l<3?'Полные тайники выживальщиков · 3 из 9':'Полные тайники выживальщиков · 0 из 9',l<3?'Stocked prepper caches · 3 of 9':'Stocked prepper caches · 0 of 9');
 }
 function insights(l,k=0){
  const hard=l>=3;
- const beds=l===3?bedTable(k):'';
+
  return title(t('Шансы и добыча','Loot chances'))+
  (!k?`<div class="split intel"><b>${cacheNote(l)}</b><strong>${hard?'0%':'≈ 33%'}</strong></div>`+
  note(t('Доля среди девяти обычных бункеров при старте. Заброшенный тайник в Отрадной долине в расчёт не входит.','Share of the nine regular bunkers at the start. The abandoned cache in Pleasant Valley is separate.'))+
  `<div class="split intel"><b>${t('Готовые ножи, топоры, винтовки и револьверы','Standard knives, hatchets, rifles and revolvers')}</b><strong>${hard?'0%':t('Возможны','Possible')}</strong></div>`+
  note(t('Ракетница доступна на всех пяти сложностях. Технический рюкзак и кошки в Золотой шахте имеют фиксированное место.','The distress pistol is available on all five presets. The technical backpack and crampons have fixed spawns in the Gold Mine.')):'')+
- (l===3&&beds?`<details><summary>${t('Спальник · оценки для «Незваного гостя»','Bedroll · Interloper estimates')}</summary>${note(t('Оценки игроков для места целиком. Таблицы взаимосвязаны, проценты складывать нельзя. Для остальных сложностей эти числа не проверены.','Community estimates for a whole location. Loot tables are linked. Do not add these percentages or apply them to other modes.'))}${beds}</details>`:'');
+ sampleIndex(k);
 }
 function levels(returnTo=false){
  returnSite=returnTo;
@@ -54,7 +46,7 @@ function levels(returnTo=false){
  dialog(t('Сложность','Difficulty'),note(t('Режим сохраняется для текущего прохождения. Выберите строку, чтобы сравнить добычу и животных.','The setting is saved per run. Pick a row to compare loot and wildlife.'))+
  experience.map((x,i)=>row('level:'+i,'<em>'+('I II III IV V'.split(' ')[i])+'</em>',`<b>${x[lang]}</b><small>${x[lang+2]}</small>`,l===i?ico('check'):'',l===i?'current':'')).join('')+
  (returnTo?btn('enter:'+viewing.id,'back',label(viewing),'link'):'')+
- oddsButton(returnTo?'site':'')+(l===3?regionSample(region):'')+insights(l)+commonChances(l)+regionalSurvey()+wildlife(l)+btn('close','check',t('Готово','Done'),'accent'));
+ oddsButton(returnTo?'site':'')+(l===3?regionSample(returnTo&&viewing?viewing.k:region,returnTo?'site':''):'')+insights(l)+commonChances(l)+regionalSurvey()+wildlife(l)+btn('close','check',t('Готово','Done'),'accent'));
 }
 function pointFacts(o){
  const stories={

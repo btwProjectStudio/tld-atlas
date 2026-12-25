@@ -158,6 +158,7 @@ function linkURL(includePoint=false){
   if(mode!=='map')q.set('view',mode);
   if(active.size)q.set('types',[...active].join(','));
   if(route.length)q.set('route',[route[0],route.at(-1)].map(k=>A.slugs[k]).join(','));
+  if(includePoint&&footpath&&mode!=='world')q.set('walk',String(footpath.index));
   if(includePoint&&$('dialog').open){
     const train=$('dialog').querySelector('[data-rail]');
     if(train){q.set('rail',train.dataset.rail);return url.href}

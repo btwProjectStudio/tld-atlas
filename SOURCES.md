@@ -52,6 +52,16 @@ The graph distinguishes directions and entrances. Local walking lines show the o
 - https://wikiwiki.jp/tld-jp/アンナ島－第5線路区間
 - https://wikiwiki.jp/tld-jp/アンナ島－第6線路区間
 
+## Inspection diagrams and field guide
+
+The inspection drawings illustrate search stops and connections. Their footprints and furniture positions are schematic. Upper and lower dam access are distinguished, and the kitchen and living area at Paradise Meadows share one storey. The surrounding-area inset uses the same coordinates as the regional map and excludes journal data.
+
+- https://jasonsanford.github.io/the-long-dark-map/
+- https://xice.cx/en/posts/thelongdark/
+- https://thelongdarksurvivors.wordpress.com/2019/02/20/transformation-carter-hydro-dam/
+- https://sosbinary.weebly.com/blog/the-long-dark-paradise-meadows-farm-key
+- https://steamcommunity.com/sharedfiles/filedetails/?id=314178187
+
 ## In-game screenshots
 
 The web version fetches screenshots from credited hosts when you open their panels or explicitly save the gallery. The optional gallery uses a separate offline cache. The desktop HTML distributed to the project owner includes a private offline gallery. The original source pages, host credits and captions are in stills.js. Several Sundered Pass, Forsaken Airfield and Zone of Contamination views come from Hinterland’s official gallery at https://www.thelongdark.com/expansion/. Shots can show a different patch, condition or customization of the same location. Shared views of nearby landmarks have separate labels. All game imagery belongs to its respective owners.

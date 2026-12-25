@@ -30,6 +30,112 @@ const captures={
  l198:[["https://images.steamusercontent.com/ugc/831325531948486904/7FADAE08D64E46B400F2E234BA6D24532DE37990/","https://steamcommunity.com/sharedfiles/filedetails/?id=937442672","Steam Community","Развилка · подписи игрока","Junction · player annotations"]]
 };
 
+for(const [id,list] of Object.entries({
+ "l372": [
+  [
+   "https://vignette.wikia.nocookie.net/intothelongdark/images/1/16/Garage_2019.jpg/revision/latest?cb=20190514033646",
+   "https://thelongdark.fandom.com/wiki/Quonset_Garage",
+   "The Long Dark Wiki",
+   "Въезд и вывеска",
+   "Driveway and sign"
+  ],
+  [
+   "https://getwallpapers.com/wallpaper/full/b/5/2/90840.jpg",
+   "https://getwallpapers.com/collection/the-long-dark-wallpaper",
+   "Hinterland · GetWallpapers",
+   "Мастерская",
+   "Workshop"
+  ]
+ ],
+ "l166": [
+  [
+   "https://images.steamusercontent.com/ugc/10685376110365892239/DD03F691A6B3B605E6A9557ABB7EFFFA6CDE507B/?ima=fit&imcolor=%23000000&impolicy=Letterbox&imw=1024&letterbox=false",
+   "https://steamcommunity.com/app/305620/screenshots/",
+   "Steam Community",
+   "Ворота со стороны путей",
+   "Gates from the railway"
+  ]
+ ],
+ "l168": [
+  [
+   "https://assets.st-note.com/img/1746138216-gIrziDb08ae5LApXWwq2JmCl.jpg?fit=bounds&height=2000&quality=85&width=2000",
+   "https://note.com/chaoyang/n/n9e088f1540d0",
+   "chaoyang · note",
+   "Площадка и вагончики",
+   "Yard and trailers"
+  ]
+ ],
+ "l174": [
+  [
+   "https://gaming-cdn.com/images/products/14235/screenshot/the-long-dark-survival-edition-survival-edition-pc-mac-juego-steam-wallpaper-3.jpg?v=1734100668",
+   "https://www.instant-gaming.com/es/14235-comprar-the-long-dark-survival-edition-survival-edition-pc-mac-juego-steam/",
+   "Hinterland · Instant Gaming",
+   "Лесная вышка на закате",
+   "Lookout at sunset"
+  ]
+ ],
+ "l344": [
+  [
+   "https://cdn.gamekult.com/optim/images/news/30/3050863443/the-long-dark-l-episode-5-sera-absolument-gigantesque-selon-les-developpeurs-19ec33e2__1920_1080__0-390-1920-1010.jpg",
+   "https://www.gamekult.com/actualite/the-long-dark-l-episode-5-sera-absolument-gigantesque-selon-les-developpeurs-3050863443.html",
+   "Gamekult · WINTERMUTE",
+   "Подход с улицы",
+   "From the street"
+  ],
+  [
+   "https://media.invisioncic.com/g266965/monthly_2020_03/screen_1ca0a7bd-c860-4e7f-8737-e08a865ea672.png.8348be52fd2fa29390870d94b6e4ea45.png",
+   "https://hinterlandforums.com/forums/topic/36615-spoilers-episode-3-from-a-rusted-veteran-pov/",
+   "Hinterland Forums · WINTERMUTE",
+   "Вход в метель",
+   "Entrance in a blizzard"
+  ]
+ ],
+ "l391": [
+  [
+   "https://steamuserimages-a.akamaihd.net/ugc/990134371121579865/86B8960B3F35619A224BB0F2046AA28F04197E79/",
+   "https://steamcommunity.com/sharedfiles/filedetails/?id=1466232572",
+   "Steam Community",
+   "Фасад и ограда",
+   "Front and fence"
+  ]
+ ],
+ "l398": [
+  [
+   "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/305620/ss_5206ba0a02650e836367caf7e1e7e55a3058564b.1920x1080.jpg?t=1745525398",
+   "https://store.steampowered.com/app/305620/The_Long_Dark/",
+   "Hinterland · Steam",
+   "Вид с берега",
+   "From the shore"
+  ],
+  [
+   "https://miro.medium.com/v2/resize%3Afit%3A2000/1%2A3fet0HCYw4W6CBOX12BhLQ.jpeg",
+   "https://medium.com/%40jhomewood/my-hiking-holiday-in-the-long-dark-part-4-c4aba5b34b1e",
+   "J. Homewood · Medium",
+   "Внутри у лестницы",
+   "Inside near the stairs"
+  ]
+ ],
+ "l93": [
+  [
+   "https://vignette.wikia.nocookie.net/intothelongdark/images/6/65/Hunting_lodge.jpg/revision/latest?cb=20170805144910",
+   "https://thelongdark.fandom.com/wiki/Hunting_Lodge",
+   "The Long Dark Wiki",
+   "Подъезд к дому",
+   "Approach to lodge"
+  ]
+ ],
+ "l96": [
+  [
+   "https://miro.medium.com/v2/resize%3Afit%3A2000/1%2AYkoIoSMIHycpcLcY5nUOgw.jpeg",
+   "https://medium.com/%40jhomewood/a-mountaineering-holiday-in-the-long-dark-part-1-05b7c6493ffd",
+   "J. Homewood · Medium",
+   "Мастерская со двора",
+   "Shed from the yard"
+  ]
+ ]
+})){
+ captures[id]=[...(captures[id]||[]),...list];
+}
 function photoCard(p){
  const list=captures[p.id];if(!list)return '';
  return `<details id="photos" class="photos"><summary>
@@ -63,7 +169,10 @@ async function showCapture(p,i){
 function enablePhotos(p){
  const target=$('photos');if(!target)return;
  target.ontoggle=()=>{
-  if(target.open&&!target.querySelector('.photoFrame'))showCapture(p,0);
+  if(target.open&&!target.querySelector('.photoFrame')){
+   const preferred={l181:[1,4],l166:[0,1,2],l372:[0,1],l344:[0,1,0]};
+   showCapture(p,preferred[p.id]?.[floorIndex]||0);
+  }
  };
 }
 
@@ -120,9 +229,24 @@ async function cachePhotographs(){
 }
 
 function lightbox(p,i,src,caption){
- const d=document.createElement('dialog');d.className='lightbox';document.body.append(d);
- d.innerHTML=`<div class="split"><strong>${esc(label(p))} · ${esc(caption)}</strong><button type="button" aria-label="${t('Закрыть','Close')}">${ico('close')}</button></div>`;
- const img=new Image();img.referrerPolicy='no-referrer';img.alt=caption;img.src=src;d.append(img);
- d.onclick=e=>{if(e.target===d||e.target.closest('button'))d.close()};
- d.onclose=()=>d.remove();d.showModal();
+ const d=document.createElement('dialog'),list=captures[p.id];d.className='lightbox';document.body.append(d);
+ d.innerHTML=`<div class="split"><strong></strong><div class="split">${list.length<2?'':`<button type="button" data-step="-1" aria-label="${t('Назад','Previous')}">‹</button><button type="button" data-step="1" aria-label="${t('Далее','Next')}">›</button>`}<button type="button" aria-label="${t('Закрыть','Close')}">${ico('close')}</button></div></div>`;
+ const img=new Image();img.referrerPolicy='no-referrer';d.append(img);
+ function slide(step){
+  i=(i+step+list.length)%list.length;
+  const item=list[i];
+  img.alt=item[lang+3];
+  img.src=window.offlinePictures?.[item[0]]||item[0];
+  d.querySelector('strong').textContent=(i+1)+' / '+list.length+' · '+label(p)+' · '+img.alt;
+ }
+ d.onclick=e=>{
+  const b=e.target.closest('button');
+  if(b?.dataset.step)slide(+b.dataset.step);
+  else if(e.target===d||b)d.close();
+ };
+ d.onkeydown=e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();slide(e.key==='ArrowRight'?1:-1)}
+ };
+ d.onclose=()=>{d.remove();if(viewing?.id===p.id&&$('shotBody'))showCapture(p,i)};
+ slide(0);d.showModal();
 }

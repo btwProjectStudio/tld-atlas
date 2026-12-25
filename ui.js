@@ -90,7 +90,7 @@ function searchPanel(){
  const gear=normalize(search);
  const matchingSites=gear.length<2?[]:Object.entries(profiles).filter(([id,pr])=>{
   const n=+id.slice(1);
-  const likelihood=[...(run().level<3?ordinaryLoot[n]||[]:[]),...(run().level>=3?pr.poss:[]),...(n===292?[88,89]:[]),...(variants[n]&&run().level<3?[variants[n]]:[])];
+  const likelihood=[...(run().level<3?ordinaryLoot[n]||[]:[]),...(run().level>=3?pr.poss:[]),...(run().level===3?Object.keys(sampledSites[id]||{}).map(Number):[]),...(n===292?[88,89]:[]),...(variants[n]&&run().level<3?[variants[n]]:[])];
   const matches=ns=>normalize(ns.join(' ')).includes(gear);
   return likelihood.some(j=>matches(extNames[j]||A.legend[j]))||recipeSites[n]&&matches([...recipeSites[n],...extNames[103]]);
  }).map(([id])=>get(id));
@@ -102,6 +102,10 @@ function searchPanel(){
   s+=title(t('Типы меток','Pin types'))+note(mode==='world'?t('Количество по острову','Island totals'):t('В регионе / на острове','In region / on island'))+result.types.map(j=>filterRow(j,true)).join('');
   const matching=K.filter(k=>result.types.some(j=>active.has(j)&&byRegion[k].some(p=>p.j===j)));
   if(matching.length)s+=btn('mode:world','world',t('Показать на острове','Show island totals'),'accent');
+ }
+ if(gear.length>=3){
+  const found=oddsTypes.filter(j=>normalize((extNames[j]||A.legend[j]).join(' ')).includes(gear));
+  if(found.length)s+=title(t('Шансы на пяти сложностях','Chances on five presets'),found.length)+found.map(j=>row('compare:'+j,oddsIcon(j),lootName(j),ico('next',16))).join('');
  }
  if(matchingSites.length)s+=title(t('Находки в зданиях','Site finds'),matchingSites.length)+matchingSites.map(p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+'</small>',ico('next',16))).join('');
  if(result.places.length)s+=title(t('Места','Places'),result.places.length)+result.places.map(p=>itemRow(p)).join('');
@@ -124,7 +128,7 @@ function estimate(){
 function routePanel(){
  const choose=(id,s,v)=>`<label class="field">${s}<select id="${id}">${[...K].sort((a,b)=>nameOf(a).localeCompare(nameOf(b),t('ru','en'))).map(k=>`<option value="${k}" ${v===k?'selected':''}>${nameOf(k)}</option>`).join('')}</select></label>`;
  const trail=shortest(meridian,destination);
- return choose('from',t('Откуда','From'),meridian)+choose('to',t('Куда','To'),destination)+btn('swap','switch',t('Поменять местами','Swap endpoints'),'link')+
+ return localWalks()+choose('from',t('Откуда','From'),meridian)+choose('to',t('Куда','To'),destination)+btn('swap','switch',t('Поменять местами','Swap endpoints'),'link')+
  (trail.length>1?btn('trace','route',t('Показать маршрут','Show route'),'accent')+
  title(t('Переходы','Transitions'),trail.length-1)+trail.map((k,i)=>{
   const segment=i?crossings(trail[i-1],k).map(j=>[t('Пешком','On foot'),t('Железная дорога','Railway'),t('Пещера или шахта','Cave or mine'),t('Катер «Фулмар»','Fulmar boat')][j]).join(' / '):t('Старт','Start');
@@ -140,6 +144,7 @@ function bookPanel(){
  const name=(item,i)=>item.title||t('Выживание ','Survival ')+(i+1);
  return title(t('Прохождение','Playthrough'),tip('newrun','plus',t('Новое прохождение','New playthrough')))+
  `<div class="split"><select id="run" aria-label="${t('Прохождение','Playthrough')}">${book.runs.map((r,i)=>`<option value="${i}" ${book.current===i?'selected':''}>${esc(name(r,i))}</option>`).join('')}</select>${tip('rename','edit',t('Переименовать','Rename'))}</div>
+ ${note(t('Журнал и наборы хранятся только в этом браузере. В ссылку на карту они не попадают.','Your journal and presets stay in this browser. Map links never include them.'))}
  ${btn('supplies','bag',t('Запасы','Supplies')+' · '+r.stock.length,'stockBtn secondary')}
  ${btn('findlist','list',t('Находки','Finds')+' · '+r.finds.reduce((sum,o)=>sum+o.qty,0),'stockBtn secondary')}
  ${btn('tallies','target',t('Проверки меток','Pin checks')+' · '+Object.keys(r.tallies).filter(k=>+k[0]===r.level).length,'stockBtn secondary')}
@@ -182,6 +187,7 @@ function selectItem(id,move=true){
  selected=id;mobileOpen=placing=false;
  if(move||jump){z=Math.max(z,fit*2,.68);const [dx,dy]=unrotate(0,mobile()?85:25);cx=p.x+dx/z;cy=p.y+dy/z;constrain()}
  render(true);
+ if(footpath)fitWalk(true);
 }
 function adjacent(p){return destinations(p)[0]||0}
 function popup(){
@@ -205,7 +211,7 @@ function popup(){
  $('popup').hidden=false;$('popup').scrollTop=0;
 }
 function dialog(title,content){
- const d=$('dialog');
+ const d=$('dialog');d.classList.remove('widePlan');
  d.innerHTML=`<div class="split dialogTitle"><h2>${title}</h2>${tip('close','close',t('Закрыть','Close'))}</div><div class="body">${content}</div>`;
  if(!d.open)d.showModal();
  d.querySelector('.body').scrollTop=0;syncURL();

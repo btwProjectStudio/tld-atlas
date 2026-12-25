@@ -3,7 +3,7 @@ function goHome(){
  $('dialog').close();$('popup').hidden=true;$('hover').hidden=true;
  selected=viewing=originPin=footpath=null;search='';active.clear();openGroup=-1;resultPage=0;
  page='map';mode='world';collapsed=true;placing=mobileOpen=hideDone=false;
- namesOn=true;route=[];save('north.world',0);angleCache={};turns=0;position=null;meridian=region;destination=region===4?3:4;
+ namesOn=true;route=[];storeAngle('world',0);angleCache={};turns=0;position=null;meridian=region;destination=region===4?3:4;
  render();measure();resetCamera();
 }
 function changeRegion(k,preserve=false){
@@ -93,10 +93,14 @@ function action(raw){
   case 'home':goHome();return;
   case 'rail':railway(j);return;
   case 'exits':exitDialog();return;
+  case 'trail':{
+   const pick=trailList[j];if(!pick)return;
+   originPin=null;footpath=pick;selectItem(pick.stops[0].id);return;
+  }
   case 'walk':{
    const inSite=$('dialog').open&&$('findSlot');
    footpath=walkAt.get(inSite?viewing.id:selected)?.[j]||null;
-   if(inSite)showInterior(floorIndex);else popup();frame();return;
+   if(inSite)showInterior(floorIndex);else{popup();fitWalk(true)}syncURL();frame();return;
   }
   case 'showwalk':{
    if($('dialog').open&&$('findSlot')){
@@ -106,11 +110,11 @@ function action(raw){
    }
    fitWalk();return;
   }
-  case 'endwalk':footpath=null;toolbar();frame();return;
+  case 'endwalk':footpath=null;toolbar();syncURL();frame();return;
   case 'origin':footpath=null;originPin=v&&originPin!==v&&get(v)?v:null;$('dialog').close();closePopup();toast(originPin?t('Точка отсчёта задана. Выберите цель.','Origin set. Select a destination.'):t('Отсчёт от центра','Using the map centre'));return;
   case 'compass':navigation();return;
   case 'northReset':turns=0;northOffset(0);return;
-  case 'turn':turns=(turns+j+4)%4;$('dialog').close();toolbar();resetCamera();return;
+  case 'turn':turns=(turns+j+4)%4;$('dialog').close();toolbar();resetCamera();if(footpath)fitWalk(!!selected);return;
   case 'orient':northOffset(j);return;
   case 'tutorial':tutorial(v);return;
   case 'transfer':tutorial('transfer');return;
@@ -134,7 +138,8 @@ function action(raw){
   case 'fixture':inspectFixture(j);return;
   case 'still':showCapture(viewing,j);return;
   case 'site-copy':copySite();return;
-  case 'floor':showInterior(j);return;
+  case 'expandPlan':$('dialog').classList.toggle('widePlan');$('roomSlot')?.scrollIntoView({block:'nearest'});return;
+  case 'floor':showInterior(j,true);return;
   case 'page':pickPage(v);return;
   case 'mode':setMode(v);return;
   case 'region':case 'step':$('dialog').close();changeRegion(j,a==='step');return;
@@ -261,10 +266,14 @@ function boot(){
  render();measure();
  new ResizeObserver(measure).observe(canvas);
  window.matchMedia('(max-width: 800px), (max-height: 510px)').addEventListener('change',()=>{mobileOpen=false;render()});
+ const requestedWalk=params.has('walk')?trailList[Number(params.get('walk'))]:null;
+ if(requestedWalk?.k===region&&mode!=='world')footpath=requestedWalk;
  if(items.has(params.get('point')))selectItem(params.get('point'));
+ else if(footpath)fitWalk();
  const requestedSite=get(params.get('site')),fl=Number(params.get('floor'));
  if(siteFor(requestedSite)&&Number.isInteger(fl)&&fl>=0&&fl<10&&requestedSite.k===region)openInterior(requestedSite.id,fl);
  if(/^[0-6]$/.test(params.get('rail')||''))railway(+params.get('rail'));
+ new ResizeObserver(()=>{if(footpath&&selected&&autoTrail&&!$('popup').hidden)fitWalk(true)}).observe($('popup'));
  document.fonts.ready.then(frame);startOffline();
 }
 boot();

@@ -2,6 +2,9 @@
 // A field guide to confirmed search areas. This is a diagram of fixtures,
 // not a game asset or a reconstruction of a specific interior.
 const inspection={
+ turbine:['Турбины','Turbines','Осмотрите проход вдоль турбин и лестницу к верхнему настилу.','Check the passage beside the turbines and the steps to the catwalk.'],
+ door:['Выход к реке','River exit','Снаружи дверь не открыть. Для возврата найдите окно.','The door cannot be opened from outside. Find the window to return.'],
+ window:['Окно','Window','Окно служит обратным входом с уступа плотины.','The window is the return entrance from the dam ledge.'],
  25:['Кровать','Bed','Проверьте край матраса, подушку и пол у стены.','Check the mattress edges, pillow and floor alongside the wall.'],
  26:['Печь','Stove','Осмотрите полку у печи и пространство за ней.','Examine the shelf by the stove and the space behind it.'],
  28:['Верстак','Workbench','Проверьте рабочую поверхность, ящик и нижнюю полку.','Check the worktop, drawer and lower shelf.'],
@@ -17,6 +20,9 @@ const inspection={
  board:['Объявления','Noticeboard','Проверьте записки на доске объявлений.','Look over the papers on the noticeboard.']
 };
 const fixtures={
+ turbine:'<path class="steel" d="M7 64V28H86V64ZM16 28V12H75V28M4 65H89V70H4Z"/><ellipse cx="46" cy="12" rx="30" ry="12"/><path d="M20 33V59M33 33V59M46 33V59M59 33V59M72 33V59"/>',
+ door:'<path class="wood" d="M18 69V-9H75V69H18Z"/><path d="M25 67V-1H68V67M55 35H64M3 70H89"/>',
+ window:'<path class="pale" d="M8 3H84V65H8Z"/><path d="M16 10H76V56H16ZM46 10V56M16 33H76M3 66H89M29 33L24 42 39 45 37 56"/>',
  25:'<path class="wood" d="M3 9h6v62H3zM82 9h6v62h-6zM9 29h73v5H9zM9 61h73v5H9z"/><path class="pale" d="M9 23q25-4 73 0v6H9zM9 55q25-4 73 0v6H9zM12 22q3-9 19-1zM12 54q3-10 19-1z"/><path class="cloth" d="M34 22l44 1v11H38zM34 53h44v10H42z"/><path d="M66 12v60m10-60v60M66 18h10M66 30h10M66 42h10M66 54h10M66 66h10"/>',
  26:'<path d="M41 25V-29h10v54M39-18h14M39 2h14M27 58v12m33-12v12"/><path class="steel" d="M24 24h39l5 8v22l-5 8H24l-4-10V34zM18 22h52v5H18z"/><path d="M30 33h28v20H30zM53 43h10"/><path class="spark" d="M34 48l6-8 2 4 5-10 4 14z"/>',
  28:'<path class="wood" d="M2 32h87v7H2zM8 39h6v32H8zM76 39h6v32h-6zM14 60h62v5H14zM14 39h33v13H14z"/><path d="M26 44h7M59 32V11h6v21M52 11h20v6H52zM19 54h23v6H19z"/><path class="steel" d="M10 24h26v8H10zM15 24v-6h15v6M53 54h13v6H53z"/>',
@@ -31,12 +37,18 @@ const fixtures={
 };
 fixtures[80]=fixtures[28];fixtures[81]='<path class="steel" d="M10 64h70v6H10zM15 11h44v11H31v38H15zM45 22h14v11H45zM34 42h44v6H34zM49 48h10v15H49z"/><path d="M52 33v6M69 51h8v7h-8z"/>';
 const extraStations={
+ '166.entrance':['table','locker'],'165.entrance':['table','locker'],
+ '166.machine':['turbine'],'165.machine':['turbine'],
+ '166.bench':['shelves'],'165.bench':['shelves'],
+ '166.spillway':['door','window'],'168.site':['locker','table'],
+ '390.site':['locker'],'325.cellar':['shelves','locker'],
+ 
  '118.office':['table','counter','shelves'],'118.vault':['locker'],'130.store':['counter','shelves'],
- '119.lower':['table'],'126.lower':['table'],'119.upper':['chest'],'126.upper':['chest'],
+ '119.lower':['table'],'126.kitchen':['table','counter'],'119.upper':['chest'],'126.cabin':['chest'],
  '93.lower':['table'],'93.upper':['chest'],'324.upper':['chest'],'329.upper':['chest'],
- '324.cellar':['shelves'],'329.cellar':['shelves'],'372.store':['shelves','counter'],'344.kitchen':['counter'],
+ '324.cellar':['shelves','locker'],'329.cellar':['shelves','locker'],'372.store':['shelves','counter'],'344.kitchen':['counter'],
  '399.main':['table'],'410.main':['shelves'],'402.main':['chest'],'628.main':['table'],'22.main':['shelves'],
- '181.lower':['counter'],'181.upper':['chest'],'192.main':['shelves'],'196.main':['shelves'],
+ '181.lower':['counter'],'181.upper':['chest','table','locker'],'192.main':['shelves'],'196.main':['shelves'],
  '344.office':['table'],'71.upper':['shelves'],'93.cellar':['shelves'],'229.lounge':['table'],
  '398.main':['board'],'298.main':['table'],'68.site':['shelves','table'],'229.shop':['locker'],
  '390.upper':['shelves'],'390.lower':['chest'],'324.lower':['table'],'329.lower':['table']
@@ -78,6 +90,7 @@ function inspectFixture(i){
 async function copySite(){
  const url=new URL(location.protocol==='file:'?'https://btwprojectstudio.github.io/tld-atlas/':new URL('./',location.href));
  url.search=new URLSearchParams({region:A.slugs[viewing.k],lang:t('ru','en'),point:viewing.id,site:viewing.id,floor:String(floorIndex)});
+ if(footpath?.stops.includes(viewing))url.searchParams.set('walk',String(footpath.index));
  const button=document.querySelector('[data-a="site-copy"]');
  try{
   await navigator.clipboard.writeText(url.href);

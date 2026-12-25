@@ -5,7 +5,13 @@ let w=0,h=0,px=1,z=1,cx=0,cy=0,fit=1,dirty=0,hits=[],moving=false,stopTimer,text
 const geom=new Map();
 function path(d){if(d instanceof Path2D)return d;if(!geom.has(d))geom.set(d,new Path2D(d));return geom.get(d)}
 let turns=0,position=null,holdTimer=null;
+const temporaryAngles=new Map();
+function storeAngle(key,value){
+ temporaryAngles.set(key,value);save('north.'+key,value);
+}
 function mapOffset(k=region){
+ const key=mode==='world'?'world':k;
+ if(temporaryAngles.has(key))return temporaryAngles.get(key);
  return clamp(Number(read('north.'+(mode==='world'?'world':k)))||0,-180,180);
 }
 let angleCache={};
@@ -61,7 +67,7 @@ function measure(){
  restingDpr=Math.min(window.devicePixelRatio||1,2.25,Math.sqrt(10000000/(w*h)));
  matchSurface();
  if(first)resetCamera(true);
- else{fit=baseScale();z=clamp(ratio*fit,fit*.72,5);constrain();frame()}
+ else{fit=baseScale();z=clamp(ratio*fit,fit*.72,5);constrain();if(footpath&&selected&&autoTrail)fitWalk(true);frame()}
 }
 function zoom(f,x=w/2,y=h/2){
  const [a,b]=pointAt(x,y);
@@ -69,7 +75,7 @@ function zoom(f,x=w/2,y=h/2){
  const [dx,dy]=unrotate(x-w/2,y-h/2);cx=a-dx/z;cy=b-dy/z;
  constrain();duringMove();
 }
-function duringMove(){moving=true;clearTimeout(stopTimer);stopTimer=setTimeout(()=>{moving=false;frame()},110);frame()}
+function duringMove(){autoTrail=false;moving=true;clearTimeout(stopTimer);stopTimer=setTimeout(()=>{moving=false;frame()},110);frame()}
 function fill(d,color){ctx.fillStyle=color;ctx.fill(path(d),'evenodd')}
 function line(d,color,width,dash=[]){ctx.lineWidth=width;ctx.strokeStyle=color;ctx.setLineDash(dash);ctx.stroke(path(d));ctx.setLineDash([])}
 function circle(x,y,r,co,border,weight=1){
@@ -227,7 +233,7 @@ function connections(){
 let occupied=[];
 function reserveControls(){
  const base=canvas.getBoundingClientRect();
- for(const el of document.querySelectorAll('.maptop, .rail, .corner, #mini:not([hidden]), #coords, #stamp')){
+ for(const el of document.querySelectorAll('.maptop, .rail, .corner, #mini:not([hidden]), #coords, #stamp, #popup:not([hidden]), .endwalk')){
   const b=el.getBoundingClientRect();
   if(b.width&&b.height)occupied.push([b.x-base.x+b.width/2,b.y-base.y+b.height/2,b.width+6,b.height+6]);
  }
@@ -260,15 +266,21 @@ function picture(p){
  if(/forest|grove|camp|tree|wood|clearing/.test(n))return 'tree';
  return 'flag';
 }
+const labelsByScale=new Map();
 function landmarkLabels(primary=false){
  if(!namesOn)return;
  const priority=p=>p.rank===3?15:profiles[p.id]?11:p.name[0]===nameOf(region)?9:/Office|Trapper|Hydro|Forestry|Camp|Homestead|Lodge|Factory|Church/.test(p.name[1])?7:picture(p)?5:1;
- const order=byRegion[region].filter(p=>p.show&&(!primary||profiles[p.id]||p.rank===3)&&(p.rank!==1||z>.39||under(p))).sort((a,b)=>priority(b)-priority(a));
- for(const p of order){
+ const cacheKey=[region,primary,z>.39,lang].join('/');
+ let order=labelsByScale.get(cacheKey);
+ if(!order){
+  order=byRegion[region].filter(p=>p.show&&(!primary||profiles[p.id]||p.rank===3)&&(p.rank!==1||z>.39||under(p))).sort((a,b)=>priority(b)-priority(a)).map(p=>[p,picture(p),priority(p)>=7]);
+  labelsByScale.set(cacheKey,order);
+ }
+ for(const [p,special,important] of order){
   const [x,y]=screen(p.x,p.y),exit=p.rank===3,txt=label(p);
   if(footpath?.stops.includes(p))continue;
   if(x<6||x>w-6||y<12||y>h-12)continue;
-  const special=picture(p),important=priority(p)>=7;
+
   const fs=clamp((mobile()?10:11)+z*3,11,17)+(important?1:0);
   font(fs);
   const width=Math.min(225,ctx.measureText(txt).width),bh=fs+8,bw=width+(exit?30:6);
@@ -296,28 +308,40 @@ function landmarkLabels(primary=false){
   hits.push([tx,cy,bw/2+3,bh/2+3,p],[x,y,11,11,p]);
  }
 }
+// Group on a fixed map grid. Panning and rotation only move the centres.
+let pinCache={};
 function pinGroups(){
- const groups=new Map(),progress=done();
- const entries=mapItems();
+ if(mode!=='detail'&&!active.size)return;
+ const progress=done();
  const size=active.size===1?(mobile()?37:33):z<fit*2.15?(mobile()?51:49):(mobile()?45:39);
- for(const p of entries){
-  if(!inFrame(p.x,p.y,0,0,20))continue;
-  const tx=Math.floor(p.x*z/size),ty=Math.floor(p.y*z/size);
+ const level=Math.round(Math.log2(z)*16);
+ const key=[region,mode,run().level,size,level,[...active].join(','),hideDone?run().done.join(','):'*'].join('/');
+ if(pinCache.key!==key){
+ const groups=new Map(),radius=size/Math.pow(2,level/16);
+ const cells=[];
+ for(const p of mapItems()){
+  const tx=Math.floor(p.x/radius),ty=Math.floor(p.y/radius);
   let group;
   for(let u=tx-1;u<=tx+1&&!group;u++)for(let v=ty-1;v<=ty+1&&!group;v++){
-   const existing=groups.get(u+','+v);
-   if(existing)group=existing.find(([o])=>(p.x-o.x)**2+(p.y-o.y)**2<(size/z)**2);
+   const existing=groups.get(u*65536+v);
+   if(existing)group=existing.find(([o])=>(p.x-o.x)**2+(p.y-o.y)**2<radius*radius);
   }
   if(!group){
-   const key=tx+','+ty;
+   const key=tx*65536+ty;
    if(!groups.has(key))groups.set(key,[]);
-   group=[];groups.get(key).push(group);
+   group=[];groups.get(key).push(group);cells.push(group);
   }
   group.push(p);
  }
- for(const set of groups.values())for(const pack of set){
+ pinCache={key,cells:cells.map(pack=>{
+   const palette=pack.length>1&&pack.some(o=>o.j!==pack[0].j)?[...new Set(pack.map(o=>color[categories[o.j]]))]:null;
+   return {pack,palette};
+ })};
+ }
+ for(const {pack,palette} of pinCache.cells){
   const p=pack[0];let [x,y]=screen(p.x,p.y);
-  const multi=pack.length>1, mixed=multi&&pack.some(o=>o.j!==p.j);
+  if(x<-22||x>w+22||y<-22||y>h+22)continue;
+  const multi=pack.length>1,mixed=!!palette;
   const c=mixed?'#bce3d8':pinColor(p.j);
   if(!fits(x,y,26,26)&&!active.size&&mode==='detail'&&z<fit*2)continue;
   circle(x,y+2,15,'#0e203687');
@@ -328,7 +352,7 @@ function pinGroups(){
      circle(x+10,y-10,8,c,'#10252d',1.3);font(10);words(String(pack.length),x+10,y-9.5,'#12262a');
     }else{
      if(mixed){
-      const palette=[...new Set(pack.map(o=>color[categories[o.j]]))];
+
       palette.forEach((col,i)=>{ctx.beginPath();ctx.arc(x,y,13.3,i*6.283/palette.length,(i+1)*6.283/palette.length);ctx.strokeStyle=col;ctx.lineWidth=2.7;ctx.stroke()});
      }
      font(12);words(String(pack.length),x,y+1,'#f1f8e9');
@@ -363,6 +387,9 @@ function paint(){
  mini();reserveControls();
  if(mode==='world')worldLabels();
  else{
+  if(footpath)for(const p of footpath.stops){
+   const [a,b]=screen(p.x,p.y);occupied.push([a,b,40,40]);
+  }
   if(!active.size&&mode==='detail'&&z<fit*2)landmarkLabels(true);
   pinGroups();drawNotes();
   landmarkLabels(false);

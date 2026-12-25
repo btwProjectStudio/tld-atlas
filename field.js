@@ -27,7 +27,7 @@ function exitDialog(){
 }
 function compass(){
  const labels=t('СВЮЗ','NESW'),degrees=orientation().deg;
- return `<button type="button" class="rose" data-a="compass" aria-label="${t('Компас и поворот карты','Compass and map rotation')}" title="${t('Повернуть карту','Rotate map')}"><svg viewBox="-50 -50 100 100" aria-hidden="true">
+ return `<button type="button" class="rose" data-a="compass" data-yaw="${Math.round((degrees+540)%360-180)}" aria-label="${t('Компас и поворот карты','Compass and map rotation')}" title="${t('Повернуть карту','Rotate map')}"><svg viewBox="-50 -50 100 100" aria-hidden="true">
  <circle r="48" fill="#0c202a" stroke="#8eb8b6" stroke-width="1.4"/>
  <g transform="rotate(${degrees})">
  <circle fill="none" r="31" stroke="#9cbabf" stroke-dasharray="1.1 2.146" stroke-width="3"/>
@@ -39,7 +39,7 @@ function compass(){
  <g class="aim" opacity="0"><path d="M-5-26L0-33L5-26L0-13Z" stroke="#052933" stroke-width="2" fill="#63fff4"/><path d="M-3-26L0-30L3-26L0-18Z" fill="#80ffef"/></g></svg></button>`;
 }
 function navigation(){
- dialog(t('Компас','Compass'),`<div class="navigation">${compass()}<div><b>${area()}</b>${note(t('Верх экрана','Top of screen')+' · '+Math.round((720-orientation().deg)%360)%360+'°')}</div></div>`+
+ dialog(t('Компас','Compass'),`<div class="navigation">${compass()}<div><b>${area()}</b>${note(t('Поворот карты','Map rotation')+' · '+Math.round((orientation().deg+540)%360-180)+'° · '+t('Верх экрана','Screen top')+' '+Math.round((720-orientation().deg)%360)%360+'°')}</div></div>`+
  `<div class="split">${btn('turn:-1',null,'↶ 90°','secondary')}${btn('northReset',null,t('Вернуть вид','Reset view'),'secondary')}${btn('turn:1',null,'90° ↷','secondary')}</div>`+
  (origin()?title(t('Я здесь','I am here'))+note(esc(label(origin())))+btn('origin','close',t('Снять точку отсчёта','Clear origin'),'link'):'')+
  note(t('Бирюзовый указатель ведёт к курсору или выбранной цели. Нажмите «Я здесь» на ориентире или своей метке и выберите цель. При перетаскивании на телефоне целью служит центр экрана.','The teal pointer aims at the cursor or selected target. Choose “I am here” on a landmark or personal pin, then pick a destination. When panning on a phone, aim with the centre of the screen.'))+
@@ -52,11 +52,11 @@ function navigation(){
 }
 function northOffset(n){
  turns=0;
- save('north.'+(mode==='world'?'world':region),clamp(n,-180,180));
+ storeAngle(mode==='world'?'world':region,clamp(n,-180,180));
  angleCache={};$('dialog').close();
  const ratio=z/fit;
  fit=baseScale();z=clamp(ratio*fit,.72*fit,mode==='world'?.45:5);
- position=null;constrain();toolbar();frame();
+ position=null;constrain();toolbar();if(footpath&&autoTrail)fitWalk(!!selected);frame();
 }
 function worldLabels(){
  const small=w<720,compact=w<590||h<420;
@@ -209,17 +209,27 @@ const topo={};
 function relief(k,land,overview){
  const [x,y,w0,h0]=A.boxes[k];
  if(!topo[k]){
-  const r=rng(81*k),lines=new Path2D(),ridges=new Path2D(),rocks=new Path2D(),peaks=[];
+  const r=rng(81*k),lines=new Path2D(),ridges=new Path2D(),rocks=new Path2D(),snowcaps=new Path2D();
   // Hachures around mapped ledges and cave mouths, without guessing hill summits.
   const rock=landforms[k][5];
   for(const polygon of rock.split('M').slice(1)){
-   const v=polygon.split('Z')[0].split(' ').map(Number);
-   for(let i=0;i<v.length-2;i+=2){
-    let u=v[i],b=v[i+1],dx=v[i+2]-u,dy=v[i+3]-b;
-    const steps=Math.ceil(Math.hypot(dx,dy)/14);
+   const v=polygon.split('Z')[0].trim().split(' ').map(Number);
+   let area=0;
+   for(let i=0;i<v.length;i+=2)area+=v[i]*v[(i+3)%v.length]-v[i+1]*v[(i+2)%v.length];
+   if(!area)continue;
+   for(let i=0;i<v.length;i+=2){
+    const u=v[i],b=v[i+1],dx=v[(i+2)%v.length]-u,dy=v[(i+3)%v.length]-b;
+    const len=Math.hypot(dx,dy);if(len<3)continue;
+    const steps=Math.ceil(len/21),nx=-dy*Math.sign(area)/len,ny=dx*Math.sign(area)/len;
+    const lit=nx*.66+ny*.75>0;
     for(let n=0;n<steps;n++){
      const a=u+dx*n/steps,j=b+dy*n/steps;
-     rocks.moveTo(a,j);rocks.lineTo(a+4,j+5);
+     const depth=Math.min(13+18*r(),Math.sqrt(Math.abs(area))*.16);
+     const tipX=a+dx*.38/steps+nx*depth,tipY=j+dy*.38/steps+ny*depth;
+     const face=lit?snowcaps:ridges;
+     face.moveTo(a,j);face.lineTo(tipX,tipY);face.lineTo(a+dx/steps,j+dy/steps);face.closePath();
+     lines.moveTo(a,j);lines.lineTo(tipX,tipY);
+     if(steps>1){lines.moveTo(a+dx*.75/steps,j+dy*.75/steps);lines.lineTo(tipX-nx*depth*.5,tipY-ny*depth*.5)}
     }
    }
   }
@@ -231,14 +241,20 @@ function relief(k,land,overview){
     rocks.moveTo(X,Y);rocks.lineTo(X+10,Y-12);rocks.lineTo(X+17,Y-4);rocks.lineTo(X+21,Y+9);
    }
   }
-  topo[k]={lines,ridges,rocks,peaks};
+  topo[k]={lines,ridges,rocks,snowcaps};
  }
- const {lines,ridges,rocks,peaks}=topo[k];
+ const {lines,ridges,rocks,snowcaps}=topo[k];
  ctx.save();ctx.clip(land,'evenodd');
- ctx.fillStyle=day?'#6c968b20':'#0e29342b';ctx.fill(ridges);
- if(z>.084)line(lines,day?'#48665432':'#afd0bd2b',.72/z);
+ const cliffs=ridgesByRegion[k][3];
+ if(!overview&&cliffs){
+  ctx.save();ctx.clip(cliffs,'evenodd');
+  ctx.fillStyle=day?'#345e578c':'#081e2fba';ctx.fill(ridges);
+  ctx.fillStyle=day?'#f0efdc9e':'#c5dace68';ctx.fill(snowcaps);
+  if(z>.36)line(lines,day?'#334b4357':'#142e37a3',.78/z);
+  ctx.restore();
+ }
  if(z>.11)line(rocks,day?'#60767488':'#bae0c977',1.25/z);
- for(const [a,b,m] of peaks)mountain(a,b,m);
+
  ctx.restore();
 }
 
@@ -259,18 +275,21 @@ const fieldSigns={
  31:'M-16-5H16V6H-16ZM-9-5V6M9-5V6M-20 1H-16M16 1H20',
  40:'M-11 7 0-8 11 7ZM-5 7 0-1 5 7'
 };
-function siteIndex(k,x,y){
+const signsByRegion={};
+function siteIndex(k){
  if(z<.065||mode==='detail'&&z<.42)return;
  ctx.save();
- for(const p of byRegion[k]){
-  if(!fieldSigns[p.j]||!inFrame(p.x,p.y,0,0,30))continue;
+ const signs=signsByRegion[k]||(signsByRegion[k]=byRegion[k].filter(p=>fieldSigns[p.j]));
+ const [vw,vh]=viewSize(),dx=(vw/2+30)/z,dy=(vh/2+30)/z;
+ for(const p of signs){
+  if(Math.abs(p.x-cx)>dx||Math.abs(p.y-cy)>dy)continue;
   if(mode==='map'&&!active.size&&siteFor(p)&&allowed(p.j)&&(!hideDone||!run().done.includes(p.id))){
    const [sx,sy]=screen(p.x,p.y);
    const rr=clamp(12*z,mobile()?10:8,16);
    hits.push([sx,sy,rr,rr,p]);
   }
-  const u=p.x-x,v=p.y-y,s=clamp(1.1,.29/z,1.1/z);
-  ctx.save();ctx.translate(u,v);ctx.scale(s,s);
+  const s=clamp(1.1,.29/z,1.1/z);
+  ctx.save();ctx.translate(p.x,p.y);ctx.scale(s,s);
   const c=[11,12,13,18].includes(p.j);
   if(p.j!==20)fill(fieldSigns[p.j],day?(c?'#70898e':'#88988a'):(c?'#142d39':'#24413e'));
   line(fieldSigns[p.j],day?'#334e50':c?'#9ed0e5':'#e0dbb3',clamp(1.3,1/(s*z),3.7));
@@ -284,7 +303,7 @@ function siteIndex(k,x,y){
 const hamlets={};
 function settlement(k,x,y,land,sea){
  if(!hamlets[k]){
-  const shade=new Path2D(),walls=new Path2D(),snow=new Path2D(),stones=new Path2D(),logs=new Path2D();
+  const trim=new Path2D(),inset=new Path2D(),shade=new Path2D(),walls=new Path2D(),snow=new Path2D(),stones=new Path2D(),logs=new Path2D();
   const r=rng(k*281);
   for(const p of byRegion[k]){
    const u=p.x-x,v=p.y-y;
@@ -296,6 +315,30 @@ function settlement(k,x,y,land,sea){
     else{
      snow.rect(u-half+2,v-b+2,2*half-4,b-2);
      snow.rect(u-5,v+b-1,10,6);
+     trim.moveTo(u-half,v);trim.lineTo(u+half,v);
+     if(p.j===31){
+      for(let d=-24;d<=24;d+=8){trim.moveTo(u+d,v-b);trim.lineTo(u+d,v+b)}
+      inset.rect(u-half-5,v-2,5,4);inset.rect(u+half,v-2,5,4);
+     }else{
+      inset.rect(u+half-8,v-b+2,5,5);
+      if(half>13){
+       trim.moveTo(u-half+1,v-b+1);trim.lineTo(u-half+9,v);trim.lineTo(u-half+1,v+b-1);
+       trim.moveTo(u+half-1,v-b+1);trim.lineTo(u+half-9,v);trim.lineTo(u+half-1,v+b-1);
+       for(let d=0;d<3;d++){trim.moveTo(u-5,v+b+d*2);trim.lineTo(u+5,v+b+d*2)}
+      }
+     }
+    }
+   }
+   if(p.j===30){
+    shade.roundRect(u-15,v-5,36,16,5);walls.roundRect(u-18,v-8,36,16,5);
+    inset.roundRect(u-12,v-6,21,12,3);snow.rect(u-8,v-5,12,10);
+    for(const d of [-13,9]){inset.rect(u+d,v-9,6,2);inset.rect(u+d,v+7,6,2)}
+   }
+   if([11,12,13,18].includes(p.j)){
+    inset.moveTo(u-21,v+9);inset.lineTo(u-13,v-11);inset.lineTo(u+3,v-17);
+    inset.lineTo(u+15,v-7);inset.lineTo(u+22,v+9);inset.closePath();
+    for(let d=-16;d<19;d+=7){
+     trim.moveTo(u+d,v+13);trim.lineTo(u+d+4,v+17);
     }
    }
    if([11,12,13,22,76].includes(p.j))for(let i=0;i<6;i++){
@@ -311,14 +354,16 @@ function settlement(k,x,y,land,sea){
     }
    }
   }
-  hamlets[k]={shade,walls,snow,stones,logs};
+  hamlets[k]={shade,walls,snow,stones,logs,trim,inset};
  }
- const {shade,walls,snow,stones,logs}=hamlets[k];
+ const {shade,walls,snow,stones,logs,trim,inset}=hamlets[k];
  ctx.save();
  ctx.clip(land,'evenodd');
  fill(stones,day?'#77928e':'#799994');line(stones,day?'#506f69':'#253c45',1.8);
  line(logs,day?'#75604c':'#152b30',5);line(logs,day?'#96775b':'#ac9472',2);
  ctx.restore();
  fill(shade,'#152c3460');fill(walls,day?'#9d876f':'#926d56');line(walls,day?'#5c685f':'#142936',2);
+ fill(inset,day?'#485857':'#132d38');
  fill(snow,day?'#fff9e2':'#dfccab');
+ if(z>.52)line(trim,day?'#6e594b':'#412f29',1.25);
 }

@@ -21,7 +21,7 @@ const extNames={
 };
 const lootName=j=>(extNames[j]||A.legend[j])[lang];
 const zones={
- lounge:['Комната отдыха','Break room'],main:['Внутри','Inside'],site:['Весь объект','Full site'],lower:['Первый этаж','Ground floor'],upper:['Второй этаж','Upstairs'],cellar:['Подвал','Basement'],forge:['Горн','Forge'],shop:['Мастерская','Workshop'],kitchen:['Кухня','Kitchen'],cabin:['Жилая зона','Living area'],office:['Кабинет','Office'],garage:['Гараж','Garage'],store:['Магазин','Shop'],hold:['Трюм','Hold'],deck:['Каюта','Cabin'],vault:['Хранилище','Vault'],mine:['Шахта','Mine'],bench:['Верстак','Workbench'],hall:['Зал','Hall'],yard:['Снаружи','Outside'],machine:['Машинный зал','Turbine hall'],locker:['Раздевалка','Locker room'],hangar:['Ангар','Hangar']
+ entrance:['Верхняя ГЭС','Upper Dam'],spillway:['Нижняя ГЭС','Lower Dam'],lounge:['Комната отдыха','Break room'],main:['Внутри','Inside'],site:['Весь объект','Full site'],lower:['Первый этаж','Ground floor'],upper:['Второй этаж','Upstairs'],cellar:['Подвал','Basement'],forge:['Горн','Forge'],shop:['Мастерская','Workshop'],kitchen:['Кухня','Kitchen'],cabin:['Жилая зона','Living area'],office:['Кабинет','Office'],garage:['Гараж','Garage'],store:['Магазин','Shop'],hold:['Трюм','Hold'],deck:['Каюта','Cabin'],vault:['Хранилище','Vault'],mine:['Шахта','Mine'],bench:['Верстак','Workbench'],hall:['Зал','Hall'],yard:['Снаружи','Outside'],machine:['Машинный зал','Turbine hall'],locker:['Раздевалка','Locker room'],hangar:['Ангар','Hangar']
 };
 // Zone checklists show places to search. Only fixed fittings and sourced
 // candidates below are called out explicitly. No synthetic room spawn rates.
@@ -34,7 +34,8 @@ function define(ids,layout,poss=[],pct=null){
 define([181],'lower 28 26|upper 25 26',[82],53);
 define([192,196],'main 25 26 28 29',[86]);
 define([174],'main 25 26',[54,85,87]);
-define([166,165],'site|machine 26|bench 28',[85]);
+define([166,165],'entrance 29|machine 26|bench 28',[85]);
+profiles.l166.layout.push({key:'spillway',fixed:[]});
 define([168],'site',[87]);
 define([93],'lower 26|upper 25|cellar 28',[82],54);
 define([96],'shop 28 79|yard',[87]);
@@ -107,7 +108,7 @@ define([23],'main 25 26 29');
 define([13],'main 25');
 define([56],'main 25 26',[82],36);
 define([231],'main 25 26',[82],32);
-define([126],'lower 26|upper 25|yard 28',[54,87]);
+define([126],'kitchen 26|cabin 25|yard 28',[54,87]);
 define([130],'store',[84,82],22);
 define([0,21,114,134,178,234,391,408,411,413,414,415,651,652,747,748],'site');
 define([22],'main 26|yard 28 26');
@@ -157,6 +158,8 @@ function habitat(p){
 }
 function guidance(p,zone){
  const text={
+ 166:t('Верхняя часть ведёт к машинному залу. Дверь из нижней части к Извилистой реке открывается только наружу. Возвращайтесь по уступу к разбитому окну.','The upper section leads to the turbine hall. The lower exit to Winding River locks behind you. Follow the ledge back to the broken window.'),
+ 165:t('Начните с кабинетов и сейфа. В машинном зале осмотрите площадку и лестницы.','Check the offices and safe first. Look around the catwalk and stairs in the turbine hall.'),
  5:t('Спальник ищите на подъёме, в развалинах и гараже. Молот также встречается у троса.','Check the approach, ruins and garage for the bedroll. A hammer can also turn up by the rope.'),
  399:t('У печки проверьте стол. В хижине смотрителя можно переночевать.','Check the table by the stove and rest at the keeper’s cabin.'),
  628:t('Под маяком находится причал. Чтобы выйти, возьмите у окна ключ, карту и цилиндр № 2.','The dock is underneath the lighthouse. Find the door key, map and cylinder 2 near the window.'),
@@ -175,7 +178,7 @@ function guidance(p,zone){
  22:t('На юге от метеостанции. Проверьте путь к мосту, прежде чем выходить из укрытия.','South of the weather station. Check the approach to the bridge before leaving shelter.'),
  115:t('Вагончик за церковью. Загляните под верстак и на его нижнюю полку.','Trailer beyond the church. Look under the workbench and on its lower shelf.'),
  118:t('Банковские ячейки открываются отдельными ключами. Осмотрите кабинеты и хранилище.','Safety deposit boxes have separate keys. Check the offices and vault.'),
- 126:t('Верстак расположен в открытом сарае у дома. Внутри дома проверьте кухню и спальню.','The workbench is in the open barn beside the house. Check the kitchen and bedroom indoors.'),
+ 126:t('Дом одноэтажный. Верстак расположен в открытом сарае у дома. Внутри дома проверьте кухню и спальню.','This is a single-storey house. The workbench is in the open barn beside the house. Check the kitchen and bedroom indoors.'),
  130:t('Проверьте пол у кассы и задние полки. Монтировка может лежать перед входом.','Check the floor by the till and the back shelves. A prybar may be outside the entrance.'),
  131:t('Оценка относится к зданию у места для пикника в парке.','The estimate refers to the office by the park picnic area.'),
  170:t('Осмотрите вагон в погрузочной зоне.','Check the railcar at the loading area.'),
@@ -196,7 +199,7 @@ function guidance(p,zone){
 }
 function siteLoot(o,spec){
  const lv=run().level,n=+o.id.slice(1),rates=[];
- const add=(j,s)=>rates.push(`<div class="split intel"><b>${esc(j===103?recipeSites[n][lang]:lootName(j))}</b><strong>${s}</strong></div>`);
+ const add=(j,s)=>rates.push(row('compare:'+j+':site',oddsIcon(j),'<b>'+esc(j===103?recipeSites[n][lang]:lootName(j))+'</b>','<strong>'+s+'</strong>','rate'));
  const cache=cacheAt(o);
  if(cache)rates.push(`<div class="split intel"><b>${cacheNote(lv)}</b><strong>${lv<3?'≈ 33%':'0%'}</strong></div>`);
  if(lv<3)for(const j of ordinaryLoot[n]||[])add(j,t('Возможен','Possible'));
@@ -226,19 +229,21 @@ function siteLoot(o,spec){
  else if(spec?.pct&&lv===3)out+=note(t('Оценка игроков для спальника на всём объекте.','Community bedroll estimate for this whole site.'));
  if(spec?.poss.length&&lv===4)out+=note(t('Ориентир по расположению предметов на «Незваном госте». Шансы на «Страданиях» отдельно не проверены.','Interloper locations as a reference. Misery rates have not been independently verified.'));
  const potential=byRegion[o.k].filter(p=>p.j&&[11,12,13,14,15,17,18,19].includes(p.j)).length;
- const ratesHere=lv===3?bedTable(o.k):'';
+
  const cover=Object.entries(profiles).filter(([id,s])=>get(id).k===o.k&&s.poss.length&&id!==o.id);
- out+=oddsButton('site')+neighborhood(o)+`<details><summary>${t('В регионе','Region')} · ${nameOf(o.k)}</summary>
- ${lv===3?regionSample(o.k):""}${commonChances(lv)}
+ out+=(lv!==3?samplePanel(o,'site'):'')+oddsButton('site')+neighborhood(o)+`<details><summary>${t('В регионе','Region')} · ${nameOf(o.k)}</summary>
+ ${lv===3?regionSample(o.k,'site'):""}${commonChances(lv)}
  ${note(experience[lv][lang+2]+'. '+behavior(lv))}
  ${lv>=3?note(t('Обычные топоры, ножи, винтовки и револьверы · 0%','Standard hatchets, knives, rifles and revolvers · 0%')):''}
  ${note(t('Метки укрытий и входов','Shelter and entrance pins')+' · '+potential)}
- ${ratesHere?title(t('Спальник','Bedroll'))+ratesHere:''}
+ ${sampleIndex(o.k)}
  ${lv>=3&&cover.length?title(t('Где искать снаряжение','Gear locations'))+cover.map(([id,s])=>row('enter:'+id,ico('bag',16),`<b>${label(get(id))}</b><small>${[...new Set(s.poss)].map(lootName).join(' · ')}</small>`,ico('next'))).join(''):''}
  </details>`;
  return out;
 }
-function showInterior(i=0){
+function showInterior(i=0,maintainPhotos=false){
+ const showPhotos=maintainPhotos&&$('photos')?.open;
+ $('dialog').classList.remove('widePlan');
  const o=viewing,spec=profiles[o.id],areas=spec?.layout||[{key:'site',fixed:[]}];
  floorIndex=clamp(i,0,areas.length-1);
  const area=areas[floorIndex];
@@ -247,8 +252,9 @@ function showInterior(i=0){
  const detail=(areas.length>1?`<div class="segments floors">${areas.map((a,n)=>chips('floor:'+n,zones[a.key][lang],floorIndex===n)).join('')}</div>`:'')+
  (area.fixed.length?title(t('Оснащение','Facilities'))+`<div class="fixtures">${area.fixed.map(j=>`<span>${glyph(j,18)} ${typeOf(j)}</span>`).join('')}</div>`:'');
  const scene=spec&&stationList(o,area).length?`<div id="roomSlot">${room(o,area)}</div>`:'';
- dialog(esc(label(o)),header+photoCard(o)+walkDetails(o)+detail+scene+siteLoot(o,spec)+'<div id="findSlot"></div>');
- enablePhotos(o);findForm();
+ dialog(esc(label(o)),header+photoCard(o)+vicinityCard()+walkDetails(o)+detail+scene+siteLoot(o,spec)+'<div id="findSlot"></div>');
+ enablePhotos(o);if(showPhotos&&$('photos'))$('photos').open=true;findForm();
+ enableVicinity(o);
 }
 function findRow(f,j,full=false){
  const p=get(f.site),zone=profiles[f.site]?.layout[f.zone]?.key||'site';
@@ -326,3 +332,39 @@ function findForm(index=-1){
  };
 }
 
+
+// Render only when opened. Geography comes from the same regional paths,
+// independent of the current selection, camera, filter and journal.
+function vicinityCard(){
+ return `<details id="vicinity"><summary>${ico('map',17)} ${t('Окрестности сверху','Surroundings from above')}</summary><div></div></details>`;
+}
+function enableVicinity(p){
+ const el=$('vicinity');if(!el)return;
+ el.ontoggle=()=>{
+  if(!el.open||!el.isConnected||el.querySelector('canvas'))return;
+  const host=el.querySelector('div'),c=surface(880,552),pen=c.getContext('2d');
+  const dist=o=>Math.hypot(o.x-p.x,o.y-p.y);
+  const names=byRegion[p.k].filter(o=>o.show&&o.kind==='place'&&o.id!==p.id&&dist(o)>18).sort((a,b)=>dist(a)-dist(b));
+  const nearest=names.slice(0,5),span=Math.max(300,Math.min(1240,(dist(nearest[3]||nearest.at(-1)||p))*1.12));
+  const scale=240/span,points=[];
+  for(const o of names){
+   const x=440+(o.x-p.x)*scale,y=276+(o.y-p.y)*scale;
+   if(x<33||x>847||y<35||y>516||Math.hypot(x-440,y-276)<72||points.some(n=>Math.hypot(x-n.x,y-n.y)<68))continue;
+   points.push({o,x,y});if(points.length===5)break;
+  }
+  const old=ctx,zoom=z;
+  try{
+   ctx=pen;z=scale;pen.fillStyle=day?'#adbfaf':'#142d36';pen.fillRect(0,0,880,552);
+   pen.lineCap=pen.lineJoin='round';pen.save();
+   pen.translate(440,276);pen.scale(scale,scale);pen.translate(-p.x,-p.y);paintLand(p.k);pen.restore();
+   for(const r of [90,176,248])circle(440,276,r,null,'#ffffff3b',2);
+   circle(440,276,24,'#0e2429','#ffbd6b',5);circle(440,276,10,'#ffb757');
+   font(27);
+   points.forEach(({x,y},i)=>{circle(x,y,24,'#11252d','#89fcda',4);words(String(i+1),x,y+1,'#a4ffe9')});
+  }finally{ctx=old;z=zoom}
+  c.setAttribute('aria-label',label(p));c.setAttribute('role','img');
+  host.append(c);
+  host.insertAdjacentHTML('beforeend',`<small>↑ ${t('Север','North')} · <b>● ${esc(label(p))}</b></small>`+
+   points.map(({o},i)=>row('select:'+o.id,'<b>'+(i+1)+'</b>',esc(label(o)),azimuth(headingBetween(p,o.x,o.y)))).join(''));
+ };
+}

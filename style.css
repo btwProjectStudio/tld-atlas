@@ -462,3 +462,37 @@ button.endwalk{position:absolute;left:18px;top:82px;padding:8px 11px;background:
 .isMode{color:var(--teal);background:var(--ui);border-radius:8px;padding-inline:8px}
 .intel strong{text-align:right;white-space:normal;overflow-wrap:anywhere;max-width:60%}
 
+
+.itinerary{display:flex;flex-wrap:wrap;gap:6px 12px;color:#b9d1db;font-size:12px;margin:6px 0 10px}
+.itinerary b{color:#10262d;background:#6af2d1;display:inline-block;width:17px;line-height:17px;text-align:center;border-radius:50%}
+.itinerary .here{color:#ffcb87}.itinerary .here b{background:#ffbc74}
+
+.rateGrid{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.rateGrid th,.rateGrid td{padding:9px 5px;text-align:right;border-bottom:1px solid #ffffff16}
+.rateGrid :is(td,th):first-child{text-align:left}.rateGrid .isMode{background:#20605b55;color:#7bf2d8}
+.localOdds{margin:12px 0}.localOdds summary{font-weight:600;color:#82e8d2;cursor:pointer}
+
+#dialog.widePlan{width:min(96vw,940px);max-width:96vw}
+.widePlan .floor{overflow:auto;overscroll-behavior:contain}.widePlan .plan{min-width:540px}
+.planZoom{display:block;min-height:32px}.planZoom span+span,.widePlan .planZoom span:first-child{display:none}.widePlan .planZoom span+span{display:inline}
+
+#vicinity{margin:8px 0 12px;border:1px solid #33515b;background:#102632;border-radius:10px;padding:0 12px 0}
+#vicinity summary{color:#c7e6df;cursor:pointer;font-size:14px;padding:11px 0}
+#vicinity summary svg{vertical-align:middle;margin:0 6px}
+#vicinity canvas{display:block;width:100%;height:auto;border-radius:7px;touch-action:pan-y}
+#vicinity small{display:block;margin:10px 0}#vicinity small b{color:#ffbd6b}#vicinity .row>b{color:#89fcda}
+
+.segments.floors button,.walkguide .segments button{flex:1 1 auto;min-width:max-content;white-space:nowrap}
+.walkguide .segments{flex-wrap:wrap}
+#vicinity summary{display:flex;align-items:center;gap:6px;min-height:44px;font-size:13px;font-weight:650;color:#85e6d2}
+#vicinity summary svg{display:inline-block;margin:0}#vicinity summary::after{content:"＋";margin-left:auto;font-size:16px}
+#vicinity[open] summary::after{content:"−"}
+@media(max-height:510px) and (orientation:landscape){#popup{max-height:calc(100% - 104px)}}
+
+@media(max-width:500px) and (max-height:640px){
+ #popup:has(.walkguide){max-height:36%}
+ #popup .itinerary{gap:4px 8px}#popup .walkguide{padding:9px}
+}
+
+.rail .rose{position:relative}
+.rail .rose:not([data-yaw="0"]):after{position:absolute;content:attr(data-yaw) "°";right:-1px;bottom:-2px;border-radius:6px;border:1px solid #deb079;background:#112630;padding:2px 4px;color:#ffd4a3;font-size:11px;font-weight:bold}

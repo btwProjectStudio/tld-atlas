@@ -8,7 +8,9 @@
 
 **Offline atlas · v1.0.0beta · 51.5 MB**
 
-> I’ll be rebuilding the atlas from the ground up soon, with major improvements to the interface, search and route planning.
+### [Open BPS Maps online](https://btwprojectstudio.github.io/tld-atlas/?lang=en)
+
+[Try the workbench at Angler’s Den](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=ash-canyon&point=l620&site=l620&floor=0&stop=28) · [Watch the demo](UPDATES.md#en) · [Report a stutter or map error](https://github.com/btwProjectStudio/tld-atlas/issues/1)
 
 Pick the pins you want to see. Compare locations across the island, zoom in on a shelter and plan a way back to the coast without revealing every cache.
 
@@ -82,7 +84,9 @@ Assembly, interface, RU/EN localization — [fatalist_btw / btw Project Studio](
 
 **Офлайн-атлас · v1.0.0beta · 51,5 МБ**
 
-> В ближайшее время я полностью переработаю атлас. Сделаю интерфейс удобнее, улучшу поиск и построение маршрутов.
+### [Открыть BPS Maps онлайн](https://btwprojectstudio.github.io/tld-atlas/?lang=ru)
+
+[Верстак в Логове рыбака](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=ash-canyon&point=l620&site=l620&floor=0&stop=28) · [Посмотреть демонстрацию](UPDATES.md#ru) · [Сообщить о рывках или ошибке карты](https://github.com/btwProjectStudio/tld-atlas/issues/1)
 
 Выберите, какие метки показать. Сравните регионы, найдите укрытие и проложите путь к побережью, оставив остальные тайники в секрете.
 

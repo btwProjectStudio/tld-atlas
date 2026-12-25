@@ -1,0 +1,33 @@
+# BPS Maps · The Long Dark
+
+[Русский](#ru) · [English](#en)
+
+## RU
+
+### Как продолжить осмотр с пропущенной точки
+
+Откройте [верстак в Логове рыбака](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=ash-canyon&point=l620&site=l620&floor=0&stop=28). Нажмите **Следующая**. Выделение перейдёт к ближайшему непроверенному номеру по порядку. После конца списка поиск продолжится с начала. Галочка ставится отдельно. Можно осмотреть схему, не меняя свой журнал.
+
+![Переход между точками 6, 7, 8 и 9 на схеме здания](media/BPS-Maps-Next.gif)
+
+При возврате из карточки выбранная строка остаётся на месте. В «Моих записях» учитывается выбранная сложность. При попытке приблизить карту сверх предела она больше не переходит в режим движения.
+
+[Проверить карту и оставить отзыв](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
+
+Если карта пригодилась, добавьте руководство в избранное или поставьте звезду на GitHub. Честная оценка и описание ошибок помогают понять, что улучшить. [Добровольная поддержка](https://www.donationalerts.com/r/fatalist_btw) помогает оплачивать инструменты разработки, хостинг и дальнейшую работу. BPS Maps остаётся бесплатным проектом без рекламы и обязательных подписок.
+
+## EN
+
+### Pick up where you left off
+
+Open [the workbench at Angler’s Den](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=ash-canyon&point=l620&site=l620&floor=0&stop=28). Choose **Next** to highlight the next unchecked stop. The search wraps back to the start. Only the check button marks a stop, so you can explore the diagram without changing your journal.
+
+[Watch stops 6–9 in English and Russian](media/BPS-Maps-Next.gif)
+
+Going back from a detail card keeps the selected row in view. My records respects the selected difficulty. Zooming past the limit no longer puts a stationary map into motion mode.
+
+[Share a test result](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
+
+If this helped, consider a GitHub star or a Steam favorite. Honest ratings and bug reports help guide our work. [Optional donations](https://www.donationalerts.com/r/fatalist_btw) help pay for development tools, hosting and future improvements. BPS Maps stays free, with no ads or required subscriptions.
+
+**btw Project Studio · fatalist_btw** · [YouTube](https://www.youtube.com/@fatalist_btw) · [Twitch](https://www.twitch.tv/fatalist_btw)

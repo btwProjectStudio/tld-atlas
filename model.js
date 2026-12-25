@@ -12,6 +12,8 @@ for(const [g,[,ids]] of A.groups.entries()) for(const id of ids) {
 function register(o){
   items.set(o.id,o);byRegion[o.k].push(o);return o;
 }
+A.alias[18]+=' перевал отсеченный отрезанный отрезаный sundered pass перевал отрезанный';
+A.alias[10]=(A.alias[10]||'')+' горный город город милтон mountain town milton';
 for(const k of K){
   regions[k]=normalize(A.names[k].join(' ')+' '+(A.alias[k]||''));
   byRegion[k]=[];
@@ -34,7 +36,8 @@ function shortest(start,end){
   }
   return [];
 }
-const blank=()=>({title:'',done:[],stars:[],notes:[],stock:[],presets:[],journal:'',level:1,probes:{}});
+const runId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,'0')).join('');
+const blank=()=>({uid:runId(),surveys:[],title:'',done:[],stars:[],notes:[],stock:[],presets:[],journal:'',level:1,probes:{},finds:[]});
 const fresh=()=>({schema:'bps-tld-1',current:0,runs:[blank()]});
 function validate(v){
   const check=x=>{if(!x)throw Error('Invalid BPS data')};
@@ -70,7 +73,18 @@ function validate(v){
       const [lv,site,area,j]=key.split(':');
       check(/^[0-4]:(?:l\d+|m\d+-\d+):[0-9]:\d{1,3}$/.test(key)&&items.has(site)&&[true,false].includes(value)&&+j>=10&&+j<=110);
     }
-    return {title:r.title,level,probes:{...probes},notes,stock,presets,done:refs(r.done),stars:refs(r.stars),journal:r.journal};
+    const records=r.finds??[];
+    check(Array.isArray(records)&&records.length<=6000);
+    const finds=records.map(f=>{
+      check(f&&text(f.site,25)&&items.has(f.site)&&Number.isInteger(f.zone)&&f.zone>=0&&f.zone<=9&&Number.isInteger(f.level)&&f.level>=0&&f.level<=4);
+      check(text(f.title,80)&&f.title.trim()&&Number.isInteger(f.qty)&&f.qty>=1&&f.qty<=9999);
+      return {site:f.site,zone:f.zone,level:f.level,title:f.title.trim(),qty:f.qty};
+    });
+    const uid=typeof r.uid==='string'&&/^[a-f0-9]{32}$/.test(r.uid)?r.uid:runId();
+    const surveys=r.surveys??[];
+    check(Array.isArray(surveys)&&surveys.length<=12000);
+    check(surveys.every(k=>typeof k==='string'&&/^[0-4]:(?:l\d+|m\d+-\d+):[0-9]$/.test(k)&&items.has(k.split(':')[1])));
+    return {uid,surveys:[...new Set(surveys)],title:r.title,level,finds,probes:{...probes},notes,stock,presets,done:refs(r.done),stars:refs(r.stars),journal:r.journal};
   });
   return {schema:v.schema,current:v.current,runs};
 }
@@ -116,9 +130,9 @@ let lang=/^ru/i.test(requestedLang)?0:1;
 const t=(ru,en)=>lang?en:ru, nameOf=k=>A.names[k][lang], typeOf=j=>A.legend[j][lang];
 const idOf=slug=>K.find(n=>A.slugs[n]===slug);
 let region=idOf(params.get('region'))||(!params.has('region')&&idOf(read('region')))||3;
-let mode=['world','detail'].includes(params.get('view'))?params.get('view'):'map';
+let mode=['world','detail'].includes(params.get('view'))?params.get('view'):params.has('region')||params.has('point')||params.has('site')||params.has('types')?'map':'world';
 let active=new Set((params.get('types')||'').split(',').map(Number).filter(x=>types.includes(x)));
-let page='map', openGroup=-1, search='', mobileOpen=false, collapsed=false;
+let page='map', openGroup=-1, search='', mobileOpen=false, collapsed=mode==='world'&&!params.has('types')&&!params.has('route');
 let selected=null, placing=false, hideDone=read('hide')==='1', namesOn=true;
 let day=read('palette')==='day', meridian=region, destination=region===4?3:4, route=[], pace=+read('pace')||'';
 let journalTab='notes', resultPage=0;

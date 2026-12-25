@@ -37,11 +37,11 @@ const signs={
 43:'M2 5H22V9H2ZM4 9 6 20H18L20 9M9 13H15',
 44:strokes.bag,
 45:'M6 15Q-1 9 5 5Q12-1 19 5Q25 10 18 15V20H6ZM9 20v-3m6 0v3M7 10h2m6 0h2',
-46:'M2 18 11 9 14 12 5 21ZM13 10l8-8M9 9l8-8M14 7l4 4M8 12l4 4',
-47:'M2 17 7 12l3 1 6-7 2 2-7 7-2 4-3 3ZM17 7l5-5M9 17l5 1v-5',
-48:'M3 9V5H21V9H15L14 12H10L7 21H2L5 11ZM5 2h10M10 12v4h4l2-4M7 6v3',
-49:'M2 6h20V9H14v3H9L7 20H2L6 10ZM9 6V4H14V9M10 12v3h4l2-4',
-50:'M4 7h13V12H10L7 21H3L5 11ZM17 5v9M20 3l2-1M20 9h2M20 15l2 1',
+46:'M2 19l4-6 4-1 6-7 2 2-6 7-5 2-3 5ZM17 6l5-5M9 10l6-6M11 8l2 2M8 16l3 2 2-3',
+47:'M2 18l4-5 4-1 6-6 2 2-7 7-4 1-3 5ZM17 7l5-5M9 16l3 2 2-3',
+48:'M2 7h20v3h-8l-1 3H9l-3 7H2l3-9ZM8 6V4h6v7H8Zm1 7v3h4l2-4M3 3h12',
+49:'M2 7h18v3h-6l-1 3H9l-3 7H2l3-9ZM8 6V5h6v6H8Zm1 7v3h4l2-4',
+50:'M2 13l9-7 4 5-7 5 1 5H5Zm8 2 3 2 2-3M10 5l6 7M16 7l3-3M14 3V1M19 9h3M20 1v5M17.5 3.5h5',
 51:'M6 2Q25 12 6 22ZM2 12H22M18 8l4 4-4 4',
 52:'M4 20 15 5 18 6 7 22ZM10 3l10 4 2 8-8-3M11 3 9 7',
 53:'M3 19 10 12 13 15 6 22ZM8 10l7 7M11 12Q18 3 22 2Q23 10 14 14Z',
@@ -75,8 +75,9 @@ const signs={
 81:'M3 21H21M5 21V4H18V9H9V21M15 9v5M12 12l3 3 3-3M11 18h10M4 4H19'
 };
 const markPaths=Object.fromEntries(Object.entries(signs).map(([id,path])=>[id,new Path2D(path)]));
-function glyph(id,size=20){
- return `<i class="sigil" style="--ink:${color[categories[id]]||'#87dfcb'}"><svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${signs[id]}"/></svg></i>`;
+const pinColor=id=>id===50?'#ff8462':id===46||id===47?'#ffca78':id===48||id===49?'#e7d695':color[categories[id]];
+function glyph(id,size=22){
+ return `<i class="sigil" style="--ink:${pinColor(id)||'#87dfcb'}"><svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${signs[id]}"/></svg></i>`;
 }
 const flagRU='<svg viewBox="0 0 30 20" width="27" height="18" aria-hidden="true"><path fill="#fff" d="M0 0H30V20H0Z"/><path fill="#1550c9" d="M0 6.66H30V20H0Z"/><path fill="#ee384c" d="M0 13.33H30V20H0Z"/></svg>';
 const flagEN='<svg viewBox="0 0 30 20" width="27" height="18" aria-hidden="true"><path fill="#163780" d="M0 0H30V20H0Z"/><path stroke="#fff" stroke-width="5" d="M0 0L30 20M0 20L30 0"/><path stroke="#d92845" stroke-width="2.1" d="M0 0L30 20M0 20L30 0"/><path stroke="#fff" stroke-width="8" d="M15 0V20M0 10H30"/><path stroke="#e02744" stroke-width="4" d="M15 0V20M0 10H30"/></svg>';

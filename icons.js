@@ -37,4 +37,3 @@ const strokes={
  upload:'M4 15v6h16v-6M12 16V3L8 7m4-4 4 4'
 };
 const ico=(id,n=19)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${strokes[id]}"/></svg>`;
-const compass=()=>`<svg class="compass" viewBox="-45 -45 90 90"><g fill="none" stroke="currentColor"><circle r="30" stroke-width=".8" opacity=".8"/><circle r="26" stroke-dasharray="1 3.08" stroke-width="3"/><path d="M-35 0h13M22 0h13M0 22v13"/></g><text y="-34" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">${t('С','N')}</text><path fill="#f2f9ed" d="M0-22 8 16 0 10-8 16Z"/><path fill="#fc9846" d="M0-22 8 16 0 10Z"/></svg>`;

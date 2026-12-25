@@ -59,35 +59,14 @@ function stationList(p,zone){
 function room(p,zone,current=0){
  const ids=stationList(p,zone);if(!ids.length)return '';
  const selected=ids[current],tip=fieldTips[p.id.slice(1)+'.'+zone.key+'.'+selected]||inspection[selected].slice(2);
- return `<div class="room"><svg viewBox="0 0 420 150" aria-hidden="true">
- <defs>
- <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#132738"/><stop offset=".6" stop-color="#448d86"/><stop offset="1" stop-color="#c5e1d7"/></linearGradient>
- <linearGradient id="plank" x2="0" y2="1"><stop stop-color="#3b4141"/><stop offset="1" stop-color="#14242a"/></linearGradient>
- <pattern id="wall" width="56" height="13" patternUnits="userSpaceOnUse"><rect width="56" height="13" fill="#263d42"/><path d="M0 0H56" stroke="#132b30" stroke-width="2"/><path d="M7 6l30-1" stroke="#466268" opacity=".38"/></pattern>
- </defs>
- <rect width="420" height="122" fill="url(#wall)"/>
- <rect x="134" width="152" y="12" height="69" fill="url(#glass)" stroke="#0e2029" stroke-width="5"/>
- <path d="M134 63L173 36 201 58 236 28 286 66V81H134Z" fill="#355864"/>
- <path d="M144 56L173 36 192 51 174 44 173 51 169 44ZM212 51L236 28 261 48 235 36 232 46 230 38Z" fill="#d2e8de"/>
- <path d="M137 81l14-26 13 26 15-15 8 15 11-27 12 27 33-9 14-30 15 37 10-19 4 21" fill="#14373c"/>
- <path d="M134 45h152M210 12v69M126 81h168M7 0v122M411 0v122M0 117H420" stroke="#12282e" stroke-width="6"/>
- <path d="M0 121H420V150H0Z" fill="url(#plank)"/>
- <path d="M29 122L1 150m95-28-20 28m95-28-6 28m90-28 7 28m55-28 18 28m58-28 27 28M0 137H420" stroke="#0a1f25"/>
- ${ids.map((id,i)=>{
-  const x=14+(392/ids.length)*(i+.5),factor=Math.min(1.13,392/ids.length/97);
-  return `<g data-furn="${i}" class="fixture ${current===i?'focus':''}" transform="translate(${x} 122) scale(${factor})"><ellipse rx="45" ry="6" fill="#0b1c22" stroke="none"/><g transform="translate(-45 -70)">${fixtures[id]}</g><circle cy="-85" r="10" class="spot"/><text y="-81" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#101c25" stroke="none">${i+1}</text><rect x="-45" y="-99" width="90" height="101" fill="transparent" stroke="none"/></g>`;
- }).join('')}</svg>
- <div class="segments stations">${ids.map((id,i)=>chips('fixture:'+i,(i+1)+' · '+inspection[id][lang],current===i)).join('')}</div>
+ return title(t('Где искать','Where to look'))+`<div class="room">
+ <div class="segments stations">${ids.map((id,i)=>chips('fixture:'+i,`<svg viewBox="-4 -30 100 106" aria-hidden="true"><g class="fixture">${fixtures[id]}</g></svg>`+inspection[id][lang],current===i)).join('')}</div>
  ${note(tip[lang])}</div>`;
 }
 function inspectFixture(i){
  const area=profiles[viewing.id].layout[floorIndex],target=$('roomSlot');
  target.innerHTML=room(viewing,area,i);
 }
-document.addEventListener('click',e=>{
- const hit=e.target.closest('[data-furn]');if(hit)inspectFixture(+hit.dataset.furn);
-});
-
 async function copySite(){
  const url=new URL(location.protocol==='file:'?'https://btwprojectstudio.github.io/tld-atlas/':new URL('./',location.href));
  url.search=new URLSearchParams({region:A.slugs[viewing.k],lang:t('ru','en'),point:viewing.id,site:viewing.id,floor:String(floorIndex)});

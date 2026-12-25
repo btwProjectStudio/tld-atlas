@@ -1,7 +1,14 @@
 'use strict';
+function goHome(){
+ $('dialog').close();$('popup').hidden=true;$('hover').hidden=true;
+ selected=viewing=null;search='';active.clear();openGroup=-1;resultPage=0;
+ page='map';mode='world';collapsed=true;placing=mobileOpen=hideDone=false;
+ namesOn=true;route=[];turns=0;position=null;meridian=region;destination=region===4?3:4;
+ render();measure();resetCamera();
+}
 function changeRegion(k,preserve=false){
  if(!K.includes(k))return;
- region=k;mode=mode==='detail'?'detail':'map';selected=null;placing=false;
+ turns=0;position=null;region=k;mode=mode==='detail'?'detail':'map';selected=null;placing=false;
  if(!preserve){page='map';search='';if(!route.length)meridian=k}
  mobileOpen=false;$('popup').hidden=true;resetCamera(true);render();
 }
@@ -12,11 +19,12 @@ function pickPage(id){
  render();
 }
 function setMode(m){
+ if(m!=='world'){active.clear();namesOn=true;if(m==='detail'){hideDone=false;save('hide','0')}}
  if(m==='world'&&page==='regions')page='map';
  if(m==='world'&&page==='results')page='map';
  search='';mobileOpen=false;placing=false;closePopup();
  const fitAgain=mode==='world'||m==='world';
- mode=m;if(fitAgain)resetCamera();render();
+ mode=m;if(fitAgain){turns=0;position=null;resetCamera()}render();
 }
 function flip(a,id){const i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1)}
 function filterChanged(){
@@ -33,7 +41,8 @@ function renameRun(isNew){
  };
 }
 function exportBook(){
- const data=JSON.stringify(book,null,2);
+ if(locked)return toast(t('Исходный журнал не читается. Экспорт отменён.','The original journal is unreadable. Export cancelled.'));
+ const data=JSON.stringify(book);
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='BPS-MAPS-'+new Date().toISOString().slice(0,10)+'.json';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
@@ -72,18 +81,35 @@ function focusNote(){
 function action(raw){
  const [a,v]=raw.split(':'),j=+v;
  switch(a){
+  case 'home':goHome();return;
+  case 'exits':exitDialog();return;
+  case 'compass':navigation();return;
+  case 'turn':turns=(turns+j+4)%4;$('dialog').close();toolbar();resetCamera();return;
+  case 'orient':northOffset(j);return;
+  case 'tutorial':tutorial(v);return;
+  case 'transfer':tutorial('transfer');return;
+  case 'finishSurvey':{
+   const key=surveyKey();const pos=$('dialog').querySelector('.body').scrollTop;
+   if(!run().surveys.includes(key)&&run().surveys.length>=12000)return toast(t('Журнал заполнен','Journal full'));
+   flip(run().surveys,key);commit();findForm();$('dialog').querySelector('.body').scrollTop=pos;return;
+  }
+  case 'findlist':findList();return;
+  case 'changeQty':adjustFind(j,+raw.split(':')[2]);return;
+  case 'removeFind':adjustFind(j,0);return;
+  case 'findSite':{const f=run().finds[j];openInterior(f.site,f.zone);return}
+  case 'findEdit':findForm(j);return;
   case 'levels':levels();return;
   case 'site-level':levels(true);return;
   case 'level':chooseLevel(j);return;
   case 'buildings':siteList();return;
   case 'enter':openInterior(v);return;
   case 'fixture':inspectFixture(j);return;
+  case 'still':showCapture(viewing,j);return;
   case 'site-copy':copySite();return;
   case 'floor':showInterior(j);return;
-  case 'probe':observe(j,raw.split(':')[2]==='yes');return;
   case 'page':pickPage(v);return;
   case 'mode':setMode(v);return;
-  case 'region':case 'step':changeRegion(j,a==='step');return;
+  case 'region':case 'step':$('dialog').close();changeRegion(j,a==='step');return;
   case 'regions':pickPage('regions');return;
   case 'collapse':collapsed=!collapsed;break;
   case 'hide':mobileOpen=false;break;
@@ -91,7 +117,7 @@ function action(raw){
   case 'in':zoom(1.33);return;
   case 'out':zoom(1/1.33);return;
   case 'fit':resetCamera();closePopup();return;
-  case 'lang':lang=1-lang;save('lang',t('ru','en'));break;
+  case 'lang':$('hover').hidden=true;lang=1-lang;save('lang',t('ru','en'));break;
   case 'presets':presets();return;
   case 'usePreset':
    active=new Set(run().presets[j].ids);$('dialog').close();mobileOpen=false;closePopup();break;
@@ -134,7 +160,7 @@ function action(raw){
   case 'select':$('dialog').close();selectItem(v);return;
   case 'done':case 'star':flip(run()[a==='star'?'stars':'done'],selected);commit();list(true);popup();toolbar();return;
   case 'place':
-   closePopup();if(mode==='world'){mode='map';resetCamera()}
+   closePopup();if(mode==='world'){mode='map';turns=0;resetCamera()}
    placing=!placing;mobileOpen=false;break;
   case 'cancel':placing=false;break;
   case 'note':focusNote();return;
@@ -146,8 +172,8 @@ function action(raw){
    commit();closePopup();break;
   case 'tab':journalTab=v;list(true);return;
   case 'newrun':case 'rename':renameRun(a==='newrun');return;
-  case 'export':exportBook();return;
-  case 'import':$('import').click();return;
+  case 'export':$('dialog').close();exportBook();return;
+  case 'import':$('dialog').close();$('import').click();return;
   case 'swap':[meridian,destination]=[destination,meridian];route=[];break;
   case 'trace':route=shortest(meridian,destination);setMode('world');return;
   case 'untrace':route=[];break;
@@ -183,7 +209,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='/'){e.preventDefault();focusSearch()}
  if(e.key==='+'||e.key==='=')zoom(1.25);
  if(e.key==='-')zoom(.8);
- if(e.key==='0')resetCamera();
+ if(e.key==='0')resetCamera();if(e.key==='Home'){e.preventDefault();goHome()}
 });
 $('dialog').onclose=()=>{if(placing){placing=false;toolbar()}};
 window.addEventListener('storage',e=>{if(e.key===prefix+'book'){book=loadBook();closePopup();render(true)}});

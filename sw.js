@@ -6,6 +6,9 @@ const files=new Set(PACK.files.map(p=>new URL(p,root).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(store);
  await cache.addAll(PACK.files.map(p=>new Request(new URL(p,root).href,{cache:'reload'})));
+ const manifest=await cache.match(new URL('build.js',root).href);
+ if(!manifest||!(await manifest.text()).includes(PACK.tag))throw new Error('incomplete deployment');
+ await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key!==store&&key.startsWith(prefix))await caches.delete(key);

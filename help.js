@@ -1,0 +1,77 @@
+'use strict';
+function mouseGlyph(side){
+ const mouse=side<=2;
+ const shape=mouse?`<rect x="7" y="2" width="18" height="28" rx="9"/><path d="M7 14H25M16 2V14"/>
+ <path fill="#ffc379" stroke="none" d="${['M15 3Q8 3 8 12V13H15Z','M17 3Q24 3 24 12V13H17Z','M14 6H18V12H14Z'][side]}"/>${side===2?'<path stroke="#ffbf70" d="M29 4V19M26 7l3-3 3 3M26 16l3 3 3-3"/>':''}`:
+ `<path d="M12 27L6 18Q5 14 9 16L13 19V7Q15 4 17 7V15Q18 12 21 15Q24 14 25 17Q29 16 28 21L26 29H14Z"/>
+ <path stroke="#ffc379" d="${['M9 10A7 7 0 1 1 21 10','M3 9H9M6 6 3 9 6 12M21 9H30M27 6 30 9 27 12','M3 11 11 3M3 6V11H8M6 3H11V8M21 12 29 4M24 4H29V9','M7 11A9 9 0 1 1 23 11M15 5V2'][side-3]}"/>`;
+ return `<svg width="33" height="33" viewBox="0 0 34 32" stroke="#90daca" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">${shape}</svg>`;
+}
+function controls(){
+ const mouse=[[0,'ЛКМ','Left button','Выбрать точку. Удерживайте и тяните, чтобы двигать карту.','Select a point. Hold and drag to pan.'],[2,'Колесо','Wheel','Приблизить или отдалить место под курсором.','Zoom at the pointer.'],[1,'ПКМ','Right button','Создать личную метку в открытом регионе.','Create a personal pin in a region.']];
+ const touch=[[3,'Касание','Tap','Открыть место. Двойное касание свободного участка приближает карту.','Open a location. Double-tap an empty area to zoom.'],[4,'Один палец','One finger','Проведите по экрану, чтобы сдвинуть карту.','Swipe to move the map.'],[5,'Два пальца','Two fingers','Разведите для приближения, сведите для отдаления.','Spread to zoom in or pinch to zoom out.'],[6,'Удержание','Long press','Поставить личную метку в регионе.','Add a personal pin in a region.']];
+ const group=arr=>arr.map(([art,ru,en,a,b])=>`<div class="row how">${mouseGlyph(art)}<span><b>${t(ru,en)}</b><small>${t(a,b)}</small></span></div>`).join('');
+ const b=group(mouse)+`<div class="keys"><span>/</span> ${t('Поиск','Search')}<span>0</span>${t('Масштаб','Fit')} <span>Home</span>${t('Карта мира','World map')}</div>`;
+ const narrow=matchMedia('(pointer:coarse)').matches;
+ return (narrow?group(touch):b)+`<details><summary>${narrow?t('Мышь и клавиатура','Mouse and keyboard'):t('Сенсорный экран','Touchscreen')}</summary>${narrow?b:group(touch)}</details>`;
+}
+function about(){
+ const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
+ dialog(t('О карте','About the map'),
+ `<div class="calling"><img src="assets/explorer.webp" width="79" height="79" alt="BPS MAPS"><div><strong>THE LONG DARK</strong><small>BPS MAPS · v2.0.0 stable</small>${link('https://github.com/btwProjectStudio','fatalist_btw / btw Project Studio')}</div></div>`+
+ note(t('22 региона и переходные зоны Большого Медведя. Нажмите логотип, чтобы вернуться к карте мира. Ваши заметки, метки и находки сохранятся.','Explore 22 regions and connecting zones on Great Bear. Select the logo to return to the world map. Your notes, pins and finds stay saved.'))+
+ `<div class="split">${btn('legend','list',t('Обозначения','Legend'),'secondary')}${btn('theme',day?'moon':'sun',t('Тема','Theme'),'secondary')}</div>`+
+ title(t('Быстрый старт','Quick start'))+
+ row('tutorial:search',ico('search'),t('Найти регион и метки','Find a region and pins'),ico('next'))+
+ row('tutorial:finds',ico('bag'),t('Записать находки','Log your finds'),ico('next'))+
+ row('transfer',ico('save'),t('Экспорт и импорт журнала','Export and import a journal'),ico('next'))+
+ title(t('Управление','Controls'))+controls()+
+ row('compass',ico('target'),t('Компас и поворот карты','Compass and rotation'),ico('next'))+
+ `<details><summary>${t('Координаты и точность','Coordinates and accuracy')}</summary>${note(t('X растёт вправо, Y вниз от верхнего левого угла исходного листа. У мира и каждого региона своя сетка. На сенсорном экране показан центр.','X increases right and Y down from the original sheet’s top left. The world and each region use separate grids. Touchscreens show the centre.'))}${note(t('Рельеф схематичный. Границы показывают охват карты. На Железной дороге покрытие частичное. Наличие добычи зависит от прохождения, дополнений и версии игры.','Schematic terrain. Outlines show map coverage. Iron Road coverage is partial. Loot depends on the run, expansions and game version.'))}</details>`+
+ title(t('Авторство','Credits'))+link('https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813','fatalist_btw / btw Project Studio · Steam')+
+ link('https://github.com/btwProjectStudio','GitHub · btwProjectStudio')+
+ `<div class="credits">${t('Неофициальный фанатский проект.','Unofficial fan project.')}<br>${t('The Long Dark — игра Hinterland Studio.','The Long Dark is a game by Hinterland Studio.')}</div>`+
+ title(t('Поддержать BPS MAPS','Support BPS MAPS'))+
+ note(t('Добровольная поддержка помогает обновлять карты и оставлять их бесплатными, без подписок, рекламы и платных функций.','Voluntary support keeps the maps updated and free, without subscriptions, ads or paid features.'))+
+ `<div class="social">${link('https://www.donationalerts.com/r/fatalist_btw','DonationAlerts')}${link('https://www.twitch.tv/fatalist_btw','Twitch')}${link('https://www.youtube.com/@fatalist_btw','YouTube')}</div>`);
+}
+function legend(){
+ const names=[0,1,2,3].map(passName).concat([t('Дорога','Road'),t('Тропа','Trail'),t('Река или ручей','River or stream')]);
+ const marks=[['flag','Именной ориентир','Named landmark'],['cave','Вход в пещеру или шахту','Cave or mine entrance'],['cabin','Строение','Building'],['cross','Последний бой Макса','Max’s Last Stand'],['tree','Лес или бурелом','Forest or deadfall']];
+ dialog(t('Условные обозначения','Legend'),title(t('Пути и переходы','Travel and connections'))+
+ names.map((s,i)=>`<div class="row sample">${swatch(i)}${s}</div>`).join('')+
+ title(t('Ориентиры','Landmarks'))+
+ marks.map(([id,a,b])=>`<div class="row"><svg viewBox="-12 -12 24 24" width="26" height="26"><circle r="11" fill="#132932" stroke="#94e9ce"/><path d="${illustrations[id]}" fill="none" stroke="#94e9ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t(a,b)}</div>`).join('')+
+ note(t('Число под названием региона показывает количество меток. Круг с числом объединяет близкие метки.','The number below a region name counts pins. A numbered circle groups nearby pins.'))+
+ A.groups.map(([n,ids])=>title(n[lang]||n[0])+ids.map(j=>`<div class="row">${glyph(j,24)}${typeOf(j)}${j===50?'<small>'+t('Сигнальная ракета','Flare shell')+'</small>':''}</div>`).join('')).join(''));
+}
+function tutorial(key){
+ const media={
+ transfer:[t('Перенос журнала','Transfer a journal'),t('assets/transfer-ru.gif','assets/transfer-en.gif'),[
+  t('На первом устройстве откройте «Журнал» и нажмите «Экспорт». Браузер скачает файл BPS-MAPS с датой и расширением .json.','On your first device, open Journal and select Export. The browser downloads a dated BPS-MAPS .json file.'),
+  t('Скопируйте этот файл на другое устройство. В нём все прохождения, личные метки, найденные вещи, записи, запасы и наборы фильтров. Сохранений самой игры в нём нет.','Transfer that file to the other device. It includes all your runs, personal pins, finds, notes, supplies and filter sets. Game saves are separate.'),
+  t('Откройте карту на втором устройстве. В «Журнале» нажмите «Импорт», выберите .json и проверьте число прохождений.','Open the map on your second device. In Journal, select Import, choose the .json and review the number of runs.'),
+  t('Нажмите «Добавить». Старые записи останутся. Повторный импорт создаст копии. Лимит журнала — 30 прохождений.','Choose Add. Existing entries stay intact. Importing twice creates copies. The limit is 30 runs.')]],
+ search:[t('Поиск и фильтры','Search and filters'),t('assets/search-ru.gif','assets/search-en.gif'),[
+  t('Нажмите лупу или откройте панель фильтров. Введите название региона или предмета.','Select the magnifier or open the filters panel. Type a region or item name.'),
+  t('Выберите регион. Включите нужные значки в фильтрах или нажмите «Все метки». Числа в кругах раскрываются при приближении.','Select a region. Use the filters or select All pins. Zoom to separate a cluster.'),
+  t('Для возврата нажмите логотип BPS MAPS.','Use the BPS MAPS logo to return.')]],
+ finds:[t('Как записать находки','Recording finds'),t('assets/finds-ru.gif','assets/finds-en.gif'),[
+  t('Откройте «Здания и пещеры» и выберите объект. Если есть этажи, переключитесь на нужный.','Open Sites & caves and pick a place. Choose the floor if available.'),
+  t('В разделе «Мои находки» введите название, количество и нажмите «Добавить». Отдельные продукты записывайте разными строками.','Under My finds enter a name and quantity and press Add. Keep different foods on separate lines.'),
+  t('Кнопки плюс и минус меняют количество. Нажмите на название в карточке, чтобы его изменить. Общий список находится в журнале.','Use plus and minus to change quantities. Select the name on the site card to edit it. See all finds in Journal.')]]
+ };
+ const [name,src,steps]=media[key];
+ dialog(name,`<div class="demobox"><img id="demo" alt="${name}" src="${src}"><canvas id="still" hidden></canvas></div>${btn('pauseDemo',null,t('Приостановить','Pause'),'link pauseDemo')}
+ <ol class="guide">${steps.map(s=>`<li>${s}</li>`).join('')}</ol>`+
+ (key==='transfer'?`<div class="split">${btn('export','save',t('Экспорт','Export'),'secondary')}${btn('import','upload',t('Импорт','Import'),'secondary')}</div>`:'')+
+ btn('info','back',t('О карте','About the map'),'link'));
+ const im=$('demo'),c=$('still'),toggle=document.querySelector('[data-a=pauseDemo]');
+ toggle.onclick=()=>{
+  if(!im.complete||!im.naturalWidth)return;
+  if(!im.hidden){c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0)}
+  im.hidden=!im.hidden;c.hidden=!im.hidden;toggle.textContent=im.hidden?t('Продолжить','Resume'):t('Приостановить','Pause');
+ };
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)im.onload=()=>toggle.click();
+}
+

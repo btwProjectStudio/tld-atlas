@@ -11,7 +11,7 @@ const sections=()=>[['map','map',t('Карта','Map')],['route','route',t('Ма
 function header(){
  const buttonSet=sections().map(([tab,ic,str])=>btn('page:'+tab,ic,str,page===tab?'active':'')).join('');
  const status=offlineStatus();
- $('head').innerHTML=`<div class="brand"><img width="42" height="42" alt="" src="assets/mark.svg"><strong>BPS <b>MAPS</b></strong><span>THE LONG DARK</span></div>
+ $('head').innerHTML=`<button type="button" class="brand" data-a="home" title="${t('Карта мира · сбросить поиск и вид','World map · reset search and view')}"><img width="44" height="44" alt="" src="assets/explorer.webp"><strong>BPS <b>MAPS</b></strong><span>THE LONG DARK</span></button>
   <nav>${buttonSet}</nav><div class="actions">
   ${levelButton()}
   ${btn('offline',status[0],`<span>${status[1]}</span>`,'cloud '+(offlineReady?'ready':''),`aria-label="${status[1]}"`)}
@@ -24,7 +24,7 @@ function header(){
 }
 function toolbar(){
  const world=mode==='world';
- const switcher=[['map','map',t('Схема','Terrain')],['detail','layers',t('Подробно','Detailed')],['world','world',t('Остров','Island')]];
+ const switcher=[['map','map',t('Регион','Region')],['detail','layers',t('Все метки','All pins')],['world','world',t('Карта мира','World map')]];
  $('tools').innerHTML=`<div class="maptop">
   ${tip('collapse',collapsed?'next':'back',t('Боковая панель','Side panel'),'float sidebtn')}
   ${btn('regions',null,esc(area())+ico('down',15),'float mregion')}
@@ -35,12 +35,12 @@ function toolbar(){
   <div class="float">${tip('in','plus',t('Приблизить','Zoom in'))}<output id="zoom"></output>${tip('out','minus',t('Отдалить','Zoom out'))}${tip('fit','fit',t('Показать целиком','Fit map'))}</div>
   <div class="float">${tip('theme',day?'moon':'sun',t('Переключить тему','Switch theme'))}${tip('legend','list',t('Условные обозначения','Legend'))}${tip('copy','share',t('Скопировать ссылку','Copy link'))}</div>
  </div>
- <div class="corner">${world?'':sitesButton()}${world?btn('regions','layers',t('Все регионы','All regions'),'float'):(active.size?btn('results','target',t('Метки','Pins')+' · '+mapItems().length,'float'):btn('names','eye',mode==='detail'?t('Скрыть спойлеры','Hide spoilers'):namesOn?t('Названия','Labels'):t('Показать названия','Show labels'),'float '+(namesOn&&mode==='map'?'enabled':'')))}
+ <div class="corner">${world?'':sitesButton()+tip('exits','route',t('Переходы','Exits'),'float exits')}${world?btn('regions','layers',t('Все регионы','All regions'),'float'):(active.size?btn('results','target',t('Метки','Pins')+' · '+mapItems().length,'float'):btn('names','eye',mode==='detail'?t('Скрыть спойлеры','Hide spoilers'):namesOn?t('Названия','Labels'):t('Показать названия','Show labels'),'float '+(namesOn&&mode==='map'?'enabled':'')))}
  </div>
  ${placing?btn('cancel','close',t('Укажите точку на карте','Pick a spot on the map'),'choose'):''}`;
  $('map').setAttribute('aria-label',area());
  $('mini').setAttribute('aria-label',t('Обзор региона','Overview'));
- document.title=area()+' · BPS MAPS · The Long Dark';
+ document.title=area()+' · BPS MAPS · The Long Dark · v2.0.0 stable';
  document.body.classList.toggle('day',day);
  document.body.dataset.view=mode;
  frame();
@@ -54,7 +54,7 @@ function cover(){
 }
 function regionRow(k){
  const n=K.indexOf(k)+1;
- const cnt=active.size?mapItems(k).length:A.hits[k].filter(p=>allowed(p[0])).length;
+ const cnt=regionTotal(k);
  return row('region:'+k,`<em>${String(n).padStart(2,'0')}</em>`,nameOf(k),`<small>${cnt}</small>`+ico('next',15),region===k&&mode!=='world'?'current':'');
 }
 function count(j,all=mode==='world'){
@@ -67,7 +67,7 @@ function filterRow(j,all=false){
  const on=active.has(j),local=count(j),total=count(j,true);
  return row('toggle:'+j,glyph(j),typeOf(j),`<small>${all&&mode!=='world'?local+' / '+total:local}</small><i class="check">${on?ico('check',14):''}</i>`,on?'marked':'');
 }
-const objIcon=o=>isCustom(o)?`<i style="color:${personalColors[o.tint]}">${ico('pin')}</i>`:o.j?glyph(o.j):ico('target',17);
+const objIcon=o=>isCustom(o)?`<i style="color:${personalColors[o.tint]}">${ico('pin')}</i>`:o.j?glyph(o.j):under(o)?glyph(12):siteFor(o)?glyph(14):ico('target',17);
 function itemRow(o,label2=nameOf(o.k)){
  return row('select:'+o.id,objIcon(o),`${esc(label(o))}<small>${esc(label2)}</small>`,run().done.includes(o.id)?ico('check',16):ico('next',15));
 }
@@ -89,7 +89,7 @@ function searchPanel(){
  const gear=normalize(search);
  const matchingSites=gear.length<2?[]:Object.entries(profiles).filter(([id,pr])=>{
   const n=+id.slice(1);
-  const likelihood=[...(run().level===3?pr.poss:[]),...(n===292?[88,89]:[]),...(variants[n]&&run().level<3?[variants[n]]:[])];
+  const likelihood=[...(run().level>=3?pr.poss:[]),...(n===292?[88,89]:[]),...(variants[n]&&run().level<3?[variants[n]]:[])];
   const matches=ns=>normalize(ns.join(' ')).includes(gear);
   return likelihood.some(j=>matches(extNames[j]||A.legend[j]))||recipeSites[n]&&matches([...recipeSites[n],...extNames[103]]);
  }).map(([id])=>get(id));
@@ -140,11 +140,12 @@ function bookPanel(){
  return title(t('Прохождение','Playthrough'),tip('newrun','plus',t('Новое прохождение','New playthrough')))+
  `<div class="split"><select id="run" aria-label="${t('Прохождение','Playthrough')}">${book.runs.map((r,i)=>`<option value="${i}" ${book.current===i?'selected':''}>${esc(name(r,i))}</option>`).join('')}</select>${tip('rename','edit',t('Переименовать','Rename'))}</div>
  ${btn('supplies','bag',t('Запасы','Supplies')+' · '+r.stock.length,'stockBtn secondary')}
+ ${btn('findlist','list',t('Находки','Finds')+' · '+r.finds.reduce((sum,o)=>sum+o.qty,0),'stockBtn secondary')}
  <label class="field">${t('Записи','Field notes')}<textarea id="log" maxlength="20000" rows="3" placeholder="${t('Где оставлены припасы, что взять с собой…','Where you left supplies, what to bring…')}">${esc(r.journal)}</textarea></label>
  <div class="segments records">${groups.map(([id,n])=>chips('tab:'+id,n,journalTab===id)).join('')}</div>`+
  title(groups.find(g=>g[0]===journalTab)[1],list.length)+(list.length?list.slice().reverse().map(o=>itemRow(o,nameOf(o.k)+' · '+coords(o))).join(''):note(t('Выберите место на карте или поставьте свою метку.','Select a place on the map or add a pin.')))+
  btn('place','pin',t('Добавить метку','Add pin'),'accent')+note(t('Записи хранятся в этом браузере. Для переноса на другое устройство сохраните копию.','Stored in this browser. Export a copy to move your journal to another device.'))+
- `<div class="split">${btn('export','save',t('Экспорт','Export'),'secondary')}${btn('import','upload',t('Импорт','Import'),'secondary')}</div>`;
+ `<div class="split">${btn('export','save',t('Экспорт','Export'),'secondary')}${btn('import','upload',t('Импорт','Import'),'secondary')}</div>${btn('transfer','i',t('Как перенести журнал','How to transfer a journal'),'link tutorial')}`;
 }
 function list(keep=false){
  const el=$('list'),old=el.scrollTop;
@@ -163,7 +164,7 @@ function render(keep=false){
  if(selected&&get(selected))popup();
 }
 function closePopup(){
- selected=null;$('popup').hidden=true;syncURL();frame();
+ selected=null;$('popup').hidden=true;$('hover').hidden=true;syncURL();frame();
 }
 function selectItem(id,move=true){
  const p=get(id);if(!p)return;
@@ -171,24 +172,22 @@ function selectItem(id,move=true){
  const jump=region!==p.k||mode==='world';
  region=p.k;
  if(mode==='world')mode='map';
- if(jump)resetCamera();
+ if(jump){turns=0;position=null;resetCamera()}
  if(p.j)active.add(p.j);
  if(hideDone&&run().done.includes(p.id)){hideDone=false;save('hide','0')}
  selected=id;mobileOpen=placing=false;
- if(move||jump){z=Math.max(z,fit*2,.68);cx=p.x;cy=p.y+(mobile()?85:25)/z;constrain()}
+ if(move||jump){z=Math.max(z,fit*2,.68);const [dx,dy]=unrotate(0,mobile()?85:25);cx=p.x+dx/z;cy=p.y+dy/z;constrain()}
  render(true);
 }
-function adjacent(p){
- if(p.rank!==3)return 0;
- return links(p.k).find(k=>p.name[1].toLowerCase().includes(A.names[k][1].toLowerCase()))||0;
-}
+function adjacent(p){return destinations(p)[0]||0}
 function popup(){
+ $('hover').hidden=true;
  const o=get(selected),starred=run().stars.includes(o.id),checked=run().done.includes(o.id),next=adjacent(o);
  $('popup').innerHTML=`<div class="split"><small>${nameOf(o.k)} · ${coords(o)}</small>${tip('dismiss','close',t('Закрыть','Close'))}</div>
  <h2>${objIcon(o)} ${esc(label(o))}</h2>
- ${isCustom(o)?`<p>${esc(o.body)}</p>`:o.j?note(t('Возможная точка. Наличие зависит от прохождения.','Candidate location. Availability varies between runs.')):''}
- ${siteFor(o)?btn('enter:'+o.id,'next',t('Осмотреть здание','Explore site'),'accent'):''}
- ${next?btn('region:'+next,'route',nameOf(next),'accent'):''}
+ ${isCustom(o)?`<p>${esc(o.body)}</p>`:pointFacts(o)}
+ ${siteFor(o)?btn('enter:'+o.id,'next',under(o)?t('Осмотреть пещеру или тоннель','Explore cave or tunnel'):t('Осмотреть объект','Explore site'),'accent'):''}
+ ${destinations(o).map(k=>btn('region:'+k,'route',nameOf(k),'accent')).join('')}
  <div class="split">
  ${btn('done','check',checked?t('Проверено','Checked'):t('Отметить','Mark checked'),checked?'secondary marked':'secondary')}
  ${tip('star','star',starred?t('Убрать из избранного','Unsave'):t('В избранное','Save place'),starred?'secondary marked':'secondary')}
@@ -222,28 +221,6 @@ function editNote(prev,x,y,defaultTitle=''){
 }
 function showPack(pack){
  dialog(t('Метки рядом','Nearby pins'),pack.map(o=>itemRow(o,coords(o))).join(''));
-}
-function about(){
- const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
- dialog('BPS MAPS · The Long Dark',
- note(t('Сборка 02 · Большой Медведь. 22 региона и переходные зоны. Покрытие Железной дороги частичное.','Preview 02 · Great Bear Island. 22 regions and connecting zones. Iron Road coverage is partial.'))+
- title(t('Сложность и здания','Difficulty and buildings'))+
- note(t('Кнопка вверху меняет сложность для выбранного прохождения. В зданиях с янтарным значком есть карточки осмотра. Данные по остальным местам можно вести в журнале.','The top control sets difficulty for this playthrough. Amber icons have site dossiers. Other sites are available for personal records.'))+
-  title(t('Навигация','Controls'))+
- `<div class="split">${btn('legend','list',t('Обозначения','Legend'),'secondary')}${btn('theme',day?'moon':'sun',t('Тема','Theme'),'secondary')}</div>`+
- note(t('Перетащите карту. Колесо мыши, двойное нажатие или жест двумя пальцами меняют масштаб. Клавиша / открывает поиск, стрелки перемещают карту, 0 возвращает весь лист. В режиме «Остров» номера соответствуют списку регионов.','Drag to pan. Zoom with the wheel, a double tap or a pinch. Press / to search, the arrow keys to pan and 0 to fit the sheet. Numbers in island view match the region list.'))+
- note(t('Схема упрощена. Контуры и группы деревьев декоративные. Координаты в пикселях листа. Индекс может содержать ошибки и пропуски. Метки указывают возможные места находок. Приложение не читает сохранения игры.','Simplified terrain with decorative outlines and tree clusters. Coordinates are sheet pixels. The index may contain errors and omissions. Pins indicate possible spawns. The app never reads your game saves.'))+
- title(t('Авторство','Credits'))+link('https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813','fatalist_btw / btw Project Studio')+
- note(t('Векторные схемы, символы, интерфейс и локализация.','Vector diagrams, symbols, interface and localization.'))+
- sources()+
- note(t('Неофициальный фанатский проект. The Long Dark — игра Hinterland Studio.','Unofficial fan project. The Long Dark is a game by Hinterland Studio.'))+
- title(t('Поддержать BPS MAPS','Support BPS MAPS'))+
- note(t('Буду благодарен за финансовую поддержку BPS MAPS. Моя цель — сохранить все карты бесплатными, без подписок, рекламы и платных функций. Поддержка добровольная.','I’d be grateful for your support. My goal is to keep every map free for everyone, with no subscriptions, ads or paid features. Donations are optional.'))+
- link('https://www.donationalerts.com/r/fatalist_btw','DonationAlerts')+link('https://www.twitch.tv/fatalist_btw','Twitch')+link('https://www.youtube.com/@fatalist_btw','YouTube'));
-}
-function legend(){
- dialog(t('Условные обозначения','Legend'),note(t('Штриховая линия обозначает тропу, светлая — дорогу, оранжевая с поперечинами — железнодорожный путь. Контуры вокруг границ декоративные. В скобках и счётчиках указано число меток.','Dashes mark trails, pale lines show roads and orange lines with sleepers indicate rail. Border contours are decorative. Counts give the number of indexed pins.'))+
- A.groups.map(([n,ids])=>title(n[lang]||n[0])+ids.map(j=>`<div class="row">${glyph(j,22)}${typeOf(j)}</div>`).join('')).join(''));
 }
 let clock;
 function toast(message,time=2800){

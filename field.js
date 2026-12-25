@@ -1,0 +1,265 @@
+'use strict';
+const regionTotal=k=>active.size?mapItems(k).length:byRegion[k].filter(p=>p.j&&allowed(p.j)&&(!hideDone||!run().done.includes(p.id))).length;
+const passColor=j=>['#bdebd9','#ffda96','#ff984f','#76dfff'][j];
+const passDash=j=>[[2,4],[],[7,5],[1,5]][j];
+const passName=j=>[t('Пеший переход','Walking connection'),t('Железная дорога','Railway'),t('Пещера или шахта','Cave or mine'),t('Катер «Фулмар»','Fulmar boat')][j];
+function swatch(j){
+ const d=passDash(j)||[[],[3,5],[]][j-4];
+ return `<svg width="62" height="24" viewBox="0 0 62 24" aria-hidden="true" fill="none" stroke="${passColor(j)||['#f5f2d9','#c4d6c3','#79cbdc'][j-4]}" stroke-width="2.5" stroke-linecap="round">
+ ${j===1?'<path stroke-width="1.6" d="M5 10H57M5 14H57"/><path stroke-width="11" stroke-dasharray="1.6 6" stroke-linecap="butt" d="M6 12H58"/>':`<path stroke-dasharray="${d.join(' ')}" d="${j===6?'M4 13Q9 6 16 13T30 13T44 13T58 13':'M5 12H57'}"/>`}
+ </svg>`;
+}
+const specialExits={412:[17,16],618:[24],647:[24],651:[16,18],652:[17,18],653:[3],654:[3],114:[11],134:[3],21:[17,16],234:[5],425:[22]};
+function destinations(p){
+ if(!p||p.kind!=='place')return [];
+ const n=+p.id.slice(1);
+ if(specialExits[n])return specialExits[n].filter(k=>links(p.k).includes(k));
+ if(p.rank!==3)return [];
+ return links(p.k).filter(k=>normalize(p.name[1]).includes(normalize(A.names[k][1]))||normalize(p.name[0]).includes(normalize(A.names[k][0])));
+}
+function exitDialog(){
+ const routes=links(region).map(k=>{
+  const paths=crossings(region,k);
+  const pts=byRegion[region].filter(p=>p.rank===3&&destinations(p).includes(k));
+  return `<section class="passage">${row('region:'+k,swatch(paths[0]),`<b>${nameOf(k)}</b><small>${paths.map(passName).join(' / ')}</small>`,ico('next'))}
+  ${pts.map((o,i)=>btn('select:'+o.id,'target',t('Показать выход','Locate exit')+(pts.length>1?' '+(i+1):''),'link')).join('')}</section>`
+ }).join('');
+ dialog(t('Переходы','Exits')+' · '+nameOf(region),routes+note(t('Название открывает соседний регион. При наличии координат можно отдельно показать точку выхода. Линии на карте мира обозначают связь регионов.','Select a name to open the adjacent region. If an exit is indexed you can also locate it here. Lines on the world map show connections.')));
+}
+function north(){
+ return mode==='world'?0:clamp(Number(read('north.'+region))||0,-180,180);
+}
+function compass(){
+ const labels=t('СВЮЗ','NESW'),degrees=turns*90+north();
+ return `<button type="button" class="rose" data-a="compass" aria-label="${t('Компас и поворот карты','Compass and map rotation')}" title="${t('Повернуть карту','Rotate map')}"><svg viewBox="-50 -50 100 100" aria-hidden="true">
+ <circle r="48" fill="#0c202a" stroke="#8eb8b6" stroke-width="1.4"/>
+ <g transform="rotate(${degrees})">
+ <circle fill="none" r="31" stroke="#9cbabf" stroke-dasharray="1.1 2.146" stroke-width="3"/>
+ ${[0,90,180,270].map((a,i)=>`<g transform="rotate(${a}) translate(0 -40) rotate(${-a-degrees})"><text text-anchor="middle" y="4.3" font-family="Inter,sans-serif" font-weight="700" fill="${i?'#fbf8e9':'#ffb867'}" font-size="13">${labels[i]}</text></g>`).join('')}
+ <path fill="#609f9d" d="M-25 0-5-5 0-3 5-5 25 0 5 5 0 3-5 5Z"/>
+ <path fill="#d3ede6" d="M0 29-8 0H8Z"/><path fill="#71aaa8" d="M0 29V0H8Z"/>
+ <path fill="#ffb766" d="M0-29-8 0H8Z"/><path fill="#eb7330" d="M0-29V0H8Z"/>
+ <circle r="4.5" fill="#10222b" stroke="#fff6d8" stroke-width="1.5"/></g></svg></button>`;
+}
+function navigation(){
+ dialog(t('Компас','Compass'),`<div class="navigation">${compass()}<div><b>${area()}</b>${note(t('Верх экрана','Top of screen')+' · '+((720-turns*90-north())%360)+'°')}</div></div>`+
+ `<div class="split">${btn('turn:-1',null,'↶ 90°','secondary')}${btn('turn:'+(-turns),null,t('Вернуть вид','Reset view'),'secondary')}${btn('turn:1',null,'90° ↷','secondary')}</div>`+
+ note(t('Оранжевая стрелка показывает север карты. Угол рядом с X и Y отсчитывается от севера по часовой стрелке, от центра экрана к курсору.','Orange points to map north. The bearing beside X and Y runs clockwise from north, from the centre of the screen to the pointer.'))+
+ note(t('Карта не видит направление взгляда персонажа. В игре направление брошенной палки и положение солнца могут расходиться с севером карты.','The map cannot read your character’s facing. The in-game stick and sun can differ from map north.'))+
+ (mode==='world'?'':title(t('Поправка для региона','Region calibration'))+
+ note(t('По умолчанию север наверху исходного листа. Для своего ориентира укажите отклонение вправо со знаком плюс или влево со знаком минус. Поправка запомнится для этого региона.','By default north is up on the original sheet. To use your own reference enter a positive clockwise or negative counterclockwise offset. This setting is saved per region.'))+
+ `<form id="offset" class="split"><input type="number" aria-label="${t('Градусы','Degrees')}" min="-180" max="180" required value="${north()}"><button type="submit" class="accent">${t('Применить','Apply')}</button>${btn('orient:0',null,'0°','secondary')}</form>`));
+ if($('offset'))$('offset').onsubmit=e=>{e.preventDefault();northOffset(+$('offset').elements[0].value)};
+}
+function northOffset(n){save('north.'+region,clamp(n,-180,180));toolbar();navigation()}
+function worldLabels(){
+ const small=w<720,compact=w<590||h<420;
+ const ordered=K.filter(k=>inFrame(...A.boxes[k])).map(k=>{
+  const [a,b,c,d]=A.boxes[k], [x0,y0]=screen(a+c/2,b+d/2);
+  return {k,x0,y0};
+ });
+ const placed=[], crowded=compact&&ordered.length>9;
+ // On a portrait screen assign a column by longitude and a row by latitude.
+ // Every row keeps its own leader and its full localized name.
+ if(crowded){
+  const flat=h<420&&w>=520;
+  // Leave the island clear between the banks of callouts at overview zoom.
+  const padTop=57, bottom=flat?42:82;
+  const room=h-padTop-bottom;
+  const align=(list,x,y,width,height,cols)=>{
+   const rows=Math.ceil(list.length/cols);
+   if(!rows)return;
+   const bw=width/cols,bh=height/rows;
+   list.sort((a,b)=>a.y0-b.y0);
+   for(let i=0;i<rows;i++){
+    const line=list.slice(i*cols,(i+1)*cols).sort((a,b)=>a.x0-b.x0);
+    line.forEach((p,c)=>{
+     const wraps=nameOf(p.k).length>Math.floor((bw-10)/5.5);
+     placed.push({...p,x:x+(c+.5+(cols-line.length)/2)*bw,y:y+(i+.5)*bh,bw:bw-4,bh:Math.max(18,Math.min(bh-3,wraps?43:33)),wraps});
+    });
+   }
+  };
+  if(flat){
+   const cols=room>=155?2:3;
+   const gap=clamp(w-cols*2*110-66,Math.min(116,w*.18),w*.43);
+   const count=Math.ceil(ordered.length/2),wide=(w-gap-55)/2;
+   ordered.sort((a,b)=>a.x0-b.x0);
+   align(ordered.slice(0,count),2,padTop,wide,room,cols);
+   align(ordered.slice(count),wide+gap,padTop,wide,room,cols);
+  }else{
+   const cols=w>=506?4:3;
+   const half=Math.ceil(ordered.length/2);
+   const gap=clamp(room-2*Math.ceil(half/cols)*32,Math.min(room*.28,115),Math.min(w*.46,room*.42));
+   const hh=(room-gap)/2;
+   const top=Math.max(hh*.94,Math.min(hh*1.08,h/2-padTop-gap/2));
+   ordered.sort((a,b)=>a.y0-b.y0);
+   align(ordered.slice(0,half),2,padTop,w-4,top,cols);
+   align(ordered.slice(half),2,padTop+top+gap,w-4,2*hh-top,cols);
+  }
+ }else{
+  const priority=k=>route.includes(k)?2:k===region?1:0;
+  ordered.sort((a,b)=>priority(b.k)-priority(a.k)||nameOf(b.k).length-nameOf(a.k).length);
+  for(const p of ordered){
+   const {k,x0,y0}=p,fs=small?11:12;
+   font(fs);
+   const bw=Math.min(w-8,Math.max(83,Math.ceil(ctx.measureText(nameOf(k)).width)+20)),bh=39;
+   let x,y,best=Infinity;
+   for(let radius=0;radius<Math.min(475,Math.max(w,h));radius+=9){
+    const steps=radius?Math.ceil(radius*.59):1;
+    for(let i=0;i<steps;i++){
+     const a=2*Math.PI*i/steps,tx=clamp(x0+radius*Math.cos(a),bw/2+5,w-bw/2-5),ty=clamp(y0+radius*Math.sin(a),bh/2+5,h-bh/2-5);
+     const dd=(tx-x0)**2+(ty-y0)**2;
+     if(dd<best&&fits(tx,ty,bw,bh)){best=dd;x=tx;y=ty}
+    }
+    if(isFinite(best))break;
+   }
+   if(!isFinite(best)){x=clamp(x0,bw/2+4,w-bw/2-4);y=clamp(y0,23,h-23)}
+   occupied.push([x,y,bw,bh]);placed.push({...p,x,y,bw,bh,wraps:false});
+  }
+ }
+ for(const {x,y,x0,y0,bw,bh} of placed){
+  if(Math.abs(x-x0)<bw/2&&Math.abs(y-y0)<bh/2)continue;ctx.save();if(crowded)ctx.globalAlpha=.68;
+  ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x,y);ctx.lineWidth=2.8;ctx.strokeStyle='#112633aa';ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle='#b9dbcfcc';ctx.stroke();
+  circle(x0,y0,2.4,'#bbf2e3','#102834',1.2);ctx.restore();
+ }
+ for(const {k,x,y,bw,bh,wraps} of placed){
+  const lit=route.includes(k),focus=k===region&&!route.length,strong=lit||focus;
+  if(!crowded)box(x-bw/2,y-bh/2+2,bw,bh,7,'#0b20295c');
+  box(x-bw/2,y-bh/2,bw,bh,7,lit?'#ffb56f':focus?'#6de8c8':crowded?'#0c222ecd':'#0c222eee',strong?'#f4fcdd':crowded?'#61808075':'#759d9d');
+  const str=nameOf(k),col=strong?'#102732':'#f3fcfa',n=regionTotal(k);
+  font(crowded?Math.min(11,Math.max(8.7,bh*.31)):small?11:12);
+  if(wraps&&str.includes(' ')&&bh>32){
+   const i=str.split('').map((s,i)=>s===' '?i:null).filter(Boolean).sort((a,b)=>Math.abs(a-str.length/2)-Math.abs(b-str.length/2))[0];
+   words(str.slice(0,i),x,y-11,col,null,bw-6);words(str.slice(i+1),x,y,col,null,bw-6);
+  }else words(str,x,y-bh*.155,col,null,bw-7);
+  font(crowded?clamp(bh*.30,8,10):10,false);
+  const countText=lang?n+(n===1?' pin':' pins'):n+' '+(n%100>=11&&n%100<=14?'меток':n%10===1?'метка':[2,3,4].includes(n%10)?'метки':'меток');
+  words(countText,x,y+bh*.27,strong?'#15363d':'#92dfcc',null,bw-8);
+  hits.push([x,y,bw/2,bh/2,{to:k}]);
+ }
+ document.body.classList.toggle('compactWorld',crowded);
+}
+
+
+// Shaded relief, coastline and peripheral ridges are illustration, not game collision geometry.
+function rng(seed){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)}
+function mountain(x,y,s){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s*.84);
+ fill('M-1 0-.62-.33-.46-.46-.4-.4-.06-1 .08-.85 .15-.9 .44-.4 .55-.42 .74-.2 1 0 .45-.08 .22 .02-.22-.07-.6 .02Z',day?'#81998c':'#284751');
+ fill('M-.06-1 .08-.85 .15-.9 .44-.4 .55-.42 1 0 .53-.2 .47-.1 .26-.35 .35-.11 .1-.26 .09-.13-.13-.1 .01-.49Z',day?'#547678':'#152f3c');
+ fill('M-.65-.29-.46-.46-.4-.4-.06-1 .08-.85 .15-.9 .44-.4 .55-.42 .73-.21 .55-.34 .46-.27 .15-.73 .16-.51-.05-.84-.17-.49-.24-.52-.38-.29-.45-.39Z',day?'#f7f6ed':'#9cbfbd');
+ fill('M-.23-.41-.15-.45-.28-.17-.25-.34-.52-.18Z M.12-.46 .25-.3 .13-.38 .1-.31Z',day?'#d8dcc7':'#6d9998');ctx.restore();
+}
+const coast='M-900 9300Q-1500 6100 3000 5180T7900 2750L10600 3250 11500 2580 13000 2910Q14100 1810 16100 2170L17600 100 20000-730 21600 180 22600-500 24900-330 25900 340 28300 80 30100 1690 29700 3750 28100 5030 27400 6820 28500 8230 28200 9370 29800 9280 31400 10500 30900 11430 29830 11140 28800 11510 27100 10900 26600 11310 25400 10480 24800 9940 23000 9990 21400 11140 20700 12660 19300 12400 18100 12000 17400 13720 14700 13520 13300 12270 9900 12600 8300 13580 5000 13350 3500 13940 1030 13400-430 11700Z';
+function paintOcean(){
+ const ink=day?'#76aebc':'#143a4b',accent=day?'#346e7f55':'#5c9ca74d';
+ const [vw,vh]=viewSize();
+ const ocean=ctx.createLinearGradient(0,0,0,15200);
+ ocean.addColorStop(0,day?'#98c6ce':'#102e3e');ocean.addColorStop(1,ink);
+ ctx.fillStyle=ocean;ctx.fillRect(cx-vw/z/2,cy-vh/z/2,vw/z+1,vh/z+1);
+ const r=rng(311);
+ for(let i=0;i<580;i++){
+  const x=r()*45000-5500,y=r()*24000-5500;
+  if(!inFrame(x,y,400,80))continue;
+  ctx.save();ctx.translate(x,y);ctx.scale(.5+r(),.5+r());line('M0 0q45-30 90 0t90 0t90 0m-170 42q45 30 90 0',accent,1/z);ctx.restore();
+ }
+ for(const d of [2100,1560,1060,670,396,140]){
+  line(coast,accent,d);line(coast,ink,Math.max(d-2/z,1));
+ }
+ fill(coast,day?'#afc6af':'#223f42');line(coast,day?'#668883':'#597872',1/z);
+ for(const d of [92,186,314,493,750,1110,1696]){
+  ctx.save();ctx.clip(path(coast));line(coast,day?'#31584618':'#a2ccbe0f',d,[1/z,7/z]);ctx.restore();
+ }
+ for(const [x,y,a,b,n,s] of [[-300,6270,10800,-2330,23,800],[350,8670,4830,-1270,11,490],[8050,4980,8600,-2690,17,660],[15800,6100,2840,-4440,16,480],[9980,10250,3320,-1240,7,450],[19550,4000,2910,-1320,8,425],[26300,5480,2730,-1900,10,420],[21700,8880,910,-4570,12,370],[27720,8390,680,950,5,275],[6950,9960,4760,790,10,410]]){
+  for(let i=0;i<n;i++){
+   const k=i/(n-1),u=x+a*k+r()*390,v=y+b*k+r()*515,m=s*(.6+r()*.9);
+   if(inFrame(u-m,v-m,2*m,m))mountain(u,v,m);
+  }
+ }
+ for(const [x,y] of [[22650,12400],[24800,11620],[27100,12600],[29910,13100],[21100,13900],[7080,14150]]){
+  ctx.save();ctx.translate(x,y);ctx.scale(1+r()*1.8,1+r());fill('M-90-10-20-62 116-38 78 35-12 77-141 21Z',day?'#c5d0bc':'#3e5b57');ctx.restore();
+ }
+ if(!mobile()||z>.025){
+  font(clamp(470,15/z,31/z),false,'Oswald');
+  words(t('Т И Х И Й   О К Е А Н','P A C I F I C   O C E A N'),25800,13770,day?'#23586c':'#81bdcd',null,6000);
+  font(clamp(340,12/z,22/z),false,'Oswald');
+  words(t('Д А Л Ь Н И Й   К Р А Й','F A R   T E R R I T O R Y'),5750,3860,day?'#294f53':'#aad4cc',null,6600);
+ }
+}
+const topo={};
+function relief(k,land,overview){
+ const [x,y,w0,h0]=A.boxes[k];
+ if(!topo[k]){
+  const r=rng(81*k),lines=new Path2D(),ridges=new Path2D(),rocks=new Path2D(),peaks=[];
+  const data=byRegion[k].map(p=>[p.x-x,p.y-y]);
+  for(let i=0;i<120;i++){
+   const a=r()*w0,b=r()*h0;
+   const d=Math.min(...data.map(([u,v])=>(a-u)**2+(b-v)**2));
+   if(d<5200)continue;
+   const m=clamp(Math.sqrt(d)*.96,50,290),phase=r()*5;
+   if(d>46000&&r()<.32)peaks.push([a,b,m*.57]);
+   for(let j=1;j<=6;j++){
+    const ring=new Path2D();
+    for(let n=0;n<36;n++){
+      const q=n*2*Math.PI/36,R=m*(.27+j*.16)*(1+.12*Math.sin(q*5+phase)+.17*Math.sin(3*q)+.07*Math.sin(q*8-phase));
+      ring[n?'lineTo':'moveTo'](a+R*Math.cos(q),b+R*.6*Math.sin(q)+R*.15*Math.cos(q));
+    }
+    ring.closePath();lines.addPath(ring);if(j===3)ridges.addPath(ring);
+   }
+  }
+  for(const p of byRegion[k]){
+   if(![11,12,13,20,21,22].includes(p.j))continue;
+   const a=p.x-x,b=p.y-y;
+   for(let i=0;i<6;i++){
+    const X=a+i*15-40,Y=b-24-r()*23;
+    rocks.moveTo(X,Y);rocks.lineTo(X+10,Y-12);rocks.lineTo(X+17,Y-4);rocks.lineTo(X+21,Y+9);
+   }
+  }
+  topo[k]={lines,ridges,rocks,peaks};
+ }
+ const {lines,ridges,rocks,peaks}=topo[k];
+ ctx.save();ctx.clip(land,'evenodd');
+ ctx.fillStyle=day?'#6c968b20':'#0e29342b';ctx.fill(ridges);
+ if(z>.084)line(lines,day?'#48665432':'#afd0bd2b',.72/z);
+ if(z>.11)line(rocks,day?'#60767488':'#bae0c977',1.25/z);
+ for(const [a,b,m] of peaks)mountain(a,b,m);
+ ctx.restore();
+}
+
+
+// Small, non-directional plan symbols anchored at surveyed points only.
+const fieldSigns={
+ 11:'M-14 8-11-3-4-10 6-9 13 3 14 8 7 8Q5-5-3 1L-6 8ZM-3 3H4L1 0M4 3 1 6',
+ 12:'M-14 8-10-4-3-10 7-8 14 8 6 8Q4-8-4 3L-6 8Z',
+ 13:'M-12 9-9-5-2-9 8-6 13 9 6 9Q3-4-3 4L-6 9Z',
+ 14:'M-13 9V-5L0-12 13-5V9H-13ZM-13-5H13M-3 9V2H3V9',
+ 15:'M-12 9V-5L0-11 12-5V9H-12ZM-12-5H12M-4 8V0H4V8M-5 0 5 8M-5 8 5 0',
+ 16:'M-11 8V-6L-5-9-2-6 2-1 5-6 12 1V8Z',
+ 17:'M-8 7V-4L0-9 8-4V7ZM-8-4H8M-3-1H1V3H-3',
+ 18:'M-13 8V-1A13 12 0 0 1 13-1V8H7V0A7 6 0 0 0-7 0V8Z',
+ 19:'M-12 7V-7H12V7ZM-9-4H9V4H-9ZM-3 0H3',
+ 20:'M-8-12V12M8-12V12M-8-8H8M-8-3H8M-8 2H8M-8 7H8',
+ 30:'M-13-5H-8L-4-8H6L10-5H13V5H-13ZM-6-4H5V2H-6Z',
+ 31:'M-16-5H16V6H-16ZM-9-5V6M9-5V6M-20 1H-16M16 1H20',
+ 40:'M-11 7 0-8 11 7ZM-5 7 0-1 5 7'
+};
+function siteIndex(k,x,y){
+ if(z<.065||mode==='detail'&&z<.42)return;
+ ctx.save();
+ for(const p of byRegion[k]){
+  if(!fieldSigns[p.j]||!inFrame(p.x,p.y,0,0,30))continue;
+  if(mode==='map'&&!active.size&&siteFor(p)&&allowed(p.j)&&(!hideDone||!run().done.includes(p.id))){
+   const [sx,sy]=screen(p.x,p.y);
+   const rr=clamp(12*z,mobile()?10:8,16);
+   hits.push([sx,sy,rr,rr,p]);
+  }
+  const u=p.x-x,v=p.y-y,s=clamp(1.1,.29/z,1.1/z);
+  ctx.save();ctx.translate(u,v);ctx.scale(s,s);
+  const c=[11,12,13,18].includes(p.j);
+  if(p.j!==20)fill(fieldSigns[p.j],day?(c?'#70898e':'#88988a'):(c?'#142d39':'#24413e'));
+  line(fieldSigns[p.j],day?'#334e50':c?'#9ed0e5':'#e0dbb3',clamp(1.3,1/(s*z),3.7));
+  ctx.restore();
+ }
+ ctx.restore();
+}
+

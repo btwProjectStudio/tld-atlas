@@ -26,6 +26,13 @@ async function checkCache(){
  const cache=await caches.open(cacheName()),keys=new Set((await cache.keys()).map(x=>x.url));
  return PACK.files.every(f=>keys.has(new URL(f,location.href).href));
 }
+if(supported()&&navigator.serviceWorker.controller){
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+   const btn=document.createElement('button');btn.className='warn';
+   btn.textContent=t('Новая версия готова · обновить','Update ready · reload');
+   btn.onclick=()=>location.reload();$('view').append(btn);
+ },{once:true});
+}
 async function startOffline(){
  if(!supported())return;
  try{

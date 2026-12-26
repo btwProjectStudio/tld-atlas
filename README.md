@@ -18,7 +18,7 @@ A blizzard is closing in. Find a shelter, check the crossing and see where you l
 
 **Offline on desktop** · Extract the ZIP and open `BPS-Maps.html`. Export your journal before changing browser or device. On iOS and Android start with the web map. The layout is optimized for desktop. Locations and plans are approximate, and loot varies by run.
 
-[All four demos](UPDATES.md#en) · [Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [Feedback](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform) · [Sources](CREDITS.md#en) · [Tests](STATUS.md#en)
+[Guide & four demos](UPDATES.md#en) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [Feedback](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform) · [Sources](CREDITS.md#en) · [Tests](STATUS.md#en)
 
 ### Support & credits
 
@@ -57,7 +57,7 @@ We moved the first stable release to v3.0.0 so we can verify disputed locations 
 
 **Без сети на ПК** · Распакуй ZIP и открой `BPS-Maps.html`. Перед сменой браузера или устройства экспортируй журнал. На iOS и Android начни с веб-версии. Интерфейс рассчитан прежде всего на ПК. Планы и координаты ориентировочные, добыча зависит от прохождения.
 
-[Четыре примера](UPDATES.md#ru) · [Руководство](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [Написать нам](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform) · [Источники](CREDITS.md#ru) · [Проверки](STATUS.md#ru)
+[Руководство и четыре GIF](UPDATES.md#ru) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [Написать нам](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform) · [Источники](CREDITS.md#ru) · [Проверки](STATUS.md#ru)
 
 ### Поддержка и авторы
 

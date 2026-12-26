@@ -1,33 +1,57 @@
-# BPS MAPS · v1.0.0beta
+# BPS MAPS · The Long Dark · v2.0.0 beta
 
-**[English](#en) · [Русский](#ru)**
+[English](#en) · [Русский](#ru) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [GitHub Releases](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta)
 
 <a name="en"></a>
 
 ## Release history
 
-### Public beta · 24 December 2026
+**[v1.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) · 24 Dec 2026**  
+22 regions and connecting zones, landmark search, 72 filters and routes between regions. The original HTML atlas and 100-page PDF remain available.
 
-I’ll be rebuilding the atlas from the ground up soon, with major improvements to the interface, search and route planning.
+**[v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) · 26 Dec 2026**  
+The atlas grew from 22 to **28 maps** and from 6,669 to **7,535 pins**. Explore six sections of the Anna Island railway, switch between day and night views, check floors and follow linked cave exits. Each run has its own finds and supplies. The new download is a single HTML atlas with built-in tutorials.
 
-- Explore 22 regions and transition zones in one offline HTML map. Switch languages without losing your view or filters.
-- Start with hidden markers. Search for landmarks, choose among 72 marker types and plan routes between regions.
-- Use the 100-page PDF atlas on iOS and Android. The English index starts on page 51. A bilingual page guide is included in the ZIP.
+**Next · v3.0.0 stable**  
+We moved the first stable release to v3.0.0 so we can verify disputed locations in game, check floor plans and connections, and test offline updates before calling the atlas ready.
 
-[← Back to the atlas](README.md#en)
+### What changed in practice
+
+- Compare regional routes with or without a rope climb. Use a day or night view.
+- Switch floors at Camp Office. Follow 11 cave and mine connections in either direction.
+- Use the journal for different runs, mark individual search spots and move your entries using JSON.
+- Send a correction from the location you are viewing. You can remove the map link before opening the form. It omits private notes, routes and personal pins.
+
+[Watch all four demos](UPDATES.md#en) · [Checks and limitations](STATUS.md#en)
+
+The older tags v3.0.0 and v3.0.1 are archived tests. No stable release has shipped.
+
+[↑ BPS MAPS](README.md#en)
 
 ---
 
 <a name="ru"></a>
 
-## История выпусков
+## История версий
 
-### Открытая бета · 24 декабря 2026
+**[v1.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) · 24 декабря 2026**  
+22 региона и переходные зоны, поиск по ориентирам, 72 фильтра и маршруты между регионами. В архиве первой беты остались HTML и PDF на 100 страниц.
 
-В ближайшее время я полностью переработаю атлас. Сделаю интерфейс удобнее, улучшу поиск и построение маршрутов.
+**[v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) · 26 декабря 2026**  
+Теперь **28 карт вместо 22** и **7 535 меток вместо 6 669**. Добавили шесть участков железной дороги на острове Анна, дневной и ночной виды, планы этажей и связанные выходы из пещер. Находки и запасы можно вести отдельно для каждого прохождения. Вся карта с инструкциями собрана в одном HTML.
 
-- На одной офлайн-карте собраны 22 региона и переходные зоны. При смене языка сохраняются положение карты и фильтры.
-- При запуске метки скрыты. Доступны поиск ориентиров, 72 типа меток и построение маршрутов между регионами.
-- PDF-атлас для iOS и Android содержит 100 страниц. Русское оглавление на странице 1. В ZIP есть двуязычная памятка с номерами страниц.
+**Дальше · v3.0.0 stable**  
+Первый стабильный выпуск переносим на v3.0.0. Хотим сверить спорные места в игре, проверить этажи, переходы и обновления без сети, чтобы не выпускать сырую карту.
 
-[← Вернуться к атласу](README.md#ru)
+### Что теперь можно делать на карте
+
+- Сравни маршруты с подъёмом по тросу и без него. Выбери дневной или ночной вид.
+- Переключай этажи в администрации турбазы. Смотри 11 переходов через пещеры и шахты с любого конца.
+- Веди журнал по прохождениям, отмечай точки осмотра и переноси свои записи через JSON.
+- Отправь исправление прямо из открытого места. Ссылку на карту можно убрать перед открытием формы. Личные метки, маршруты и журнал в неё не попадают.
+
+[Посмотреть четыре примера](UPDATES.md#ru) · [Проверки и ограничения](STATUS.md#ru)
+
+Старые теги v3.0.0 и v3.0.1 остались в архиве тестовых сборок. Стабильного выпуска ещё не было.
+
+[↑ BPS MAPS](README.md#ru)

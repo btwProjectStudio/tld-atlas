@@ -1,33 +1,33 @@
-# BPS Maps · The Long Dark
+# BPS MAPS · The Long Dark · v2.0.0 beta
 
-**[English](#en) · [Русский](#ru)**
+[English](#en) · [Русский](#ru) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [GitHub Releases](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta)
 
 <a name="en"></a>
 
-## BPS Maps
+## Authors and sources
 
-**[fatalist_btw / btw Project Studio](https://github.com/btwProjectStudio)** develops BPS Maps, designs the interface and maintains the Russian and English editions.
+[fatalist_btw / btw Project Studio](https://github.com/btwProjectStudio) develops the atlas, drawings, interface and RU/EN editions.
 
-### Map sources and rights
+The first beta included [HokuOwl’s regional maps and their credits](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). Earlier map authors include IvanHXZ, Whiteberry, stmSantana, Stray Wolf, The Riddler and Jah Hat. The second beta uses BPS schematics. The place index, coordinates and generalized land and water contours still use data derived from those maps. Verification and a review of permissions remain open.
 
-The beta includes regional maps from [the original guide and its author credits](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). The online edition uses its own schematic drawings. Its place index, coordinates and generalized contours still derive from the beta. See [data sources and limitations](https://github.com/btwProjectStudio/tld-atlas/blob/gh-pages/SOURCES.md).
+[Sources and limits by feature](https://github.com/btwProjectStudio/tld-atlas/blob/v2.0.0-beta/SOURCES.md) · [Terms](LICENSE)
 
-BPS Maps is an independent fan project for The Long Dark. Rights to the game and external materials remain with their respective owners. [BPS Maps terms](LICENSE) apply only to original work by the project. The beta ZIP contains font licenses in the `Fonts` folder.
+This is an unofficial fan project for The Long Dark by Hinterland Studio. Rights to the game and third-party material stay with their respective owners. Our terms cover only original BPS contributions.
 
-[← Back to BPS Maps](README.md#en)
+[↑ BPS MAPS](README.md#en)
 
 ---
 
 <a name="ru"></a>
 
-## BPS Maps
+## Авторы и источники
 
-**[fatalist_btw / btw Project Studio](https://github.com/btwProjectStudio)** разрабатывает BPS Maps, создаёт интерфейс и выпускает русскую и английскую версии.
+[fatalist_btw / btw Project Studio](https://github.com/btwProjectStudio) разрабатывает атлас, рисует схемы и поддерживает русский и английский интерфейсы.
 
-### Источники карт и права
+Первая бета включала [карты регионов HokuOwl со списком авторов](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). Среди авторов ранних карт IvanHXZ, Whiteberry, stmSantana, Stray Wolf, The Riddler и Jah Hat. Во второй бете используются схемы BPS. Индекс мест, координаты и обобщённые контуры суши и воды по-прежнему опираются на данные этих карт. Проверка данных и разрешений продолжается.
 
-В бету входят карты регионов из [исходного руководства со списком авторов](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). В онлайн-версии используются собственные схемы BPS Maps. Названия мест, координаты и обобщённые контуры по-прежнему основаны на данных беты. Подробнее в [описании источников и ограничений](https://github.com/btwProjectStudio/tld-atlas/blob/gh-pages/SOURCES.md).
+[Источники и ограничения по разделам](https://github.com/btwProjectStudio/tld-atlas/blob/v2.0.0-beta/SOURCES.md) · [Условия использования](LICENSE)
 
-BPS Maps — независимый фанатский проект по The Long Dark. Права на игру и сторонние материалы остаются у их правообладателей. [Условия BPS Maps](LICENSE) распространяются только на оригинальные работы проекта. Лицензии шрифтов находятся в папке `Fonts` внутри ZIP-архива беты.
+Это неофициальный фан-проект по The Long Dark от Hinterland Studio. Права на игру и сторонние материалы остаются у правообладателей. Наши условия распространяются только на оригинальные материалы BPS.
 
-[← Вернуться к BPS Maps](README.md#ru)
+[↑ BPS MAPS](README.md#ru)

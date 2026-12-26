@@ -1,161 +1,79 @@
-# 🗺️ The Long Dark · BPS MAPS
+[![BPS MAPS · The Long Dark · v2.0.0 beta](media/BPS-MAPS-v2.0.0-beta-banner.jpg)](https://btwprojectstudio.github.io/tld-atlas/)
 
-**[English](#en) · [Русский](#ru)**
+[English](#en) · [Русский](#ru) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [SHA-256](VERIFY.md)
 
 <a name="en"></a>
 
-## English
+## The Long Dark · v2.0.0 beta
 
-**Offline atlas · v1.0.0beta · 51.5 MB**
+**[Open the map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [Download ZIP](https://github.com/btwProjectStudio/tld-atlas/releases/download/v2.0.0-beta/BPS-Maps-v2.0.0-beta-RU-EN.zip) · [Google Drive](https://drive.google.com/file/d/1gqVDLzyGMg_dSZZZ8hczUffVS0NseE43/view?usp=sharing)**
 
-### [Open BPS Maps online](https://btwprojectstudio.github.io/tld-atlas/?lang=en)
+A blizzard is closing in. Find a shelter, check the crossing and see where you left your matches without revealing every cache on the way. **Free · RU / EN · Online and offline.**
 
-[Try the workbench at Angler’s Den](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=ash-canyon&point=l620&site=l620&floor=0&stop=28) · [Watch the demo](UPDATES.md#en) · [Report a stutter or map error](https://github.com/btwProjectStudio/tld-atlas/issues/1)
+- **Explore on your terms.** Choose a region and reveal only the pins you want. Try the Workbench filter on Mystery Lake.
+- **Plan a return trip.** Compare routes, avoid rope climbs and check both ends of a cave.
+- **Remember what you checked.** [Open Camp Office](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=mystery-lake&point=l181&site=l181&floor=0&pins=none), select the floor plan and use the stairs. Log finds on the right floor.
 
-Pick the pins you want to see. Compare locations across the island, zoom in on a shelter and plan a way back to the coast without revealing every cache.
+![Camp Office · change floors and check a search spot](media/plans-en.gif)
 
-**[⬇ Download from Google Drive](https://drive.google.com/file/d/1WVazjLwJJ2iQGNKsjhMNWk0N-8u50MRB/view?usp=sharing) · [⬇ Download from GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/download/v1.0.0beta/TLD-Atlas-v1.0.0beta-RU-EN.zip)** · [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
+**Offline on desktop** · Extract the ZIP and open `BPS-Maps.html`. Export your journal before changing browser or device. On iOS and Android start with the web map. The layout is optimized for desktop. Locations and plans are approximate, and loot varies by run.
 
-Download **TLD-Atlas-v1.0.0beta-RU-EN.zip** and extract the whole archive. The PDF may be missing from the Google Drive preview. If you use the [release page](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta#en), choose the atlas ZIP under **Assets**. The source archives contain documentation and previews only.
+[All four demos](UPDATES.md#en) · [Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [Feedback](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform) · [Sources](CREDITS.md#en) · [Tests](STATUS.md#en)
 
-- 🗺️ **22 regions and transition zones** with spoiler-free diagrams and detailed sheets.
-- 🔎 **Search** for a region or landmark, then zoom straight to it.
-- 🎯 **72 filters in 6 groups** cover tools, wildlife, resources, supplies, locations and more.
-- 🧭 **Routes** connect regions using the fewest transitions on the diagram.
-- 📱 **PDF atlas for iOS and Android** with a linked index. All 100 pages work offline.
+### Support & credits
 
-Open **TLD-Atlas.html** in a browser with JavaScript enabled. Try **Regions → Mystery Lake**, search for **Lake Cabins**, then choose **Filters → Hatchet → Done**. Use the arrows to browse pins. Switch between RU and EN without losing your view or filters.
+[fatalist_btw / btw Project Studio](https://github.com/btwProjectStudio) builds the atlas and maintains the English and Russian editions. Share a route in the Steam group or send a correction. Donations are optional and help keep the maps free of ads and subscriptions.
 
-On a phone or tablet, open **TLD-Atlas.pdf** in the same folder. Start on **page 51**. Pages 53–74 are spoiler-free. Detailed maps start on page 79. If your reader ignores links, enter the page number.
+[DonationAlerts](https://www.donationalerts.com/r/fatalist_btw) · [Twitch](https://www.twitch.tv/fatalist_btw) · [YouTube](https://www.youtube.com/@fatalist_btw) · [Steam](https://steamcommunity.com/groups/bpsmaps)
 
-### 📱 Using the offline edition on your phone
+### Version history
 
-Tap a region and pinch to zoom. In the PDF, tap a region in the index to jump to its map. Use the HTML edition for search, filters and routes.
+**[v1.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) · 24 Dec 2026**  
+22 regions and connecting zones, landmark search, 72 filters and routes between regions. The original HTML atlas and 100-page PDF remain available.
 
-### 🎯 72 filters · 6 groups · 6,669 indexed pins in the beta
+**[v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) · 26 Dec 2026**  
+The atlas grew from 22 to **28 maps** and from 6,669 to **7,535 pins**. Explore six sections of the Anna Island railway, switch between day and night views, check floors and follow linked cave exits. Each run has its own finds and supplies. The new download is a single HTML atlas with built-in tutorials.
 
-Open **Filters** with an empty search box to see all types. Counts apply to the current region or the whole island. You can combine types. Each pin marks a possible location. The map never reads your save.
+**Next · v3.0.0 stable**  
+We moved the first stable release to v3.0.0 so we can verify disputed locations in game, check floor plans and connections, and test offline updates before calling the atlas ready.
 
-For example, select **Mystery Lake → Filters → Hatchet**. The beta lists 433 pins in this region, including 9 places to look for a hatchet.
-
-### [BPS Maps online](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · Quick start
-
-![Find a region, then search for a workbench](media/search-en.gif)
-
-<details><summary>Log a find and take your journal to another device</summary>
-
-**Record your finds.** Select the floor or area, then add an item and its quantity.
-
-![Log items and update quantities](media/finds-en.gif)
-
-**Move your journal.** Export it, transfer the JSON file and import it on the other device. Save your photos separately.
-
-![Export and import the journal on another device](media/transfer-en.gif)
-
-</details>
-
-### 🛡️ Verify the download
-
-If Google Drive cannot scan the ZIP, the scan result is unknown. Scan it with your antivirus and [compare the SHA-256 checksum](VERIFY.md#en). If the checksum differs or a threat is detected, do not open the archive.
-
-### 🗺️ Map coverage
-
-The atlas covers Survival mode on Pilgrim, Voyageur and Stalker. Iron Road is partially mapped. Some pins may be missing or mislabeled. Loot varies by save. Travel times depend on your pace.
-
-If you spot an error, include the region, nearest landmark and game version in your report.
-
-[Report a map error](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=map.yml) · [Report an atlas issue](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=viewer.yml) · [BPS Maps and map sources](CREDITS.md#en) · [Terms of use](LICENSE) · [Release history](CHANGELOG.md#en)
-
-### ❤️ Support BPS MAPS
-
-**I’d be grateful for a donation to BPS MAPS.** Donations help pay for tools, keep maps up to date and create atlases for more games.
-
-**My goal is to keep every atlas free for everyone, with no subscriptions, ads or paid features.**
-
-Donations are optional. Thank you for helping BPS MAPS grow!
-
-If the atlas helped you, share it with another survivor.
-
-**[❤️ Donate via DonationAlerts](https://www.donationalerts.com/r/fatalist_btw)** · [Twitch](https://www.twitch.tv/fatalist_btw) · [YouTube](https://www.youtube.com/@fatalist_btw)
-
-Assembly, interface, RU/EN localization — [fatalist_btw / btw Project Studio](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
+[More changes](CHANGELOG.md#en) · [Roadmap](ROADMAP.md#en)
 
 ---
 
 <a name="ru"></a>
 
-## Русский
+## The Long Dark · v2.0.0 beta на русском
 
-**Офлайн-атлас · v1.0.0beta · 51,5 МБ**
+**[Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [Скачать ZIP](https://github.com/btwProjectStudio/tld-atlas/releases/download/v2.0.0-beta/BPS-Maps-v2.0.0-beta-RU-EN.zip) · [Google Диск](https://drive.google.com/file/d/1gqVDLzyGMg_dSZZZ8hczUffVS0NseE43/view?usp=sharing)**
 
-### [Открыть BPS Maps онлайн](https://btwprojectstudio.github.io/tld-atlas/?lang=ru)
+Надвигается метель. Найди укрытие, проверь переход и вспомни, где оставил спички, не раскрывая по пути все тайники. **Бесплатно · RU / EN · В браузере и без сети.**
 
-[Верстак в Логове рыбака](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=ash-canyon&point=l620&site=l620&floor=0&stop=28) · [Посмотреть демонстрацию](UPDATES.md#ru) · [Сообщить о рывках или ошибке карты](https://github.com/btwProjectStudio/tld-atlas/issues/1)
+- **Исследуй без спойлеров.** Выбери регион и включи только нужные метки. Попробуй фильтр «Верстак» на Загадочном озере.
+- **Продумай обратный путь.** Сравни маршруты, исключи подъём по тросу и проверь оба выхода из пещеры.
+- **Отмечай осмотренные места.** [Загляни в администрацию турбазы](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=mystery-lake&point=l181&site=l181&floor=0&pins=none), открой план и нажми на лестницу. Запиши находку на нужном этаже.
 
-Выберите, какие метки показать. Сравните регионы, найдите укрытие и проложите путь к побережью, оставив остальные тайники в секрете.
+![Администрация турбазы · смена этажа и отметка осмотра](media/plans-ru.gif)
 
-**[⬇ Скачать с Google Диска](https://drive.google.com/file/d/1WVazjLwJJ2iQGNKsjhMNWk0N-8u50MRB/view?usp=sharing) · [⬇ Скачать с GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/download/v1.0.0beta/TLD-Atlas-v1.0.0beta-RU-EN.zip)** · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
+**Без сети на ПК** · Распакуй ZIP и открой `BPS-Maps.html`. Перед сменой браузера или устройства экспортируй журнал. На iOS и Android начни с веб-версии. Интерфейс рассчитан прежде всего на ПК. Планы и координаты ориентировочные, добыча зависит от прохождения.
 
-Скачайте **TLD-Atlas-v1.0.0beta-RU-EN.zip** и распакуйте архив целиком. В предпросмотре Google Диска файл PDF иногда не виден. Если скачиваете со [страницы выпуска](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta#ru), выберите архив с указанным именем. В архивах с исходным кодом есть только документация и иллюстрации.
+[Четыре примера](UPDATES.md#ru) · [Руководство](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [Написать нам](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform) · [Источники](CREDITS.md#ru) · [Проверки](STATUS.md#ru)
 
-- 🗺️ **22 региона и переходные зоны** со схемами без спойлеров и подробными картами.
-- 🔎 **Поиск** по регионам и ориентирам с переходом к нужному месту.
-- 🎯 **72 фильтра в 6 категориях** для инструментов, животных, ресурсов, припасов и других меток.
-- 🧭 **Маршруты** с минимальным числом переходов по схеме.
-- 📱 **PDF-атлас для iOS и Android** с кликабельным оглавлением. Все 100 страниц доступны офлайн.
+### Поддержка и авторы
 
-Откройте **TLD-Atlas.html** в браузере с JavaScript. Выберите **Регионы → Загадочное озеро**, найдите «Домики у озера», затем нажмите **Фильтры → Топор → Готово**. Перебирайте метки стрелками. При смене языка сохраняются положение карты и фильтры.
+[fatalist_btw / btw Project Studio](https://github.com/btwProjectStudio) разрабатывает атлас и ведёт обе языковые версии. Поделись маршрутом в группе Steam или пришли исправление. Добровольная поддержка помогает оставлять карты бесплатными, без подписок и рекламы.
 
-На телефоне или планшете откройте **TLD-Atlas.pdf** в той же папке. Оглавление на **странице 1**. Схемы без спойлеров на страницах 3–24, подробные карты начинаются с 29-й. Если переходы не работают, введите номер страницы.
+[DonationAlerts](https://www.donationalerts.com/r/fatalist_btw) · [Twitch](https://www.twitch.tv/fatalist_btw) · [YouTube](https://www.youtube.com/@fatalist_btw) · [Steam](https://steamcommunity.com/groups/bpsmaps)
 
-### 📱 Офлайн-версия на телефоне
+### История версий
 
-Выберите регион касанием и разведите пальцы для увеличения. В PDF нажмите на название региона в оглавлении. Поиск, фильтры и маршруты доступны в HTML.
+**[v1.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) · 24 декабря 2026**  
+22 региона и переходные зоны, поиск по ориентирам, 72 фильтра и маршруты между регионами. В архиве первой беты остались HTML и PDF на 100 страниц.
 
-### 🎯 72 фильтра · 6 категорий · 6 669 меток в бете
+**[v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) · 26 декабря 2026**  
+Теперь **28 карт вместо 22** и **7 535 меток вместо 6 669**. Добавили шесть участков железной дороги на острове Анна, дневной и ночной виды, планы этажей и связанные выходы из пещер. Находки и запасы можно вести отдельно для каждого прохождения. Вся карта с инструкциями собрана в одном HTML.
 
-Откройте **Фильтры** с пустой строкой поиска, чтобы увидеть все типы. Числа показывают количество меток в выбранном регионе или на всём острове. Можно включить несколько типов сразу. Метки указывают возможные места находок. Карта не читает ваше сохранение.
+**Дальше · v3.0.0 stable**  
+Первый стабильный выпуск переносим на v3.0.0. Хотим сверить спорные места в игре, проверить этажи, переходы и обновления без сети, чтобы не выпускать сырую карту.
 
-Например, выберите **Загадочное озеро → Фильтры → Топор**. В бете у этого региона 433 метки, из них 9 показывают, где искать топор.
-
-### [BPS Maps онлайн](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · Быстрый старт
-
-![Поиск региона и верстака](media/search-ru.gif)
-
-<details><summary>Как записать находку и перенести журнал на другое устройство</summary>
-
-**Запишите находку.** Выберите этаж или зону, добавьте предмет и укажите количество.
-
-![Запись предметов и изменение количества](media/finds-ru.gif)
-
-**Перенесите журнал.** Экспортируйте записи, перенесите файл JSON и импортируйте его на другом устройстве. Сохраните фотографии отдельно.
-
-![Экспорт и импорт журнала на другом устройстве](media/transfer-ru.gif)
-
-</details>
-
-### 🛡️ Проверка архива
-
-Если Google Диску не удалось проверить архив, результат проверки неизвестен. Проверьте файл антивирусом и [сравните контрольную сумму SHA-256](VERIFY.md#ru). Если сумма отличается или антивирус обнаружил угрозу, не открывайте архив.
-
-### 🗺️ Что есть на карте
-
-Атлас охватывает режим выживания на уровнях сложности «Пилигрим», «Скиталец» и «Сталкер». Железная дорога показана частично. Некоторые метки могут отсутствовать или содержать ошибки. Добыча зависит от сохранения, а время в пути — от вашего темпа.
-
-Если заметили ошибку, укажите регион, ближайший ориентир и версию игры.
-
-[Ошибка на карте](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=map-ru.yml) · [Проблема с атласом](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=viewer-ru.yml) · [Авторство и источники карт](CREDITS.md#ru) · [Условия использования](LICENSE) · [История выпусков](CHANGELOG.md#ru)
-
-### ❤️ Поддержать BPS MAPS
-
-**Буду благодарен за финансовую поддержку BPS MAPS.** Пожертвования помогают оплачивать инструменты, обновлять карты и создавать атласы для других игр.
-
-**Моя цель — сохранить все атласы бесплатными для каждого игрока, без подписок, рекламы и платных функций.**
-
-Поддержка добровольная. Спасибо, что помогаете развивать проект!
-
-Если с атласом стало проще ориентироваться, поделитесь им с другими игроками.
-
-**[❤️ Поддержать деньгами через DonationAlerts](https://www.donationalerts.com/r/fatalist_btw)** · [Twitch](https://www.twitch.tv/fatalist_btw) · [YouTube](https://www.youtube.com/@fatalist_btw)
-
-Сборка, интерфейс, RU/EN локализация — [fatalist_btw / btw Project Studio](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
+[Подробнее об изменениях](CHANGELOG.md#ru) · [Планы](ROADMAP.md#ru)

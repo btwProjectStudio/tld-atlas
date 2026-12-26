@@ -138,6 +138,18 @@ const siteTerms=new Map();
 if(typeof document!=='undefined')document.addEventListener('photoschanged',()=>{
  if($('dialog')?.open)$('siteQuery')?.dispatchEvent(new Event('refreshphotos'));
 });
+// Photos and checks entered under the old cabin ID must stay reachable.
+// Do not merge or overwrite independent saves that happen to name both IDs.
+function cabinArchive(o){
+ if(o.id!=='l192'&&o.id!=='l196')return '';
+ if(o.aliasOf)return note(t('Старая запись этой хижины. Записи сохранены отдельно.','Legacy record for this cabin. Earlier observations are kept separately.'))+
+  btn('enter:l192','next',t('Открыть основную карточку','Open current record'),'link');
+ const old='l196',has=captures[old]?.length||book.runs.some(r=>
+  r.done.includes(old)||r.stars.includes(old)||r.finds.some(f=>f.site===old)||
+  r.surveys.some(q=>q.split(':')[1]===old)||r.stops.some(q=>q.split(':')[1]===old)||
+  Object.keys(r.probes).some(q=>q.split(':')[1]===old));
+ return has?btn('enter:'+old,'book',t('Прежние записи по этой хижине','Earlier records for this cabin'),'link'):'';
+}
 function siteList(){
  const back=$('findSlot')&&siteReturn?.region===region?siteReturn:null;
  let tab=back?.tab||0;
@@ -166,7 +178,7 @@ function siteList(){
    const p=i<local.length?local[i]:other[i-local.length];
    let text=markup.get(p.id);
    if(!text){
-    text=row('enter:'+p.id,glyph(p.j||(under(p)?12:14)),`<b>${esc(label(p))}</b><small>${vicinityName(p)}${siteBadges(p)}</small>`,ico('next',16),profiles[p.id]?'surveyed':'');
+    text=row('enter:'+p.id,objIcon(p),`<b>${esc(label(p))}${p.aliasOf?t(' · Архив',' · Archive'):''}</b><small>${vicinityName(p)}${siteBadges(p)}</small>`,ico('next',16),profiles[p.id]?'surveyed':'');
     // Cache common rows only. The rendered list already retains the rest.
     if(markup.size<chunk*2)markup.set(p.id,text);
    }
@@ -194,11 +206,12 @@ function siteList(){
  function populate(depth=chunk){
   const q=normalize(field.value);
   const find=s=>s.filter(p=>{
+   if(p.aliasOf&&!(tab===2&&captures[p.id]?.length))return false;
    if(tab===1&&!(profiles[p.id]?.layout.length>1))return false;
    if(tab===2&&!captures[p.id]?.length)return false;
    if(tab===3&&!samplePlans[p.id]&&!profiles[p.id]?.layout.some(z=>guideOf(p,z)))return false;
    if(!q)return true;
-   if(!siteTerms.has(p.id))siteTerms.set(p.id,normalize(p.name.join(' ')+' '+regions[p.k]));
+   if(!siteTerms.has(p.id))siteTerms.set(p.id,normalize((p.terms||p.name.join(' '))+' '+regions[p.k]));
    return siteTerms.get(p.id).includes(q);
   });
   const here=find(named),away=find(q||tab?remote:remote.filter(p=>profiles[p.id]));
@@ -351,7 +364,7 @@ function showInterior(i=0,maintainPhotos=false){
  const attr=at<0?'':` data-stop="${esc(selectedStop)}"`;
  const scene=stops.length?`<div id="roomSlot"${attr}>${room(o,area,Math.max(0,at))}</div>`:'';
  const falls=o.id==='l620'&&area.key==='yard'?btn('select:l297','target',t('Широкий водопад на карте','Locate Broad Falls'),'link'):'';
- dialog(esc(label(o)),header+detail+photoCard(o)+scene+falls+linkedCards(o)+vicinityCard()+walkDetails(o)+siteLoot(o,spec)+'<div id="findSlot"></div>');
+ dialog(esc(label(o)),header+cabinArchive(o)+detail+photoCard(o)+scene+falls+linkedCards(o)+vicinityCard()+walkDetails(o)+siteLoot(o,spec)+'<div id="findSlot"></div>');
  if(wide)$("dialog").classList.add("widePlan");
  enablePhotos(o);if(showPhotos&&$('photos'))$('photos').open=true;findForm();
  enableVicinity(o);

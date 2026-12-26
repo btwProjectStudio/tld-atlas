@@ -190,7 +190,7 @@ function forest(k,x,y,land){
  ctx.restore();
 }
 function paintLand(k,overview=false){
- const [x,y,a,b]=A.boxes[k],[,,creek,rail,road,trail]=terrain[k];
+ const [x,y,a,b]=A.boxes[k],[,,creek,rail,road]=terrain[k];
  const [land,sea]=overview&&z<.07?tinyAreas[k]:terrain[k];
  ctx.save();ctx.translate(x,y);
  const thin=1/z, ink=day?'#55736f':'#729994';
@@ -230,7 +230,6 @@ function paintLand(k,overview=false){
  }
  if(!overview)settlement(k,x,y,land,sea);
  if(!overview||z>.055){
-  if(trail)line(trail,day?'#6a8176':'#b8d5bc',Math.max(2,1.25*thin),[3*thin,4*thin]);
   if(road){line(road,day?'#87978a':'#1c373d',Math.max(17,4*thin));line(road,day?'#fffdf3':'#d6dac4',Math.max(10,2*thin))}
   if(rail){
    const u=clamp(14,3.8*thin,9*thin);
@@ -321,50 +320,10 @@ function fits(x,y,a,b){
  }
  return true;
 }
-const illustrations={
- church:'M-6 7V0L0-4L6 0V7Z M0-4V-10M-3-8H3M-1 7V3H1V7',
- beacon:'M-5 7L-3-3H3L5 7ZM-5-3H5M-3-4V-7H3V-4M-4-7L0-9L4-7M-2 2H2',
- depot:'M-7 6V-3L0-7L7-3V6Z M-4 6V-2H4V6 M-4 1H4 M-4 4H4',
- trailer:'M-8 4V-5H8V4ZM-4 4V6M4 4V6M-5-2H-1V0H-5ZM2 4V-2H5V4',
- bunker:'M-8 5H8M-5 5V-2H5V5M-5-2L2-7L7-4M-3 1H3',
- fishHut:'M-5 2V-4H5V2M-7-4L0-7L7-4M-1 2V-1H1V2M-7 5Q-4 3-2 5T2 5T7 5',
- ruins:'M-7 6H7M-6 6V-2L-2-6M6 6V0L3-3M-3 6L1 0M-7-2L-4 1',
- cross:'M-2-7H2V-3H6V0H2V7H-2V0H-6V-3H-2Z',
- flag:'M-4 7V-7Q-1-9 1-7T7-7V0Q4 2 1 0T-4 0M-7 7H-1',
- tower:'M-5 6-2-2H2L5 6M-4 3H4M-5-2H5V-6H-5ZM-6-6 0-9 6-6',
- cabin:'M-7 0 0-6 7 0M-5-1V5H5V-1M-1 5V1H1V5',
- cave:'M-7 5-6-2-2-6 4-5 7 5H3Q2-5-2 0L-3 5Z',
- water:'M-6 1Q-4-1-2 1T2 1T6 1M-6 5Q-4 3-2 5T2 5T6 5M0-7V-4',
- power:'M1-7-5 1H0L-1 7 5-1H0Z',
- tree:'M0-7-5 0H-2L-6 4H6L2 0H5ZM0 4V7',
- rail:'M-4-6V6M4-6V6M-6-4H6M-6 0H6M-6 4H6'
-};
-function picture(p){
- let n=p.name[1].toLowerCase();
- if(/destroyed|derelict|washed out/.test(n))return 'ruins';
- if(/church/.test(n))return 'church';
- if(/lighthouse/.test(n))return 'beacon';
- if(/ice fishing hut/.test(n))return 'fishHut';
- if(/trailer/.test(n))return 'trailer';
- if(/bunker|prepper cache/.test(n))return 'bunker';
- if(/hangar|warehouse|garage|barn|depot|shed/.test(n))return 'depot';
- if(/lookout|tower/.test(n))return 'tower';
- if(under(p))return 'cave';
- if(p.id==='l187')return 'tree';if(p.id==='l198')return 'cross';
- if(/rail|train|derail/.test(n))return 'rail';
- if(/dam|power|generator|substation/.test(n))return 'power';
- if(siteFor(p)&&!outdoors(p))return 'cabin';
- if(/hut|house|cabin|office|home|shop|lodge|trailer|farm|church|mill|warehouse|build|prison|garage|lighthouse|factory/.test(n))return 'cabin';
- if(/cave|mine/.test(n))return 'cave';
- if(/lake|river|creek|pond|falls|inlet|ocean|marsh|bay/.test(n))return 'water';
- if(/rail|train|derail/.test(n))return 'rail';
- if(/forest|grove|camp|tree|wood|clearing/.test(n))return 'tree';
- return 'flag';
-}
 const labelsByScale=new Map();
 function landmarkLabels(){
  if(!namesOn)return;
- const priority=p=>p.rank===3?15:p.id==='l620'?12:profiles[p.id]?11:p.name[0]===nameOf(region)?9:/Office|Trapper|Hydro|Forestry|Camp|Homestead|Lodge|Factory|Church/.test(p.name[1])?7:picture(p)?5:1;
+ const priority=p=>p.rank===3?15:p.id==='l192'?14:p.id==='l620'?12:profiles[p.id]?11:p.name[0]===nameOf(region)?9:/Office|Trapper|Hydro|Forestry|Camp|Homestead|Lodge|Factory|Church/.test(p.name[1])?7:picture(p)?5:1;
  const cacheKey=[region,z>.39,lang].join('/');
  let order=labelsByScale.get(cacheKey);
  if(!order){
@@ -379,7 +338,8 @@ function landmarkLabels(){
   const fs=clamp((mobile()?10:11)+z*3,11,17)+(important?1:0);
   font(fs);
   const width=Math.min(225,ctx.measureText(txt).width),bh=fs+8,bw=width+(exit?30:6);
-  const cy=exit?y:y+(special?22:14),tx=clamp(x,bw/2+6-overscan,w+overscan-bw/2-6-(exit&&!mobile()?72:0));
+  let cy=exit?y:y+(special?22:14);const tx=clamp(x,bw/2+6-overscan,w+overscan-bw/2-6-(exit&&!mobile()?72:0));
+  if(!exit&&important&&!fits(tx,cy,bw,bh)&&fits(x,y,21,21)&&y-24>bh/2+2-overscan&&fits(tx,y-24,bw,bh))cy=y-24;
   if(cy>h+overscan-bh/2-2||!fits(tx,cy,bw,bh)||(!exit&&!fits(x,y,21,21))){
    // Keep the label separate from the pin underneath. The label is a
    // link to the building, the original point remains a link to the group.
@@ -477,7 +437,7 @@ function drawSelection(p){
  if(!p||p.k!==region||hideDone&&run().done.includes(p.id))return;
  const [x,y]=screen(p.x,p.y);
  if(x<-24-overscan||x>w+24+overscan||y<-24-overscan||y>h+24+overscan)return;
- if(hit(x,y)!==p&&!footpath?.stops.includes(p)){
+ if(hit(x,y)!==p&&(!p.aliasOf||hit(x,y)?.id!==p.aliasOf)&&!footpath?.stops.includes(p)){
   if(p.j){
    if(!pinAllowed(p.j))return;
    drawPin(x,y,[p],null,done());

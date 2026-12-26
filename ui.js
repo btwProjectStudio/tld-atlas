@@ -30,6 +30,7 @@ function toolbar(){
   ${tip('collapse',collapsed?'next':'back',t('Боковая панель','Side panel'),'float sidebtn')}
   ${btn('regions',null,esc(area())+ico('down',15),'float mregion')}
   <div class="segments float">${switcher.map(([m,icon,s,on])=>btn('mode:'+m,icon,s,on?'active':'',`aria-pressed="${on}"${m==='detail'&&!on?' aria-haspopup="dialog"':''}`)).join('')}</div>
+  ${!world&&region===19&&!mobile()?btn('rail:0',null,landmarkSymbol('rail')+t('Остров Анна','Anna Island'),'float islandRail',`aria-haspopup="dialog" title="${t('Схема шести участков железной дороги','Six track sections of the railway')}"`):''}
   ${tip('search','search',t('Поиск','Search'),'float msearch')}
  </div>
  ${footpath&&!world&&!selected?btn('endwalk','close',t('Убрать путь','Hide trail'),'float endwalk'):''}
@@ -50,7 +51,7 @@ function toolbar(){
 function cover(){
  const ptitle=page==='route'?t('Маршрут','Route'):page==='book'?t('Журнал','Journal'):page==='regions'?t('Регионы','Regions'):area();
  $('cover').innerHTML=`<button type="button" data-a="${page==='map'?'regions':'page:map'}">
-  <small>${page==='map'?t('Большой Медведь','Great Bear Island'):'THE LONG DARK'}</small>
+  <small>${page==='map'?(mode!=='world'&&region===19?t('Остров Анна','Anna Island'):t('Большой Медведь','Great Bear Island')):'THE LONG DARK'}</small>
   <span>${ptitle} ${ico(page==='map'?'down':'back',21)}</span></button>${tip('hide','close',t('Закрыть','Close'),'hide')}`;
  $('query').innerHTML=['map','regions'].includes(page)?`<label class="input">${ico('search',18)}<input type="search" autocomplete="off" id="search" value="${esc(search)}" placeholder="${page==='regions'?t('Найти регион','Find a region'):t('Поиск по острову','Search the island')}" aria-label="${t('Поиск','Search')}"><kbd>/</kbd></label>`:'';
 }
@@ -104,7 +105,7 @@ function filterRow(j,stats,all=false){
  const on=active.has(j),local=stats.local.get(j)||0,total=stats.totals.get(j)||0;
  return row('toggle:'+j,glyph(j),typeOf(j),`<small>${all&&mode!=='world'?local+' / '+total:local}</small><i class="check">${on?ico('check',14):''}</i>`,on?'marked':'',`aria-pressed="${on}"`);
 }
-const objIcon=o=>isCustom(o)?`<i style="color:${personalColors[o.tint]}">${ico('pin')}</i>`:o.j?glyph(o.j):under(o)?glyph(12):siteFor(o)?glyph(14):ico('target',17);
+const objIcon=o=>isCustom(o)?`<i style="color:${personalColors[o.tint]}">${ico('pin')}</i>`:o.j?glyph(o.j):o.kind==='place'?placeSymbol(o):ico('target',17);
 function itemRow(o,label2=nameOf(o.k)){
  return row('select:'+o.id,objIcon(o),`${esc(label(o))}<small>${esc(label2)}</small>`,run().done.includes(o.id)?ico('check',16):ico('next',15));
 }
@@ -189,7 +190,7 @@ function searchPanel(){
   for(const id of personal.keys())if(!profiles[id])matchSite(id);
  }
  const localNotes=run().notes.filter(n=>normalize(n.title+' '+n.body).includes(gear));
- let s=railMatch(gear)?railButton():'';
+ let s=railMatch(gear)?railButton(railSection(gear)):'';
  if(result.regions.length)s+=title(t('Регионы','Regions'),result.regions.length)+result.regions.map(regionRow).join('');
  if(localNotes.length)s+=title(t('Свои метки','My pins'))+searchRows('notes',localNotes,n=>itemRow(n));
  if(result.types.length){
@@ -202,9 +203,9 @@ function searchPanel(){
   const found=oddsTypes.filter(j=>matchesItem(itemTerms(j),words));
   if(found.length)s+=title(t('Шансы на пяти сложностях','Chances on five presets'),found.length)+searchRows('odds',found,j=>row('compare:'+j,oddsIcon(j),lootName(j),ico('next',16)));
  }
- if(matchingSites.length)s+=title(t('Находки в зданиях','Site finds'),matchingSites.length)+searchRows('sites',matchingSites,p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+'</small>',ico('next',16)));
+ if(matchingSites.length)s+=title(t('Находки в зданиях','Site finds'),matchingSites.length)+searchRows('sites',matchingSites,p=>row('enter:'+p.id,objIcon(p),esc(label(p))+'<small>'+nameOf(p.k)+'</small>',ico('next',16)));
  const interiors=gear.length>=3?result.places.filter(p=>profiles[p.id]?.layout.some(a=>guideOf(p,a))).slice(0,5):[];
- if(interiors.length)s+=title(t('Открыть план','Open floor plan'))+interiors.map(p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+siteBadges(p)+'</small>',ico('next',16))).join('');
+ if(interiors.length)s+=title(t('Открыть план','Open floor plan'))+interiors.map(p=>row('enter:'+p.id,objIcon(p),esc(label(p))+'<small>'+nameOf(p.k)+siteBadges(p)+'</small>',ico('next',16))).join('');
  if(result.places.length)s+=title(t('Места','Places'),result.places.length)+searchRows('places',result.places,p=>itemRow(p));
  if(s)return s;
  const empty=note(t('Ничего не найдено. Попробуйте другое название на русском или английском.','No matches. Try another name in English or Russian.'));
@@ -404,9 +405,9 @@ function selectItem(id,move=true){
  // Opening a point from the journal must not turn its entire category on.
 
  if(hideDone&&run().done.includes(p.id)){hideDone=false;save('hide','0')}
- const paths=walkAt.get(id);
+ const paths=walkAt.get(p.aliasOf||id);
  // A landmark pair has no surveyed line. Frame it only after an explicit choice.
- footpath=origin()?null:paths?.includes(footpath)?footpath:paths?.find(p=>!p.landmarksOnly)||null;
+ footpath=!origin()&&paths?.includes(footpath)?footpath:null;
  selected=id;mobileOpen=placing=false;
  if(move||jump){z=Math.max(z,fit*2,.68);const [dx,dy]=unrotate(0,mobile()?85:25);cx=p.x+dx/z;cy=p.y+dy/z;constrain()}
  render(true);
@@ -426,7 +427,7 @@ function popup(){
  const o=get(selected),starred=run().stars.includes(o.id),checked=run().done.includes(o.id),next=adjacent(o);
  $('popup').innerHTML=`<div class="split"><small>${nameOf(o.k)} · ${coords(o)}</small>${tip('dismiss','close',t('Закрыть','Close'))}</div>
  <h2>${objIcon(o)} ${esc(label(o))}</h2>
- ${isCustom(o)?`<p>${esc(o.body)}</p>`:footpath&&walkAt.has(o.id)?walkDetails(o):o.fixtureSite?fixtureLinks(o):pointFacts(o)}
+ ${isCustom(o)?`<p>${esc(o.body)}</p>`:o.fixtureSite?fixtureLinks(o):walkAt.has(o.id)?(footpath?'':pointFacts(o))+walkDetails(o):pointFacts(o)}
  ${siteFor(o)?btn('enter:'+o.id,'next',outdoors(o)?t('Мои фото и сведения','My photos and details'):under(o)?t('Осмотреть пещеру или тоннель','Explore cave or tunnel'):t('Осмотреть объект','Explore site'),'accent'):''}
  ${pinOdds(o)}
  <div class="mybearing">${btn('origin:'+o.id,'target',originPin===o.id?t('Снять точку отсчёта','Clear origin'):t('Я здесь','I am here'),'link')}<strong>${bearingTo(o)}</strong></div>

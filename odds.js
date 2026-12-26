@@ -318,7 +318,7 @@ function compareOdds(j,from){
  if(!oddsTypes.includes(j))return;
  const source=scopeOf(from),focus=source?.j&&source.j!==j?null:source,k=source?.k||region;
  const point=from==='pin'&&get(selected)?.j===j?get(selected):null;
- const sites=[...new Set([...(gearStops[j]||[]).map(n=>'l'+n),...Object.keys(profiles).filter(id=>profiles[id].layout.some(z=>z.fixed.includes(j)))])];
+ const sites=[...new Set([...(gearStops[j]||[]).map(n=>'l'+n),...Object.keys(profiles).filter(id=>!get(id).aliasOf&&profiles[id].layout.some(z=>z.fixed.includes(j)))])];
  const status=experience.map((x,l)=>`<div class="split intel ${l===run().level?'isMode':''}"><b>${x[lang]}</b><strong>${factFor(j,l,k)}</strong></div>`).join('');
  const caption=j===88||j===89?t('Фиксированная находка в Золотой шахте. Это правило для указанного места в стандартном выживании.','Fixed find in Gold Mine. Applies to this location in standard Survival.'):j in species?t('Относительная численность в настройках выживания. Она не определяет, сколько животных окажется у знака.','Relative abundance in survival settings. Actual numbers at a pin vary.'):j===19?cacheNote(run().level):t('Стандартные режимы выживания. Если замеров нет, вероятность остаётся неизвестной.','Standard survival presets. Missing samples leave the probability unknown.');
  dialog(lootName(j),`<div class="oddsTop">${btn('catalog:'+from,'back',t('Все категории','All categories'),'link')}${point?btn('observe:'+point.id,'target',t('Моя проверка','My check'),'link'):from==='site'&&viewing?btn('returnfloor','map',t('К объекту','Back to site'),'link'):''}</div>`+

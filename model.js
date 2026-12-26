@@ -30,6 +30,16 @@ function anchorSymbol(id,j,anchor,site=null){
  p.indexXY=[p.x,p.y];p.x=target.x;p.y=target.y;
  if(site)p.fixtureSite=site;
 }
+// Trapper's Homestead is the landmark at the end of both local walks.
+// The second cabin caption was in an equipment callout on the old sheet.
+// Preserve its legacy journal key, but use one destination in both locales.
+{
+ const home=items.get('l192'),old=items.get('l196');
+ anchorSymbol(old.id,undefined,home.id);
+ old.aliasOf=home.id;old.show=0;
+ home.terms=old.terms=home.terms+' '+old.terms+' trappers homestead trappers cabin';
+ home.name=old.name=['Хижина зверолова','Trapper’s Homestead'];
+}
 if(items.get('m13-273')?.j===14)anchorSymbol('l620',undefined,'m13-273');
 for(const [site,fixtures] of Object.entries({
  l620:[['m13-213',28],['m13-226',25],['m13-235',26]],
@@ -38,7 +48,7 @@ for(const [site,fixtures] of Object.entries({
  // Rows of fixed equipment beside an unambiguous building on the sheet.
  // No random loot, wildlife or shared structures are moved by proximity.
  l174:[['m3-72',25],['m3-235',26]],
- l196:[['m3-74',25],['m3-239',26],['m3-189',28],['m3-261',29]],
+ l192:[['m3-74',25],['m3-239',26],['m3-189',28],['m3-261',29]],
  l56:[['m16-261',25],['m16-317',26]],
  l93:[['m9-89',25],['m9-123',26],['m9-100',28]],
  l353:[['m4-215',25],['m4-286',26]],
@@ -123,7 +133,7 @@ function searchFor(query,k){
   return {
     regions:K.filter(r=>match(regions[r])),
     types:types.filter(j=>match(typeIndex[j])),
-    places:landmarks.filter(p=>match(p.terms)).sort((a,b)=>(b.k===k)-(a.k===k))
+    places:landmarks.filter(p=>!p.aliasOf&&match(p.terms)).sort((a,b)=>(b.k===k)-(a.k===k))
   };
 }
 const $=id=>document.getElementById(id);

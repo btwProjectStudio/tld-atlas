@@ -10,6 +10,16 @@
 
 The beta's place index and coordinates came from [the regional maps in the original guide, with author credits](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). This edition still uses the beta data for pins and generalized land and water contours. The background, symbols and landscape drawings are BPS Maps schematics. Relief is illustrative. Building and vegetation symbols do not indicate measured footprints. Independent in-game verification and a review of permissions remain open. [BPS Maps terms](LICENSE) apply only to original contributions.
 
+### Ориентиры и рельеф · r26
+
+На обзорной карте ПК подписи островов, Дальнего края и океана расставлены редакцией атласа. Названия и связь регионов проверялись по описаниям [Дальнего края](https://www.thelongdark.com/expansion/) и [острова Анна](https://www.thelongdark.com/iron-road/). Штриховка показывает скалы в пределах имеющихся контуров. Данных о высоте и проходимости склонов нет. Номера на местном маршруте обозначают порядок ориентиров. На отдельной схеме острова Анна рельсы и переход по тросу обозначены разными линиями.
+
+У Хижины зверолова теперь одна отметка на месте общего ориентира двух маршрутов. Сведения из прежней карточки доступны отдельно для сохранения записей игрока. Содержимое здания привязано к этой отметке условно.
+
+The desktop overview labels for the two islands, Far Territory and the ocean are editorial. See the [expansion](https://www.thelongdark.com/expansion/) and [Iron Road](https://www.thelongdark.com/iron-road/) descriptions for the territories and connections. Hatching uses the existing rock outlines. Elevations and slope traversability remain unknown. Local route numbers indicate landmark order. The separate Anna Island diagram distinguishes rail links from the rope crossing.
+
+Trapper’s Homestead has one marker at the shared landmark of two routes. Old personal entries remain accessible through a separate record. Indoor equipment uses a schematic building position.
+
 ## Метки в зданиях · Indoor pins
 
 Восемь меток оборудования привязаны к зданиям на схеме. В Логове рыбака опорой служит уже нанесённый на суше значок здания, в офисе турбазы и на Одиноком маяке — ориентиры из указателя. Планы этажей и взаимное положение мебели условны. Указанные ниже описания использованы для сверки оснащения и подхода к водопаду. Координаты в игре требуют отдельного замера.

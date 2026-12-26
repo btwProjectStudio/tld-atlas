@@ -76,6 +76,59 @@ function labelOffset(radius,n,i){
  }
  return ring[i];
 }
+// Area names are typeset in screen pixels once the 22 interactive labels
+// have been placed. Anchors are typographic positions, not map pins.
+let areaNames=[];
+function worldNames(crowded,placed){
+ if(!overscan)areaNames=[];
+ if(mobile()||crowded)return;
+ const scale=clamp(w/1320,.79,1.15);
+ const names=[
+  ['far',t('Дальний край','Far Territory'),5350,2420,18,0],
+  ['island',t('Остров Большого Медведя','Great Bear Island'),15500,240,19,0],
+  ['ocean',t('Тихий океан','Pacific Ocean'),24950,14300,19,1],
+  ['anna',t('Остров Анна','Anna Island'),29750,5230,15,0]
+ ];
+ ctx.save();
+ for(const [key,name,u,v,base,blue] of names){
+  const [a,b]=screen(u,v);
+  if(a<0||b<0||a>w||b>h)continue;
+  const text=name.toUpperCase();
+  const size=Math.max(13,Math.round(base*scale));
+  const spacing=w<1120?.9:base<16?1.35:2.4;
+  font(size);ctx.letterSpacing=spacing+'px';
+  const bw=Math.ceil(ctx.measureText(text).width)+9,bh=size+7;
+  const left=bw/2+9,right=w-bw/2-9,top=bh/2+8,bottom=h-bh/2-8;
+  const x0=clamp(a,left,right),y0=clamp(b,top,bottom);
+  if(Math.abs(x0-a)>Math.max(64,bw*.52)||Math.abs(y0-b)>bh)continue;
+  const sign=key==='ocean'?1:-1;
+  const options=[[0,0],[0,sign],[-.34,0],[.34,0],[0,2*sign],[-.42,sign],[.42,sign],[0,-sign],[-.7,0],[.7,0],[-.42,-sign],[.42,-sign],[0,3*sign]];
+  const targets=options.map(([dx,dy])=>[x0+dx*bw,y0+dy*(bh+3)]);
+  if(key==='anna'){
+   const port=placed.find(p=>p.k===19);
+   if(!port)continue;
+   const near=[];
+   for(const direction of [-1,1]){
+    for(const offset of [0,-15,15,-32,32]){
+     near.push([port.x+offset,port.y+direction*((port.bh+bh)/2+5)]);
+    }
+   }
+   if(w<1160)targets.unshift(...near);
+   else targets.splice(1,0,...near);
+  }
+  for(const [sx,sy] of targets){
+   const x=Math.round(sx),y=Math.round(sy);
+   if(x<left-1||x>right+1||y<top-1||y>bottom+1||!fits(x,y,bw,bh))continue;
+   const fg=blue?(day?'#083e55':'#a6e2fc'):(day?'#0c393a':'#d2f3e7');
+   const bg=day?'#e4f4e9':'#0b2630';
+   words(text,x,y,fg,bg,bw);
+   occupied.push([x,y,bw,bh]);
+   if(!overscan)areaNames.push({key,text,x,y,bw,bh,size});
+   break;
+  }
+ }
+ ctx.restore();
+}
 function worldLabels(){
  const small=w<720,compact=w<590||h<420;
  const ordered=K.filter(k=>inFrame(...A.boxes[k])).map(k=>{
@@ -168,6 +221,7 @@ function worldLabels(){
   words(countText,x,y+bh*.27,strong?'#15363d':'#92dfcc',null,bw-8);
   hits.push([x,y,bw/2,bh/2,{to:k}]);
  }
+ worldNames(crowded,placed);
  if(!overscan)document.body.classList.toggle('compactWorld',crowded);
 }
 
@@ -223,7 +277,7 @@ function paintOcean(){
  for(const [x,y] of [[22650,12400],[24800,11620],[27100,12600],[29910,13100],[21100,13900],[7080,14150]]){
   ctx.save();ctx.translate(x,y);ctx.scale(1+r()*1.8,1+r());fill('M-90-10-20-62 116-38 78 35-12 77-141 21Z',day?'#c5d0bc':'#3e5b57');ctx.restore();
  }
- if(!mobile()||z>.025){
+ if(mobile()&&z>.025){
   font(clamp(470,15/z,31/z),false,'Oswald');
   words(t('Т И Х И Й   О К Е А Н','P A C I F I C   O C E A N'),25800,13770,day?'#23586c':'#81bdcd',null,6000);
   font(clamp(340,12/z,22/z),false,'Oswald');
@@ -232,60 +286,54 @@ function paintOcean(){
 }
 const topo={};
 function relief(k,land,overview){
- // At island scale all these features are subpixel. Defer geometry until
- // the first close crop and then reuse the existing cliff survey.
- if(overview&&z<=.11)return;
- const [x,y]=A.boxes[k];
+ // The land mask intentionally has cutouts at cliff faces. Clipping both
+ // masks at once removes almost all the rock. Only clip to the rock itself.
+ if(overview)return;
+ const cliffs=ridgesByRegion[k][3];
+ if(!cliffs)return;
  if(!topo[k]){
-  const r=rng(81*k),lines=new Path2D(),ridges=new Path2D(),rocks=new Path2D(),snowcaps=new Path2D();
-  // Hachures around mapped ledges and cave mouths, without guessing hill summits.
-  const rock=landforms[k][5];
-  for(const polygon of rock.split('M').slice(1)){
-   const v=polygon.split('Z')[0].trim().split(' ').map(Number);
-   let area=0;
-   for(let i=0;i<v.length;i+=2)area+=v[i]*v[(i+3)%v.length]-v[i+1]*v[(i+2)%v.length];
-   if(!area)continue;
-   for(let i=0;i<v.length;i+=2){
-    const u=v[i],b=v[i+1],dx=v[(i+2)%v.length]-u,dy=v[(i+3)%v.length]-b;
-    const len=Math.hypot(dx,dy);if(len<3)continue;
-    const steps=Math.ceil(len/21),nx=-dy*Math.sign(area)/len,ny=dx*Math.sign(area)/len;
-    const lit=nx*.66+ny*.75>0;
-    for(let n=0;n<steps;n++){
-     const a=u+dx*n/steps,j=b+dy*n/steps;
-     const depth=Math.min(13+18*r(),Math.sqrt(Math.abs(area))*.16);
-     const tipX=a+dx*.38/steps+nx*depth,tipY=j+dy*.38/steps+ny*depth;
-     const face=lit?snowcaps:ridges;
-     face.moveTo(a,j);face.lineTo(tipX,tipY);face.lineTo(a+dx/steps,j+dy/steps);face.closePath();
-     lines.moveTo(a,j);lines.lineTo(tipX,tipY);
-     if(steps>1){lines.moveTo(a+dx*.75/steps,j+dy*.75/steps);lines.lineTo(tipX-nx*depth*.5,tipY-ny*depth*.5)}
+  const lines=new Path2D(),shade=new Path2D(),light=new Path2D(),mid=new Path2D(),rim=new Path2D();
+  // Hachures follow the local edge, never change the silhouette and never
+  // assert a height, a gradient or a pass. Light comes from the upper left.
+  for(const polygon of landforms[k][5].split('M').slice(1)){
+   const v=polygon.split('Z')[0].trim().split(' ').map(Number),m=v.length;
+   let area=0,perimeter=0;
+   for(let i=0;i<m;i+=2){
+    const u=v[i],b=v[i+1],dx=v[(i+2)%m]-u,dy=v[(i+3)%m]-b;
+    area+=u*dy-b*dx;perimeter+=Math.hypot(dx,dy);
+   }
+   if(!area||perimeter<28)continue;
+   const band=clamp(Math.abs(area)/perimeter*.66,9,47);
+   for(let i=0;i<m;i+=2){
+    const u=v[i],b=v[i+1],dx=v[(i+2)%m]-u,dy=v[(i+3)%m]-b;
+    const len=Math.hypot(dx,dy);if(len<2)continue;
+    const nx=-dy*Math.sign(area)/len,ny=dx*Math.sign(area)/len;
+    const dot=nx*.59+ny*.81,count=Math.ceil(len/19);
+    const face=dot>.32?light:dot<-.23?shade:mid;
+    const dep=band*(.8+Math.abs(dot)*.2);
+    face.moveTo(u,b);face.lineTo(u+dx,b+dy);
+    face.lineTo(u+dx+nx*dep,b+dy+ny*dep);face.lineTo(u+nx*dep,b+ny*dep);face.closePath();
+    if(dot>.35){rim.moveTo(u,b);rim.lineTo(u+dx,b+dy)}
+    for(let n=0;n<count;n++){
+     const a=u+dx*n/count,c=b+dy*n/count,step=dep*(n%2?.63:1.04);
+     const X=a+dx*.5/count+nx*step,Y=c+dy*.5/count+ny*step;
+     const facet=dot>.35?mid:dot<-.23?mid:shade;
+     facet.moveTo(a,c);facet.lineTo(X,Y);facet.lineTo(a+dx*.55/count,c+dy*.55/count);facet.closePath();
+     lines.moveTo(a,c);lines.lineTo(X,Y);
     }
    }
   }
-  for(const p of byRegion[k]){
-   if(![11,12].includes(p.j))continue;
-   const a=p.x-x,b=p.y-y;
-   for(let i=0;i<6;i++){
-    const X=a+i*15-40,Y=b-24-r()*23;
-    rocks.moveTo(X,Y);rocks.lineTo(X+10,Y-12);rocks.lineTo(X+17,Y-4);rocks.lineTo(X+21,Y+9);
-   }
-  }
-  topo[k]={lines,ridges,rocks,snowcaps};
+  topo[k]={lines,shade,light,mid,rim};
  }
- const {lines,ridges,rocks,snowcaps}=topo[k];
- ctx.save();ctx.clip(land,'evenodd');
- const cliffs=ridgesByRegion[k][3];
- if(cliffs){
-  ctx.save();ctx.clip(cliffs,'evenodd');
-  ctx.fillStyle=day?'#345e578c':'#081e2fba';ctx.fill(ridges);
-  ctx.fillStyle=day?'#f0efdc9e':'#c5dace68';ctx.fill(snowcaps);
-  if(z>.36)line(lines,day?'#334b4357':'#142e37a3',.78/z);
-  ctx.restore();
- }
- if(z>.11)line(rocks,day?'#60767488':'#bae0c977',1.25/z);
-
+ const {lines,shade,light,mid,rim}=topo[k];
+ ctx.save();ctx.clip(cliffs,'evenodd');
+ ctx.fillStyle=day?'#49625c':'#182d39';ctx.fill(shade);
+ ctx.fillStyle=day?'#bccbbf':'#748989';ctx.fill(light);
+ ctx.fillStyle=day?'#6c817b99':'#344853a8';ctx.fill(mid);
+ if(z>.25)line(lines,day?'#334b436b':'#142e37a3',.78/z);
+ line(rim,day?'#f7fff0':'#b8cdc7',clamp(2/z,2,12));
  ctx.restore();
 }
-
 
 // Small, non-directional plan symbols anchored at surveyed points only.
 const fieldSigns={

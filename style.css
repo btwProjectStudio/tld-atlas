@@ -412,7 +412,7 @@ body[data-view=world] #stamp{left:50%;transform:translateX(-50%);bottom:12px}
 
 
 .railentry{border:1px solid var(--line);margin:10px 0;border-radius:12px;padding:12px;background:var(--ui)}
-.railmap{position:relative;width:100%;aspect-ratio:340/162;min-height:132px;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#163d46,#10242e);border:1px solid #3e6469}
+.railmap{position:relative;width:100%;aspect-ratio:390/238;min-height:132px;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#163d46,#10242e);border:1px solid #3e6469}
 .railmap>svg{width:100%;height:100%;position:absolute}
 .railmap .depot{position:absolute;transform:translate(-50%,-50%);border:2px solid #f3c583;border-radius:2rem;color:#ffe7c0;background:#0c202a;height:clamp(32px,10vw,40px);min-width:clamp(32px,10vw,40px);font-size:15px;box-shadow:0 2px 6px #0005;font-weight:bold}
 .railmap button.current,.railmap button:hover{background:#ffcb88;border-color:#fff1ce;color:#0f272c}
@@ -579,3 +579,16 @@ dialog[open]>.body,#list{background:var(--panel)}
 #packRows>.accent{margin:10px 0 3px}
 #zoomPack{width:100%;margin-bottom:4px}
 @media(max-height:510px){.pinQuery{position:static}}
+
+.maptop .islandRail{min-height:43px;padding:8px 13px;color:#ffce90;font-size:13px;font-weight:700;gap:7px;white-space:nowrap}
+.maptop .islandRail:hover,.maptop .islandRail:focus-visible{background:#23434a;border-color:#ffc783}
+body.day .maptop .islandRail{color:#744911;background:#fff9de}
+.railkey span:last-child{color:var(--teal)}
+@media(min-width:801px) and (min-height:511px){
+ dialog:has(.railmap){width:min(502px,92%)}
+ .railkey{margin-top:7px}
+}
+@media(min-width:801px) and (max-width:1080px){
+ .maptop .islandRail{padding:7px 9px;font-size:12px;gap:4px}
+ body:not(.collapsed) .maptop .islandRail svg{display:none}
+}

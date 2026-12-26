@@ -292,7 +292,7 @@ for(const k of K)for(const p of sites[k]){
  if(p.kind!=='item'||![14,15,17,19].includes(p.j))continue;
  const wanted=p.j===17?/Ice fishing hut/i:p.j===19?/Prepper cache/i:/House|Cabin|Cottage|Residences|Store|Trailer|Church|Office|Hall/i;
  const distance=q=>Math.hypot(p.x-q.x,p.y-q.y);
- const close=sites[k].filter(q=>q.kind==='place'&&wanted.test(q.name[1])&&distance(q)<=175).sort((a,b)=>distance(a)-distance(b));
+ const close=sites[k].filter(q=>!q.aliasOf&&q.kind==='place'&&wanted.test(q.name[1])&&distance(q)<=175).sort((a,b)=>distance(a)-distance(b));
  if(close.length)nearbyCards[p.id]=close.slice(0,2).map(q=>+q.id.slice(1));
  if(p.id==='m5-399')samplePlans[p.id]={...floorGuides['194.main'],kind:circuit,tip:['Заброшенный бункер. В число девяти тайников не входит.','Abandoned bunker. Excluded from the nine rotating caches.']};
  else if(p.j===17||p.j===19)samplePlans[p.id]=floorGuides[p.j===17?'188.main':'194.main'];
@@ -301,7 +301,7 @@ for(const k of K)for(const p of sites[k]){
 }
 function linkedCards(p){
  const group=(nearbyCards[p.id]||[]).map(n=>get('l'+n)).filter(q=>siteFor(q)&&q.k===p.k);
- return group.length?`<div class="relatedSites">${title(t('Объекты рядом','Related sites'))}${group.map(q=>row('enter:'+q.id,glyph(q.j||14),esc(label(q)),ico('next',16))).join('')}</div>`:'';
+ return group.length?`<div class="relatedSites">${title(t('Объекты рядом','Related sites'))}${group.map(q=>row('enter:'+q.id,objIcon(q),esc(label(q)),ico('next',16))).join('')}</div>`:'';
 }
 
 // Floor-specific search stops, drawn on the existing footprints.

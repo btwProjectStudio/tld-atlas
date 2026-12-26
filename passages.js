@@ -36,7 +36,7 @@ function activePassage(edge){
 }
 const travelNotes={
  '3-8':['От дальнего конца железной дороги идите через тоннель. В топи держитесь насыпи, лёд у камышей ненадёжен.','Follow the rails through the tunnel. Keep to the embankment across the muskeg to avoid weak ice.'],
- '3-10':['У хижины зверолова найдите пещеру. Между ней и парком Милтона два подъёма по тросам. Отдохните перед подъёмом.','Find the cave near Trapper’s Homestead. Allow stamina for the two rope climbs between the cave and Milton Park.'],
+ '3-10':['У хижины зверолова найдите пещеру. На участке между пещерой и парком Милтона предстоят спуск и подъём по тросам.','Find the cave near Trapper’s Homestead. Allow stamina for a rope descent and a climb between the cave and Milton Park.'],
  '3-21':['Идите по рельсам мимо плотины. В ущелье путь идёт по узким участкам полотна.','Follow the rails past Carter Dam. Watch for narrow stretches of track in the ravine.'],
  '3-22':['Из нижней части ГЭС наружу ведёт односторонняя дверь. Для возвращения пройдите по выступу плотины и войдите в разбитое окно.','Leave the Lower Dam through the one-way door. To return, cross the narrow ledge and climb through the broken window.'],
  '4-5':['Ищите шахту «Пепельные холмы» выше дороги. Возьмите фонарь для тёмных развилок. Лифт нижней шахты для перехода не нужен.','Look for the Cinder Hills mine high above the highway. Bring light for the forks. The lower mine elevator is not part of this crossing.'],

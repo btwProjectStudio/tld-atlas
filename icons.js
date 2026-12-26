@@ -43,3 +43,88 @@ const strokes={
  upload:'M3 14V18L6 21H18L21 18V14 M12 16V2.5 M7 7.5L12 2.5L17 7.5'
 };
 const ico=(id,n=19)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${strokes[id]}"/></svg>`;
+
+const illustrations={
+ church:'M-6 7V0L0-4L6 0V7Z M0-4V-10M-3-8H3M-1 7V3H1V7',
+ beacon:'M-5 7L-3-3H3L5 7ZM-5-3H5M-3-4V-7H3V-4M-4-7L0-9L4-7M-2 2H2',
+ depot:'M-7 6V-3L0-7L7-3V6Z M-4 6V-2H4V6 M-4 1H4 M-4 4H4',
+ trailer:'M-8 4V-5H8V4ZM-4 4V6M4 4V6M-5-2H-1V0H-5ZM2 4V-2H5V4',
+ bunker:'M-8 5H8M-5 5V-2H5V5M-5-2L2-7L7-4M-3 1H3',
+ fishHut:'M-5 2V-4H5V2M-7-4L0-7L7-4M-1 2V-1H1V2M-7 5Q-4 3-2 5T2 5T7 5',
+ ruins:'M-7 6H7M-6 6V-2L-2-6M6 6V0L3-3M-3 6L1 0M-7-2L-4 1',
+ cross:'M-2-7H2V-3H6V0H2V7H-2V0H-6V-3H-2Z',
+ flag:'M-4 7V-7Q-1-9 1-7T7-7V0Q4 2 1 0T-4 0M-7 7H-1',
+ tower:'M-5 6-2-2H2L5 6M-4 3H4M-5-2H5V-6H-5ZM-6-6 0-9 6-6',
+ cabin:'M-7 0 0-6 7 0M-5-1V5H5V-1M-1 5V1H1V5',
+ cave:'M-7 5-6-2-2-6 4-5 7 5H3Q2-5-2 0L-3 5Z',
+ water:'M-6 1Q-4-1-2 1T2 1T6 1M-6 5Q-4 3-2 5T2 5T6 5M0-7V-4',
+ power:'M1-7-5 1H0L-1 7 5-1H0Z',
+ tree:'M0-7-5 0H-2L-6 4H6L2 0H5ZM0 4V7',
+ rail:'M-4-6V6M4-6V6M-6-4H6M-6 0H6M-6 4H6',
+ bridge:'M-8-3H8M-8 0H8M-6 0V6M6 0V6M-6 0L0 5 6 0M-5-3V-6M5-3V-6',
+ blind:'M-7-3L6-7 8-4-7 0ZM-5 0V6H6V-3M-5 2H6M-3 6V3M3 6V3',
+ steps:'M-8 5H-4V1H0V-3H4V-7H8M-7-2V-7H-2M-7-7L-3-3',
+ cellar:'M-8-4H-4V0H0V4H4V7H8M2-6 7-1M7-6V-1H2M-8 7H-1',
+ ship:'M-8 0H8L4 5H-4L-8 0ZM-4 0V-4H3V0M-1-4V-8M-6 7H6',
+ firepit:'M0 5Q-7 3-4-3L-2 0Q1-3 0-8Q10 1 1 5ZM-6 7H6',
+ crash:'M-7 3L-3-1-7-6-4-7 2-4 6-7 8-5 4-1 6 6 4 7 0 2-4 6-7 7Z',
+ peak:'M-9 5-2-7 2 0 5-4 9 5ZM-6 0-3-1-1 1 1-1',
+ overlook:'M-8 0Q0-10 8 0Q0 10-8 0ZM3 0A3 3 0 1 1-3 0A3 3 0 1 1 3 0',
+ path:'M-5 7C-6 2 5 3 4-1S-5-1-3-5M-6-5H0M-3-8V-2',
+ camp:'M-8 5 0-6 8 5ZM-3 5 0 0 3 5M-2-8 1-5M2-8-1-5',
+ group:'M-9 0-3-5 3 0M-7-1V5H1V-1M-4 5V2H-2V5M1-4 4-7 9-3M7-4V3H4',
+ factory:'M-8 6V-2L-3-5V-2L2-5V-2H4V-7H7V6ZM-5 2H-3M0 2H2',
+ pier:'M-7-6H7M-7-3H7M-5-2V4M5-2V4M-8 6Q-6 4-4 6T0 6T4 6T8 6',
+ sign:'M-1 7V-7M-7-5H5L8-2 5 1H-7ZM2 4H6',
+ vehicle:'M-8-1-6-5H4L8-1V4H-8ZM-8-1H8M-6 4V6M6 4V6M-5 1H-3M3 1H5',
+ room:'M-6 7V-7H5V7M-8 7H8M0 0H2',
+ office:'M-7 6V-6H7V6ZM-4-3H-2M2-3H4M-4 0H-2M2 0H4M-1 6V3H1V6',
+};
+
+// One vocabulary for the map, the directory, search and selected place.
+// A checklist alone says nothing about the shape of the landmark.
+const landmarkTypes=new Map();
+for(const [type,ids] of Object.entries({
+ cabin:[93,110,192,196,256,296,298,308,375,399,620],
+ group:[111,189,195,197,222,331,360,369,378,379],
+ factory:[33,38,96,224,229,390],vehicle:[132,395,596],ship:[394],
+ rail:[99,170,176,354,547,568],pier:[228,591],
+ room:[567,612,613],steps:[36,37],cellar:[10,73,319,325,382],
+ office:[5,69,118,123,130,181,343,344,454,577,658],
+ firepit:[144,157],ruins:[122,327,584],cross:[117,198],
+ tree:[171,187,191,258,593,594,595,625],path:[45,185,214],
+ camp:[105,133,168,293,346,370,450,451,659,660],
+ sign:[335,404,405,544,545,589,605],peak:[201,272,280,284,285,320,365],
+ flag:[43,95,124,126,131,250,260,304,318,321,329,336,342,373],
+ tower:[549,550,551,552],crash:[129,275,278,281,286,455,456,457,672],
+ blind:[67,602,603,604,664,665,666,667,668,669,670,671],
+ water:[58,211],cave:[409]
+}))for(const n of ids)landmarkTypes.set('l'+n,type);
+function picture(p){
+ const explicit=landmarkTypes.get(p.id);
+ if(explicit)return explicit;
+ const name=p.name[1].toLowerCase();
+ if(/\b(bridge|trestle)\b/.test(name))return 'bridge';
+ if(/\b(overlook|vista|viewpoint)\b/.test(name))return 'overlook';
+ if(/\b(destroyed|derelict|washed out|fallen lighthouse)\b/.test(name))return 'ruins';
+ if(/\bchurch\b/.test(name))return 'church';
+ if(/\blighthouse\b/.test(name))return 'beacon';
+ if(/\bice fishing huts?\b/.test(name))return 'fishHut';
+ if(/\btrailers?\b/.test(name))return 'trailer';
+ if(/\b(bunker|prepper cache)\b/.test(name))return 'bunker';
+ if(/\b(hangar|warehouses?|garage|barns?|depot|shed)\b/.test(name))return 'depot';
+ if(/\b(lookout|tower)\b/.test(name))return 'tower';
+ if(under(p))return 'cave';
+ if(/\b(rail|train|derailment|track)\b/.test(name))return 'rail';
+ if(/\b(dam|power|generator|substation)\b/.test(name))return 'power';
+ if(/\b(cabins|houses|huts|cottages)\b/.test(name))return 'group';
+ if(/\b(hut|house|cabin|office|home|shop|lodge|trailer|farmhouse|mill|workshop|building|prison|factory|cottage|residence|bunkhouse|shelter|homestead|hovel)\b/.test(name))return 'cabin';
+ if(/\b(lake|river|creek|pond|falls|waterfall|inlet|ocean|marsh|bay)\b/.test(name))return 'water';
+ if(/\b(camp|campsite|campground)\b/.test(name))return 'camp';
+ if(/\b(forest|grove|tree|wood|clearing|meadow)\b/.test(name))return 'tree';
+ return 'flag';
+}
+const placeSymbol=(p,n)=>landmarkSymbol(picture(p),n);
+function landmarkSymbol(key,n=20){
+ return `<svg width="${n}" height="${n}" viewBox="-11 -11 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${illustrations[key]}"/></svg>`;
+}

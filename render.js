@@ -213,6 +213,8 @@ function mini(){
   brush.setTransform(s,0,0,s,x0,y0);
   const src=terrain[region];
   for(let i=0;i<2;i++)if(src[i]){brush.fillStyle=i?'#3e94a6':'#517469';brush.fill(src[i],'evenodd')}
+  const cliff=ridgesByRegion[region][3];
+  if(cliff){brush.fillStyle='#31464e';brush.fill(cliff,'evenodd')}
   for(let i=2;i<5;i++)if(src[i]){brush.strokeStyle=['','','#4ba9ac','#f9bd88','#dfede3'][i];brush.lineWidth=1.6/s;brush.stroke(src[i])}
   miniLayer={region,c};
  }

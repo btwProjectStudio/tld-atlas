@@ -135,7 +135,8 @@ function action(raw,source,keyboard=false){
     const list=walkAt.get(viewing.id),id=viewing.id,choice=footpath;
     $('dialog').close();if(region!==viewing.k||mode==='world')changeRegion(viewing.k);
     footpath=list.includes(choice)?choice:list[0];
-   }
+   }else if(!footpath)footpath=walkAt.get(selected)?.[0]||null;
+   if(footpath)originPin=null;
    fitWalk();return;
   }
   case 'endwalk':footpath=null;toolbar();syncURL();frame();return;

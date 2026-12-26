@@ -19,7 +19,7 @@ function about(){
  const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
  dialog(t('О карте','About the map'),
  `<div class="calling"><img src="assets/explorer.webp" width="79" height="79" alt="BPS MAPS"><div><strong>THE LONG DARK</strong><small>BPS MAPS · v2.0.0 stable · ${t('сборка','build')} ${PACK.revision}</small>${link('https://github.com/btwProjectStudio','fatalist_btw / btw Project Studio')}</div></div>`+
- note(t('22 региона и переходные зоны Большого Медведя. Нажмите Esc или логотип, чтобы вернуться к карте мира. Ваши заметки, метки и находки сохранятся.','Explore 22 regions and connecting zones on Great Bear. Press Esc or select the logo to return to the world map. Your notes, pins and finds stay saved.'))+
+ note(t('На карте 22 региона и переходные зоны. В Порт-Ремнанте нажмите «Остров Анна», чтобы открыть схему шести участков. Нажмите Esc или логотип, чтобы вернуться к карте мира. Ваши заметки, метки и находки сохранятся.','Explore 22 regions and connecting zones. In Port Remnant, select Anna Island to view all six track sections. Press Esc or select the logo to return to the world map. Your notes, pins and finds stay saved.'))+
  `<div class="split">${btn('legend','list',t('Обозначения','Legend'),'secondary')}${btn('theme',day?'moon':'sun',t('Тема','Theme'),'secondary')}</div>`+
  row('timing',ico('timing'),t('Проверить плавность','Check smoothness'),ico('next'))+
  railButton()+title(t('Быстрый старт','Quick start'))+
@@ -42,11 +42,30 @@ function about(){
  `<div class="social">${link('https://www.donationalerts.com/r/fatalist_btw','DonationAlerts')}${link('https://www.twitch.tv/fatalist_btw','Twitch')}${link('https://www.youtube.com/@fatalist_btw','YouTube')}</div>`);
 }
 function legend(){
- const names=[0,1,2,3].map(passName).concat([t('Дорога','Road'),t('Тропа','Trail'),t('Река или ручей','River or stream')]);
- const marks=[['flag','Именной ориентир','Named landmark'],['cave','Вход в пещеру или шахту','Cave or mine entrance'],['cabin','Строение','Building'],['church','Церковь','Church'],['beacon','Маяк','Lighthouse'],['depot','Склад, гараж или сарай','Warehouse, garage or barn'],['trailer','Вагончик','Trailer'],['bunker','Бункер','Bunker'],['fishHut','Рыбацкий домик','Ice fishing hut'],['ruins','Разрушенное строение','Ruined structure'],['tower','Вышка','Tower'],['rail','Железная дорога','Railway'],['power','Электростанция или плотина','Power plant or dam'],['water','Водоём','Water'],['cross','Последний бой Макса','Max’s Last Stand'],['tree','Лес или бурелом','Forest or deadfall']];
+ const names=[0,1,2,3].map(passName).concat([t('Дорога','Road'),null,t('Река или ручей','River or stream')]);
+ const marks=[['flag','Именной ориентир','Named landmark'],['cave','Вход в пещеру или шахту','Cave or mine entrance'],['cabin','Строение','Building'],['church','Церковь','Church'],['beacon','Маяк','Lighthouse'],['depot','Склад, гараж или сарай','Warehouse, garage or barn'],['trailer','Вагончик','Trailer'],['bunker','Бункер','Bunker'],['fishHut','Рыбацкий домик','Ice fishing hut'],['ruins','Разрушенное строение','Ruined structure'],['tower','Вышка','Tower'],['rail','Железная дорога','Railway'],['power','Электростанция или плотина','Power plant or dam'],['water','Водоём','Water'],['cross','Могила или мемориал','Grave or memorial'],['tree','Лес или бурелом','Forest or deadfall'],
+ ["bridge", "Мост или эстакада", "Bridge or trestle"],
+ ["blind", "Охотничья засидка", "Hunting blind"],
+ ["steps", "Верхний этаж", "Upper floor"],
+ ["cellar", "Подвал", "Basement"],
+ ["ship", "Судно", "Ship"],
+ ["firepit", "Сигнальный костёр", "Signal fire"],
+ ["crash", "Место крушения или обломки", "Crash or wreckage"],
+ ["peak", "Вершина или скала", "Peak or crag"],
+ ["overlook", "Смотровая площадка", "Viewpoint"],
+ ["path", "Ориентир на тропе", "Trail landmark"],
+ ["camp", "Лагерь или стоянка", "Camp or rest area"],
+ ["group", "Группа построек", "Group of buildings"],
+ ["factory", "Промышленное здание", "Industrial building"],
+ ["pier", "Причал", "Pier"],
+ ["sign", "Путевой ориентир или подсказка", "Waypoint or clue"],
+ ["vehicle", "Транспорт", "Vehicle"],
+ ["room", "Помещение", "Room"],
+ ["office", "Общественное или служебное здание", "Public or service building"]];
  dialog(t('Условные обозначения','Legend'),title(t('Пути и переходы','Travel and connections'))+
- names.map((s,i)=>`<div class="row sample">${swatch(i)}${s}</div>`).join('')+
- `<div class="row sample">${trackSample()}${t('Путь по описанию · номера задают порядок','Landmark walk · follow numbers in order')}</div>`+
+ names.map((s,i)=>s&&`<div class="row sample">${swatch(i)}${s}</div>`).join('')+
+ `<div class="row sample">${trackSample()}${t('Ориентиры по порядку. Проход между точками не проверен.','Landmarks in order. The path between them is unverified.')}</div>`+
+ note(t('Тёмная штриховка показывает скалы на схеме. Высоты, крутизна и проходимость склонов не измерены. Пунктир на карте мира связывает выходы регионов.','Hatching indicates rock on the schematic. Elevation, slope and walkability are unmeasured. Dashes on the world map connect regional exits.'))+
  title(t('Ориентиры','Landmarks'))+
  marks.map(([id,a,b])=>`<div class="row"><svg viewBox="-12 -12 24 24" width="26" height="26"><circle r="11" fill="#132932" stroke="#94e9ce"/><path d="${illustrations[id]}" fill="none" stroke="#94e9ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t(a,b)}</div>`).join('')+
  note(t('Число под названием региона показывает количество меток. Круг с числом объединяет близкие метки.','The number below a region name counts pins. A numbered circle groups nearby pins.'))+

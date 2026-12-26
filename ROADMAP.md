@@ -7,7 +7,7 @@
 ### Ближайшие проверки
 
 1. Сравнить GPU и время показа кадра при зуме на реальном ПК и телефоне. При DPR 2 и 2,25 сохранить исходную текстуру до совпадения пикселей.
-2. Проверить длительные сеансы прокрутки «Здания и пещеры» и объём памяти после смены фильтров. Для сравнения взять возврат с последнего объекта и из середины выдачи.
+2. Ускорить переход к последнему зданию и обратно. При End всё ещё создаются сотни строк. Проверить повторный выбор «Все» в каталоге шансов и подсказку о рецепте на втором этаже Главного ангара.
 3. Оставить замеры троса у костра за мостом и в проходе между тросами отдельно от Высокого луга до подтверждения привязки. Для планов этажей нужны подтверждённые входы и переходы. Для животных на «Страданиях» нужны независимые данные о численности.
 
 ### Ориентиры между прохождениями
@@ -29,7 +29,7 @@
 ### Next checks
 
 1. Measure GPU load and presentation time during zoom on physical devices. Keep the original texture at DPR 2 and 2.25 pending pixel parity.
-2. Test sustained scrolling in Sites & caves and measure memory after filter changes. Compare returning from the last site with returning from a middle row.
+2. Speed up jumping to the last building and back. End still creates hundreds of rows. Check repeated clicks on All in the spawn guide and the upstairs recipe hint in the Main Hangar.
 3. Keep the rope surveys by the campfire beyond the bridge and between the ropes separate from High Meadow until the link is verified. Floor plans need confirmed entrances and connections. Misery wildlife abundance needs independent evidence.
 
 ### Landmarks across playthroughs

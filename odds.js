@@ -285,7 +285,6 @@ function areaEvidence(k,j=0,nearby=null){
   '<div class="split intel"><span>'+esc(lootName(+id))+'</span><strong>'+n+' / 100</strong></div>').join('')).join('')+
  note(refLink(ashStudyURL,t('Kycko · исходная таблица','Kycko · source table'))+' · '+refLink(sampleURL,t('Методика','Method')))+'</details>';
 }
-const variantsSource='https://code-red-crew.github.io/TLDInteractiveMap/?region=ash-canyon&marker=building-57-179&floor=ground&item=tool-m16-24';
 const findReports=[
  [620,93,[3],'https://www.youtube.com/watch?v=e81pDv4hbWY&t=13s','Bashrobe · 0:13'],
  [308,233,[3],'https://onematchinterloper.github.io/unofficial_long_dark_maps/starting-locations/interloper/ash-canyon/','OneMatchInterloper'],
@@ -297,22 +296,14 @@ function reportLinks(j){
  if(!reports.length)return '';
  return `<details><summary>${t('Находки без процента','Finds without a measured rate')} · ${reports.length}</summary>${reports.map(([n,,l,url,name])=>note(label(get('l'+n))+' · '+experience[l[0]][lang]+' · '+refLink(url,name))).join('')}</details>`;
 }
-// A selection count describes the group, not how many layouts contain the tool.
-const pryGroup={total:6,active:[3,2,2,1,1]};
-function layoutEvidence(i){
- const n=pryGroup.active[i],total=pryGroup.total;
- return t('По данным Code Red Crew, активно '+n+' из '+total+'. Метка монтировки есть в одном варианте.',
-          'Code Red Crew lists '+n+' active layouts out of '+total+'. One layout includes the prybar marker.');
-}
 function layoutTable(){
  const count=sampledSites.l620[87];
  return `<details id="anglerRoll"><summary>${t('Логово рыбака · монтировка','Angler’s Den · prybar')}</summary>`+
- note(t('Из шести вариантов добычи один содержит метку монтировки. Количество активных вариантов зависит от сложности. Вес каждого неизвестен.',
-        'One of six loot layouts lists this prybar. Difficulty sets how many layouts are active. Their weights are unknown.'))+
- `<table class="rateGrid"><thead><tr><th>${t('Сложность','Mode')}</th><th>${t('Выбрано','Active')}</th><th>${t('Находки','Finds')}</th></tr></thead><tbody>${experience.map((x,i)=>`<tr class="${i===run().level?'isMode':''}"><td>${x[lang]}</td><td>${pryGroup.active[i]} / ${pryGroup.total}</td><td>${i===3?count+' / 100':t('Нет замера','No sample')}</td></tr>`).join('')}</tbody></table>`+
+ note(t('Известна независимая выборка для «Незваного гостя». Для остальных сложностей подтверждённых замеров нет.',
+        'An independent sample is available for Interloper. The other presets have no verified sample.'))+
+ `<table class="rateGrid"><thead><tr><th>${t('Сложность','Mode')}</th><th>${t('Находки','Finds')}</th></tr></thead><tbody>${experience.map((x,i)=>`<tr class="${i===run().level?'isMode':''}"><td>${x[lang]}</td><td>${i===3?count+' / 100':t('Нет замера','No sample')}</td></tr>`).join('')}</tbody></table>`+
  note(t('Замер по всей хижине на «Незваном госте», версия 2.27. Частота находок зависит от версии игры.',
-        'Interloper searches of the whole cabin in v2.27. Observed rates can change between builds.')+' '+refLink(ashStudyURL,'Kycko'))+
- note(refLink(variantsSource,t('Варианты добычи со спойлерами · Code Red Crew','Loot layouts with spoilers · Code Red Crew')))+'</details>';
+        'Interloper searches of the whole cabin in v2.27. Observed rates can change between builds.')+' '+refLink(ashStudyURL,'Kycko'))+'</details>';
 }
 function animalEvidence(j){
  const citations={
@@ -442,8 +433,12 @@ function oddsCatalog(from,restore=false){
   for(const f of r.finds)if(f.level===level)recorded.add(gearByTitle.get(normalize(f.title)));
   for(const key of Object.keys(r.tallies))if(key.startsWith(prefix))recorded.add(get(key.slice(prefix.length))?.j);
  }
+ let lastGroup=-1,lastQuery;
  const populate=()=>{
-  const keys=normalize($('oddsSearch').value).split(' ').filter(Boolean);
+  const query=normalize($('oddsSearch').value);
+  if(lastGroup===group&&lastQuery===query)return;
+  lastGroup=group;lastQuery=query;
+  const keys=query.split(' ').filter(Boolean);
   const hits=all.filter(j=>(group===0||group===1&&(monitored.includes(j)||[19,65,66,67,88,89,107,115].includes(j))||group===2&&animals.has(j)||group===3&&recorded.has(j))&&keys.every(word=>normalize((extNames[j]||A.legend[j]).join(' ')+' '+(typeIndex[j]||'')).includes(word)));
   const scope=group===3?note(t('Находки и проверки меток из всех прохождений на выбранной сложности, включая проверки без находок.','Finds and pin checks across all runs on this difficulty, including checks with no finds.')):'';
   $('oddRows').innerHTML=title(experience[run().level][lang],hits.length)+scope+(group===1?note(t('В выборке есть числа хотя бы для одного режима или отдельной механики. Откройте строку для сравнения.','At least one preset or mechanic has reported figures. Open a row to compare.')):'')+(!hits.length?note(t('Нет записей по этому фильтру.','No matching records.')):'')+hits.map(j=>row('compare:'+j+':'+from,oddsIcon(j),`<b>${lootName(j)}</b><small>${j in species&&level<4?t('Численность · ','Abundance · '):''}${factFor(j,level,k)}${j===19?t(' · полные',' · stocked'):run().level===3&&regionRolls[k]?.[j]?' · '+nameOf(k):''}</small>`,ico('next',16))).join('');

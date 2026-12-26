@@ -62,16 +62,19 @@ const fieldTips={
  '181.upper.chest':['Проверьте пространство между ящиками и стеной у стола.','Check the gap between the crates and the wall beside the table.'],
  '196.main.shelves':['Поищите лупу на полках и в щели за креслом.','Look for a magnifying lens on the shelves and behind the armchair.'],
  '344.office.table':['Рецепт семейного рагу Томсонов находили на письменном столе.','The Thomson family stew recipe has been found on the office desk.'],
- '71.upper.shelves':['На кухне проверьте полку под микроволновкой. Здесь находили рецепт каши.','Check below the microwave in the kitchen for a flight porridge recipe.'],
+ '71.upper.shelves':['На кухне проверьте полку под микроволновкой. Здесь находили рецепт каши «Камбер».','Check the shelf below the kitchen microwave. Players have found the Camber Flight Porridge recipe there.'],
  '93.cellar.shelves':['На стеллаже с овощами в подвале встречается рецепт пирога.','A pie recipe can be on the basement vegetable rack.'],
  '229.lounge.table':['В комнате отдыха на столе встречается рецепт пирога докера.','A dockworker’s pie recipe can appear on the break room table.'],
- '398.main.board':['На доске может быть рецепт рыбных котлет.','Look for a fishcake recipe on the noticeboard.'],
  '298.main.table':['На столе находили рецепт рагу рейнджера.','A ranger stew recipe has been found on the table.'],
  '68.site.shelves':['На «Незваном госте» здесь отмечены спички. Проверьте и стол.','Interloper reports include matches here. Check the desk as well.'],
  '229.shop.locker':['На «Незваном госте» спички находили в шкафчике без дверцы.','Interloper players have found matches inside a locker with no door.'],
  '292.mine.28':['В шахте ищите технический рюкзак и кошки рядом с рабочей зоной.','Look for the technical backpack and crampons near the working area in the mine.']
 };
 fieldTips['192.main.shelves']=fieldTips['196.main.shelves'];
+// The recipe survey in SOURCES.md identifies the noticeboard but gives no floor.
+const buildingTips={
+ l398:['С дополнением на доске объявлений в маяке можно найти рецепт рыбных котлет. Этаж не подтверждён.','With the DLC, look for the Coastal Fishcakes recipe on the lighthouse noticeboard. The floor is unconfirmed.']
+};
 const supplementaryStops={};
 function stationList(p,zone){
  const key=p.id.slice(1)+'.'+zone.key;
@@ -105,7 +108,7 @@ function room(p,zone,current=0){
  ${btn('nextStop',null,next.text,'secondary',`title="${next.label}" aria-label="${next.label}"${next.index<0?' disabled':''}`)}
  <small aria-live="polite">${stopCount(checked)}</small></div>
  <div class="segments stations">${ids.map((id,i)=>chips('fixture:'+i,`<svg viewBox="-4 -30 100 106" aria-hidden="true"><g class="fixture">${fixtures[id]}</g></svg>`+(guideOf(p,zone)?(i+1)+' · ':'')+inspection[id][lang]+`<span class="stopTick" ${checked[i]?'':'hidden'}>✓</span>`,current===i)).join('')}</div>
-</div>`;
+</div>`+(buildingTips[p.id]?note(buildingTips[p.id][lang]):'');
 }
 const stopCount=flags=>t('Проверено','Checked')+' · '+flags.filter(Boolean).length+' / '+flags.length;
 function currentZone(){return profiles[viewing.id]?.layout[floorIndex]||{key:'site',fixed:[]}}

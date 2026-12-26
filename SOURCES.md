@@ -110,21 +110,15 @@ The Ash Canyon diagrams are original schematic inspection sequences. Exact dista
 - https://steamcommunity.com/app/305620/discussions/0/560232350276958344/
 - https://www.reddit.com/r/thelongdark/comments/1vqa5gf/ (conflicting reports on moose intervals)
 - https://www.reddit.com/r/thelongdark/comments/1lx0ofv/ (cougar grace period estimates)
-- https://code-red-crew.github.io/TLDInteractiveMap/?region=ash-canyon&marker=building-57-179&floor=ground&item=tool-m16-24 (Code Red Crew. Each preset selects a number of layouts from the group. A single layout carries this marker.)
 
 Frame credits and original URLs are in stills.js. Unless a matching area is identified, the gallery presents the site, its surroundings or a labelled example. A frame taken in story mode or an older save may differ from the current Survival interior.
 
-## Ash Canyon · build 7
+## Ash Canyon · independently reported samples
 
 Kycko’s Interloper data for 7 February 2024 covers 100 saves in game version 2.27. The Angler’s Den rows report 17 searches with a prybar and 100 with matches. Climber’s Cave has 28 and 36 respectively. The southern overhang is listed separately in the source. These are counts of successful searches, independent of the number of items found. A perfect sample does not guarantee future finds.
 
 - [Study design and column key](https://steamcommunity.com/sharedfiles/filedetails/?id=3027092241)
 - [Ash Canyon table](https://images.steamusercontent.com/ugc/2348133277475265964/3FAC57ACF5C18AB77461B8E1A8B2B0641D5429EB/)
-
-Code Red Crew describes a six-layout group for the cabin. Depending on the preset, the active counts are 3, 2, 2, 1 and 1. Marker `tool-m16-24` occurs in one layout. Selection weights and any separate item roll are unknown. The atlas never derives percentages from these counts.
-
-- [Layout fields](https://github.com/Code-Red-Crew/TLDInteractiveMap/blob/6820a99e0b50fdfd13b00ba1b73397e7e3593dd9/src/data/schema.ts)
-- [Cabin data](https://github.com/Code-Red-Crew/TLDInteractiveMap/blob/6820a99e0b50fdfd13b00ba1b73397e7e3593dd9/src/data/interiors/ash-cabin-f.json)
 
 The outdoor sequence from the den to Broad Falls is a schematic. Player accounts support the order of the landmarks. The three existing images show the surrounding area. No dimensions, precise barrel coordinates or indoor photographs are inferred from them.
 

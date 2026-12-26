@@ -4,14 +4,17 @@
 
 ## RU
 
+Работаем с [сайтом для ПК](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=ru&view=world&pins=none). Адаптацию для телефонов и выпуск автономных пакетов отложили до завершения сайта.
+
 ### Ближайшие проверки
 
 1. Составить независимый набор точек и контуров. Начать с Пепельного каньона, входа в Логово рыбака, перехода к водопаду и станций осмотра. Сначала фиксировать наблюдения в игре и метод перевода координат, затем сопоставлять ID. Сохранить журнал и ссылки. В резервной копии есть инструмент для подготовки проверяемых замен.
 2. Перепроверить спорные материалы прежних сборок и условия использования. Отдельно проверить поддержку проекта. Не выдавать наличие ссылки или исходного файла за разрешение.
-3. Проверить работу на реальных телефонах и мониторах, включая 240 Гц. Сравнить время кадра при повороте, масштабировании, открытии здания и возврате в конец списка. Проверить доступность хранилища фото в мобильном Safari.
+3. На слабом и мощном ПК замерить задержку ввода и время кадра при наведении, повороте, масштабировании, открытии здания и прокрутке панелей. Сравнить мониторы 60–240 Гц. Зафиксировать CPU, GPU и память.
 4. Для каждой сложности собирать собственные наблюдения о находках и животных. Не смешивать смену стаи с шансом встретить её в конкретной точке.
-5. Сверить в игре точки зданий и входов для восьми меток r24. Отдельно подтвердить расположение хижины к северу от условного знака Логова рыбака. До проверки сохранять привязку к схеме и раздельные записи журнала.
+5. Сверить в игре девять зданий и их входы для 24 меток оборудования в r25. Отдельно подтвердить расположение хижины к северу от условного знака Логова рыбака. До проверки сохранять привязку к схеме и раздельные записи журнала.
 6. Для двух самых сложных режимов записать места находок молота с версией игры и сложностью. Возвращать метки по подтверждённым точкам, без автоматического переноса всего набора из других режимов.
+7. Сверить масштаб и рельеф по контрольным точкам, проверить берега и узкие переходы. Для ГЭС нужны наблюдения в обоих направлениях. Пунктир пока обозначает связь между выходами.
 
 ### Как собрать независимую карту
 
@@ -34,14 +37,17 @@
 
 ## EN
 
+The [desktop website](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=en&view=world&pins=none) comes first. Phone adaptation and offline packages will follow once the website is ready.
+
 ### Next checks
 
 1. Rebuild the spatial index and terrain from first-hand observations, starting with Ash Canyon, Angler’s Den, the approach to the falls and inspection stops. Record field measurements and grid calibration before matching stable IDs. Retain journal references and links. A staging tool is included in the private backup.
 2. Review earlier material, permissions and the terms for voluntary support separately. A credit or link does not establish permission.
-3. Measure frame times during rotation, zoom, entry and list return on physical phones and high refresh displays, including 240 Hz. Check photo storage in mobile Safari.
+3. Measure input delay and frame times during hover, rotation, zoom, entry and panel scrolling on low-end and high-end desktops. Compare 60–240 Hz displays and record CPU, GPU and memory use.
 4. Gather first-hand findings by preset. Pack rotation does not predict an encounter at a pin.
-5. Check the building positions and entrances used for the eight r24 fixture pins in game. Verify the cabin north of the Angler’s Den symbol separately. Keep the schematic anchors and separate journal IDs pending field checks.
+5. Check the nine buildings and their entrances used for the 24 fixture pins in r25 in game. Verify the cabin north of the Angler’s Den symbol separately. Keep the schematic anchors and separate journal IDs pending field checks.
 6. Collect hammer observations on the two hardest presets with game version and difficulty. Restore individual pins as they are verified without importing an entire easier preset.
+7. Calibrate scale and terrain against field landmarks. Inspect coastlines and narrow crossings. Check both directions at the dam. Dashed lines currently show connections between exits.
 
 ### Independent map options
 

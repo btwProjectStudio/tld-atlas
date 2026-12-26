@@ -4,9 +4,25 @@
 
 ## RU
 
-**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r24](https://github.com/btwProjectStudio/tld-atlas/commit/80e8238fce7ee451a0a570f14ac1799c40f13754) · `218b609872632c34`**
+**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=ru&view=world&pins=none) · [r25](https://github.com/btwProjectStudio/tld-atlas/commit/6fe5ed55e0e6850176e03d2c354e43761f56d3c6) · `cf4278124c3e9563`**
 
 [Условия использования](LICENSE) · [Инструкция](UPDATES.md#ru) · [Обратная связь](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Очередь](ROADMAP.md#ru) · [История до r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
+
+### Карта мира на ПК · r25
+
+[Развёртывание Pages](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51939022069) · [Изменения](https://github.com/btwProjectStudio/tld-atlas/compare/80e8238fce7ee451a0a570f14ac1799c40f13754...6fe5ed55e0e6850176e03d2c354e43761f56d3c6)
+
+- Наведите мышь на участок карты, его название или строку региона в списке. Подсветка повторяет внешний контур на схеме. Щелчок по территории открывает регион с текущими настройками видимости меток.
+- Подписи оставляют место у выходов и на выбранном маршруте. У ГЭС отдельно показаны выход через дверь и возвращение через окно. На пути в Пепельный каньон разделены пещера и пеший переход. Проверка 30 линий по 100 отрезков на каждую показала 0 ложных пересечений в сравнении с 3 в модели r24.
+- Ещё 16 значков оборудования ведут к соответствующим этажам в шести зданиях. Всего таких привязок 24 в девяти зданиях. Исходные идентификаторы сохранены. Основа привязки — существующие карточки и схема.
+
+**Проверки.** В Chromium при 1366 × 810 прошли 22 клика по территории и 22 по подписям при скрытых метках. В четырёх размерах окна от 1024 × 768 до 1920 × 1080 проверены русские и английские подписи, выбор региона и повороты 0°, 43° и 90°. Проверены 484 пары регионов, 6 790 комбинаций зоны, языка и сложности, журнал и 257 записей каталога, включая 22 записи о животных. Тестовые наблюдения учитывались раздельно по сложностям.
+
+**Нагрузка при наведении.** В окне 1920 × 1080 при 0° и 43° тест отправил по 12 серий из 8 движений мыши. Число обновлений координат за 96 событий снизилось с 96 до 12 в каждом случае. Полных перерисовок карты при этом не было в обеих версиях. Chromium работал без графического ускорения. По этим данным нельзя оценить FPS и задержку на реальном ПК.
+
+**Осталось проверить.** Масштаб, рельеф, проходы и привязки к зданиям требуют сверки с игрой. Пунктир показывает связи между выходами. Новых игровых замеров появления предметов или животных нет. В резервной копии сохранены исходники сайта, проверки и их результаты. После восстановления файлы сайта совпали с опубликованным деревом Git.
+
+В браузере с сохранённой r24 кнопка «Новая версия готова · обновить» переключила сайт на сборку 25. На сайте проверены обводка Загадочного озера, щелчок по суше вне подписи и возврат по Esc. Метки остались скрыты.
 
 ### Метки, касания и этажи · r24
 
@@ -86,9 +102,25 @@
 
 ## EN
 
-**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r24](https://github.com/btwProjectStudio/tld-atlas/commit/80e8238fce7ee451a0a570f14ac1799c40f13754) · `218b609872632c34`**
+**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=en&view=world&pins=none) · [r25](https://github.com/btwProjectStudio/tld-atlas/commit/6fe5ed55e0e6850176e03d2c354e43761f56d3c6) · `cf4278124c3e9563`**
 
 [Terms of use](LICENSE) · [Instructions](UPDATES.md#en) · [Feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Next steps](ROADMAP.md#en) · [History through r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
+
+### Desktop world map · r25
+
+[Pages deployment](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51939022069) · [Changes](https://github.com/btwProjectStudio/tld-atlas/compare/80e8238fce7ee451a0a570f14ac1799c40f13754...6fe5ed55e0e6850176e03d2c354e43761f56d3c6)
+
+- Hover over land, a label or a region in the list to outline the region on the sheet. Click land to open the region with the current pin visibility settings.
+- Labels leave room near exits and along the selected route. Separate lines show the outbound door and return window at the dam. The cave and the foot crossing into Ash Canyon have separate endpoints. Sampling 100 segments per curve found no false intersections among 30 curves, down from three in the r24 model.
+- Sixteen more equipment pins now open the matching floor in six buildings. This brings the total to 24 links across nine buildings. IDs are unchanged. The links use the existing cards and schematic map.
+
+**Checks.** All 22 land clicks and 22 label clicks passed at 1366 × 810 in Chromium with pins hidden. Checks covered Russian and English labels, region selection and 0°, 43° and 90° rotations in four window sizes from 1024 × 768 to 1920 × 1080. The suite covered 484 ordered region pairs, 6,790 combinations of zone, language and preset, journal persistence and 257 catalogue entries including 22 wildlife entries. Synthetic observations stayed separate by preset.
+
+**Hover workload.** At 1920 × 1080 the test sent 12 bursts of 8 mouse events at each of 0° and 43°. Coordinate updates fell from 96 to 12 for each 96-event sample. Neither version repainted the full map during hover. Headless Chromium ran with GPU acceleration disabled. Physical display FPS and input latency remain unmeasured.
+
+**Follow-up.** Scale, terrain, passages and fixture positions need in-game checks. Dashed lines indicate connections between exits. This release adds no field measurements of item or animal spawn rates. The development backup includes the site sources, tests and reports. The restored site matched the published Git tree.
+
+In a browser with cached r24, the update button loaded build 25. The live site outlined Mystery Lake on hover, opened it on a land click outside its label and returned to the world on Esc. Pins stayed hidden.
 
 ### Map pins, taps and floors · r24
 
@@ -169,8 +201,7 @@ Archived measurements in the r19 CHECKS.md cover separate changes. On a 4× thro
 ## SHA-256
 
 ```text
-6534a0104211d282ac05a058c3d4e10e5a4219a1905e561ddbea0bc7da2ad0dc  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r24.html
-2a5fb83fe055c7be9281ac4a71f3ee944680a096406d8395554ec26af272b9f4  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r24.zip
+f1639ddc3f78593c09f89f6d92c1336972d82ec11fd8c7afaab8f54315a50c04  BPS-Maps-web-r25.bundle
 ```
 
-[r23 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/993f2450854bbfa38bb8faef81880d884f0b02b6/STATUS.md#sha-256) · [r22 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a7cfce9e6e7e74f4fa0ffebc7b0a0b960472f5c4/STATUS.md#sha-256) · [r21 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a87fbf12e3da3177fd9ec733fbe34ea9e290946a/STATUS.md#sha-256)
+[r24 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/1d94343bc207f4a388e236ee7e64dfa99107ac56/STATUS.md#sha-256) · [r23 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/993f2450854bbfa38bb8faef81880d884f0b02b6/STATUS.md#sha-256) · [r22 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a7cfce9e6e7e74f4fa0ffebc7b0a0b960472f5c4/STATUS.md#sha-256) · [r21 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a87fbf12e3da3177fd9ec733fbe34ea9e290946a/STATUS.md#sha-256)

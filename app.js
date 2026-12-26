@@ -326,7 +326,16 @@ document.addEventListener('keydown',e=>{
  if(e.key==='-')zoom(.8);
  if(e.key==='0')resetCamera();if(e.key==='Home'){e.preventDefault();goHome()}
 });
-$('dialog').onclose=()=>{if(!$('dialog').open){lastOdds=null;siteReturn=null}syncURL();if(placing){placing=false;toolbar()}};
+$('dialog').onclose=()=>{
+ const d=$('dialog');
+ // A queued close can run after another dialog has already opened.
+ if(!d.open){
+  lastOdds=null;siteReturn=null;
+  if(d.querySelector('#siteRows')&&d.querySelector('#siteQuery'))d.replaceChildren();
+ }
+ syncURL();
+ if(placing){placing=false;toolbar()}
+};
 window.addEventListener('storage',e=>{if(e.key===prefix+'book'){book=loadBook();closePopup();render(true)}});
 // Keep cancellable wheel events off the scrollports and their ancestors.
 // The fixed title and side panel controls forward only their own wheel events.

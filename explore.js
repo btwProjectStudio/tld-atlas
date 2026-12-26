@@ -149,13 +149,20 @@ function siteList(){
  let local=[],other=[],shown=0,more=null;
  function append(amount){
   const end=Math.min(shown+amount,local.length+other.length);
+  // End and deep returns can add hundreds of rows at once.
+  if(end-shown>chunk)rows.classList.add("bulk");
   let html='';
   for(let i=shown;i<end;i++){
    if(!i&&local.length)html+=title(nameOf(region),local.length);
    if(i===local.length)html+=title(t('Другие регионы','Other regions'),other.length);
    const p=i<local.length?local[i]:other[i-local.length];
-   if(!markup.has(p.id))markup.set(p.id,row('enter:'+p.id,glyph(p.j||(under(p)?12:14)),`<b>${esc(label(p))}</b><small>${vicinityName(p)}${siteBadges(p)}</small>`,ico('next',16),profiles[p.id]?'surveyed':''));
-   html+=markup.get(p.id);
+   let text=markup.get(p.id);
+   if(!text){
+    text=row('enter:'+p.id,glyph(p.j||(under(p)?12:14)),`<b>${esc(label(p))}</b><small>${vicinityName(p)}${siteBadges(p)}</small>`,ico('next',16),profiles[p.id]?'surveyed':'');
+    // Cache common rows only. The rendered list already retains the rest.
+    if(markup.size<chunk*2)markup.set(p.id,text);
+   }
+   html+=text;
   }
   const keyboard=more&&document.activeElement===more;
   more?.remove();
@@ -191,12 +198,14 @@ function siteList(){
   if(shown&&here.length===local.length&&away.length===other.length&&
     here.every((p,i)=>p===local[i])&&away.every((p,i)=>p===other[i]))return;
   local=here;other=away;
-  rows.replaceChildren();more=null;shown=0;
+  rows.replaceChildren();rows.classList.remove("bulk");more=null;shown=0;
   if(local.length+other.length)append(depth);
   else rows.innerHTML=note(t('Нет совпадений','No matches'));
  }
  body.addEventListener('scroll',()=>{
-  if(more&&document.activeElement!==more&&body.scrollHeight-body.clientHeight-body.scrollTop<640)append(chunk);
+  if(!more||!body.isConnected||document.activeElement===more)return;
+  const left=body.scrollHeight-body.clientHeight-body.scrollTop;
+  if(left<640)append(chunk);
  },{passive:true});
  body.addEventListener('keydown',e=>{
   if(shown&&e.key==='End'&&e.target!==field){

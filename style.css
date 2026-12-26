@@ -502,7 +502,8 @@ button.endwalk{position:absolute;left:18px;top:82px;padding:8px 11px;background:
 .floor>.note{margin:5px 0 10px}
 
 #siteFilters,#oddsGroups{margin-top:10px}
-#siteRows .row,#oddRows .row{content-visibility:auto;contain-intrinsic-size:auto 56px}
+#siteRows .row{contain:layout style paint}
+#siteRows.bulk .row,#oddRows .row{content-visibility:auto;contain-intrinsic-size:auto 56px}
 #siteRows small,#oddRows small{line-height:1.35}
 @media (max-width:420px){.rateGrid{font-size:11px}.rateGrid td,.rateGrid th{padding:7px 3px;overflow-wrap:anywhere}}
 

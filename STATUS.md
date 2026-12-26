@@ -15,6 +15,12 @@
 - GitHub Pages [развёртывание](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51919110443) завершилось успешно. В браузере проверены прямая ссылка Логова рыбака, таблица монтировки, штатное предложение обновления и переход из r18 на сборку 19.
 - Следом: более широкий аудит прав и источников, ответ на обращение (черновик до согласования), длинные списки End/возврат, реальные GPU/дисплеи/телефоны. Бета, руководство Steam и платежи не изменены.
 
+### Локальная r20 · `3d460ef8aaa31805` · не опубликована
+
+- End/возврат в списке зданий: Chromium 158, 1366×820 RU, CPU ×4, GPU отключён, 566 строк, по шесть прогонов r19/r20/r20/r19. Медиана до второго rAF: End 285,5 → 121,5 мс; открытие последней карточки 75 → 58,5 мс; возврат 317 → 120 мс. Один End 301 мс. Это не физическая задержка вывода. Проверены 11 фильтров/запросов, 9 возвратов в середину и Tab, отклонение ≤1 CSS px.
+- Добавлена локальная диагностика интервалов относительно медианы покоя, ввода до rAF и длинных задач при поддержке API. Уточнены семь подсказок к рецептам RU/EN, не назначены неподтверждённые этажи и координаты. Полная оговорка о независимом фан-проекте. Интеграционные тесты, миграция двух профилей r19 и 22 региона офлайн — PASS. Исходная дельта, сырые измерения, точка продолжения и SHA-256 сохранены отдельно в Library, новая публичная упаковка не создана.
+- Более широкий аудит выявил неустановленный объём разрешений на наследованную геометрию, сторонние изображения и компиляции данных. Нужно проверить источники и условия использования, включая [правила Hinterland](https://www.hinterland.com/innovation-and-intellectual-property-rights). До решения не распространяем новую сборку. Опубликованная r19, бета, руководство Steam и текущие способы поддержки остаются без изменений.
+
 ## EN
 
 **26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r19](https://github.com/btwProjectStudio/tld-atlas/commit/b6b58b50ddaea3e9faa06b2150c315958f4c9168) · `8a4c3e2dd627311b`**
@@ -27,6 +33,12 @@
 - PASS: two r18 profiles migrated, deep links, Esc, 43° camera, catalogue, filters, return, language, 143 gallery images, 1407 stops, five difficulties, all 22 regions offline, 16 rapid reopens. ZIP and standalone HTML checksum-verified; three Library backup files saved in BPS MAPS. Raw measurements and scripts included in ZIP.
 - GitHub Pages [deployment](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51919110443) succeeded. Live browser verified Angler's Den deep link, prybar table, update prompt and transition from r18 to build 19.
 - Next: broader rights and provenance audit, prepare factual reply for review, long-list End/return, real GPU/displays/phones. Beta, Steam guide and payments unchanged.
+
+### Local r20 · `3d460ef8aaa31805` · not deployed
+
+- Building list End/return: Chromium 158, 1366×820 RU, CPU throttled 4×, GPU disabled, 566 rows, six trials each in r19/r20/r20/r19 order. Median to second rAF: End 285.5 → 121.5 ms; open last card 75 → 58.5 ms; return 317 → 120 ms. One End took 301 ms. Not physical display latency. 11 filter/query checks and 9 mid-list returns with Tab, drift ≤1 CSS px.
+- Local diagnostics add intervals relative to the idle median, input-to-rAF and long tasks when supported. Seven RU/EN recipe hints clarified without unconfirmed floor or coordinate placement. Full independent-fan-project notice. Integrated checks, two r19 test profiles upgraded and 22 regions offline — PASS. Source delta, raw measurements, checkpoint and SHA-256 saved privately in Library; no new public package produced.
+- Wider provenance review found undocumented permission scope for inherited geometry, third-party images and data compilations. Review sources and conditions, including [Hinterland's guidelines](https://www.hinterland.com/innovation-and-intellectual-property-rights). New distribution paused pending resolution. Published r19, beta, Steam guide and existing support methods unchanged.
 
 ## SHA-256
 

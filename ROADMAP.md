@@ -14,9 +14,9 @@
 4. Для каждой сложности собирать собственные наблюдения о находках и животных. Не смешивать смену стаи с шансом встретить её в конкретной точке.
 5. Сверить в игре девять зданий и их входы для 24 меток оборудования в r25. Отдельно подтвердить расположение хижины к северу от условного знака Логова рыбака. До проверки сохранять привязку к схеме и раздельные записи журнала.
 6. Для двух самых сложных режимов записать места находок молота с версией игры и сложностью. Возвращать метки по подтверждённым точкам, без автоматического переноса всего набора из других режимов.
-7. Сверить масштаб и рельеф у Вырубки и Домиков у озера. Пройти узкие места в обоих направлениях, отдельно проверить ГЭС. Добавлять линию тропы только после замера поворотов и проверки препятствий. До этого сохранять номера и описание остановок.
-8. Проверить Хижину зверолова и соседние постройки по наблюдениям в игре. Различать разные здания с общим именем и несколько подписей одного объекта. Сохранить доступ к старым записям. Проверить оставшиеся значки во всех регионах.
-9. Сопоставить берег острова Анна, порт, депо и подходы к тросу с собственными замерами. Сохранять отдельную схему железной дороги до калибровки. Сравнить географические подписи с текущим экраном игры на RU и EN.
+7. Проверить с игровыми замерами спорные места на дорогах. Начать с шахты Лэнгстон и Вечного водопада, Отрезанного перевала и моста у Елового водопада. Для каждого разрыва записать оба конца и повороты. По этим данным уточнить дороги, ручьи и обрывы. Маршруты между метками исключены.
+8. Сверить в игре 11 мостов и эстакад, оба берега и пригодность переходов. Проверить пересечения железной дороги с водой на Загадочном озере, в Одинокой топи, на Перевале странствий, в Порт-Ремнанте, Ущелье и на Дальней ж/д ветке. Отдельно проверить Вырубку, Домики у озера, Хижину зверолова и другие одноимённые постройки.
+9. Собрать собственные ориентиры порта, депо, разъездов и троса на острове Анна. Сверить берег и границы шести участков. Вносить предметы в эти области только с подтверждёнными координатами и сложностью. Сохранять существующие ссылки и записи игроков.
 
 ### Как собрать независимую карту
 
@@ -49,9 +49,9 @@ The [desktop website](https://btwprojectstudio.github.io/tld-atlas/?region=myste
 4. Gather first-hand findings by preset. Pack rotation does not predict an encounter at a pin.
 5. Check the nine buildings and their entrances used for the 24 fixture pins in r25 in game. Verify the cabin north of the Angler’s Den symbol separately. Keep the schematic anchors and separate journal IDs pending field checks.
 6. Collect hammer observations on the two hardest presets with game version and difficulty. Restore individual pins as they are verified without importing an entire easier preset.
-7. Calibrate scale and relief around Clearcut and Lake Cabins. Test narrow passages and the dam in both directions. Restore paths only after surveying bends and obstacles. Keep numbered landmarks and text until then.
-8. Verify Trapper’s Homestead and nearby structures in game. Distinguish separate buildings that share a name from redundant labels. Preserve earlier records and review the remaining symbols across regions.
-9. Survey Anna Island’s shoreline, port, depots and rope access. Keep the rail diagram separate pending calibration. Compare geographic captions against current Russian and English in-game screens.
+7. Survey road gaps around Langston Mine and the waterfall, Sundered Pass and Spruce Falls Bridge. Record both ends and bends in game to refine roads, water and cliffs. Pin-to-pin routing is out of scope.
+8. Verify 11 bridge and trestle spans, both banks and crossing conditions. Check rail and water overlaps in Mystery Lake, Forlorn Muskeg, Transfer Pass, Port Remnant, the Ravine and Far Range Branch Line. Check Clearcut, Lake Cabins, Trapper’s Homestead and buildings with duplicate names.
+9. Collect original reference points for the port, depots, junctions and rope on Anna Island. Calibrate the shoreline and six section boundaries. Require confirmed coordinates and difficulty before adding loot. Keep existing links and journal records intact.
 
 ### Independent map options
 

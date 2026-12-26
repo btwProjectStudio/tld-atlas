@@ -4,9 +4,23 @@
 
 ## RU
 
-**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=ru&view=world&pins=none) · [r26](https://github.com/btwProjectStudio/tld-atlas/commit/aeb12154ad23fe34571f2dc3b1220854a42a6554) · `002d2b1ea6602226`**
+**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=ru&view=world&pins=none) · [r27](https://github.com/btwProjectStudio/tld-atlas/commit/48084a63827c0cccf4ff36295362e4511393e4ef) · `24fe98bfbbe66a4c`**
 
 [Условия использования](LICENSE) · [Инструкция](UPDATES.md#ru) · [Обратная связь](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Очередь](ROADMAP.md#ru) · [История до r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
+
+### Дороги, вода и участки острова Анна на ПК · r27
+
+[Развёртывание Pages](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51947753732) · [Изменения](https://github.com/btwProjectStudio/tld-atlas/compare/aeb12154ad23fe34571f2dc3b1220854a42a6554...48084a63827c0cccf4ff36295362e4511393e4ef) · [Зона заражения](https://btwprojectstudio.github.io/tld-atlas/?region=zone-of-contamination&lang=ru&view=detail&pins=none) · [Мост у Елового водопада](https://btwprojectstudio.github.io/tld-atlas/?region=mountain-town&lang=ru&view=detail&pins=none&point=l655) · [Остров Анна](https://btwprojectstudio.github.io/tld-atlas/?region=anna-island&lang=ru&view=detail&pins=none)
+
+- Убраны все 26 местных маршрутов, номера остановок, кнопки и линии между метками. Старый параметр `walk` игнорируется. Остались переходы между регионами и участками Анны. Метки, значки мест и записи осмотра зданий сохранены.
+- Вода следует 327 существующим контурам. Убрана 51 вспомогательная линия ручьёв, включая прямые у шахты Лэнгстон. На обзоре местные дороги появляются при приближении. У дорог есть полотно и обочины, у рельсов — основание. При недостатке данных оставлены разрывы. Значки семи дорожных и четырёх железнодорожных мостов и эстакад привязаны к центрам пролётов на схеме.
+- Названия Большого Медведя и Дальнего края идут вдоль берега, увеличенная подпись океана изгибается над водой. На острове Анна можно выбрать любой из шести участков, найти его по номеру и поделиться ссылкой. От 5 до 6 по рельсам путь идёт через 4. Для прямого перехода включите трос. Карта порта с 124 метками доступна отдельно.
+
+**Проверка геометрии.** На r26 контуры скал задевали 13 из 23 исходных дорожных линий, 2 из 15 железнодорожных и 23 из 51 линии ручьёв. На r27 взяты 67 945 проб вдоль осей 52 фрагментов дорог и 17 фрагментов рельсов. Попаданий в скалы не найдено. Дороги пересекают воду только у пролётов с допуском в четыре единицы карты. Проверены клики по 11 мостам и эстакадам. У остальных 564 обычных ориентиров координаты не изменились.
+
+**Проверки в Chromium.** Обе темы на 22 картах, повороты 0°, 43° и 90°, 484 пары регионов, 98 сочетаний для острова Анна, 6 790 состояний карточек, поиск и журнал. Обновление с r26 на локальном сервере сохранило записи и удалило старый модуль маршрутов из кэша. В обеих сборках при 0° и 43° на 96 синтетических событий мыши пришлось по 12 обновлений координат без полной перерисовки. Аппаратное ускорение отключено. FPS и задержка на реальных ПК не измерялись.
+
+**Осталось проверить в игре.** В первую очередь нужны собственные замеры у шахты, концов дорог, 11 мостов и пересечений рельсов с водой на шести листах, включая Одинокую топь. Берег и границы участков Анны условны. Проверка рисунка не подтверждает точность рельефа или проходимость. [Следующие задачи](ROADMAP.md#ru).
 
 ### Подписи, скалы и ориентиры на ПК · r26
 
@@ -116,9 +130,23 @@
 
 ## EN
 
-**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=en&view=world&pins=none) · [r26](https://github.com/btwProjectStudio/tld-atlas/commit/aeb12154ad23fe34571f2dc3b1220854a42a6554) · `002d2b1ea6602226`**
+**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=en&view=world&pins=none) · [r27](https://github.com/btwProjectStudio/tld-atlas/commit/48084a63827c0cccf4ff36295362e4511393e4ef) · `24fe98bfbbe66a4c`**
 
 [Terms of use](LICENSE) · [Instructions](UPDATES.md#en) · [Feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Next steps](ROADMAP.md#en) · [History through r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
+
+### Desktop roads, water and Anna Island sections · r27
+
+[Pages deployment](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51947753732) · [Changes](https://github.com/btwProjectStudio/tld-atlas/compare/aeb12154ad23fe34571f2dc3b1220854a42a6554...48084a63827c0cccf4ff36295362e4511393e4ef) · [Zone of Contamination](https://btwprojectstudio.github.io/tld-atlas/?region=zone-of-contamination&lang=en&view=detail&pins=none) · [Spruce Falls Bridge](https://btwprojectstudio.github.io/tld-atlas/?region=mountain-town&lang=en&view=detail&pins=none&point=l655) · [Anna Island](https://btwprojectstudio.github.io/tld-atlas/?region=anna-island&lang=en&view=detail&pins=none)
+
+- Removed all 26 local itineraries, numbered waypoints, related controls and lines between pins. The old `walk` parameter is ignored. Routing still connects regions and Anna Island sections. Place pins, site checks and journal entries remain available.
+- Water follows 327 existing contours. All 51 auxiliary stream lines are gone, including the straight joins near Langston Mine. Local roads appear as you zoom in. Roads have shoulders, rails have a track bed and gaps remain where the alignment is uncertain. Seven road and four rail bridge or trestle symbols now sit on their drawn spans.
+- Great Bear Island and Far Territory follow the coast. The larger Pacific Ocean label curves across open water. Select, search or share each of six Anna Island sections. The rail journey from 5 to 6 goes via 4. Allow the rope for a direct link. The separate port map keeps its 124 pins.
+
+**Geometry checks.** In r26, 13 of 23 road lines, 2 of 15 rail lines and 23 of 51 stream lines touched cliff contours. In r27 there were no cliff hits among 67,945 samples along 52 road and 17 rail segments. Roads crossed water only at decks within a tolerance of four map units. Clicks on all 11 spans passed. The other 564 ordinary landmark positions stayed the same.
+
+**Chromium checks.** Both themes across 22 maps, 0°, 43° and 90° rotations, 484 region pairs, 98 Anna Island route combinations, 6,790 card states, search and journal checks passed. The local update from r26 preserved entries and retired the previous routing module from the browser cache. In both builds, 96 synthetic mouse events at each of 0° and 43° resulted in 12 coordinate updates without a full map repaint. Hardware acceleration was disabled. Physical input latency and real PC frame rates remain unmeasured.
+
+**Field work.** Priorities include collecting original measurements at the mine, road gaps, the 11 spans and rail overlaps with water on six sheets, including Forlorn Muskeg. The Anna shoreline and section boundaries are schematic. Drawing checks cannot establish exact terrain or in-game passage conditions. [Next steps](ROADMAP.md#en).
 
 ### Desktop captions, cliffs and landmarks · r26
 
@@ -229,7 +257,7 @@ Archived measurements in the r19 CHECKS.md cover separate changes. On a 4× thro
 ## SHA-256
 
 ```text
-b485856d9b16842cd0afda4dfab173184cd9dd0347330a8d303b2cce83ef000a  BPS-Maps-web-r26.bundle
+ec3e6056424e6a55cce19260b63fa875de9f960623df096e16f849a2920dadfc  BPS-Maps-web-r27.bundle
 ```
 
-[r25 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/5b8d41d5504009524eb654f419c3acedad82dbc7/STATUS.md#sha-256) · [r24 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/1d94343bc207f4a388e236ee7e64dfa99107ac56/STATUS.md#sha-256) · [r23 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/993f2450854bbfa38bb8faef81880d884f0b02b6/STATUS.md#sha-256) · [r22 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a7cfce9e6e7e74f4fa0ffebc7b0a0b960472f5c4/STATUS.md#sha-256) · [r21 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a87fbf12e3da3177fd9ec733fbe34ea9e290946a/STATUS.md#sha-256)
+[r26 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/6b7c0542350ec91a2437e539b800f6879bff3ce9/STATUS.md#sha-256) · [r25 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/5b8d41d5504009524eb654f419c3acedad82dbc7/STATUS.md#sha-256) · [r24 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/1d94343bc207f4a388e236ee7e64dfa99107ac56/STATUS.md#sha-256) · [r23 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/993f2450854bbfa38bb8faef81880d884f0b02b6/STATUS.md#sha-256) · [r22 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a7cfce9e6e7e74f4fa0ffebc7b0a0b960472f5c4/STATUS.md#sha-256) · [r21 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a87fbf12e3da3177fd9ec733fbe34ea9e290946a/STATUS.md#sha-256)

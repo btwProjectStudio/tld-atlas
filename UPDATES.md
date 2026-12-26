@@ -4,6 +4,14 @@
 
 ## RU
 
+### Карта мира и остров Анна на ПК
+
+На карте мира выберите [«Остров Анна»](https://btwprojectstudio.github.io/tld-atlas/?region=anna-island&lang=ru&view=detail&pins=none). Нажмите на участок или найдите его по номеру. На [участке 5](https://btwprojectstudio.github.io/tld-atlas/?region=anna-track-5&lang=ru&view=detail&pins=none) нажмите «Маршрут отсюда». По рельсам путь к участку 6 проходит через 4. С вариантом «Можно по тросу» доступен прямой переход. Участки показаны условно. У [Порт-Ремнанта](https://btwprojectstudio.github.io/tld-atlas/?region=port-remnant&lang=ru&view=detail&pins=none) своя карта с метками.
+
+### Дороги и вода
+
+Откройте [Зону заражения](https://btwprojectstudio.github.io/tld-atlas/?region=zone-of-contamination&lang=ru&view=detail&pins=none) и приблизьте карту. Серые полосы с обочинами обозначают дороги. Цвет воды следует контурам водоёмов. Линии обрываются там, где продолжение не подтверждено. Символ моста показывает центр пролёта на схеме. Проходимость проверяйте в игре. Маршрут можно построить между регионами или участками Анны. Метки внутри региона остаются самостоятельными.
+
 ### Как быстро найти здание
 
 На [Загадочном озере](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=mystery-lake) откройте «Здания и пещеры». Выберите «С моими фото» или «Планы». Фильтр фотографий покажет только объекты с добавленными вами снимками. Первыми идут места текущего региона. Прокрутите список вниз или нажмите «Показать ещё». Если пользуетесь клавиатурой, нажмите End на строке, чтобы сразу перейти к последнему объекту. Вернувшись из карточки через «Все объекты», вы увидите ту же строку и фильтр.
@@ -14,7 +22,7 @@
 
 ### Обратный путь без повторного выбора регионов
 
-Во вкладке «Маршрут» выберите начало и конец пути. Нажмите «Поменять местами». Открытые подсказки по ориентирам останутся на месте. Повторный Enter вернёт исходное направление. Если вы меняете уже показанный маршрут, старая линия исчезнет. Нажмите «Показать маршрут», когда закончите выбор.
+Во вкладке «Маршрут» выберите начало и конец пути. Нажмите «Поменять местами». Повторный Enter вернёт исходное направление. Если вы меняете уже показанный маршрут, старая линия исчезнет. Нажмите «Показать маршрут», когда закончите выбор.
 
 ### Переключение фильтров с клавиатуры
 
@@ -52,6 +60,14 @@
 
 ## EN
 
+### World map and Anna Island on desktop
+
+Select [Anna Island](https://btwprojectstudio.github.io/tld-atlas/?region=anna-island&lang=en&view=detail&pins=none) on the world map. Choose a section or search by number. In [Section 5](https://btwprojectstudio.github.io/tld-atlas/?region=anna-track-5&lang=en&view=detail&pins=none), choose Plan from here. The rail trip to Section 6 goes via Section 4. Allow rope adds a direct link. Boundaries are schematic. [Port Remnant](https://btwprojectstudio.github.io/tld-atlas/?region=port-remnant&lang=en&view=detail&pins=none) has a separate map with its own pins.
+
+### Roads and water
+
+Open the [Zone of Contamination](https://btwprojectstudio.github.io/tld-atlas/?region=zone-of-contamination&lang=en&view=detail&pins=none) and zoom in. Gray bands with shoulders represent roads. Water follows mapped contours. Gaps indicate unconfirmed stretches. Bridge symbols mark the centre of each drawn span. Check crossing conditions in game. Plan routes between regions or Anna sections. Individual pins within a region stay separate.
+
 ### Find a building
 
 Open Sites & caves in [Mystery Lake](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=mystery-lake) and choose With my photos or Plans. The photo filter lists only sites where you added pictures. Local sites appear first. Scroll down or select Show more. Press End on a row to reach the last site. Returning from a card restores your row and filter.
@@ -62,7 +78,7 @@ Search for `lake` and use Tab to reach a result under Places. Press Enter to ope
 
 ### Planning the return trip
 
-Choose your start and destination in Route, then select Swap endpoints. The local trails list stays open. Press Enter again to restore the original direction. Changing a displayed route clears its old line. Select Show route when you are ready.
+Choose your start and destination in Route, then select Swap endpoints. Press Enter again to restore the original direction. Changing a displayed route clears its old line. Select Show route when you are ready.
 
 ### Using filters with a keyboard
 

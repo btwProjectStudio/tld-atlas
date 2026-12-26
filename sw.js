@@ -12,17 +12,13 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key!==store&&key.startsWith(prefix))await caches.delete(key);
+ // Retire only the older, optional remote-image cache for this application.
+ // Personal photos live in IndexedDB. Other paths on this origin are independent.
+ await caches.delete('bps-captures:'+new URL(root).pathname);
  await self.clients.claim();
 })()));
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);
- if(req.method==='GET'&&req.destination==='image'&&u.origin!==self.location.origin){
-  event.respondWith((async()=>{
-   const saved=await caches.match(req,{cacheName:'bps-captures:'+new URL(root).pathname});
-   return saved||fetch(req);
-  })());
-  return;
- }
  if(req.method!=='GET'||!req.url.startsWith(root))return;
  u.search='';u.hash='';
  const url=u.href===root?root+'index.html':u.href;

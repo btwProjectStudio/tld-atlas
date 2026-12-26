@@ -22,12 +22,6 @@ function wildlife(l){
  `<div class="densities">${rows.map((n,i)=>`<div><span>${animalName()[i]}</span><i aria-hidden="true">${[1,2,3,4].map(v=>`<b class="${v<=n?'lit':''}"></b>`).join('')}</i><strong>${densityName(n)}</strong></div>`).join('')}</div>`+
  note(t('Шкала показывает частоту появления в обычных настройках. Число животных в конкретной зоне зависит от дня и мира. У пумы свои территории, если она включена.','The bars compare standard settings. Actual numbers vary with the day and the save. Cougars have their own territories if enabled.'));
 }
-const bedArea={
- 655:['У моста через Еловый водопад','Spruce Falls vicinity'],131:['Офис в парке Милтона','Milton Park office'],170:['Вагон у погрузочной площадки','Railcar by Train Loading Area'],602:['Засидка у пещеры Алана','Blind near Alan’s Cave'],654:['Снаружи у выхода с плотины','Outside the dam exit'],659:['Площадка и пещера у Туманного водопада','Misty Falls picnic area and cave'],385:['Пещера Скраффи','Scruffy’s cave'],224:['Территория завода «Последнее пристанище»','Last Resort Cannery grounds']
-};
-const extraRates=[
- [14,47,'Внутренний блок тюрьмы','Prison interior'],[12,24,'Пещера на острове','Island cave'],[11,100,'Ледяная пещера с волком','Ice cave with the wolf'],[3,9,'Пещера у тайника выживальщика','Cave near the prepper cache'],[5,7,'Засидка у места крушения','Hunter’s blind near the crash']
-];
 function cacheNote(l){
  return t(l<3?'Полные тайники выживальщиков · 3 из 9':'Полные тайники выживальщиков · 0 из 9',l<3?'Stocked prepper caches · 3 of 9':'Stocked prepper caches · 0 of 9');
 }
@@ -39,7 +33,7 @@ function insights(l,k=0){
  note(t('Доля среди девяти обычных бункеров при старте. Заброшенный тайник в Отрадной долине в расчёт не входит.','Share of the nine regular bunkers at the start. The abandoned cache in Pleasant Valley is separate.'))+
  `<div class="split intel"><b>${t('Готовые ножи, топоры, винтовки и револьверы','Standard knives, hatchets, rifles and revolvers')}</b><strong>${hard?'0%':t('Возможны','Possible')}</strong></div>`+
  note(t('Ракетница доступна на всех пяти сложностях. Технический рюкзак и кошки в Золотой шахте имеют фиксированное место.','The distress pistol is available on all five presets. The technical backpack and crampons have fixed spawns in the Gold Mine.')):'')+
- sampleIndex(k);
+ inspectionDirectory(k);
 }
 function levels(returnTo=false){
  returnSite=returnTo;
@@ -47,7 +41,7 @@ function levels(returnTo=false){
  dialog(t('Сложность','Difficulty'),note(t('Режим сохраняется для текущего прохождения. Выберите строку, чтобы сравнить добычу и животных.','The setting is saved per run. Pick a row to compare loot and wildlife.'))+
  experience.map((x,i)=>row('level:'+i,'<em>'+('I II III IV V'.split(' ')[i])+'</em>',`<b>${x[lang]}</b><small>${x[lang+2]}</small>`,l===i?ico('check'):'',l===i?'current':'')).join('')+
  (returnTo?btn('returnfloor','back',label(viewing),'link'):'')+
- oddsButton(returnTo?'site':'')+(l===3?regionSample(returnTo&&viewing?viewing.k:region,returnTo?'site':''):'')+insights(l)+commonChances(l)+regionalSurvey()+wildlife(l)+btn('close','check',t('Готово','Done'),'accent'));
+ oddsButton(returnTo?'site':'')+insights(l)+commonChances(l)+regionalSurvey()+wildlife(l)+btn('close','check',t('Готово','Done'),'accent'));
 }
 function pointFacts(o){
  const stories={

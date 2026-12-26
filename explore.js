@@ -27,66 +27,63 @@ const zones={
 // Zone checklists show places to search. Only fixed fittings and sourced
 // candidates below are called out explicitly. No synthetic room spawn rates.
 const profiles={};
-function define(ids,layout,poss=[],pct=null){
+function define(ids,layout){
  for(const i of ids)profiles['l'+i]={layout:layout.split('|').map(v=>{
   const [key,...fixed]=v.split(' ');return {key,fixed:fixed.map(Number)};
- }),poss:[...poss],pct};
+ })};
 }
-define([181],'lower 28 26|upper 25 26',[82],53);
-define([192,196],'main 25 26 28 29',[86]);
-define([174],'main 25 26',[54,85,87]);
-define([166,165],'entrance 29|machine 26|bench 28',[85]);
+define([181],'lower 28 26|upper 25 26');
+define([192,196],'main 25 26 28 29');
+define([174],'main 25 26');
+define([166,165],'entrance 29|machine 26|bench 28');
 profiles.l166.layout.push({key:'spillway',fixed:[]});
-define([168],'site',[87]);
-define([93],'lower 26|upper 25|cellar 28',[82],54);
-define([96],'shop 28 79|yard',[87]);
-define([110],'forge 79|upper 25',[84]);
-define([111],'site',[84]);
-define([105],'site',[84]);
-define([116],'main 25',[86]);
+define([168],'site');
+define([93],'lower 26|upper 25|cellar 28');
+define([96],'shop 28 79|yard');
+define([110],'forge 79|upper 25');
+define([111],'site');
+define([105],'site');
+define([116],'main 25');
 define([118],'office|vault');
 
 
-define([222],'site',[82]);
-define([224],'site',[87,82],44);
+define([222],'site');
+define([224],'site');
 define([229],'shop 80 81 28 26|lounge');
 
-define([241],'mine',[82,87],53);
-define([249],'site',[54]);
-define([250],'site',[84,87]);
-define([256],'main',[84,85,87]);
-define([265],'main',[85]);
-define([617],'shop 28 26 25',[84,87]);
-define([288],'main 25 26 28',[84,54]);
+define([241],'mine');
+define([249],'site');
+define([250],'site');
+define([256],'main');
+define([265],'main');
+define([617],'shop 28 26 25');
+define([288],'main 25 26 28');
 define([292],'mine 28 25 26');
 define([324,329],'lower 26|upper 25|cellar 28');
-define([325],'cellar 28',[86]);
+define([325],'cellar 28');
 define([344],'hall 25|kitchen 26|office');
-define([372],'store|garage 28 26 25',[84,54,87]);
-define([388],'mine',[83]);
-define([390],'site|upper|lower',[84,87,82],22);
+define([372],'store|garage 28 26 25');
+define([388],'mine');
+define([390],'site|upper|lower');
 define([394],'deck 25|hold 79');
 define([398],'main 25 26');
 
-define([67],'site',[82],32);
-define([68],'site',[82],32);
-define([71],'hangar 28|cellar 79|upper',[87]);
+define([67],'site');
+define([68],'site');
+define([71],'hangar 28|cellar 79|upper');
 define([73],'cellar 79');
-define([38],'site',[87]);
-define([32],'mine',[83,85]);
-define([404],'site',[82,54]);
-define([403,401],'site',[82]);
-define([672],'site',[83,84,54]);
+define([38],'site');
+define([32],'mine');
+define([404],'site');
+define([403,401],'site');
+define([672],'site');
 define([298],'main 25 26');
-define([308],'main 26',[93]);
-define([353],'main 25 26',[93]);
-define([129],'site',[82],8);
-define([659],'site',[82],29);
-define([260],'site',[93,84,85]);
-define([296],'site',[54]);
-for(const [id,spec] of Object.entries(profiles)){
- if([68,93,96,229,256,288,292,390,617,672].includes(+id.slice(1)))spec.poss.push(93);
-}
+define([308],'main 26');
+define([353],'main 25 26');
+define([129],'site');
+define([659],'site');
+define([260],'site');
+define([296],'site');
 const recipeSites={
  71:['Каша «Камбер»','Camber Flight Porridge'],
  93:['Пирог «Брейерхаус»','Breyerhouse Pie'],
@@ -96,21 +93,21 @@ const recipeSites={
  410:['Суп из китового мяса','Whale soup'],
  398:['Рыбные котлеты','Coastal Fishcakes']
 };
-define([385],'main',[82],24);
-define([655],'site',[82],3);
-define([131],'site',[82],13);
-define([170],'site',[82],18);
-define([602],'site',[82],22);
-define([654],'yard',[82],22);
+define([385],'main');
+define([655],'site');
+define([131],'site');
+define([170],'site');
+define([602],'site');
+define([654],'yard');
 define([119],'lower 26|upper 25');
 define([115],'main 28');
 define([7],'main 25 26');
 define([23],'main 25 26 29');
 define([13],'main 25');
-define([56],'main 25 26',[82],36);
-define([231],'main 25 26',[82],32);
-define([126],'kitchen 26|cabin 25|yard 28',[54,87]);
-define([130],'store',[84,82],22);
+define([56],'main 25 26');
+define([231],'main 25 26');
+define([126],'kitchen 26|cabin 25|yard 28');
+define([130],'store');
 define([0,21,114,134,178,234,391,408,411,413,414,415,651,652,747,748],'site');
 define([22],'main 26|yard 28 26');
 define([399,402,410,632,628],'main 25 26');
@@ -120,8 +117,7 @@ define([124,187,198],'yard');
 profiles.l404.layout.push({key:'upper',fixed:[25,26,28]});
 const cacheIDs=[113,120,162,194,202,244,279,312,316];
 define(cacheIDs,'main');
-define([516],'garage',[54,82]);define([455],'site',[82]);define([102,671,159],"site",[84]);define([98,99,122,133,321,335,336,342,365,379],"site",[87]);define([144,157,176,304,370,625],"site",[54]);define([173],"site",[54,85]);define([9],"main",[54]);define([5],"site",[54,82]);profiles.l168.poss.push(54);profiles.l170.poss.push(87);profiles.l130.poss.push(87);
-// Register additional structures before building the regional directory.
+define([516],'garage');define([455],'site');define([102,671,159],"site");define([98,99,122,133,321,335,336,342,365,379],"site");define([144,157,176,304,370,625],"site");define([173],"site");define([9],"main");define([5],"site");// Register additional structures before building the regional directory.
 define([373,209,272,620,75,381,95,318,33,36,37,43,454,567,213,125,228,612,613,690,549,550,551,552,603,604,664,665,666,667,668,669,670,323,158,205,72,218,326,565,566,561,562,563,622,564,592,621,560,559],'site');
 const variants={165:46,166:46,372:102};
 const buildings=/\b(office|forestry lookout|house|cabin|cabins|residence|garage|lodge|store|shed|workshop|control tower|weather station|church|dam|warehouse|warehouses|hut|huts|prepper cache|hangar|trailer|trailers|bunkhouse|bunkhouses|barn|barns|lighthouse|terminal|farmhouse|basement|power plant|cottage|bunker|depot|train station|bank|credit union|shelter|homestead)\b/i;
@@ -134,14 +130,18 @@ function siteBadges(p){
  const areas=profiles[p.id]?.layout||[{key:'site'}];
  const count=areas.filter(a=>guideOf(p,a)).length;
  const photos=captures[p.id]?.length||0;
- const label=photos&&captures[p.id].every(a=>/пример/i.test(a[3]))?t('Примеры','Examples'):t('Кадры','Shots');
+ const label=t('Мои фото','My photos');
  return (count?' · '+t('Схемы','Plans')+' '+count:'')+(photos?' · '+label+' '+photos:'');
 }
 const siteTerms=new Map();
+// Forward a storage refresh to the current list only. Detached lists own their listeners.
+if(typeof document!=='undefined')document.addEventListener('photoschanged',()=>{
+ if($('dialog')?.open)$('siteQuery')?.dispatchEvent(new Event('refreshphotos'));
+});
 function siteList(){
  const back=$('findSlot')&&siteReturn?.region===region?siteReturn:null;
  let tab=back?.tab||0;
- const options=[t('Все','All'),t('Несколько зон','Multi-zone'),t('С фото','Photos'),t('Планы','Plans')];
+ const options=[t('Все','All'),t('Несколько зон','Multi-zone'),t('С моими фото','With my photos'),t('Планы','Plans')];
  const named=sites[region],remote=K.filter(k=>k!==region).flatMap(k=>sites[k]);
  dialog(t('Здания и пещеры','Buildings and caves'),`<input type="search" autocomplete="off" id="siteQuery" placeholder="${t('Поиск по острову','Search island')}" aria-label="${t('Поиск зданий','Search buildings')}">`+note(t('Сначала показан выбранный регион. Введите название места или региона для поиска по всей карте.','The current region appears first. Search for a location or region to look across the map.'))+'<div id="siteRows"></div>');
  const field=$('siteQuery'),body=field.closest('.body'),rows=$('siteRows');
@@ -149,10 +149,18 @@ function siteList(){
  let local=[],other=[],shown=0,more=null;
  function append(amount){
   const end=Math.min(shown+amount,local.length+other.length);
-  // End and deep returns can add hundreds of rows at once.
-  if(end-shown>chunk)rows.classList.add("bulk");
-  let html='';
+  // End and a return to the expanded list can add hundreds of rows.
+  // Skip layout in small blocks instead of tracking every offscreen button.
+  const grouped=end===local.length+other.length&&end-shown>=chunk*2&&!rows.classList.contains('bulk');
+  if(!grouped&&end-shown>chunk)rows.classList.add("bulk");
+  const block=12;
+  let html='',blocks='';
   for(let i=shown;i<end;i++){
+   // Leave the final block unwrapped for immediate focus on the last row.
+   if(grouped&&i>shown&&(i-shown)%block===0){
+    blocks+=`<div style="content-visibility:auto;contain-intrinsic-size:auto ${block*58}px">${html}</div>`;
+    html='';
+   }
    if(!i&&local.length)html+=title(nameOf(region),local.length);
    if(i===local.length)html+=title(t('Другие регионы','Other regions'),other.length);
    const p=i<local.length?local[i]:other[i-local.length];
@@ -164,10 +172,10 @@ function siteList(){
    }
    html+=text;
   }
-  const keyboard=more&&document.activeElement===more;
+  const keyboard=amount===chunk&&more&&document.activeElement===more;
   more?.remove();
   const prev=rows.lastElementChild;
-  rows.insertAdjacentHTML('beforeend',html);
+  rows.insertAdjacentHTML('beforeend',blocks+html);
   shown=end;
   const remaining=local.length+other.length-shown;
   more=null;
@@ -187,7 +195,7 @@ function siteList(){
   const q=normalize(field.value);
   const find=s=>s.filter(p=>{
    if(tab===1&&!(profiles[p.id]?.layout.length>1))return false;
-   if(tab===2&&!captures[p.id])return false;
+   if(tab===2&&!captures[p.id]?.length)return false;
    if(tab===3&&!samplePlans[p.id]&&!profiles[p.id]?.layout.some(z=>guideOf(p,z)))return false;
    if(!q)return true;
    if(!siteTerms.has(p.id))siteTerms.set(p.id,normalize(p.name.join(' ')+' '+regions[p.k]));
@@ -224,6 +232,10 @@ function siteList(){
   bar.append(b);
  });
  $('siteQuery').after(bar);
+ field.addEventListener('refreshphotos',()=>{
+  const depth=Math.max(shown,chunk),top=body.scrollTop;
+  markup.clear();shown=0;populate(depth);body.scrollTop=top;
+ });
  field.value=back?.q||'';field.oninput=()=>populate();populate(back?.shown||chunk);
  if(back)restoreDialogRow(body,back);
  body.addEventListener('click',e=>{
@@ -274,16 +286,16 @@ function guidance(p,zone){
  118:t('Банковские ячейки открываются отдельными ключами. Осмотрите кабинеты и хранилище.','Safety deposit boxes have separate keys. Check the offices and vault.'),
  126:t('Дом одноэтажный. Верстак расположен в открытом сарае у дома. Внутри дома проверьте кухню и спальню.','This is a single-storey house. The workbench is in the open barn beside the house. Check the kitchen and bedroom indoors.'),
  130:t('Проверьте пол у кассы и задние полки. Монтировка может лежать перед входом.','Check the floor by the till and the back shelves. A prybar may be outside the entrance.'),
- 131:t('Оценка относится к зданию у места для пикника в парке.','The estimate refers to the office by the park picnic area.'),
+ 131:t('Здание находится у места для пикника в парке.','The office is by the park picnic area.'),
  170:t('Осмотрите вагон в погрузочной зоне.','Check the railcar at the loading area.'),
  181:t('Внизу проверьте стойку и верстак. Наверху осмотрите пол возле кроватей.','Check the counter and workbench downstairs. Search the floor by the beds upstairs.'),
  187:t('Здесь можно сверить своё положение по поваленным стволам.','Use the fallen trees to get your bearings.'),
  292:t('Проверьте участок у рабочего стола и спального места. Технический рюкзак увеличивает переносимый вес.','Look near the workbench and sleeping area. The technical backpack increases carry capacity.'),
- 654:t('Спальник возможен снаружи, у выхода с нижней плотины.','Check outside the Lower Dam exit for a possible bedroll.')
+ 654:t('Осмотрите площадку у выхода с нижней плотины.','Check outside the Lower Dam exit.')
  };
  if(under(p)&&!text[p.id.slice(1)])return '';
  if(p.j===19||cacheIDs.includes(+p.id.slice(1)))return t('Уже обысканный бункер остаётся укрытием. Отдельные мелочи могут сохраниться.','A stripped bunker still offers shelter and may hold a few small items.');
- if(p.j===17)return t('Проверьте ящики, полки и пол около лунки. Возьмите снасти и инструмент, чтобы разбить лёд.','Check drawers, shelves and the fishing hole. Bring tackle and a tool to break the ice.');
+ if(p.j===17)return t('Перед выходом на лёд проверьте запас топлива, снасти и инструмент для лунки. Добавьте фото своего места рыбалки.','Before crossing the ice, check your fuel, fishing tackle and ice-breaking tool. Add a photo of your fishing spot.');
  const tasks={
   kitchen:t('Проверьте кухонные шкафы и столешницы.','Check kitchen cabinets and counters.'),
   office:t('Осмотрите столы и картотеки.','Search desks and filing cabinets.'),
@@ -296,58 +308,26 @@ function siteLoot(o,spec){
  const add=(j,s)=>rates.push(row('compare:'+j+':site',oddsIcon(j),'<b>'+esc(j===103?recipeSites[n][lang]:lootName(j))+'</b>','<strong>'+s+'</strong>','rate'));
  const cache=cacheAt(o);
  if(cache)rates.push(`<div class="split intel"><b>${cacheNote(lv)}</b><strong>${lv<3?'≈ 33%':'0%'}</strong></div>`);
- if(lv<3)for(const j of ordinaryLoot[n]||[])add(j,t('Возможен','Possible'));
- if(n===144||n===157){
-  add(115,lv<3?t('Только у огня','Only when lit'):'0%');
-  if(lv>=3){add(116,t('У огня','When lit'));add(54,t('У огня','When lit'))}
- }
  for(const [j,ids] of Object.entries(gearStops))if(ids.includes(n)&&+j>=117)add(+j,lv>=3&&+j>=118&&+j<=123?'0%':t('Ориентир','Search area'));
  if(n===292){add(88,t('Фиксировано','Fixed'));add(89,t('Фиксировано','Fixed'))}
  if(recipeSites[n])add(103,t('С дополнением','With DLC'));
  if(lv<3&&variants[n])add(variants[n],t('Возможна · DLC','Possible · DLC'));
- if(lv>=3&&spec)for(const j of new Set(spec.poss))if(allowed(j)&&!rates.some(r=>r.includes(`data-a="compare:${j}:site"`))){
-  add(j,j===82&&spec.pct&&lv===3?'≈ '+spec.pct+'%':lv===4?t('Ориентир','Reference'):t('Возможен','Possible'));
- }
- for(const [id,j,levels] of findReports)if(id===n&&levels.includes(lv)&&!rates.some(r=>r.includes(`data-a="compare:${j}:site"`)))add(j,t('Находили','Reported'));
- const sampled=sampledSites[o.id];
- if(lv===3&&sampled){
-  for(const [key,n] of Object.entries(sampled)){
-   const existing=rates.findIndex(html=>html.includes('<b>'+lootName(+key)+'</b>'));
-   if(existing>=0)rates.splice(existing,1);
-   const stat=sampleLabel(n);
-   rates.push(row('compare:'+key+':site',oddsIcon(+key),lootName(+key),'<strong>'+stat+'</strong>','rate'));
-  }
- }
  const cave=habitat(o);
- const side=(n===144||n===157)?t('В мире горит один из двух костров. Данные в карточке относятся только к активному месту. Ищите дым.','Only one of the two fires is lit per world. These reports apply to the active site only. Look for smoke.'):guidance(o,spec?.layout?.[floorIndex]?.key);
+ const side=(n===144||n===157)?t('В мире горит один из двух костров. Ищите дым.','Only one of the two fires is lit per world. Look for smoke.'):guidance(o,spec?.layout?.[floorIndex]?.key);
  const exits=destinations(o);
  let out=(side?note(side):'')+(cave?`<div class="wildnote">${ico(under(o)?'mountain':'paw',19)}<span>${cave}</span></div>`:'');
  if(exits.length)out+=title(t('Переходы','Exits'))+exits.map(k=>row('region:'+k,swatch(crossings(o.k,k)[0]),nameOf(k),ico('next'))).join('');
  if(o.k===19||n===390)out+=railButton();
- if(n===292){
-  // The counted location is outside. Never assign this rate to the mine itself.
-  const ruins=surveyAreas.find(([id])=>id==='ac-mine');
-  if(ruins)out+=title(t('Перед входом','Outside the entrance'))+
-   note(t('Осмотрите развалины снаружи, прежде чем войти в шахту. Точная постройка не установлена.','Check the ruins outside before entering the mine. The exact building is unconfirmed.'))+
-   row('compare:54:site',oddsIcon(54),'<b>'+lootName(54)+'</b><small>'+experience[3][lang]+' · v'+surveyPatch[13][0]+'</small>','<strong>'+ruins[3][54]+' / 100</strong>','rate')+
-   note(refLink(ashStudyURL,t('Kycko · исходная таблица','Kycko · source table')));
- }
- if(o.id==='l304')out+=areaEvidence(o.k,0,['ac-fire','ac-pass']);
- out+=title(t('Добыча','Loot'),levelName())+rates.join('')+(n===620?layoutTable():'');
- if(!rates.length)out+=note(t('Для этой точки нет отдельной оценки. Ниже — данные по региону и общим правилам режима.','No site-specific rate. See the regional data and preset rules below.'));
- if(lv===3&&sampled)out+=(sampleScope[o.id]?note(sampleScope[o.id][lang]):'')+sampleText(o.k);
- else if(spec?.pct&&lv===3)out+=note(t('Оценка игроков для спальника на всём объекте.','Community bedroll estimate for this whole site.'));
- if(spec?.poss.length&&lv===4)out+=note(t('Ориентир по расположению предметов на «Незваном госте». Шансы на «Страданиях» отдельно не проверены.','Interloper locations as a reference. Misery rates have not been independently verified.'));
+ out+=title(t('Добыча','Loot'),levelName())+rates.join('');
+ if(!rates.length)out+=note(t('Для этого места нет фиксированной вероятности. Запишите находки и завершите осмотр ниже.','No fixed rate for this site. Log your finds and finish searching below.'));
  const potential=byRegion[o.k].filter(p=>p.j&&[11,12,13,14,15,17,18,19].includes(p.j)).length;
 
- const cover=Object.entries(profiles).filter(([id,s])=>get(id).k===o.k&&s.poss.length&&id!==o.id);
- out+=(lv!==3?samplePanel(o,'site'):'')+oddsButton('site')+neighborhood(o)+`<details><summary>${t('В регионе','Region')} · ${nameOf(o.k)}</summary>
- ${lv===3?regionSample(o.k,'site'):""}${commonChances(lv)}
+ out+=oddsButton('site')+neighborhood(o)+`<details><summary>${t('В регионе','Region')} · ${nameOf(o.k)}</summary>
+ ${commonChances(lv)}
  ${note(experience[lv][lang+2]+'. '+behavior(lv))}
  ${lv>=3?note(t('Обычные топоры, ножи, винтовки и револьверы · 0%','Standard hatchets, knives, rifles and revolvers · 0%')):''}
  ${note(t('Метки укрытий и входов','Shelter and entrance pins')+' · '+potential)}
- ${sampleIndex(o.k)}
- ${lv>=3&&cover.length?title(t('Где искать снаряжение','Gear locations'))+cover.map(([id,s])=>row('enter:'+id,ico('bag',16),`<b>${label(get(id))}</b><small>${[...new Set(s.poss)].map(lootName).join(' · ')}</small>`,ico('next'))).join(''):''}
+ ${inspectionDirectory(o.k)}
  </details>`;
  return out;
 }
@@ -401,21 +381,15 @@ function windowList(){list(true)}
 const surveyKey=()=>run().level+':'+viewing.id+':'+floorIndex;
 function surveyReport(){
  const key=surveyKey(),complete=run().surveys.includes(key);
- const samples=new Map(),l=run().level;
- for(const r of book.runs){
-  if(!r.surveys.includes(key))continue;
-  if(!samples.has(r.uid))samples.set(r.uid,new Map());
-  const names=samples.get(r.uid);
-  for(const f of r.finds)if(f.level===l&&f.site===viewing.id&&f.zone===floorIndex)names.set(f.title.trim().toLowerCase(),f.title);
- }
+ const samples=inspectionIndex().get(viewing.id+':'+floorIndex)?.levels[run().level]||new Map();
  const tally=new Map();
- for(const names of samples.values())for(const [id,title] of names){
-  if(!tally.has(id))tally.set(id,{title,n:0});
-  tally.get(id).n++;
- }
+ for(const names of samples.values())for(const id of names)tally.set(id,(tally.get(id)||0)+1);
  const n=samples.size;
- const stats=n>=3&&tally.size?Array.from(tally.values()).sort((a,b)=>b.n-a.n).map(v=>`<div class="split intel"><b>${esc(v.title)}</b><strong>${v.n} / ${n} · ${Math.round(100*v.n/n)}%</strong></div>`).join(''):
- note(n<3?t('Частота появится после трёх завершённых осмотров в разных прохождениях.','Frequencies appear after completed searches in three different runs.'):t('В завершённых осмотрах пока нет находок.','Nothing recorded in completed searches.'));
+ const stats=[...tally].sort((a,b)=>b[1]-a[1]).map(([j,h])=>{
+  const count=h+' / '+n+(n>=3?' · '+Math.round(100*h/n)+'%':'');
+  if(typeof j==='number')return row('compare:'+j+':site',oddsIcon(j),esc(lootName(j)),'<strong>'+count+'</strong>','rate');
+  return `<div class="split intel"><b>${esc(j)}</b><strong>${count}</strong></div>`;
+ }).join('')+(n<3?note(t('Частота появится после трёх завершённых осмотров в разных прохождениях.','Frequencies appear after completed searches in three different runs.')):!tally.size?note(t('В завершённых осмотрах пока нет находок.','Nothing recorded in completed searches.')):'');
  return `<div class="research">${btn('finishSurvey',complete?'check':'eye',complete?t('Осмотр завершён','Search completed'):t('Завершить осмотр','Finish searching'),complete?'secondary marked':'secondary',`aria-pressed="${complete}"`)}
  <details ${complete?'open':''}><summary>${t('Моя статистика','My statistics')} · ${n}</summary>
  ${note(t('Отметьте осмотр, даже если ничего не нашли. Сравниваются только эта зона и эта сложность. Одинаковая вещь считается один раз за прохождение, независимо от количества. Это ваши наблюдения.','Mark the search complete even if you found nothing. Only this area and difficulty are compared. An item counts once per run regardless of quantity. These are your own observations.'))}

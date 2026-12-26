@@ -60,8 +60,6 @@ floorGuide([165,166],'machine','M139 197H22V19H316V197H188','M22 98H84 M121 98H3
 floorGuide([165,166],'bench',hut,'M58 103H106 M171 104H281','28,138,52 shelves,250,138,90');
 floorGuide([166],'spillway','M77 198H23V19H319V198H260','M106 20V110H235V146 M106 149V198 M237 19V69 M33 125H72','door,69,163 window,279,163');
 // Carter Hydro Dam, Survival mode. Directions are relative to the player.
-// https://hinterlandforums.com/forums/topic/23296-aurora-carter-hydro-dam/
-// https://steamcommunity.com/sharedfiles/filedetails/?id=937442672
 for(const n of [165,166]){
  floorGuides[n+'.entrance'].tip=[
   'Во время сияния провода на полу в коридоре к машинному залу могут оказаться под напряжением. Переждите сияние вдали от проводов.',
@@ -72,8 +70,6 @@ for(const n of [165,166]){
   'The door at the far end of the turbine hall leads to the Lower Dam. Go downstairs. The Winding River exit in the first room on the left opens only from inside.'
  ];
 }
-// https://steamcommunity.com/app/305620/discussions/0/596276966209906413/
-// https://www.reddit.com/r/thelongdark/comments/1059som/
 floorGuides['166.spillway'].tip=[
  'Снаружи встаньте лицом к запертой двери и поверните направо. Через пролом в ограде выйдите на узкий уступ. На другом конце поднимитесь по лестнице к разбитому окну. Через него можно только войти.',
  'Outside, face the locked door and turn right. Go through the gap in the fence and cross the narrow ledge. At the far end, climb the stairs to the broken window. The window is an entrance only.'

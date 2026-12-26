@@ -118,7 +118,6 @@ function action(raw,source,keyboard=false){
    input.value=lootName(+item);input.focus();input.scrollIntoView({block:'center'});return;
   }
   case 'returnfloor':returnSite=false;if(viewing)showInterior(floorIndex);return;
-  case 'cachePhotos':cachePhotographs();return;
   case 'home':goHome();return;
   case 'rail':railway(j);return;
   case 'exits':exitDialog();return;
@@ -307,7 +306,6 @@ document.addEventListener('change',e=>{
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.key==='Escape'){
-  if(document.querySelector('dialog.lightbox[open]'))return;
   if($('dialog').open&&($('pinRegions')||$('pinConsent'))){e.preventDefault();$('dialog').close();return}
   if($('dialog').open&&$('dialog').querySelector('#editNote,#preset,#supply'))return;
   e.preventDefault();if(document.activeElement instanceof HTMLElement)document.activeElement.blur();

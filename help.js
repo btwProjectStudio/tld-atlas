@@ -25,7 +25,7 @@ function about(){
  railButton()+title(t('Быстрый старт','Quick start'))+
  row('tutorial:search',ico('search'),t('Найти регион и метки','Find a region and pins'),ico('next'))+
  row('tutorial:finds',ico('bag'),t('Записать находки','Log your finds'),ico('next'))+
- row('buildings',glyph(14,18),t('Планы этажей и кадры из игры','Floor plans and game screenshots'),ico('next'))+
+ row('buildings',glyph(14,18),t('Планы этажей и мои фото','Floor plans and my photos'),ico('next'))+
  row('catalog:',ico('bag'),t('Шансы и наблюдения','Chances and observations'),ico('next'))+
  row('transfer',ico('save'),t('Экспорт и импорт журнала','Export and import a journal'),ico('next'))+
  `<details><summary>${t('Как отмечать осмотр','How to track a search')}</summary>${note(t('Нажмите номер на плане, затем «Проверил». Галочка остаётся в этом прохождении на выбранной сложности. Для подсчёта частоты внесите находки и завершите осмотр этажа отдельно. Ссылка на точку не передаёт ваши записи.','Select a plan number and mark it checked. The check applies to this run and difficulty. For personal rates, log your finds and finish the floor survey separately. Shared links exclude your notes.'))}</details>`+
@@ -34,8 +34,9 @@ function about(){
  `<details><summary>${t('Координаты и точность','Coordinates and accuracy')}</summary>${note(t('X растёт вправо, Y вниз от верхнего левого угла исходного листа. У мира и каждого региона своя сетка. На сенсорном экране показан центр.','X increases right and Y down from the original sheet’s top left. The world and each region use separate grids. Touchscreens show the centre.'))}${note(t('Рельеф схематичный. Границы показывают охват карты. Шесть участков Железной дороги показаны на отдельной схеме без масштаба. Наличие добычи зависит от прохождения, дополнений и версии игры.','Schematic terrain. Outlines show map coverage. The six track sections are on a separate diagram without scale. Loot depends on the run, expansions and game version.'))}</details>`+
  title(t('Авторство','Credits'))+link('https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813','fatalist_btw / btw Project Studio · Steam')+
  link('https://github.com/btwProjectStudio','GitHub · btwProjectStudio')+
+ link('https://github.com/btwProjectStudio/tld-atlas/blob/main/LICENSE',t('Условия использования BPS Maps','BPS Maps terms of use'))+
  link('https://github.com/btwProjectStudio/tld-atlas/issues/1',t('Сообщить о рывках карты','Report map stutter'))+
- `<div class="credits">${t('Неофициальный фанатский проект.','Unofficial fan project.')}<br>${t('The Long Dark — игра Hinterland Studio.','The Long Dark is a game by Hinterland Studio.')}</div>`+
+ `<div class="credits">${t('Независимый фанатский проект BPS Maps. Не авторизован, не спонсируется и не одобрен Hinterland Studio Inc.','BPS Maps is an independent fan project. It is not authorized, sponsored or otherwise approved by Hinterland Studio Inc.')}<br>${t('The Long Dark — товарный знак Hinterland Studio Inc.','The Long Dark is a trademark of Hinterland Studio Inc.')}</div>`+
  title(t('Поддержать BPS MAPS','Support BPS MAPS'))+
  note(t('Пожертвования помогают оплачивать инструменты разработки, хостинг и обновления карт. Поддержка добровольная. BPS Maps остаётся бесплатным проектом без рекламы и обязательных подписок.','Optional donations help pay for development tools, hosting and map updates. BPS Maps stays free, with no ads or required subscriptions.'))+
  `<div class="social">${link('https://www.donationalerts.com/r/fatalist_btw','DonationAlerts')}${link('https://www.twitch.tv/fatalist_btw','Twitch')}${link('https://www.youtube.com/@fatalist_btw','YouTube')}</div>`);

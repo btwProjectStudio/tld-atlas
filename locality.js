@@ -2,7 +2,6 @@
 // A pin in the vicinity is never treated as proof of a room's contents.
 const fixedCaches=new Set(['m3-58','m5-291','m7-335','m8-231','m10-350','m11-350','m12-214','m14-340']);
 const cacheAt=o=>cacheIDs.includes(+o.id.slice(1))||fixedCaches.has(o.id);
-const ordinaryLoot={399:[53],402:[52],403:[49],411:[47]};
 const surveyNeighbors=new Map();
 function around(o){
  if(surveyNeighbors.has(o.id))return surveyNeighbors.get(o.id);
@@ -62,6 +61,6 @@ function regionalSurvey(){
 function surveyRows(j){
  const data=K.map(k=>[k,byRegion[k].filter(p=>p.j===j&&allowed(j)).length]).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]);
  return title(typeOf(j),data.reduce((v,row)=>v+row[1],0))+
- (j===54&&run().level>=3?note(t('Точки молота в основном индексе собраны для первых трёх режимов. Список для «Незваного гостя» есть в карточках.','Most hammer pins refer to the first three presets. See site cards for Interloper candidates.')):'')+
+ (j===54&&run().level>=3?note(t('Точки молота в основном индексе собраны для первых трёх режимов.','Most hammer pins refer to the first three presets.')):'')+
  data.map(([k,n])=>row('groupMap:'+k+':'+j,glyph(j,17),nameOf(k),'<b>'+n+'</b>'+ico('next',15))).join('');
 }

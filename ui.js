@@ -148,20 +148,19 @@ function searchPanel(){
  const matchesItem=(text,required)=>{
   return required.every(word=>text.includes(word));
  };
- const matchingSites=gear.length<2?[]:Object.entries(profiles).filter(([id,pr])=>{
+ const personal=gear.length<2?new Map():personalItemsBySite(level);
+ const matchingSites=gear.length<2?[]:[...new Set([...Object.keys(profiles),...personal.keys()])].filter(id=>{
   // A place name alone must not reveal loot. One item must cover all remaining words.
   const place=get(id).terms,required=words.filter(word=>!place.includes(word));
   if(!required.some(word=>word.length>=2))return false;
   const n=+id.slice(1);
   const likelihood=[
-   ...findReports.filter(([site,j,levels])=>n===site&&levels.includes(level)).map(r=>r[1]),
-   ...(level<3?ordinaryLoot[n]||[]:pr.poss),
-   ...(level===3?Object.keys(sampledSites[id]||{}).filter(j=>sampledSites[id][j]>0).map(Number):[]),
+   ...(personal.get(id)||[]),
    ...(n===292?[88,89]:[]),...(variants[n]&&level<3?[variants[n]]:[])
   ];
   return likelihood.some(j=>allowed(j)&&matchesItem(itemTerms(j),required))||
    recipeSites[n]&&matchesItem(normalize([...recipeSites[n],...extNames[103]].join(" ")),required);
- }).map(([id])=>get(id));
+ }).map(id=>get(id));
  const localNotes=run().notes.filter(n=>normalize(n.title+' '+n.body).includes(gear));
  let s=railMatch(gear)?railButton():'';
  if(result.regions.length)s+=title(t('Регионы','Regions'),result.regions.length)+result.regions.map(regionRow).join('');
@@ -177,13 +176,6 @@ function searchPanel(){
   if(found.length)s+=title(t('Шансы на пяти сложностях','Chances on five presets'),found.length)+searchRows('odds',found,j=>row('compare:'+j,oddsIcon(j),lootName(j),ico('next',16)));
  }
  if(matchingSites.length)s+=title(t('Находки в зданиях','Site finds'),matchingSites.length)+searchRows('sites',matchingSites,p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+'</small>',ico('next',16)));
- // Keep the outside survey separate from interior matches and the map pins.
- if(level===3&&gear.length>=2){
-  const outside=get('l292'),terms=outside.terms;
-  const required=words.filter(word=>!terms.includes(word));
-  if(required.some(word=>word.length>=2)&&matchesItem(itemTerms(54),required))
-   s+=title(t('Возле входа','Near the entrance'))+row('enter:l292',glyph(14),esc(label(outside))+'<small>'+t('Развалины снаружи','Ruins outside')+'</small>',ico('next',16));
- }
  const interiors=gear.length>=3?result.places.filter(p=>profiles[p.id]?.layout.some(a=>guideOf(p,a))).slice(0,5):[];
  if(interiors.length)s+=title(t('Открыть план','Open floor plan'))+interiors.map(p=>row('enter:'+p.id,glyph(14),esc(label(p))+'<small>'+nameOf(p.k)+siteBadges(p)+'</small>',ico('next',16))).join('');
  if(result.places.length)s+=title(t('Места','Places'),result.places.length)+searchRows('places',result.places,p=>itemRow(p));
@@ -397,7 +389,7 @@ function popup(){
  $('popup').innerHTML=`<div class="split"><small>${nameOf(o.k)} · ${coords(o)}</small>${tip('dismiss','close',t('Закрыть','Close'))}</div>
  <h2>${objIcon(o)} ${esc(label(o))}</h2>
  ${isCustom(o)?`<p>${esc(o.body)}</p>`:footpath&&walkAt.has(o.id)?walkDetails(o):pointFacts(o)}
- ${siteFor(o)?btn('enter:'+o.id,'next',outdoors(o)?t('Кадры и сведения','Photos and details'):under(o)?t('Осмотреть пещеру или тоннель','Explore cave or tunnel'):t('Осмотреть объект','Explore site'),'accent'):''}
+ ${siteFor(o)?btn('enter:'+o.id,'next',outdoors(o)?t('Мои фото и сведения','My photos and details'):under(o)?t('Осмотреть пещеру или тоннель','Explore cave or tunnel'):t('Осмотреть объект','Explore site'),'accent'):''}
  ${pinOdds(o)}
  <div class="mybearing">${btn('origin:'+o.id,'target',originPin===o.id?t('Снять точку отсчёта','Clear origin'):t('Я здесь','I am here'),'link')}<strong>${bearingTo(o)}</strong></div>
  ${destinations(o).map(k=>btn('region:'+k,'route',nameOf(k),'accent')+note(passTip(o.k,k))).join('')}

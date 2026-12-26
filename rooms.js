@@ -53,27 +53,32 @@ const extraStations={
  '398.main':['board'],'298.main':['table'],'68.site':['shelves','table'],'229.shop':['locker'],
  '390.upper':['shelves'],'390.lower':['chest'],'324.lower':['table'],'329.lower':['table']
 };
+// Keep names in sync with siteLoot. Player reports give search hints only.
+function recipeTip(id,ru,en){
+ const names=recipeSites[id];
+ return [names[0]+' (DLC). '+ru,names[1]+' (DLC). '+en];
+}
 const fieldTips={
  '22.yard.28':['Осмотрите верстак снаружи рядом с бочкой.','Look outside by the barrel for a workbench.'],
- '399.main.table':['В первых трёх режимах проверяйте стол у печи на наличие ножа.','On the first three presets, check the table by the stove for a knife.'],
- '410.main.25':['Загляните в углы комнаты с кроватью. Здесь находили рецепт супа.','Check the corners of the bedroom. Players report finding the soup recipe here.'],
+ '399.main.table':['Осмотрите стол у печи и пол под ним.','Check the table by the stove and the floor beneath it.'],
+ '410.main.25':recipeTip(410,'В уцелевшей хижине осмотрите спальню. Игроки находили рецепт в углу комнаты.','Check the bedroom in the intact cabin. Players found the recipe in a corner of the room.'),
  '181.lower.counter':['Игроки находили лупу за книжной полкой и под стойкой. Данные прежних сборок.','Older player reports place a lens behind the bookshelf or below the counter.'],
  '181.upper.25':['В старых прохождениях лупу находили под кроватью у печи.','Older runs recorded a magnifying lens beneath the bed near the stove.'],
  '181.upper.chest':['Проверьте пространство между ящиками и стеной у стола.','Check the gap between the crates and the wall beside the table.'],
  '196.main.shelves':['Поищите лупу на полках и в щели за креслом.','Look for a magnifying lens on the shelves and behind the armchair.'],
- '344.office.table':['Рецепт семейного рагу Томсонов находили на письменном столе.','The Thomson family stew recipe has been found on the office desk.'],
- '71.upper.shelves':['На кухне проверьте полку под микроволновкой. Здесь находили рецепт каши «Камбер».','Check the shelf below the kitchen microwave. Players have found the Camber Flight Porridge recipe there.'],
- '93.cellar.shelves':['На стеллаже с овощами в подвале встречается рецепт пирога.','A pie recipe can be on the basement vegetable rack.'],
- '229.lounge.table':['В комнате отдыха на столе встречается рецепт пирога докера.','A dockworker’s pie recipe can appear on the break room table.'],
- '298.main.table':['На столе находили рецепт рагу рейнджера.','A ranger stew recipe has been found on the table.'],
+ '344.office.table':recipeTip(344,'В кабинете общинного зала игроки находили рецепт на письменном столе.','Players found the recipe on the desk in the Community Hall office.'),
+ '71.upper.shelves':recipeTip(71,'На кухне второго этажа игроки находили рецепт на полке под микроволновкой.','Players found the recipe on the shelf below the microwave in the upstairs kitchen.'),
+ '93.cellar.shelves':recipeTip(93,'В подвале найдите стеллаж с овощами рядом с контейнером. Игроки находили рецепт наверху стеллажа.','Find the vegetable rack beside the storage bin in the basement. Players found the recipe on top of the rack.'),
+ '229.lounge.table':recipeTip(229,'В мастерской консервного завода игроки находили рецепт на столе в комнате отдыха.','Players found the recipe on the break room table in the cannery workshop.'),
+ '298.main.table':recipeTip(298,'В Приюте бригадира игроки находили рецепт на столе.','Players found the recipe on the table at Foreman’s Retreat.'),
  '68.site.shelves':['На «Незваном госте» здесь отмечены спички. Проверьте и стол.','Interloper reports include matches here. Check the desk as well.'],
  '229.shop.locker':['На «Незваном госте» спички находили в шкафчике без дверцы.','Interloper players have found matches inside a locker with no door.'],
  '292.mine.28':['В шахте ищите технический рюкзак и кошки рядом с рабочей зоной.','Look for the technical backpack and crampons near the working area in the mine.']
 };
 fieldTips['192.main.shelves']=fieldTips['196.main.shelves'];
-// The recipe survey in SOURCES.md identifies the noticeboard but gives no floor.
+// The noticeboard is documented. Keep community suggestions at building level.
 const buildingTips={
- l398:['С дополнением на доске объявлений в маяке можно найти рецепт рыбных котлет. Этаж не подтверждён.','With the DLC, look for the Coastal Fishcakes recipe on the lighthouse noticeboard. The floor is unconfirmed.']
+ l398:recipeTip(398,'Рецепт находили на доске объявлений в маяке. Игроки также советуют осмотреть ступени и заглянуть под шкафчик. Этаж не подтверждён.','Players found the recipe on the lighthouse noticeboard. They also suggest checking the steps and looking under a locker. The floor is unconfirmed.')
 };
 const supplementaryStops={};
 function stationList(p,zone){
@@ -216,8 +221,13 @@ const smallShed='M137 179H47V35H292V179H181',longShed='M94 161H23V52H316V161H135
 const walkRound='M45 181V32H295V181H202M134 181H45';
 const ladderRing='M132 190L66 130V74L128 18H210L274 74V130L211 190H169';
 const tiers='M136 58H193V146H136Z M136 76H193M136 94H193M136 112H193M136 130H193';
-const hutNote=['У печки проверьте пол, затем лунку и полки. Дверь есть не у каждого домика.','Start by the stove, then check the hole and shelves. Some huts have no door.'];
-drawArea([188,...Array.from({length:21},(_,i)=>495+i)],'main',hut,'M58 93H88V31 M216 29V51H281','26,99,65 hole,164,116 shelves,191,51 chest,243,137',typical,hutNote,'M56 96h33v83 M255 71v29 M58 123h30M58 150h30');
+// A four-step inspection loop. No measurement of furniture or entrances is implied.
+const hutNote=['Номера задают порядок проверки. Отметьте, где в вашем прохождении можно согреться и порыбачить. Перед выходом проверьте, забрали ли снасти.','Use the numbers as a checklist. Note where you can warm up and fish in this run. Check your tackle before leaving.'];
+drawArea([188,...Array.from({length:21},(_,i)=>495+i)],'main',
+ 'M62 27H278L315 64V150L278 187H62L25 150V64Z',
+ 'M121 61H206M250 85V129M206 153H121M82 129V85',
+ '26,82,61 hole,250,61 shelves,250,153 chest,82,153',circuit,hutNote,
+ 'M193 54L206 61L193 68M243 116L250 129L257 116M134 146L121 153L134 160M75 98L82 85L89 98');
 drawArea(cacheIDs,'main',square,'M119 19V81H21 M209 19V91H317 M119 137V198','hatch,68,158 floor,165,104 shelves,263,51 chest,258,155',typical,['Пустой и обжитой варианты различаются. Сначала осмотрите спуск, затем боковые ниши и дальнюю стену.','Stocked and abandoned variants differ. Search the ladder, side alcoves and far wall.'],'M25 42H115M25 60H115M226 115H315M226 125H315');
 drawArea([167,172,355,356,362,363,366,387,392,217,223,226,254,257,66,77,673,46,240],'main',longShed,'M181 52V96 M181 141V161','locker,55,93 table,137,81 floor,205,127 25,274,94,90',typical,['У вагончиков с общей площадкой обходите каждый вход отдельно. Вариант со спальными местами.','Inspect each trailer entrance separately. This example shows a sleeping trailer.'],'M96 160V126A34 34 0 0 1 130 160 M206 69H247 M205 151H247');
 drawArea([177,186,189,195,197,357,359,360,369,371,136,207,225,294,299,301,306,76,623,620,75,43],'main',smallShed,'M181 36V95M182 145V179','25,243,80,90 table,107,81 floor,159,137 chest,248,144',typical,['Для группы домиков показан один жилой вариант. Проверьте, какие двери доступны в вашем мире.','One inhabited example is shown for a group of cabins. Check which doors are accessible in your run.'],'M138 179v-33a33 33 0 0 1 33 33M56 116h54v56H56Z');
@@ -380,7 +390,7 @@ resurvey(296,'shelter',[28],'28,164,58 shelves,81,66 floor,172,111 chest,262,68 
  ['Крытый верстак находится в глубине сарая. Осмотрите пространство под ним и вернитесь к бочке во дворе.','The workbench is inside the open shed. Check below it, then return to the barrel in the yard.'],
  'M99 181H44V33H298V181H241','M57 132H109 M229 132H287 M65 38V54M275 38V54');
 resurvey(298,'main',[25],'table,136,105 mantel,182,50 25,257,132,90 shelves,79,54 floor,76,150 entry,164,168','M214 186V90H260 M112 27V66',
- ['У стола проверьте рецепт рагу рейнджера. После осмотра спальни загляните в соседний шахтёрский лагерь.','Check the dining table for the Ranger Stew recipe. After the sleeping area, visit the neighbouring miners’ camp.']);
+ ['Сначала осмотрите стол, затем спальню. В разделе «Объекты рядом» есть ссылка на «Безумие шахтёра».','Check the table first, then the sleeping area. Look under Related sites for the link to Miner’s Folly.']);
 resurvey(308,'main',[],'mantel,249,54 shelves,89,51 table,166,108 floor,249,151 locker,76,130 entry,165,170','M129 27V84H61 M209 27V83 M210 124V185',hearthTip);
 resurvey(308,'approach',[],'rope,73,137 entry,223,105 sight,157,60','M181 126V51H270V126H246 M205 126H181',
  ['От руин рыбацкого домика ищите подъём к дому над обрывом. Заранее проверьте путь вниз.','From the ruined fishing hut look for an ascent to the house above the cliff. Check the descent before leaving.'],walkRound,'M54 113L104 106 124 148 161 153 177 169 M59 91L119 85 143 115',circuit);
@@ -388,7 +398,7 @@ resurvey(292,'mine',[28,25],'entry,62,151 barrel,130,66 seat,68,71 chest,133,126
  ['Сначала вход и стул возле бочки, затем металлический контейнер. Возле верстака проверьте рюкзак и кошки.','Start at the entrance and the chair by the barrel, then the metal container. Check for the backpack and crampons by the workbench.'],
  'M38 124V56L78 26H285L310 63V178L194 190H91L38 173','M110 32V48M105 35H118 M270 101L306 96 M86 181L110 161',circuit);
 resurvey(56,'main',[26],'entry,156,169 steps,83,115 plank,83,162 table,171,101 26,261,53 shelves,136,48 floor,246,148',
- 'M119 187V82H38 M210 27V78',['Под лестницей осмотрите доску у нижних ступеней. В галерее есть общий и крупный планы.','Inspect the loose board at the foot of the stairs. The gallery shows a wide shot and a close-up.'],
+ 'M119 187V82H38 M210 27V78',['Под лестницей осмотрите доску у нижних ступеней.','Inspect the loose board at the foot of the stairs.'],
  pairHut,wallIn+' M52 93H111V135H52Z M52 103H111M52 113H111M52 123H111');
 resurvey(56,'upper',[25],'steps,78,149 25,257,72,90 floor,171,130 sight,83,62','M122 22V110H38 M199 27V96',
  ['От лестницы осмотрите площадку, затем спальное место и пол возле него. Подлестничное укрытие внизу.','From the landing check the bed and the floor around it. The space under the stairs is downstairs.'],loft,upstairs,circuit);
@@ -422,7 +432,7 @@ Object.assign(fieldTips,{
  '620.main.seat':['Посмотрите под скамьёй. Спички бывают у самого пола.','Look under the bench. Matches may be close to the floor.'],
  '620.main.26':['У печки одно место для готовки. Осмотрите зазор у ящика.','This stove has a single cooking slot. Check the gap beside the crate.'],
  '620.main.28':['Осмотрите рабочую поверхность и коробку рядом с верстаком.','Check the worktop and the box next to it.'],
- '308.main.mantel':['Проверьте спички на каминной полке. Находку отмечали в серии из 100 поисков по дому.','Look for matches on the mantel. They were recorded in a survey of 100 searches of the house.'],
+ '308.main.mantel':['Проверьте спички на каминной полке.','Look for matches on the mantel.'],
  '292.mine.seat':['Осмотрите стул у бочки и пространство под ним.','Inspect the chair by the burn barrel and the space underneath.'],
  '292.mine.chest':['Проверьте землю рядом с металлическим контейнером у бочки.','Check beside the metal container by the burn barrel.'],
  '390.upper.table':['На рабочем столе в офисе находили спички. Ещё два места на этом уровне — скамья и стойка.','Check the office desk for matches, then the bench and counter on the same level.'],

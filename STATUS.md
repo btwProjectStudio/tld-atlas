@@ -4,9 +4,23 @@
 
 ## RU
 
-**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=ru&view=world&pins=none) · [r25](https://github.com/btwProjectStudio/tld-atlas/commit/6fe5ed55e0e6850176e03d2c354e43761f56d3c6) · `cf4278124c3e9563`**
+**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=ru&view=world&pins=none) · [r26](https://github.com/btwProjectStudio/tld-atlas/commit/aeb12154ad23fe34571f2dc3b1220854a42a6554) · `002d2b1ea6602226`**
 
 [Условия использования](LICENSE) · [Инструкция](UPDATES.md#ru) · [Обратная связь](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Очередь](ROADMAP.md#ru) · [История до r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
+
+### Подписи, скалы и ориентиры на ПК · r26
+
+[Развёртывание Pages](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51942975817) · [Изменения](https://github.com/btwProjectStudio/tld-atlas/compare/6fe5ed55e0e6850176e03d2c354e43761f56d3c6...aeb12154ad23fe34571f2dc3b1220854a42a6554) · [Хижина зверолова](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=ru&view=detail&pins=none&point=l192) · [Остров Анна](https://btwprojectstudio.github.io/tld-atlas/?region=port-remnant&lang=ru&view=detail&pins=none&rail=0)
+
+- На общем виде четыре географические подписи. «Дальний край» вынесен выше гор. К нему и океану добавлены названия двух островов. Текст рисуется поверх карты с контрастным контуром. При повороте и увеличении подпись может скрыться, чтобы оставить место для названий регионов и кнопок. Подписи выбраны для атласа.
+- Убраны 28 неподтверждённых линий троп в шести регионах. На 26 местных маршрутах сохранены номера, описания и порядок остановок. Пунктир на обзоре показывает связь регионов. Между ориентирами внутри региона точная траектория пока неизвестна.
+- У скал свой контур отсечения. На Загадочном озере старый слой суши оставлял видимыми около 9% штриховки по пробе 450 × 450. Повторно использованы 445 контуров в 21 регионе. Высоты и проходимость склонов по ним определить нельзя.
+- Обновлены обозначения 168 ориентиров в 21 регионе. У Хижины зверолова оставлена одна метка l192 у двух маршрутов. К ней привязаны четыре значка оборудования. Прежняя карточка l196 по-прежнему открывается по ссылке. Старые записи остаются отдельно.
+- Кнопка в Порт-Ремнанте открывает схему шести участков острова Анна. Переход между 5 и 6 по тросу обозначен отдельно. Номер участка доступен в поиске и ссылке. Схема без масштаба.
+
+**Проверки в Chromium** охватили обе темы в 22 регионах, 44 клика по подписям и территориям, повороты 0°, 43° и 90°, 484 пары регионов, журнал, 6 790 комбинаций карточек, языков и сложностей, 70 вариантов железнодорожной схемы. Сохранены координаты 575 обычных ориентиров. На 1920 × 1080 при 0° и 43° по 96 синтетических событий мыши дали 12 обновлений координат без полной перерисовки. Аппаратное ускорение отключено. Замеров FPS на физических мониторах в этом цикле нет.
+
+**Продолжение** включает замеры у Вырубки и Домиков у озера, обе стороны ГЭС, расположение хижины и соседних построек, берег и пути острова Анна. [План проверок](ROADMAP.md#ru). Резервная копия исходников восстановлена и повторно собрана без различий в файлах сайта.
 
 ### Карта мира на ПК · r25
 
@@ -102,9 +116,23 @@
 
 ## EN
 
-**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=en&view=world&pins=none) · [r25](https://github.com/btwProjectStudio/tld-atlas/commit/6fe5ed55e0e6850176e03d2c354e43761f56d3c6) · `cf4278124c3e9563`**
+**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=en&view=world&pins=none) · [r26](https://github.com/btwProjectStudio/tld-atlas/commit/aeb12154ad23fe34571f2dc3b1220854a42a6554) · `002d2b1ea6602226`**
 
 [Terms of use](LICENSE) · [Instructions](UPDATES.md#en) · [Feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Next steps](ROADMAP.md#en) · [History through r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
+
+### Desktop captions, cliffs and landmarks · r26
+
+[Pages deployment](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51942975817) · [Changes](https://github.com/btwProjectStudio/tld-atlas/compare/6fe5ed55e0e6850176e03d2c354e43761f56d3c6...aeb12154ad23fe34571f2dc3b1220854a42a6554) · [Trapper’s Homestead](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=en&view=detail&pins=none&point=l192) · [Anna Island](https://btwprojectstudio.github.io/tld-atlas/?region=port-remnant&lang=en&view=detail&pins=none&rail=0)
+
+- The overview now labels Great Bear Island and Anna Island alongside Far Territory and the Pacific Ocean. Far Territory sits above the peaks. The four editorial captions have contrasting outlines and yield space to region titles and controls during rotation and zoom.
+- Removed 28 unverified trail segments across six regions. All 26 local itineraries keep their numbered stops and text. Dashed overview connections indicate linked regions. Exact local paths remain unverified.
+- Rock hatching uses its own mask. A 450 × 450 sample at Mystery Lake showed that only about 9% of the cliff mask overlapped the old land clip. The existing 445 outlines across 21 regions carry no measured elevation or slope access data.
+- Updated symbols for 168 landmarks in 21 regions. Trapper’s Homestead now has a single marker at l192, shared by two walks and four equipment symbols. Old links to l196 and separate journal entries remain accessible.
+- The Port Remnant toolbar opens a diagram with six sections. The rope between 5 and 6 is distinct from the rail links. Search and direct links support section numbers. The diagram is schematic.
+
+**Chromium checks** covered both palettes in 22 regions, 44 region and label clicks, turns of 0°, 43° and 90°, 484 region pairs, journal persistence, 6,790 combinations of site views, languages and difficulties, and 70 rail diagram states. Positions of all 575 remaining ordinary landmarks matched the previous build. At 1920 × 1080 and 0° and 43°, each run of 96 synthetic pointer events gave 12 coordinate updates with no full map repaint. GPU acceleration was off. No physical display FPS measurements were made.
+
+**Next steps** include surveying Clearcut and Lake Cabins, both sides of the dam, the homestead and nearby structures, and the Anna Island shoreline and tracks. See the [roadmap](ROADMAP.md#en). Restoring the development backup and rebuilding produced identical site files.
 
 ### Desktop world map · r25
 
@@ -201,7 +229,7 @@ Archived measurements in the r19 CHECKS.md cover separate changes. On a 4× thro
 ## SHA-256
 
 ```text
-f1639ddc3f78593c09f89f6d92c1336972d82ec11fd8c7afaab8f54315a50c04  BPS-Maps-web-r25.bundle
+b485856d9b16842cd0afda4dfab173184cd9dd0347330a8d303b2cce83ef000a  BPS-Maps-web-r26.bundle
 ```
 
-[r24 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/1d94343bc207f4a388e236ee7e64dfa99107ac56/STATUS.md#sha-256) · [r23 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/993f2450854bbfa38bb8faef81880d884f0b02b6/STATUS.md#sha-256) · [r22 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a7cfce9e6e7e74f4fa0ffebc7b0a0b960472f5c4/STATUS.md#sha-256) · [r21 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a87fbf12e3da3177fd9ec733fbe34ea9e290946a/STATUS.md#sha-256)
+[r25 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/5b8d41d5504009524eb654f419c3acedad82dbc7/STATUS.md#sha-256) · [r24 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/1d94343bc207f4a388e236ee7e64dfa99107ac56/STATUS.md#sha-256) · [r23 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/993f2450854bbfa38bb8faef81880d884f0b02b6/STATUS.md#sha-256) · [r22 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a7cfce9e6e7e74f4fa0ffebc7b0a0b960472f5c4/STATUS.md#sha-256) · [r21 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a87fbf12e3da3177fd9ec733fbe34ea9e290946a/STATUS.md#sha-256)

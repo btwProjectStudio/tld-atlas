@@ -14,7 +14,9 @@
 4. Для каждой сложности собирать собственные наблюдения о находках и животных. Не смешивать смену стаи с шансом встретить её в конкретной точке.
 5. Сверить в игре девять зданий и их входы для 24 меток оборудования в r25. Отдельно подтвердить расположение хижины к северу от условного знака Логова рыбака. До проверки сохранять привязку к схеме и раздельные записи журнала.
 6. Для двух самых сложных режимов записать места находок молота с версией игры и сложностью. Возвращать метки по подтверждённым точкам, без автоматического переноса всего набора из других режимов.
-7. Сверить масштаб и рельеф по контрольным точкам, проверить берега и узкие переходы. Для ГЭС нужны наблюдения в обоих направлениях. Пунктир пока обозначает связь между выходами.
+7. Сверить масштаб и рельеф у Вырубки и Домиков у озера. Пройти узкие места в обоих направлениях, отдельно проверить ГЭС. Добавлять линию тропы только после замера поворотов и проверки препятствий. До этого сохранять номера и описание остановок.
+8. Проверить Хижину зверолова и соседние постройки по наблюдениям в игре. Различать разные здания с общим именем и несколько подписей одного объекта. Сохранить доступ к старым записям. Проверить оставшиеся значки во всех регионах.
+9. Сопоставить берег острова Анна, порт, депо и подходы к тросу с собственными замерами. Сохранять отдельную схему железной дороги до калибровки. Сравнить географические подписи с текущим экраном игры на RU и EN.
 
 ### Как собрать независимую карту
 
@@ -47,7 +49,9 @@ The [desktop website](https://btwprojectstudio.github.io/tld-atlas/?region=myste
 4. Gather first-hand findings by preset. Pack rotation does not predict an encounter at a pin.
 5. Check the nine buildings and their entrances used for the 24 fixture pins in r25 in game. Verify the cabin north of the Angler’s Den symbol separately. Keep the schematic anchors and separate journal IDs pending field checks.
 6. Collect hammer observations on the two hardest presets with game version and difficulty. Restore individual pins as they are verified without importing an entire easier preset.
-7. Calibrate scale and terrain against field landmarks. Inspect coastlines and narrow crossings. Check both directions at the dam. Dashed lines currently show connections between exits.
+7. Calibrate scale and relief around Clearcut and Lake Cabins. Test narrow passages and the dam in both directions. Restore paths only after surveying bends and obstacles. Keep numbered landmarks and text until then.
+8. Verify Trapper’s Homestead and nearby structures in game. Distinguish separate buildings that share a name from redundant labels. Preserve earlier records and review the remaining symbols across regions.
+9. Survey Anna Island’s shoreline, port, depots and rope access. Keep the rail diagram separate pending calibration. Compare geographic captions against current Russian and English in-game screens.
 
 ### Independent map options
 

@@ -60,16 +60,29 @@ function regionRow(k){
  return row('region:'+k,`<em>${String(n).padStart(2,'0')}</em>`,nameOf(k),`<small>${cnt}</small>`+ico('next',15),region===k&&mode!=='world'?'current':'');
 }
 // One pass per filter list, including checked pins from the active run.
+// Pin types and regions are immutable. Recompute the user's progress for each
+// view, so changing a run or toggling "hide checked" never needs invalidation.
+const pinIndex=new Map(K.map(k=>[k,new Map()]));
+for(const p of items.values())if(p.j){
+ const counts=pinIndex.get(p.k);
+ counts.set(p.j,(counts.get(p.j)||0)+1);
+}
 function pinTotals(){
- const totals=new Map(),local=new Map(),checked=done();
+ const totals=new Map(),local=new Map(),world=mode==='world';
  let found=0,available=0;
- for(const p of items.values()){
-  if(!p.j||!allowed(p.j))continue;
-  const here=mode==='world'||p.k===region,seen=checked.has(p.id);
-  if(here){available++;if(seen)found++}
-  if(hideDone&&seen)continue;
-  totals.set(p.j,(totals.get(p.j)||0)+1);
-  if(here)local.set(p.j,(local.get(p.j)||0)+1);
+ for(const [k,counts] of pinIndex)for(const [j,n] of counts){
+  if(!allowed(j))continue;
+  totals.set(j,(totals.get(j)||0)+n);
+  if(world||k===region){available+=n;local.set(j,(local.get(j)||0)+n)}
+ }
+ for(const id of done()){
+  const p=items.get(id);
+  if(!p?.j||!allowed(p.j))continue;
+  const here=world||p.k===region;
+  if(here)found++;
+  if(!hideDone)continue;
+  totals.set(p.j,totals.get(p.j)-1);
+  if(here)local.set(p.j,local.get(p.j)-1);
  }
  return {local,totals,found,available};
 }
@@ -148,19 +161,31 @@ function searchPanel(){
  const matchesItem=(text,required)=>{
   return required.every(word=>text.includes(word));
  };
- const personal=gear.length<2?new Map():personalItemsBySite(level);
- const matchingSites=gear.length<2?[]:[...new Set([...Object.keys(profiles),...personal.keys()])].filter(id=>{
-  // A place name alone must not reveal loot. One item must cover all remaining words.
-  const place=get(id).terms,required=words.filter(word=>!place.includes(word));
-  if(!required.some(word=>word.length>=2))return false;
-  const n=+id.slice(1);
-  const likelihood=[
-   ...(personal.get(id)||[]),
-   ...(n===292?[88,89]:[]),...(variants[n]&&level<3?[variants[n]]:[])
-  ];
-  return likelihood.some(j=>allowed(j)&&matchesItem(itemTerms(j),required))||
-   recipeSites[n]&&matchesItem(normalize([...recipeSites[n],...extNames[103]].join(" ")),required);
- }).map(id=>get(id));
+ const matchingSites=[];
+ if(gear.length>=2){
+  const personal=personalItemsBySite(level);
+  function matchSite(id){
+   const p=items.get(id);
+   if(!p)return;
+   // Generic map markers have localized names but no landmark text index.
+   // Their numeric suffix is not a named building ID.
+   const n=p.kind==='place'?Number(id.slice(1)):null;
+   const recipe=n!==null&&recipeSites[n],variant=n!==null&&level<3&&variants[n];
+   const recorded=personal.get(id);
+   if(!recipe&&!variant&&n!==292&&!recorded)return;
+   const place=p.terms??normalize(p.name.join(' '));
+   const required=words.filter(word=>!place.includes(word));
+   if(!required.some(word=>word.length>=2))return;
+   const hit=j=>allowed(j)&&matchesItem(itemTerms(j),required);
+   if(n===292&&(hit(88)||hit(89))||variant&&hit(variant)||
+      recipe&&matchesItem(normalize([...recipe,...extNames[103]].join(' ')),required)){
+    matchingSites.push(p);return;
+   }
+   if(recorded)for(const j of recorded)if(hit(j)){matchingSites.push(p);return}
+  }
+  for(const id in profiles)matchSite(id);
+  for(const id of personal.keys())if(!profiles[id])matchSite(id);
+ }
  const localNotes=run().notes.filter(n=>normalize(n.title+' '+n.body).includes(gear));
  let s=railMatch(gear)?railButton():'';
  if(result.regions.length)s+=title(t('Регионы','Regions'),result.regions.length)+result.regions.map(regionRow).join('');
@@ -311,7 +336,7 @@ function list(keep=false){
   const target=next?.disabled&&focus==='clear'?el.querySelector('[data-a="none"]'):next;
   target?.focus({preventScroll:true});
  }
- const countHere=mode==='world'?K.reduce((n,k)=>n+mapItems(k).length,0):mapItems().length;
+ const countHere=page!=='map'||!active.size?0:mode==='world'?K.reduce((n,k)=>n+mapItems(k).length,0):mapItems().length;
  $('foot').innerHTML=page==='map'?(active.size?btn('results','target',t('Показать метки','Browse pins')+' · '+countHere,'accent')+tip('clear','clear',t('Сбросить','Reset'),'secondary'):btn('place','pin',t('Добавить метку','Add a pin'),'accent')):(mobile()?btn('hide','map',t('Вернуться к карте','Back to map'),'secondary'):'');
  $('foot').hidden=!$('foot').innerHTML;
  restoreSearchPosition();

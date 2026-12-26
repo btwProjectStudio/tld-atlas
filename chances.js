@@ -45,6 +45,9 @@ function levels(returnTo=false){
 }
 function pointFacts(o){
  if(isTrack(o.k)&&o.rank!==3){
+  if(o.anchor)return (o.detail?note(o.detail[lang]):'')+
+   note(t('Метка указывает на ориентир. Точная позиция в игре не измерена.','This pin uses a landmark. The exact in-game position is unmeasured.'))+
+   btn('select:'+o.anchor,'target',esc(label(get(o.anchor))),'link');
   const symbol=annaPoint[o.id]?.art;
   if(symbol==='lift')return note(t('Закрытый подъёмный мост. Будка охраны стоит на стороне Анны. Переход на соседний остров здесь недоступен.','Closed lift bridge. Look for the guard hut on the Anna Island side. This crossing does not lead to another playable area.'));
   if(symbol==='cascade')return note(t('У каскада ищите трос к участку 6. Для поездки по рельсам выберите маршрут через участок 4.','Look near the falls for the rope to Section 6. By rail, take the branch in Section 4.'));

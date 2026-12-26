@@ -83,17 +83,18 @@ function requestCrop(job){
  if(painting)return true;
  try{
   if(!painter){
-   const code=[path,fill,line,circle,font,words,forest,annaLayer,annaFeature,paintAnnaLand,paintLand,paintInfrastructure,roundedSurvey,buildSurvey,
+   const code=[path,fill,line,circle,font,words,forest,lakeBanks,lakeSpruces,lakeForest,lakeRocks,lakeWater,lakeDam,lakeEngravings,paintLakeSheet,civilInk,civilDrawing,regionalLand,regionalWater,overviewWater,plateWater,engraveGrove,annaLayer,annaRidges,annaFeature,paintAnnaLand,paintLand,paintInfrastructure,roundedSurvey,buildSurvey,
     shadeCliffs,rng,mountain,coastline,paintOcean,relief,settlement,inFrame,overland,terrainSurface].join('\n');
    const defs=`'use strict';
-let ctx,w,h,cx,cy,z,day,lang,small,terrain,landforms,infrastructure,annaGrid,K,A,byRegion;
+let ctx,w,h,cx,cy,z,day,lang,small,terrain,landforms,infrastructure,civilPlates,channelBeds,annaGrid,K,A,byRegion,lakeGrove,regionalSheets;
+const spruceCache={};
 const clamp=${clamp},mobile=()=>small,t=(a,b)=>lang?b:a;
 const viewSize=()=>[w,h],surface=(a,b)=>new OffscreenCanvas(Math.ceil(a),Math.ceil(b));
 const geom=new Map(),woods={},ridgesByRegion={},shell={},tinyAreas={},topo={},hamlets={};
 const coast=coastline();
 self.onmessage=({data})=>{
  if(data.init){
-  ({landforms,infrastructure,annaGrid,K,A,byRegion}=data);terrain=buildSurvey();return;
+  ({landforms,infrastructure,civilPlates,channelBeds,annaGrid,K,A,byRegion,lakeGrove,regionalSheets}=data);terrain=buildSurvey();return;
  }
  const {x,y,a,b,resolution,world,k,raster}=data;
  ({day,lang,small}=data);
@@ -123,8 +124,9 @@ self.onmessage=({data})=>{
     // reply must not restart that timer and postpone the full detail view.
     if(!moving)frame();
    };
-   const points=Object.fromEntries(K.map(k=>[k,byRegion[k].map(({x,y,id,j})=>({x,y,id,j}))]));
-   painter.postMessage({init:true,K,A:{boxes:A.boxes,hits:A.hits},byRegion:points,landforms,infrastructure,annaGrid});
+   const points=Object.fromEntries(K.map(k=>[k,byRegion[k].map(({x,y,id,j,sheetSite})=>({x,y,id,j,sheetSite}))]));
+   const inks=Object.fromEntries(Object.entries(regionalSheets).map(([k,{grove,tone,anchors}])=>[k,{grove,tone,anchors}]));
+   painter.postMessage({init:true,K,A:{boxes:A.boxes,hits:A.hits},byRegion:points,landforms,infrastructure,civilPlates,channelBeds,annaGrid,lakeGrove,regionalSheets:inks});
   }
   painting=true;painterTimer=setTimeout(stopPainter,6000);
   painter.postMessage(job);return true;
@@ -195,31 +197,47 @@ function landscape(){
   ctx.fillStyle=ocean;ctx.fillRect(cx-vw/(2*z)-5,cy-vh/(2*z)-5,vw/z+10,vh/z+10);
  }
  const layer=needsCrop&&sharp&&(inside&&scale/sharp.resolution>.6||!moving&&!painting)?sharp:basemap;
+ const lake=lakeLocal(),regional=regionalLocal();
+ if(lake||regional){
+  ctx.save();
+  if(!moving&&z*px<.32)ctx.imageSmoothingQuality='high';
+  if(lake)lakeUnderlay();else regionalUnderlay();
+ }
  blitLayer(layer);
+ if(lake||regional)ctx.restore();
  if(large){
   if(!overscan)worldResolution=layer.resolution;
   connections();
  }else siteIndex(region);
- graticule();
+ if(lake)lakeTrailwork();else if(regional)civilTrails(region);
+ if(lake||regional)lakeNeatline(region);else graticule();
 }
 function mini(){
  const hide=mode==='world'||mobile()||w<650||h<645;
  if(preview.hidden!==hide)preview.hidden=hide;
  if(preview.hidden)return;
  const m=preview.getContext('2d'),[x,y,a,b]=targetBox(),s=Math.min(298/a,182/b),x0=160-a*s/2,y0=101-b*s/2;
- if(miniLayer?.region!==region){
+ if(miniLayer?.region!==region||(lakeLocal()||regionalLocal())&&miniLayer.day!==day){
   const c=surface(320,202),brush=c.getContext('2d');
   brush.fillStyle='#0f232d';brush.fillRect(0,0,320,202);
   brush.setTransform(s,0,0,s,x0,y0);
-  const src=terrain[region];
-  for(let i=0;i<2;i++)if(src[i]){brush.fillStyle=i?'#3e94a6':'#517469';brush.fill(src[i],'evenodd')}
-  const cliff=ridgesByRegion[region][3];
-  if(cliff){brush.fillStyle='#31464e';brush.fill(cliff,'evenodd')}
-  brush.save();brush.clip(src[5],'evenodd');
-  brush.lineJoin='round';
-  for(let i=2;i<=3;i++)if(src[i]){brush.strokeStyle=i===2?'#f9bd88':'#b6cabe';brush.lineWidth=1.6/s;brush.stroke(src[i])}
-  brush.restore();
-  miniLayer={region,c};
+  if(lakeLocal()||regionalLocal()){
+   const img=(lakeLocal()?lakePaper:regionalPaper).img;
+   if(img.complete&&img.naturalWidth)brush.drawImage(img,0,0,a,b);
+   else{brush.fillStyle='#426058';brush.fillRect(0,0,a,b)}
+   const layer=basemap;
+   brush.drawImage(layer.c,layer.x-x,layer.y-y,layer.c.width/layer.resolution,layer.c.height/layer.resolution);
+  }else{
+   const src=terrain[region];
+   for(let i=0;i<2;i++)if(src[i]){brush.fillStyle=i?'#3e94a6':'#517469';brush.fill(src[i],'evenodd')}
+   const cliff=ridgesByRegion[region][3];
+   if(cliff){brush.fillStyle='#31464e';brush.fill(cliff,'evenodd')}
+   brush.save();brush.clip(src[5],'evenodd');
+   brush.lineJoin='round';
+   for(let i=2;i<=3;i++)if(src[i]){brush.strokeStyle=i===2?'#f9bd88':'#b6cabe';brush.lineWidth=1.6/s;brush.stroke(src[i])}
+   brush.restore();
+  }
+  miniLayer={region,c,day};
  }
  // Ignore changes smaller than one pixel of the 320 × 202 backing bitmap.
  const x1=x0+(cx-x)*s,y1=y0+(cy-y)*s,angle=orientation().rad;

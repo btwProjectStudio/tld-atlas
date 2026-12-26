@@ -1,4 +1,4 @@
-# BPS MAPS · The Long Dark · v2.0.0 stable
+# BPS MAPS · The Long Dark · v2.0.0 beta
 
 ## Карта и данные · Map data
 
@@ -37,7 +37,7 @@ Trapper’s Homestead has one marker. The previous record remains accessible for
 
 ## Метки в зданиях · Indoor pins
 
-Восемь меток оборудования привязаны к зданиям на схеме. В Логове рыбака опорой служит уже нанесённый на суше значок здания, в офисе турбазы и на Одиноком маяке — ориентиры из указателя. Планы этажей и взаимное положение мебели условны. Указанные ниже описания использованы для сверки оснащения и подхода к водопаду. Координаты в игре требуют отдельного замера.
+Восемь меток оборудования привязаны к зданиям на схеме. В Логове рыболова опорой служит уже нанесённый на суше значок здания, в офисе турбазы и на Одиноком маяке — ориентиры из указателя. Планы этажей и взаимное положение мебели условны. Указанные ниже описания использованы для сверки оснащения и подхода к водопаду. Координаты в игре требуют отдельного замера.
 
 Eight indoor pins share their building's position on the sheet. Angler’s Den uses the existing building symbol on dry land. Camp Office and Lonely Lighthouse use their existing landmarks. The floor diagrams and furniture placement are schematic. The following descriptions were consulted for facilities and the approach to Broad Falls. In-game coordinates still need field measurements.
 
@@ -116,3 +116,9 @@ The fishing hut checklist uses a four-step loop, with no measured equipment posi
 - https://www.youtube.com/watch?v=e81pDv4hbWY
 
 BPS Maps is an independent fan project. Hinterland Studio Inc. has not authorized, sponsored or otherwise approved BPS Maps. See [IP guidelines](https://www.hinterland.com/innovation-and-intellectual-property-rights) and [fan-content guidance](https://www.hinterland.com/contact).
+
+## Загадочное озеро · Mystery Lake
+
+Региональный лист для ПК использует контуры из атласа и рисунок водосбора в качестве иллюстрации. Референс, предоставленный для работы над композицией, в приложение не включён. Затенение рельефа и условные знаки леса сгенерированы для оформления карты. Рисунок склонов, деревья, берега, плотина и примыкания русла не подтверждают проходимость, высоту или отдельные игровые объекты. Деления рамки относятся к локальным координатам атласа.
+
+The desktop regional sheet uses the existing atlas outlines and an illustrative drainage sketch. The supplied composition reference is not embedded. Shaded relief and forest symbols are generated cartographic decoration. Slopes, trees, shorelines, the dam and river joins do not establish elevation, traversability or individual game objects. Frame ticks use the atlas’s local coordinates.

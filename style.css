@@ -204,7 +204,9 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden;max-height:86vh;
 .body,#list,#popup{min-height:0;overscroll-behavior:contain;overflow-y:auto;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
 .body{padding-bottom:calc(21px + env(safe-area-inset-bottom))}
 #popup p{overflow:visible;max-height:none}
-.sigil{color:var(--ink);border-radius:7px;min-width:24px;min-height:24px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.sigil{color:var(--ink);display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:24px;min-height:24px}
+.sigil svg{overflow:visible}
+.sigil .engraving{stroke:#0c2430;stroke-width:1.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .corner{display:flex;gap:7px;flex-wrap:wrap;max-width:calc(100% - 88px)}
 .corner .sigil{min-width:17px;min-height:17px;background:none;color:var(--teal)}
 .actions .flags{display:flex;align-items:center;gap:3px;padding:2px}
@@ -278,6 +280,9 @@ button.brand{padding:0;text-align:left;justify-content:flex-start;border-radius:
 #stamp b{color:#81e7c9}
 body[data-view] #coords{right:18px;bottom:12px;font:700 12px/1.35 ui-monospace,monospace;text-align:center;min-width:175px}
 #mini{bottom:49px;right:18px}
+#hover .hoverSigns{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:2px 0 5px}
+#hover .hoverSigns span{display:inline-flex;align-items:center;font-size:11px;color:var(--fg)}
+#hover strong{display:block;color:var(--fg);margin-bottom:3px}
 #hover{font-size:12px;color:#ffdeaa;white-space:normal;max-width:230px;z-index:4}
 .corner{bottom:12px;left:18px;align-items:center}
 .corner .exits{color:#ffbf81}
@@ -564,7 +569,16 @@ dialog[open]>.body,#list{background:var(--panel)}
 
 .maptop .islandRail{min-height:43px;padding:8px 13px;color:#ffce90;font-size:13px;font-weight:700;gap:7px;white-space:nowrap}
 .maptop .islandRail:hover,.maptop .islandRail:focus-visible{background:#23434a;border-color:#ffc783}
-body.day .maptop .islandRail{color:#744911;background:#fff9de}
+/* The toolbar is dark in both themes. */
+.islandPins{margin:0 0 15px}
+.islandPins>div:first-child{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin:0 0 9px;gap:6px}
+.islandPins span{color:var(--teal);font-variant-numeric:tabular-nums}
+.islandPins>div+div{display:grid;grid-template-columns:1.55fr repeat(6,minmax(0,1fr));gap:4px}
+.islandPins button{display:grid;justify-items:center;gap:1px;border-radius:8px;min-height:44px;background:#1a303d;border:1px solid #33515b;padding:5px 1px;font-size:12px;font-variant-numeric:tabular-nums}
+.islandPins button:hover,.islandPins button:focus-visible{border-color:var(--teal)}
+.islandPins small{font-size:11px;color:#b1c8cc}
+.islandPins button[aria-current]{background:var(--teal);border-color:var(--teal);color:#082831}
+.islandPins button[aria-current] small{color:#163d42}
 @media(min-width:801px) and (max-width:1080px){
  .maptop .islandRail{padding:7px 9px;font-size:12px;gap:4px}
  body:not(.collapsed) .maptop .islandRail svg{display:none}
@@ -572,7 +586,6 @@ body.day .maptop .islandRail{color:#744911;background:#fff9de}
 
 /* Anna Island, regional sheet and connections */
 .annaMap #coords{width:auto;font:600 11px/1.6 system-ui,Arial,sans-serif;letter-spacing:.15px}
-.annaMap .maptop .segments [data-a="mode:world"]{border:0}
 .annaWays{margin:10px 0 12px}
 .annaWays button{font-size:12px;flex:1;padding:8px 4px;line-height:1.35}
 @media(min-width:801px) and (max-width:1130px){
@@ -583,6 +596,150 @@ body.day .maptop .islandRail{color:#744911;background:#fff9de}
 .annaGuide summary{cursor:pointer;font-size:14px;font-weight:650}
 .annaGuide[open] summary{margin-bottom:14px}
 .annaGuide b{font-size:13px}
+
+/* Keep the independent label and result controls clear of the map readouts. */
+@media(min-width:801px) and (min-height:511px){
+ #view{container-type:inline-size}
+ @container (max-width:1320px){
+  body[data-view=detail] #tools:has(.corner [data-a="results"]) ~ #stamp{bottom:57px;left:18px;transform:none}
+ }
+ @container (max-width:1040px){
+  body[data-view=detail] #stamp{bottom:57px;left:18px;transform:none}
+ }
+ @container (max-width:830px){
+  .corner [data-a="names"]{font-size:0;gap:0;min-width:39px}
+ }
+ @container (max-width:630px){
+  .corner [data-a="buildings"]{font-size:0;gap:0;min-width:39px}
+ }
+}
+
+/* Choose north by pointing anywhere on the rose. */
+.navigation #angleDial{width:142px;height:142px;cursor:grab;touch-action:none;user-select:none;outline-offset:3px}
+#angleDial:active{cursor:grabbing}
+#angleDial:focus-visible{outline:2px solid var(--teal)}
+#angleDial svg{pointer-events:none}
+#angleOut{font-size:30px;font-weight:750;color:var(--teal);font-variant-numeric:tabular-nums}
+#topBearing{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dialHelp{font-size:13px;line-height:1.55;margin-bottom:10px}
+.quarterSteps{margin-top:9px}
+.quarterSteps .secondary{flex:1}
+@media(max-width:425px){.navigation #angleDial{width:103px;height:103px}}
+
+.lakeKey{width:56px;height:45px;flex:none;display:block}
+
+/* Desktop map callouts */
+#hover[data-site]{padding:14px 16px 12px;color:#d4e5e9;background:#0c202afb;max-width:min(334px,calc(100% - 24px));border-radius:11px;border-color:#5a938e;box-shadow:0 12px 35px #06141d7a,0 1px 5px #06141d63;white-space:normal;width:max-content;font-weight:500;overflow-wrap:anywhere}
+#hover[data-site]::after{content:'';position:absolute;background:#0c202a;border:solid #5a938e;border-width:1px 0 0 1px;width:13px;height:13px}
+#hover[data-edge=left]::after{left:0;top:var(--tip);transform:translate(-53%,-50%) rotate(-45deg)}
+#hover[data-edge=right]::after{right:0;top:var(--tip);transform:translate(53%,-50%) rotate(135deg)}
+#hover[data-edge=top]::after{top:0;left:var(--tip);transform:translate(-50%,-53%) rotate(45deg)}
+#hover[data-edge=bottom]::after{bottom:0;left:var(--tip);transform:translate(-50%,53%) rotate(225deg)}
+#hover[data-site] strong{font-size:15px;line-height:1.28;margin:5px 0 0;color:#f7fbf9}
+#hover[data-site] .peekKicker,#hover[data-site] .peekLabel{font-size:11px;font-weight:700;color:#94babb}
+#hover[data-site] .peekKicker{color:#7deccf}
+#hover[data-site] .peekLevels,#hover[data-site] p{font-size:12px;margin:6px 0 4px;color:#c0d5da;max-width:275px}
+#hover[data-site] .peekAction{display:flex;align-items:center;gap:6px;color:#80deca;border-top:1px solid #244651;padding-top:8px;margin-top:10px;font-weight:650}
+#hover .peekGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin-top:7px;width:295px}
+#hover .peekGrid>span{display:flex;align-items:center;gap:7px;color:#e3efef;line-height:1.22}
+#hover .peekGrid>span>span{font-size:12px;color:inherit;display:block}
+#hover .peekGrid>span:only-child{grid-column:span 2}
+#hover .peekLabel{margin-top:11px}
+#hover .peekGrid .sigil{flex:none}
+@media(max-height:690px){#hover[data-site]{padding:11px}#hover .peekGrid{gap:4px 10px}#hover .peekLabel{margin-top:7px}}
+
+/* Desktop inspection plates. No canvas screenshots or external requests. */
+.openCut,.portalCard{display:flex;width:100%;margin:12px 0;padding:12px 13px;border:1px solid #3c726e;color:#91f6db;background:#163b3e;text-align:left;justify-content:flex-start}
+.portalCard>svg:first-child{width:93px;background:#0d252c;border:1px solid #34595a;border-radius:6px;padding:3px}
+.portalCard span{flex:1}
+.openCut small,.portalCard small{display:block;color:#c2dcd8;font-weight:550;font-size:12px}
+.openCut small{margin-left:auto}.portalCard small{margin-top:5px}
+.openCut:hover,.portalCard:hover{background:#215053}
+.plan.campDetail{aspect-ratio:900/550}
+.campDetail>svg{width:100%;height:100%}
+#atlasDesk[open]{width:min(96vw,1600px);height:min(91dvh,1000px);max-height:94dvh;max-width:97vw;border:1px solid #42616a;border-radius:15px;overflow:hidden;padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:#10222c;box-shadow:0 12px 84px #000b}
+#atlasDesk::backdrop{background:#07141bef}
+#atlasDesk>header{display:flex;justify-content:space-between;align-items:center;gap:15px;background:#11252f;border-bottom:1px solid #304851;padding:14px 20px 14px 24px}
+#atlasDesk header small,#atlasDesk .deskSection,#atlasDesk .deskListHead{font-size:11px;font-weight:730;letter-spacing:1.55px;line-height:1.4;text-transform:uppercase;color:#7ce6cc}
+#atlasDesk h2{margin:3px 0 0;font-size:clamp(17px,1.42vw,22px);letter-spacing:-.3px;line-height:1.24;color:#edf6f1;overflow-wrap:anywhere}
+.deskTools{display:flex;gap:5px;align-items:center}
+.deskTools output{width:54px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums;color:#c5d9de;font-weight:650}
+.deskTools button{background:#1b3440;border-radius:7px;min-width:36px;border:1px solid #2e4851;padding:8px;color:#dfeeed}
+.deskTools button:last-child{margin-left:10px}
+.deskTools button:hover,.deskRow:hover,.deskNext:hover,.deskTab:hover,.deskExit:hover{background:#25424c;color:#b8ffe6}
+.deskGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(267px,23vw,338px);min-height:0}
+#deskMap{position:relative;overflow:hidden;isolation:isolate;touch-action:none;cursor:grab;user-select:none;background-color:#0f2730;background-image:linear-gradient(90deg,#76bbb00b 1px,transparent 1px),linear-gradient(0deg,#76bbb00b 1px,transparent 1px),radial-gradient(ellipse at 42% 42%,#20444a 0%,#132f38 59%,#0a1e2a 100%);background-size:36px 36px,36px 36px,100% 100%}
+#deskMap.panning{cursor:grabbing}
+#deskPaper{position:absolute;left:50%;top:calc(50% - 12px);transform-origin:center}
+#deskPaper>svg{height:100%;width:100%;pointer-events:none}
+#deskInfo,.deskCaption{position:absolute;font-size:12px;font-weight:550;color:#cbddde;line-height:1.45;pointer-events:none;background:#0c202aeb;padding:7px 12px;border-radius:6px}
+#deskInfo{border:1px solid #67b9ac;box-shadow:0 3px 9px #07121878;color:#effaf8;max-width:80%;z-index:4}
+.deskCaption{bottom:11px;left:13px;max-width:calc(100% - 26px);border:1px solid #365460}
+.stopSpot{display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%) rotate(var(--straight));position:absolute;background:#0c2630f5;min-width:32px;height:32px;border-radius:7px;padding:4px;color:#e4eeea;border:1.5px solid #e8bc83;box-shadow:0 2px 6px #0006;transition:background .12s}
+.stopSpot.pick{font-size:13px;font-variant-numeric:tabular-nums;color:#f9ddaf}
+.stopSpot.pick:hover,.stopSpot.pick.lit,.stopSpot.pick:focus-visible{background:#194e4f;color:white;box-shadow:0 0 0 4px #81ffe43b,0 1px 5px #06141d;border-color:#95ffdf;z-index:3}
+.stopSpot i:not(.sigil){font-size:10px;font-weight:800;position:absolute;right:-8px;top:-9px;color:#10242e;background:#f7ce8c;border:1px solid #15363d;min-width:16px;height:16px;border-radius:5px;line-height:14px;font-style:normal;text-align:center}
+.stopSpot.tick i:not(.sigil),.stopSpot.lit i:not(.sigil){background:#76eed0}.stopSpot.tick::after{content:'✓';position:absolute;bottom:-6px;right:-7px;color:#91facc;background:#123737;border-radius:50%;font-weight:750;width:16px}
+.stopSpot.stairsKey{background:#90e9d2;color:#12333c;font-size:21px;border-color:#dbfff5}
+.entryKey{background:#152d34;color:#b9e8e4;height:22px;border-color:#709793;font-size:11px;pointer-events:none;font-weight:660;padding:5px 7px}
+.stopSpot.endCap{border-color:#6fd6bd;padding:7px 10px;height:auto;color:#b6ffe8;font-size:12px;max-width:164px;gap:6px}
+.endCap.startEnd{transform-origin:20% 50%;transform:translate(-20%,-50%) rotate(var(--straight)) translateY(-42px)}.endCap.finishEnd{transform-origin:80% 50%;transform:translate(-80%,-50%) rotate(var(--straight)) translateY(-42px)}
+.endCap::after{content:'';position:absolute;top:calc(100% + 17px);width:10px;height:10px;margin-left:-6px;background:#9af7d8;border:2px solid #153941;border-radius:4px;box-shadow:0 0 0 2px #69e6c788}
+.endCap.startEnd::after{left:20%}.endCap.finishEnd::after{left:80%}
+.endCap:hover{background:#276157}
+.deskGrid aside{position:relative;min-width:0;background:#11252f;overflow:auto;overscroll-behavior:contain;border-left:1px solid #304851;padding:16px;scrollbar-color:#46646d transparent;scrollbar-width:thin}
+#atlasDesk .deskSection{color:#a7bec4;margin:3px 4px 11px;font-size:10px}
+.deskTab,.deskExit,.deskRow,.deskNext,.deskCheck{width:100%;font-size:13px;text-align:left;border-radius:7px;line-height:1.25;color:#d6e5e8;min-height:39px}
+.deskTab,.deskExit{justify-content:space-between;margin:0 0 5px;padding:10px 12px;background:#1a323d;border:1px solid #2b4651}
+.deskExit{color:#90eacf}.deskExit+.deskSection{margin-top:14px!important}
+.deskTab span{font-size:12px;font-variant-numeric:tabular-nums;opacity:.82}
+.deskTab[aria-pressed=true],.deskCheck{background:#78e4c6;border-color:#78e4c6;color:#102c32}
+#atlasDesk .deskListHead{display:flex;gap:8px;justify-content:space-between;align-items:center;color:#abc4c8;padding:18px 4px 9px;border-top:1px solid #304951;margin:15px 0 2px;font-size:10px}
+#deskCount{color:#96ecd6;white-space:nowrap;letter-spacing:0;font-size:12px}
+.deskRow{justify-content:flex-start;padding:8px 9px;min-height:40px;line-height:1.26;gap:10px;margin-bottom:2px}
+.deskRow span{color:#8eabb3;font-variant-numeric:tabular-nums;font-weight:600;font-size:11px}
+.deskRow b{font-weight:560}
+.deskRow i:not(.sigil){margin-left:auto;color:#87fdd5;font-style:normal}.deskRow[aria-pressed=true]{background:#213f47;box-shadow:inset 3px 0 #72e3c9;color:#fff}
+#atlasDesk .fixture{stroke:#dbeae7;stroke-width:3.75;stroke-linecap:round;stroke-linejoin:round;fill:#51757b}
+#atlasDesk .wood{fill:#946547}#atlasDesk .steel{fill:#72979b}
+.deskTip:not(:empty),.deskNote{background:#0d1d26;padding:13px;font-size:12.5px;line-height:1.55;color:#c0d2d6;margin:13px 0;border-radius:8px;overflow-wrap:anywhere}
+.deskTip b{display:block;color:#f8d69e;margin:0 0 6px}
+.deskNote{background:transparent;padding:0 3px}
+.deskCheck{justify-content:center}.deskCheck[aria-pressed=true]{background:#203f43;color:#abf0dc}
+.deskNext{color:#8fd7c9;margin-top:3px}
+@media(max-height:695px){#atlasDesk>header{padding:9px 14px 9px 18px}.deskGrid aside{padding:12px}.deskRow{min-height:34px;padding-block:6px}}
+.sitePins{margin:5px 0 9px;width:100%}
+.lootSwitch{justify-content:flex-start;gap:8px;color:#99efd9;border-block:1px solid #33525d;border-radius:0;margin:6px 0 4px}
+.lootSwitch span{margin-left:auto;color:#a6c4ca;font-size:11.5px}
+.lootHead{font-size:11.5px;color:#adcace;font-weight:650;margin:10px 0 5px}
+.lootGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:4px}
+.lootCard{background:#1b3341;border-radius:6px;padding:7px;min-height:36px;font-size:12px;line-height:1.28;text-align:left;justify-content:flex-start;gap:7px;color:#e1eff0}
+.lootCard span{overflow-wrap:anywhere}
+.lootCard b{margin-left:auto;color:#f6cb90}
+.lootCard:hover,.lootCard[aria-pressed=true]{background:#244a50;color:#f9fff9;box-shadow:inset 0 0 0 1px #78e7cd}
+#lootText{min-height:2.8em;font-size:12px;margin:9px 0;color:#b9d1d5}
+.fieldBook{background:#173942;border:1px solid #32615e;color:#b1f5d9;display:flex;justify-content:flex-start;gap:8px;margin:12px 0 0;padding:10px 11px;font-size:13px;width:100%;border-radius:8px}
+.fieldBook span{font-size:12px;color:#b2d8d1;margin-left:auto}
+.presetGrid{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 13px}
+.presetGrid button{border:1px solid #375465;background:#1a303d;color:#cee4e6;padding:7px 10px;line-height:1.3;border-radius:6px;font-size:12px}
+.presetGrid button.active{background:#80dec0;border-color:#80dec0;color:#122535}
+.fieldCard,.clue{background:#142c37;padding:10px 12px;border-radius:9px;margin:10px 0}
+.fieldCard .sect{margin:0 6px 3px;font-size:11px;color:#a6cac8}
+.clue .fieldLine,.fieldCard .fieldLine{padding:9px 5px}
+.clue .note{margin:3px 5px 5px}
+.clue .link{min-height:28px;padding:3px 5px}
+.fieldLine span{white-space:normal;overflow-wrap:anywhere;line-height:1.34}
+.fieldLine small{white-space:normal;line-height:1.45;margin-top:3px;color:#b1c9ce}
+.fieldLine svg{flex-shrink:0}
+.bankGuide{margin:8px 0;color:#e3c18d;font-size:12px}
+.bankGuide summary{cursor:pointer;padding:5px 0}
+#popup .bankWarning{border-left:2px solid #e4b46c;padding-left:9px;color:#edcf98}
+.fieldPeek{font-size:12px;display:flex;align-items:center;gap:7px;border-top:1px solid #32515c;margin-top:8px;padding-top:8px}
+.fieldPeek small{font-size:11px;color:#a6d9cd;margin-left:auto}
+.presetGrid{justify-content:center;text-wrap:balance}
+.presetGrid button{flex-grow:1}
+.presetGrid button:nth-child(-n+3){flex-basis:28%}
+.presetGrid button:nth-child(n+4){flex-basis:41%}
 
 /* Feedback stays reachable while viewing a pin or an interior. */
 .feedbackBtn {flex:none;gap:7px;min-height:36px;color:var(--teal)}

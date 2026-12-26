@@ -182,7 +182,7 @@ const oddsButton=(ret='')=>btn('catalog:'+ret,'bag',t('Шансы по пред�
 function wildRoll(j,k=region){
  const tips={
  107:['В отдельных зонах смены стай действует шанс 12–20% на стаю раз в 96 игровых часов. Шанс встретить зверя у конкретной метки неизвестен.','Some rotating zones use a 12–20% roll per pack every 96 game hours. The probability of an encounter at a pin is unknown.'],
- 67:['Территория зависит от включённой пумы и её активности. Цифры у меток обозначают зоны.','Territory depends on cougar settings and activity. Numbers identify zones.'],
+ 67:['Территория зависит от включённой пумы и её активности. Цифра на значке показывает количество меток в группе.','Territory depends on cougar settings and activity. A number on a pin is the number of grouped markers.'],
  64:['В ряде регионов обычных волков может сменить стая лесных. Сравните их отдельно.','Timberwolf packs can replace wolves in some regions. Compare the two separately.']
  };
  return (tips[j]?note(t(...tips[j])):'')+
@@ -352,14 +352,14 @@ function recordsFor(j){
  }
  return title(t('Мои проверки по местам','My checks by location'))+
  note(t('Успехи и проверки на одной сложности. Количество указано отдельно.','Positive checks over visits on each preset. Quantities are listed separately.'))+
- [...counts.values()].map(({p,l,hits,checks,sum})=>row('select:'+p.id,ico('target',16),`<b>${nameOf(p.k)} · ${coords(p)}</b><small>${experience[l][lang]} · ${t('Всего','Total')} ${sum}</small>`,`<strong>${checks>=3?Math.round(hits*100/checks)+'% · ':''}${hits}/${checks}</strong>`,'rate')).join('');
+ [...counts.values()].map(({p,l,hits,checks,sum})=>row('select:'+p.id,objIcon(p),`<b>${p.anchor?esc(label(p))+' · ':''}${nameOf(p.k)} · ${coords(p)}</b><small>${experience[l][lang]} · ${t('Всего','Total')} ${sum}</small>`,`<strong>${checks>=3?Math.round(hits*100/checks)+'% · ':''}${hits}/${checks}</strong>`,'rate')).join('');
 }
 function tallyList(){
  const data=Object.entries(run().tallies).map(([key,n])=>[get(key.slice(2)),+key[0],n]);
  const l=run().level;
  const results=data.filter(a=>a[1]===l);
  dialog(t('Проверки меток','Pin checks'),title(levelName(),results.length)+note(t('Первая проверка каждой метки на выбранной сложности. Ноль означает, что вы осмотрели место и ничего не нашли. Нажмите строку, чтобы вернуться к метке.','First check of each pin for this preset. Zero means you searched but found nothing. Select a row to revisit the pin.'))+
- (results.length?results.map(([p,,n])=>row('select:'+p.id,oddsIcon(p.j),`<b>${lootName(p.j)}</b><small>${nameOf(p.k)} · ${coords(p)}</small>`,'<strong>'+n+'</strong>','rate')).join(''):note(t('На карте выберите значок предмета или животного и нажмите «Моя проверка».','Select an item or animal pin and choose “My check”.')))+
+ (results.length?results.map(([p,,n])=>row('select:'+p.id,objIcon(p),`<b>${esc(label(p))}</b><small>${nameOf(p.k)} · ${coords(p)}</small>`,'<strong>'+n+'</strong>','rate')).join(''):note(t('На карте выберите значок предмета или животного и нажмите «Моя проверка».','Select an item or animal pin and choose “My check”.')))+
  btn('levels','mountain',t('Сменить сложность','Change difficulty'),'secondary')+oddsButton());
 }
 

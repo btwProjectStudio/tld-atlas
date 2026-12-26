@@ -104,11 +104,15 @@ function nextStop(){
  const {index}=nextStopState(stopChecks(viewing,zone,ids),current);
  if(index>=0)inspectFixture(index);
 }
+function stopTip(p,zone,id){
+ const record=typeof reportAt==='function'&&reportAt(p,zone,id);
+ return record?.detail||fieldTips[p.id.slice(1)+'.'+zone.key+'.'+id]||inspection[id].slice(2);
+}
 function room(p,zone,current=0){
  const ids=stationList(p,zone);if(!ids.length)return '';
- const selected=ids[current],tip=fieldTips[p.id.slice(1)+'.'+zone.key+'.'+selected]||inspection[selected].slice(2);
+ const selected=ids[current],tip=stopTip(p,zone,selected);
  const checked=stopChecks(p,zone,ids),next=nextStopState(checked,current);
- return floorDrawing(p,zone,selected,ids,checked)+`<div class="room">
+ return (typeof smallPlate==='function'&&!mobile()&&smallPlate(p,zone,current,ids,checked)||floorDrawing(p,zone,selected,ids,checked))+`<div class="room">
  <div aria-live="polite">${note(tip[lang])}</div><div class="stopActions">${btn('checkStop','check',t('Проверил · ','Checked · ')+inspection[selected][lang],checked[current]?'active':'secondary',`aria-pressed="${checked[current]}"`)}
  ${btn('nextStop',null,next.text,'secondary',`title="${next.label}" aria-label="${next.label}"${next.index<0?' disabled':''}`)}
  <small aria-live="polite">${stopCount(checked)}</small></div>
@@ -130,7 +134,7 @@ function inspectFixture(i){
   const on=+path.dataset.part===i;
   path.setAttribute('stroke',on?'#85ffde':'#f3c27b');path.setAttribute('fill',on?'#287562':'#7b5736');
  }
- const hint=fieldTips[viewing.id.slice(1)+'.'+area.key+'.'+id]||inspection[id].slice(2);
+ const hint=stopTip(viewing,area,id);
  target.querySelector('.room .note').textContent=hint[lang];
  const checked=stopChecks(viewing,area,ids),next=nextStopState(checked,i);
  const advance=target.querySelector('[data-a="nextStop"]');
@@ -380,7 +384,7 @@ resurvey(620,'main',[25,26,28],'28,91,53 box,59,103 26,273,58 chest,272,104 shel
  'M133 27V70M218 26V78 M214 136V187',
  ['Проверьте четыре места для спичек возле верстака, печки, горшка на полке и под скамьёй. Ночью внутри темно.','Search by the workbench, stove, the pot on the shelf and under the bench for matches. The room is dark at night.']);
 resurvey(620,'yard',[],'entry,64,140 barrel,169,100 sight,276,55','M37 118V66H96V118H79 M52 118H37',
- ['От Логова рыбака идите вверх по реке к Широкому водопаду. Справа от водопада поднимитесь мимо бочки к уступу за потоком.','Head upstream from Angler’s Den to Broad Falls. Climb the slope to the right of the falls, past the fire barrel, to the ledge behind the water.'],
+ ['От Логова рыболова идите вверх по реке к Широкому водопаду. Справа от водопада поднимитесь мимо бочки к уступу за потоком.','Head upstream from Angler’s Den to Broad Falls. Climb the slope to the right of the falls, past the fire barrel, to the ledge behind the water.'],
  walkRound,'M87 133L145 110 M191 90L250 64 M91 124L102 127L97 137 M232 61L242 67L238 77 M248 97q9 -8 18 0t18 0t18 0 M248 108q9 -8 18 0t18 0t18 0',
  ['Порядок ориентиров · без масштаба','Landmarks in order · not to scale']);
 resurvey(296,'site',[],'entry,88,83 rim,179,156 barrel,178,78 sight,260,106','M54 128V47H126V128H98 M68 128H54 M218 64H285V141H245',

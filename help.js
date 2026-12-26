@@ -18,7 +18,7 @@ function controls(){
 function about(){
  const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
  dialog(t('О карте','About the map'),
- `<div class="calling"><img src="assets/explorer.webp" width="79" height="79" alt="BPS MAPS"><div><strong>THE LONG DARK</strong><small>BPS MAPS · v2.0.0 stable · ${t('сборка','build')} ${PACK.revision}</small>${link('https://github.com/btwProjectStudio','fatalist_btw / btw Project Studio')}</div></div>`+
+ `<div class="calling"><img src="assets/explorer.webp" width="79" height="79" alt="BPS MAPS"><div><strong>THE LONG DARK</strong><small>BPS MAPS · v2.0.0 beta</small>${link('https://github.com/btwProjectStudio','fatalist_btw / btw Project Studio')}</div></div>`+
  note(t('На карте 28 регионов и переходных зон. Нажмите «Остров Анна», чтобы приблизить порт и шесть участков пути. Откройте участок по его названию или контуру. Карты участков схематичны. В маршрутах можно отключить трос. Esc возвращает к карте мира. Ваши заметки, метки и находки сохранятся.','Explore 28 regions and connecting zones. Select Anna Island to zoom to the port and six track sections. Select a title or a region outline to explore it. Section maps are schematic. You can exclude the rope climb in route options. Esc returns to the world map. Your notes, pins and finds stay saved.'))+
  `<div class="split">${btn('legend','list',t('Обозначения','Legend'),'secondary')}${btn('theme',day?'moon':'sun',t('Тема','Theme'),'secondary')}</div>`+
  row('timing',ico('timing'),t('Проверить плавность','Check smoothness'),ico('next'))+
@@ -33,6 +33,7 @@ function about(){
  row('compass',ico('target'),t('Компас и поворот карты','Compass and rotation'),ico('next'))+
  `<details><summary>${t('Координаты и точность','Coordinates and accuracy')}</summary>${note(t('X растёт вправо, Y вниз от верхнего левого угла исходного листа. У мира и каждого региона своя сетка. На сенсорном экране показан центр.','X increases right and Y down from the original sheet’s top left. The world and each region use separate grids. Touchscreens show the centre.'))}${note(t('Рельеф схематичный. Границы показывают охват карты. Шесть участков Железной дороги показаны на отдельной схеме без масштаба. Наличие добычи зависит от прохождения, дополнений и версии игры.','Schematic terrain. Outlines show map coverage. The six track sections are on a separate diagram without scale. Loot depends on the run, expansions and game version.'))}</details>`+
  title(t('Авторство','Credits'))+link('https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813','fatalist_btw / btw Project Studio · Steam')+
+ link('https://steamcommunity.com/groups/bpsmaps',t('Группа BPS MAPS в Steam','BPS MAPS on Steam'))+
  link('https://github.com/btwProjectStudio','GitHub · btwProjectStudio')+
  link('https://github.com/btwProjectStudio/tld-atlas/blob/main/LICENSE',t('Условия использования BPS Maps','BPS Maps terms of use'))+
  link('https://github.com/btwProjectStudio/tld-atlas/issues/1',t('Сообщить о рывках карты','Report map stutter'))+
@@ -62,18 +63,27 @@ function legend(){
  ["vehicle", "Транспорт", "Vehicle"],
  ["room", "Помещение", "Room"],
  ["office", "Общественное или служебное здание", "Public or service building"]];
- dialog(t('Условные обозначения','Legend'),title(t('Переходы между регионами','Regional connections'))+
+ dialog(t('Условные обозначения','Legend'),(lakeLocal()?lakeWorksLegend():regionalLocal()?regionalLegend():'')+title(t('Переходы между регионами','Regional connections'))+
  names.map((s,i)=>s&&`<div class="row sample">${swatch(i)}${s}</div>`).join('')+
  note(t('Тёмная штриховка показывает скалы на схеме. Высоты, крутизна и проходимость склонов не измерены. Пунктир на карте мира связывает выходы регионов.','Hatching indicates rock on the schematic. Elevation, slope and walkability are unmeasured. Dashes on the world map connect regional exits.'))+
+ (lakeLocal()?note(t('Деления рамки соответствуют координатам X и Y на карте. Подписи местности и пунктирные тропы видны всегда. Глазок управляет дополнительными названиями. Тропы и рельеф показаны схематично.','The frame uses the map’s X and Y coordinates. Map lettering and dashed trails stay visible. The eye toggles extra names. Trails and terrain are illustrative.')):'')+
  title(t('Покрытие и вода','Surfaces and water'))+
  [[t('Дорога с обочинами','Road with shoulders'),'<path d="M1 8H39" stroke="#b9c9b8" stroke-width="8"/><path d="M1 8H39" stroke="#5f7573" stroke-width="5"/>'],
+ [t('Грунтовая дорога','Unpaved road'),'<path d="M1 8H39" stroke="#b2bca5" stroke-width="6"/><path d="M1 8H39" stroke="#707969" stroke-width="3"/>'],
+ [t('Тропа на схеме','Mapped trail'),'<path d="M1 8H39" stroke="#eed5a5" stroke-width="2.5" stroke-dasharray="4 4"/>'],
  [t('Мост или эстакада','Bridge or trestle'),'<path d="M1 8H39" stroke="#cdad84" stroke-width="14"/><path d="M1 8H39" stroke="#755f4e" stroke-width="11"/><path d="M1 8H39" stroke="#b9c9b8" stroke-width="8"/><path d="M1 8H39" stroke="#5f7573" stroke-width="5"/>'],
  [t('Река, ручей или озеро','River, stream or lake'),'<path d="M1 6Q10 1 20 6T39 6V12Q30 17 20 12T1 12Z" stroke="#74cbda" fill="#3185a0"/>']].map(([label,d])=>`<div class="row sample"><svg viewBox="0 0 40 16" width="40" height="16">${d}</svg>${label}</div>`).join('')+
- note(t('Дороги видны при приближении. Разрыв линии означает, что продолжение не подтверждено. Знак моста не гарантирует, что по нему можно пройти.','Zoom in to see roads. Gaps indicate unconfirmed sections. A bridge symbol does not guarantee a safe crossing.'))+
+ note(t('Пунктир на листе региона показывает тропу. Камни у края дороги обозначают завал или обрыв. Изгибы и длина пролётов условны. Не каждый мост проходим.','Dashes on regional sheets mark trails. Rocks at road ends indicate debris or a break. Bends and span lengths are approximate. Some bridges are impassable.'))+
+ (mode==='detail'&&annaKeys.includes(region)?title(railTitle())+
+ islandSymbols.map(([sign,ru,en])=>`<div class="row">${glyph(sign==='cylinder'?34:39,24,sign)}${t(ru,en)}</div>`).join(''):'')+
+ '<div class="row">'+glyph(39,24,'passage')+t('Переходная пещера на схеме','Cave link on the map')+'</div>'+
+ '<div class="row">'+glyph(24,24,'unlocated')+t('Запись без точной позиции','Record with no exact location')+'</div>'+
+ note(t('Число на здании открывает группу меток. Наведите мышь на крышу, чтобы увидеть список. Пометка «Рядом» не подтверждает наличие предмета внутри.','A number on a building opens a pin group. Hover over the roof for a list. A Nearby entry does not confirm the item is indoors.'))+
  title(t('Ориентиры','Landmarks'))+
- marks.map(([id,a,b])=>`<div class="row"><svg viewBox="-12 -12 24 24" width="26" height="26"><circle r="11" fill="#132932" stroke="#94e9ce"/><path d="${illustrations[id]}" fill="none" stroke="#94e9ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t(a,b)}</div>`).join('')+
- note(t('Число под названием региона показывает количество меток. Круг с числом объединяет близкие метки.','The number below a region name counts pins. A numbered circle groups nearby pins.'))+
- A.groups.map(([n,ids])=>title(n[lang]||n[0])+ids.map(j=>`<div class="row">${glyph(j,24)}${typeOf(j)}${j===50?'<small>'+t('Сигнальная ракета','Flare shell')+'</small>':''}</div>`).join('')).join(''));
+ marks.map(([id,a,b])=>`<div class="row"><svg viewBox="-12 -12 24 24" width="26" height="26"><path d="${illustrations[id]}" fill="none" stroke="#94e9ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t(a,b)}</div>`).join('')+
+ note(t('Число под названием региона показывает количество меток. Нажмите на значок с числом, чтобы выбрать одну из соседних меток.','The number below a region name counts pins. Select a numbered symbol to see the pins grouped there.'))+
+ A.groups.map(([n,ids])=>title(n[lang]||n[0])+ids.map(j=>`<div class="row">${glyph(j,24)}${typeOf(j)}</div>`).join('')).join(''));
+ if(lakeLocal()||regionalLocal())lakeKeyIcons();
 }
 function tutorial(key){
  const media={
@@ -84,7 +94,7 @@ function tutorial(key){
   t('Нажмите «Добавить». Старые записи останутся. Повторный импорт создаст копии. Лимит журнала — 30 прохождений.','Choose Add. Existing entries stay intact. Importing twice creates copies. The limit is 30 runs.')]],
  search:[t('Поиск и фильтры','Search and filters'),t('assets/search-ru.gif','assets/search-en.gif'),[
   t('Нажмите лупу или откройте панель фильтров. Введите название региона или предмета.','Select the magnifier or open the filters panel. Type a region or item name.'),
-  t('Нажмите на регион, чтобы открыть его без спойлеров. Выберите отдельные типы в фильтрах или нажмите «Все метки» и подтвердите показ. С карты мира регион можно выбрать прямо в окне «Все метки».','Select a region on the map to explore without spoilers. Use the filters for specific types or choose All pins and confirm. From the world map, All pins lets you pick a region to reveal.'),
+  t('Нажмите на регион, чтобы открыть его без спойлеров. Для показа всех меток выберите регион через «Все метки» или подтвердите показ в самом регионе. Пока вы в нём, эта же кнопка скрывает и возвращает метки. Кнопка с глазом управляет названиями мест.','Select a region to explore without spoilers. Use All pins on the world map to pick a region, or confirm inside a region. Use the same button to hide and restore pins during this visit. The eye controls place labels.'),
   t('Для возврата нажмите логотип BPS MAPS.','Use the BPS MAPS logo to return.')]],
  finds:[t('Как записать находки','Recording finds'),t('assets/finds-ru.gif','assets/finds-en.gif'),[
   t('Откройте «Здания и пещеры» и выберите объект. Если есть этажи, переключитесь на нужный.','Open Sites & caves and pick a place. Choose the floor if available.'),

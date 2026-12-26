@@ -125,7 +125,10 @@ const under=p=>!!p&&(['l401','l403','l411','l412','l413','l414','l415','l651','l
 const outdoors=p=>['l124','l187','l198','l437','l661'].includes(p?.id);
 const siteFor=p=>!!p&&!isTrack(p.k)&&(under(p)||p.id==='l152'||!!profiles[p.id]||[14,15,17,19].includes(p.j)||(p.kind==='place'&&p.rank!==3&&p.show&&buildings.test(p.name[1])&&!/destroyed|derelict|by the |^to |key required|washed out|inside guard|footpath|gate|old schoolhouse|exit|entrance|code/i.test(p.name[1])));
 const sites=Object.fromEntries(K.map(k=>[k,byRegion[k].filter(siteFor).sort((a,b)=>(!!profiles[b.id])-(!!profiles[a.id])||!!a.j-!!b.j)]));
-const sitesButton=()=>btn('buildings',null,glyph(14,17)+t('Здания и пещеры','Sites & caves'),'float');
+const sitesButton=()=>{
+ const label=t('Здания и пещеры','Sites & caves');
+ return btn('buildings',null,glyph(14,17)+label,'float',`title="${label}"`);
+};
 function siteBadges(p){
  const areas=profiles[p.id]?.layout||[{key:'site'}];
  const count=areas.filter(a=>guideOf(p,a)).length;
@@ -206,7 +209,7 @@ function siteList(){
  function populate(depth=chunk){
   const q=normalize(field.value);
   const find=s=>s.filter(p=>{
-   if(p.aliasOf&&!(tab===2&&captures[p.id]?.length))return false;
+   if((p.aliasOf||p.entrySite||(typeof transitRoot==='function'&&transitRoot(p)&&transitRoot(p)!==p))&&!(tab===2&&captures[p.id]?.length))return false;
    if(tab===1&&!(profiles[p.id]?.layout.length>1))return false;
    if(tab===2&&!captures[p.id]?.length)return false;
    if(tab===3&&!samplePlans[p.id]&&!profiles[p.id]?.layout.some(z=>guideOf(p,z)))return false;
@@ -265,7 +268,7 @@ function openInterior(id,requested=0){
 function habitat(p){
  const id=p.id;
  if(id==='l385')return t('В глубине за водопадом может быть волк Скраффи. Проверьте проход при свете.','Scruffy the wolf may be beyond the waterfall. Check the passage with a light.');
- if(['l21','l412','l651','l652'].includes(id))return t('В общей пещере Дальнего края встречается волк Мэйзи. Внутри есть развилки в соседние регионы.','Mazey the wolf can be in the Far Territory cave system. The branches link the neighbouring regions.');
+ if(['l21','l52','l64','l412','l651','l652'].includes(id))return t('В общей пещере Дальнего края встречается волк Мэйзи. Внутри есть развилки в соседние регионы.','Mazey the wolf can be in the Far Territory cave system. The branches link the neighbouring regions.');
  if(id==='l229')return t('В закрытой мастерской возможен волк. Не входите без источника света.','A wolf can be inside the locked workshop. Bring a light.');
  if(p.j===13)return t('Возможная медвежья берлога. Кости у входа — повод проверить окрестности до отдыха.','Possible bear den. Look for bones at the entrance and scan the surroundings before resting.');
  if(under(p)){
@@ -364,7 +367,7 @@ function showInterior(i=0,maintainPhotos=false){
  const attr=at<0?'':` data-stop="${esc(selectedStop)}"`;
  const scene=stops.length?`<div id="roomSlot"${attr}>${room(o,area,Math.max(0,at))}</div>`:'';
  const falls=o.id==='l620'&&area.key==='yard'?btn('select:l297','target',t('Широкий водопад на карте','Locate Broad Falls'),'link'):'';
- dialog(esc(label(o)),header+cabinArchive(o)+detail+photoCard(o)+scene+falls+linkedCards(o)+vicinityCard()+siteLoot(o,spec)+'<div id="findSlot"></div>');
+ dialog(esc(label(o)),header+(typeof insideLinks==='function'?insideLinks(o):'')+cabinArchive(o)+detail+(typeof fieldCard==='function'?fieldCard(o):'')+photoCard(o)+scene+falls+linkedCards(o)+vicinityCard()+siteLoot(o,spec)+'<div id="findSlot"></div>');
  if(wide)$("dialog").classList.add("widePlan");
  enablePhotos(o);if(showPhotos&&$('photos'))$('photos').open=true;findForm();
  enableVicinity(o);

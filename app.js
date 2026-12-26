@@ -7,15 +7,18 @@ function goHome(){
  namesOn=true;route=[];storeAngle('world',0);angleCache={};turns=0;position=null;meridian=region;destination=region===4?3:4;
  render();measure();resetCamera();
 }
-function changeRegion(k,{preserve=false,reveal=false,filter=null}={}){
+function changeRegion(k,{preserve=false,reveal=false,filter=null,islandTabs=false}={}){
  if(!K.includes(k))return;
  leaveAnna();
- // Only a filter deliberately chosen on the world map follows a normal click.
- if(mode!=='world'||filter!==null)active.clear();
+ // Only the dedicated island pin strip carries the current view across
+ // sheets. Following an exit or an ordinary region link never reveals loot.
+ const keep=islandTabs&&mode==='detail'&&annaKeys.includes(region)&&annaKeys.includes(k);
+ const keepAll=keep&&allPinsShown();
+ if(!keep&&(mode!=='world'||filter!==null))active.clear();
  if(filter!==null&&pinAllowed(filter))active.add(filter);
  revealedRegion=null;
  originPin=null;turns=0;position=null;region=k;mode='detail';selected=null;placing=false;
- if(isTrack(k)){active.clear();namesOn=true}
+ if(keepAll)revealedRegion=k;
  else if(reveal)showAllPins();
  if(!preserve){page='map';search='';if(!route.length)meridian=k}
  mobileOpen=false;$('popup').hidden=true;resetCamera(true);render();
@@ -27,13 +30,16 @@ function pickPage(id){
  render();
 }
 function showAllPins(){
- active.clear();revealedRegion=region;namesOn=true;
+ active.clear();revealedRegion=region;pinsHidden=false;
  hideDone=false;save('hide','0');
 }
 function requestAllPins(){
  if(mode==='world')return choosePinRegion();
- if(allPinsShown())return;
- confirmAllPins();
+ if(!hasPinConsent())return confirmAllPins();
+ // Keep the choice local to this visit. Only the eye controls landmark labels.
+ pinsHidden=!pinsHidden;
+ if(pinsHidden&&get(originPin)?.j)originPin=null;
+ filterChanged();
 }
 function showWorld(keepFilters=false){
  leaveAnna();
@@ -127,8 +133,8 @@ function action(raw,source,keyboard=false){
   case 'exits':exitDialog();return;
   case 'origin':originPin=v&&originPin!==v&&get(v)?v:null;$('dialog').close();closePopup();toast(originPin?t('Точка отсчёта задана. Выберите цель.','Origin set. Select a destination.'):t('Отсчёт от центра','Using the map centre'));return;
   case 'compass':navigation();return;
-  case 'northReset':turns=0;northOffset(0);return;
-  case 'turn':turns=(turns+j+4)%4;applyRotation();return;
+  case 'northReset':northOffset(0);return;
+  case 'turn':quarterTurn(j);return;
   case 'orient':northOffset(j);return;
   case 'tutorial':tutorial(v);return;
   case 'transfer':tutorial('transfer');return;
@@ -144,6 +150,11 @@ function action(raw,source,keyboard=false){
   case 'findEdit':findForm(j);return;
   case 'distribution':$('seriesRows').innerHTML=surveyRows(j);for(const b of $('series').children)b.classList.toggle('active',b.dataset.a===raw);return;
   case 'groupMap':hideDone=false;$('dialog').close();changeRegion(j,{filter:+raw.split(':')[2]});return;
+  case 'fieldBook':showFieldBook();return;
+  case 'fieldLevel':
+   if(region!==16||!Number.isInteger(j)||!experience[j])return;
+   returnSite=false;run().level=j;commit();closePopup();render(true);showFieldBook();return;
+  case 'fieldSpot':openFieldStop(j);return;
   case 'levels':levels();return;
   case 'site-level':levels(true);return;
   case 'level':chooseLevel(j);return;
@@ -156,12 +167,15 @@ function action(raw,source,keyboard=false){
    openInterior(site.id,j);inspectFixture(i);return;
   }
   case 'enter':openInterior(v);return;
+  case 'cut':openCut(v);return;
+  case 'sitePins':if(get(v))showPack(readablePins(get(v)));return;
+  case 'cavern':openCavern(v,Number(raw.split(':')[2]));return;
   case 'checkStop':checkStop();return;
   case 'nextStop':nextStop();return;
   case 'fixture':inspectFixture(j);return;
   case 'still':showCapture(viewing,j);return;
   case 'site-copy':copySite();return;
-  case 'expandPlan':$('dialog').classList.toggle('widePlan');$('roomSlot')?.scrollIntoView({block:'nearest'});return;
+  case 'expandPlan':if(!mobile())return openCut(viewing.id);$('dialog').classList.toggle('widePlan');$('roomSlot')?.scrollIntoView({block:'nearest'});return;
   case 'floor':showInterior(j,true);return;
   case 'page':pickPage(v);return;
   case 'mode':
@@ -169,6 +183,11 @@ function action(raw,source,keyboard=false){
    else if(v==='detail')requestAllPins();
    return;
   case 'totals':showWorld(true);return;
+  case 'islandPins':
+   if(!annaKeys.includes(j)||!annaKeys.includes(region)||mode!=='detail'||region===j)return;
+   changeRegion(j,{islandTabs:true});
+   if(keyboard)$('list').querySelector(`[data-a="islandPins:${j}"]`)?.focus({preventScroll:true});
+   return;
   case 'pinsIn':
    if(!K.includes(j)||mode!=='world'||!$('dialog').open||!$('pinRegions'))return;
    $('dialog').close();changeRegion(j,{reveal:true});return;
@@ -211,7 +230,7 @@ function action(raw,source,keyboard=false){
   case 'offline':offlineDialog();return;
   case 'download':cacheAll();return;
   
-  case 'names':namesOn=!namesOn;toolbar();frame();return;
+  case 'names':namesOn=!namesOn;toolbar();return;
   case 'close':$('dialog').close();return;
   case 'dismiss':{
    const back=keyboard&&page==='map'&&search&&popupReturn;
@@ -242,7 +261,7 @@ function action(raw,source,keyboard=false){
   }
   case 'all':requestAllPins();return;
   case 'none':case 'clear':
-   active.clear();revealedRegion=null;namesOn=true;
+   active.clear();revealedRegion=null;
    filterChanged();return;
   case 'visited':hideDone=!hideDone;save('hide',hideDone?'1':'0');filterChanged();return;
   case 'results':if(mode==='world'){pickPage('regions');return}resultPage=0;pickPage('results');return;
@@ -300,9 +319,9 @@ document.addEventListener('change',e=>{
  if(el.id==='run'){originPin=null;book.current=+el.value;commit();closePopup();render(true)}
 });
 document.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.ctrlKey||e.altKey||e.metaKey||$('atlasDesk')?.open)return;
  if(e.key==='Escape'){
-  if($('dialog').open&&($('pinRegions')||$('pinConsent')||$('packRows'))){e.preventDefault();$('dialog').close();return}
+  if($('dialog').open&&($('angleDial')||$('pinRegions')||$('pinConsent')||$('packRows')||$('dialog').querySelector('.presetGrid'))){e.preventDefault();$('dialog').close();return}
   if($('dialog').open&&$('dialog').querySelector('#editNote,#preset,#supply'))return;
   e.preventDefault();if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
   goHome();return;

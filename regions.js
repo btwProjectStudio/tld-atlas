@@ -69,8 +69,8 @@ const worldFocus=(()=>{
  function pick(x,y){
   const label=hit(x,y);
   if(label||mode!=='world')return label;
-  const anna=areaNames.find(q=>q.key==='anna');
-  if(anna&&Math.abs(anna.x-x)<=anna.bw/2&&Math.abs(anna.y-y)<=anna.bh/2)return {to:19,island:true};
+  // Printed geography never opens a region, even over a rotated edge.
+  if(areaNames.some(q=>q.chars?.some(g=>Math.abs(g.x-x)<=g.dx&&Math.abs(g.y-y)<=g.dy)))return null;
   const [u,v]=pointAt(x,y);
   // Overlaps follow the same stacking order as overland().
   for(let i=K.length-1;i>=0;i--){
@@ -154,7 +154,7 @@ const worldFocus=(()=>{
    const target=pick(...position);
    updateCoords();canvas.style.cursor=target?'pointer':'grab';
    if(!$('hover').hidden)$('hover').hidden=true;
-   present(target?.island?'anna':target?.to);
+   present(target?.to);
    if(scheduled){cancelAnimationFrame(scheduled);draw()}
   });
  }
@@ -173,7 +173,7 @@ const worldFocus=(()=>{
   else if(client&&document.elementFromPoint(...client)===canvas){
    const b=canvas.getBoundingClientRect();
    const target=pick(client[0]-b.left,client[1]-b.top);
-   present(target?.island?'anna':target?.to);canvas.style.cursor=target?'pointer':'grab';
+   present(target?.to);canvas.style.cursor=target?'pointer':'grab';
   }else hide();
   if(scheduled){cancelAnimationFrame(scheduled);draw()}
  }

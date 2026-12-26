@@ -11,6 +11,7 @@ function swatch(j){
 }
 function destinations(p){
  if(!p||p.kind!=='place')return [];
+ if(typeof portalKey==='function'&&!mobile()&&transitRoot(p))p=get(portalKey(p));
  const n=+p.id.slice(1);
  if(specialExits[n])return specialExits[n].filter(k=>links(p.k).includes(k));
  if(p.rank!==3||n===654)return [];
@@ -25,41 +26,95 @@ function exitDialog(){
  }).join('');
  dialog(t('Переходы','Exits')+' · '+nameOf(region),([6,19].includes(region)?railButton():``)+routes+note(t('Название открывает соседний регион. При наличии координат можно отдельно показать точку выхода. Линии на карте мира обозначают связь регионов.','Select a name to open the adjacent region. If an exit is indexed you can also locate it here. Lines on the world map show connections.')));
 }
-function compass(){
+function compass(editor=false){
  const labels=t('СВЮЗ','NESW'),degrees=orientation().deg;
- return `<button type="button" class="rose" data-a="compass" data-yaw="${Math.round((degrees+540)%360-180)}" aria-label="${t('Компас и поворот карты','Compass and map rotation')}" title="${t('Повернуть карту','Rotate map')}"><svg viewBox="-50 -50 100 100" aria-hidden="true">
+ const dial=editor?'id="angleDial" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="'+degrees+'"':
+  'type="button" data-a="compass"';
+ const tag=editor?'div':'button';
+ const hint=editor?t('Выберите положение севера','Set the position of north'):t('Компас и поворот карты','Compass and map rotation');
+ return `<${tag} class="rose" ${dial} data-yaw="${degrees}" aria-label="${hint}" title="${hint}"><svg viewBox="-50 -50 100 100" aria-hidden="true">
  <circle r="48" fill="#0c202a" stroke="#8eb8b6" stroke-width="1.4"/>
- <g transform="rotate(${degrees})">
+ <g class="roseFace" transform="rotate(${degrees})">
  <circle fill="none" r="31" stroke="#9cbabf" stroke-dasharray="1.1 2.146" stroke-width="3"/>
+ ${editor?Array.from({length:24},(_,i)=>`<path transform="rotate(${15*i})" d="M0 -34V${i%3?-31:-29}" stroke="${i%3?'#8eb8b6':'#f4e3bf'}" stroke-width="1"/>`).join(''):''}
  ${[0,90,180,270].map((a,i)=>`<g transform="rotate(${a}) translate(0 -40) rotate(${-a-degrees})"><text text-anchor="middle" y="4.3" font-family="Inter,sans-serif" font-weight="700" fill="${i?'#fbf8e9':'#ffb867'}" font-size="13">${labels[i]}</text></g>`).join('')}
  <path fill="#609f9d" d="M-25 0-5-5 0-3 5-5 25 0 5 5 0 3-5 5Z"/>
  <path fill="#d3ede6" d="M0 29-8 0H8Z"/><path fill="#71aaa8" d="M0 29V0H8Z"/>
  <path fill="#ffb766" d="M0-29-8 0H8Z"/><path fill="#eb7330" d="M0-29V0H8Z"/>
  <circle r="4.5" fill="#10222b" stroke="#fff6d8" stroke-width="1.5"/></g>
- <g class="aim" opacity="0"><path d="M-5-26L0-33L5-26L0-13Z" stroke="#052933" stroke-width="2" fill="#63fff4"/><path d="M-3-26L0-30L3-26L0-18Z" fill="#80ffef"/></g></svg></button>`;
+ <g class="aim" opacity="0"><path d="M-5-26L0-33L5-26L0-13Z" stroke="#052933" stroke-width="2" fill="#63fff4"/><path d="M-3-26L0-30L3-26L0-18Z" fill="#80ffef"/></g></svg></${tag}>`;
 }
 function navigation(){
- dialog(t('Компас','Compass'),`<div class="navigation">${compass()}<div><b>${area()}</b>${note(t('Поворот карты','Map rotation')+' · '+Math.round((orientation().deg+540)%360-180)+'° · '+t('Верх экрана','Screen top')+' '+Math.round((720-orientation().deg)%360)%360+'°')}</div></div>`+
- `<div class="split">${btn('turn:-1',null,'↶ 90°','secondary')}${btn('northReset',null,t('Вернуть вид','Reset view'),'secondary')}${btn('turn:1',null,'90° ↷','secondary')}</div>`+
+ const current=orientation().deg;
+ dialog(t('Компас','Compass'),`<div class="navigation">${compass(true)}<div><b>${area()}</b>
+ <div class="note">${t('Поворот карты','Map rotation')}</div>
+ <output id="angleOut">${current}°</output>
+ <div class="note">${t('Верх экрана','Screen top')} · <span id="topBearing">${azimuth(compassAngle(-current))}</span></div></div></div>
+ <div class="dialHelp">${t('Поверните оранжевую стрелку мышью или введите угол от 0° до 360°.','Drag the orange needle or enter an angle from 0° to 360°.')}</div>
+ <form id="offset" class="split"><input type="number" step="1" aria-label="${t('Поворот карты в градусах','Map rotation in degrees')}" min="0" max="360" required value="${current}"><button type="submit" class="accent">${t('Применить','Apply')}</button>${btn('northReset',null,t('Север ↑','North ↑'),'secondary')}</form>
+ <div class="split quarterSteps">${btn('turn:-1',null,'↶ 90°','secondary')}${btn('turn:1',null,'90° ↷','secondary')}</div>`+
  (origin()?title(t('Я здесь','I am here'))+note(esc(label(origin())))+btn('origin','close',t('Снять точку отсчёта','Clear origin'),'link'):'')+
- note(t('Бирюзовый указатель ведёт к курсору или выбранной цели. Нажмите «Я здесь» на ориентире или своей метке и выберите цель. При перетаскивании на телефоне целью служит центр экрана.','The teal pointer aims at the cursor or selected target. Choose “I am here” on a landmark or personal pin, then pick a destination. When panning on a phone, aim with the centre of the screen.'))+
- note(t('Оранжевая стрелка показывает север карты. Угол рядом с X и Y отсчитывается от севера по часовой стрелке, от вашей точки или центра карты.','Orange points to map north. The bearing beside X and Y runs clockwise from north, from your origin or the centre of the map.'))+
- note(t('Карта не видит направление взгляда персонажа. В игре направление брошенной палки и положение солнца могут расходиться с севером карты.','The map cannot read your character’s facing. The in-game stick and sun can differ from map north.'))+
- title(t('Поворот карты','Map rotation'))+
- note(t('От −180° до 180°. Положительный угол вращает карту и компас по часовой стрелке. У каждого региона свой угол.','Use −180° to 180°. A positive angle rotates the map and compass clockwise. Each region remembers its own angle.'))+
- `<form id="offset" class="split"><input type="number" step="1" aria-label="${t('Градусы','Degrees')}" min="-180" max="180" required value="${Math.round((orientation().deg+540)%360-180)}"><button type="submit" class="accent">${t('Применить','Apply')}</button>${btn('northReset',null,'0°','secondary')}</form>`);
- $('offset').onsubmit=e=>{e.preventDefault();northOffset(+$('offset').elements[0].value)};
+ note(t('Север сверху при 0° и 360°. Поворот идёт по часовой стрелке. У каждого региона свой угол.','At 0° and 360° north is up. Rotation runs clockwise. Each region remembers its own angle.'))+
+ note(t('Азимут возле X и Y отсчитывается от севера. Выберите «Я здесь» на ориентире и укажите цель. Бирюзовая стрелка покажет направление от этого места.','Bearings beside X and Y are measured from north. Choose “I am here” on a landmark and select a target. The teal arrow points to it from that location.'))+
+ note(t('Карта не видит направление взгляда персонажа. В игре направление брошенной палки и положение солнца могут расходиться с севером карты.','The map cannot read your character’s facing. The in-game stick and sun can differ from map north.')));
+ const form=$('offset'),input=form.elements[0],dial=$('angleDial');
+ const face=dial.querySelector('.roseFace'),letters=face.querySelectorAll('g');
+ function previewAngle(value){
+  const a=compassAngle(value);
+  dial.setAttribute('aria-valuenow',value);
+  dial.setAttribute('aria-valuetext',value+'°');dial.dataset.yaw=a;
+  face.setAttribute('transform','rotate('+a+')');
+  letters.forEach((g,i)=>g.setAttribute('transform','rotate('+i*90+') translate(0 -40) rotate('+(-i*90-a)+')'));
+  $('angleOut').textContent=value+'°';
+  $('topBearing').textContent=azimuth(compassAngle(-a));
+ }
+ function setAngle(n){input.value=n;previewAngle(n)}
+ function point(e){
+  const b=dial.getBoundingClientRect();
+  const dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2;
+  if(Math.hypot(dx,dy)>b.width*.11)setAngle(compassAngle(Math.atan2(dx,-dy)*180/Math.PI));
+ }
+ dial.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  dial.setPointerCapture(e.pointerId);dial.focus({preventScroll:true});point(e);
+ };
+ dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))point(e)};
+ dial.onpointerup=e=>{if(dial.hasPointerCapture(e.pointerId)){point(e);dial.releasePointerCapture(e.pointerId)}};
+ // The number box and dial use the same one-degree wrap, including at north.
+ function step(e){
+  const a=Number(dial.getAttribute('aria-valuenow')),d=e.shiftKey?10:1;
+  const by={ArrowLeft:-d,ArrowDown:-d,ArrowRight:d,ArrowUp:d,PageUp:15,PageDown:-15};
+  if(e.key==='Enter'&&e.currentTarget===dial){e.preventDefault();form.requestSubmit();return}
+  if(e.currentTarget===dial&&(e.key==='Home'||e.key==='End')){
+   e.preventDefault();setAngle(e.key==='Home'?0:360);return;
+  }
+  if(e.key in by&&(e.currentTarget===dial||!['ArrowLeft','ArrowRight'].includes(e.key))){
+   e.preventDefault();setAngle(compassAngle(a+by[e.key]));
+  }
+ }
+ dial.onkeydown=input.onkeydown=step;
+ input.oninput=()=>{if(input.validity.valid)previewAngle(input.valueAsNumber)};
+ form.onsubmit=e=>{e.preventDefault();northOffset(input.valueAsNumber)};
 }
-function northOffset(n){
- turns=0;
- storeAngle(mode==='world'?'world':region,clamp(n,-180,180));
- applyRotation();
+function quarterTurn(delta){
+ const field=$('dialog').open&&$('offset')?.elements[0];
+ const base=field&&field.validity.valid?field.valueAsNumber:orientation().deg;
+ northOffset(base+90*delta,(turns+delta+4)%4);
 }
-function applyRotation(){
+function northOffset(n,steps=0){
+ if(!Number.isFinite(n))return;
+ const fitted=sheetFitted();
+ turns=steps;
+ storeAngle(mode==='world'?'world':region,compassAngle(n));
+ applyRotation(fitted);
+}
+function applyRotation(fitted){
  cancelWheel();angleCache={};$('dialog').close();
  const ratio=z/fit;
  fit=baseScale();z=clamp(ratio*fit,.72*fit,mode==='world'?.45:5);
- position=null;constrain();toolbar();
+ position=null;
+ if(fitted)[cx,cy]=sheetCenter();else constrain();
+ toolbar();
  if(selected)revealSelection();
  frame();
 }
@@ -108,22 +163,23 @@ function letteringPath(curves){
 const shores={
  far:letteringPath([[180,5650],[1590,4400,3750,4290,5130,3210],[6260,2310,7100,1800,8410,1700]]),
  island:letteringPath([[9320,2180],[11350,730,12810,2580,14760,1470],[16200,650,16700,-1320,19410,-1600]]),
+ anna:letteringPath([[30680,3390],[32050,690,36360,490,38370,3230]]),
  ocean:letteringPath([[18550,14200],[21700,15750,26650,15200,30350,13650]])
 };
 function coastalName(key,phrase){
- const text=phrase.toUpperCase(),sea=key==='ocean',far=key==='far';
+ const text=phrase.toUpperCase(),sea=key==='ocean',far=key==='far',anna=key==='anna';
  const curve=shores[key],len=curve.length*z;
- const or=orientation(),upright=or.c*(far?7900:10090)+or.s*(sea?600:3650)>=0;
+ const or=orientation(),upright=anna?or.c*7690+or.s*160>=0:or.c*(far?7900:10090)+or.s*(sea?600:3650)>=0;
  let offset=0;
  const at=s=>{const [x,y]=curve.point((upright?s:len-s)/z);return [x,y+offset]};
  const factor=clamp(Math.pow(z/.041,.66),.65,1.28);
- const preferred=Math.round((sea?32:far?20:20)*factor);
+ const preferred=Math.round((sea?32:anna?18:20)*factor);
  const min=sea?17:13;
  const ink=sea?(day?'#124d67':'#a0def4'):(day?'#103c43':'#d6f4ea');
  const halo=day?'#d9f3edcf':'#0a2733df';
  const glyphs=Array.from(text);
  ctx.save();ctx.letterSpacing='0px';ctx.textAlign='center';ctx.textBaseline='middle';
- for(offset of sea?[0,14,30,51,75]:[0,-12,-25,-41])for(let size=Math.max(min,preferred);size>=min;size-=1){
+ for(offset of sea?[0,14,30,51,75]:anna?[0,-9,-18,-30,-44,-61,-78,-94]:[0,-12,-25,-41])for(let size=Math.max(min,preferred);size>=min;size-=1){
   font(size, !sea);
   const widths=glyphs.map(g=>g===' '?size*.55:ctx.measureText(g).width);
   const core=widths.reduce((x,y)=>x+y,0);
@@ -160,59 +216,14 @@ function coastalName(key,phrase){
  }
  ctx.restore();
 }
-function worldNames(crowded,placed){
+function worldNames(crowded){
  if(!overscan)areaNames=[];
  if(mobile()||crowded)return;
- const scale=clamp(w/1320,.79,1.15);
+
  coastalName('far',t('Дальний край','Far Territory'));
  coastalName('island',t('Остров Большого Медведя','Great Bear Island'));
  coastalName('ocean',t('Тихий океан','Pacific Ocean'));
- const names=[
-  ['anna',t('Остров Анна','Anna Island'),34480,1450,16,0]
- ];
- ctx.save();
- for(const [key,name,u,v,base,blue] of names){
-  const [a,b]=screen(u,v);
-  if(a<0||b<0||a>w||b>h)continue;
-  const text=name.toUpperCase();
-  const size=Math.max(13,Math.round(base*scale));
-  const spacing=w<1120?.9:base<16?1.35:2.4;
-  font(size);ctx.letterSpacing=spacing+'px';
-  const bw=Math.ceil(ctx.measureText(text).width)+9,bh=size+7;
-  const left=bw/2+9,right=w-bw/2-9,top=bh/2+8,bottom=h-bh/2-8;
-  const x0=clamp(a,left,right),y0=clamp(b,top,bottom);
-  if(Math.abs(x0-a)>Math.max(64,bw*.52)||Math.abs(y0-b)>bh)continue;
-  const sign=key==='ocean'?1:-1;
-  const options=[[0,0],[0,sign],[-.34,0],[.34,0],[0,2*sign],[-.42,sign],[.42,sign],[0,-sign],[-.7,0],[.7,0],[-.42,-sign],[.42,-sign],[0,3*sign]];
-  const targets=options.map(([dx,dy])=>[x0+dx*bw,y0+dy*(bh+3)]);
-  if(key==='anna'){
-   const port=placed.find(p=>p.k===19);
-   if(!port)continue;
-   const near=[];
-   for(const direction of [-1,1]){
-    for(const offset of [0,-15,15,-32,32]){
-     near.push([port.x+offset,port.y+direction*((port.bh+bh)/2+5)]);
-    }
-   }
-   if(w<1160)targets.push(...near);
-   else targets.splice(1,0,...near);
-  }
-  for(const [sx,sy] of targets){
-   const x=Math.round(sx),y=Math.round(sy);
-   if(x<left-1||x>right+1||y<top-1||y>bottom+1||!fits(x,y,bw,bh))continue;
-   const fg=blue?(day?'#083e55':'#a6e2fc'):(day?'#0c393a':'#d2f3e7');
-   const bg=day?'#e4f4e9':'#0b2630';
-   words(text,x,y,fg,bg,bw);
-   if(x+bw/2+13<w&&fits(x+bw/2+6,y,12,bh)){
-    ctx.save();ctx.translate(x+bw/2+6,y);
-    line('M-3 -4L1 0L-3 4',bg,4);line('M-3 -4L1 0L-3 4',fg,1.8);ctx.restore();
-   }
-   occupied.push([x,y,bw,bh]);
-   if(!overscan)areaNames.push({key,text,x,y,bw,bh,size});
-   break;
-  }
- }
- ctx.restore();
+ coastalName('anna',t('Остров Анна','Anna Island'));
 }
 function worldLabels(){
  const small=w<720,compact=w<590||h<420;
@@ -308,11 +319,11 @@ function worldLabels(){
    words(str.slice(0,i),x,y-11,col,null,bw-6);words(str.slice(i+1),x,y,col,null,bw-6);
   }else words(str,x,y-bh*.155,col,null,bw-7);
   font(crowded?clamp(bh*.30,8,10):10,false);
-  const countText=isTrack(k)?trackCount(k):pinCountText(n);
+  const countText=pinCountText(n);
   words(countText,x,y+bh*.27,strong?'#15363d':'#92dfcc',null,bw-8);
   hits.push([x,y,bw/2,bh/2,{to:k}]);
  }
- worldNames(crowded,placed);
+ worldNames(crowded);
  if(!overscan)document.body.classList.toggle('compactWorld',crowded);
 }
 
@@ -449,6 +460,9 @@ function siteIndex(k){
  const signs=signsByRegion[k]||(signsByRegion[k]=byRegion[k].filter(p=>fieldSigns[p.j]));
  const [vw,vh]=viewSize(),dx=(vw/2+30)/z,dy=(vh/2+30)/z;
  for(const p of signs){
+  if(p.sheetSite&&!mobile())continue;
+  if(k===3&&lakeLocal()&&lakeWorksPins.has(p.id))continue;
+  if(k!==3&&regionalLocal()&&regionalLayout(k).ids.has(p.id))continue;
   if(Math.abs(p.x-cx)>dx||Math.abs(p.y-cy)>dy)continue;
   if(active.size&&!active.has(p.j)||hideDone&&run().done.includes(p.id))continue;
   const s=clamp(1.1,.29/z,1.1/z);
@@ -469,8 +483,9 @@ function settlement(k,x,y,land,sea){
   const trim=new Path2D(),inset=new Path2D(),shade=new Path2D(),walls=new Path2D(),snow=new Path2D(),stones=new Path2D(),logs=new Path2D();
   const r=rng(k*281);
   for(const p of byRegion[k]){
+   if(p.sheetSite&&!mobile())continue;
    const u=p.x-x,v=p.y-y;
-   if([14,15,16,17,31].includes(p.j)){
+   if((k!==3||mobile())&&[14,15,16,17,31].includes(p.j)){
     const half=p.j===31?31:p.j===17?10:p.j===16?14:20,b=p.j===31?8:p.j===17?8:13;
     shade.rect(u-half+8,v-b+8,2*half,2*b);
     walls.rect(u-half,v-b,2*half,2*b);

@@ -2,6 +2,7 @@
 // BPS controls. Coordinates are on a 24-unit sheet with round stroke ends.
 // Open corners and clipped tips stay legible in the small toolbar.
 const strokes={
+ signal:'M7 6H18Q20 6 20 8V20Q20 22 18 22H7Q5 22 5 20V8Q5 6 7 6Z M8 6L5 2 M8 10H17V13H8Z M8 16H11 M8 19H11 M15 18Q15 16 17 17Q18 19 16 19Z',
  map:'M2.5 3.5L12 6.5L21.5 3.5V17.5L12 21L2.5 18Z M12 6.5V21 M5.5 10L8.5 12.5 M15.5 14L18.5 10',
  world:'M12 2.5C17.5 2.5 21.5 6.5 21.5 12C21.5 17.5 17.5 21.5 12 21.5C6.5 21.5 2.5 17.5 2.5 12C2.5 6.5 6.5 2.5 12 2.5Z M9 3C6.5 11 10 18.5 15 21 M9 3C14 5.5 17.5 13 15 21 M3 15L21 9',
  list:'M3 5H5V7H3Z M9 6H21 M3 11H5V13H3Z M9 12H18 M3 17H5V19H3Z M9 18H20',

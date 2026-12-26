@@ -1,7 +1,7 @@
 'use strict';
 // A playthrough only references the stable IDs in this edition of the index.
 const A=atlas, K=A.keys, items=new Map(), types=A.groups.flatMap(g=>g[1]);
-const normalize=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,' ').replace(/\s+/g,' ').trim();
+const normalize=s=>s.normalize('NFC').toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{M}\p{N}]/gu,' ').replace(/\s+/g,' ').trim();
 const byRegion={}, regions={}, categories={}, typeIndex={};
 const color=['#f5b66e','#6ad9c4','#f0847b','#8bce86','#7dbafe','#be9af2'];
 const symbols=['tools','fire','paw','leaf','mountain','bag'];
@@ -9,6 +9,8 @@ for(const [g,[,ids]] of A.groups.entries()) for(const id of ids) {
   categories[id]=g;
   typeIndex[id]=normalize(A.legend[id].join(' ')+' '+(A.extra[id]||''));
 }
+typeIndex[34]+=' восковые цилиндры wax cylinders';
+typeIndex[39]+=' special places points of interest';
 function register(o){
   items.set(o.id,o);byRegion[o.k].push(o);return o;
 }
@@ -17,7 +19,10 @@ A.alias[10]=(A.alias[10]||'')+' горный город город милтон 
 for(const k of K){
   regions[k]=normalize(A.names[k].join(' ')+' '+(A.alias[k]||''));
   byRegion[k]=[];
-  A.hits[k].forEach(([j,x,y],i)=>register({id:'m'+k+'-'+i,k,j,x,y,name:A.legend[j],kind:'item'}));
+  A.hits[k].forEach(([j,x,y],i)=>{
+    const id='m'+k+'-'+i;
+    register({id,k,j,x,y,name:A.legend[j],kind:'item',...annaPinInfo.get(id)});
+  });
 }
 const landmarks=A.places.map(([k,x,y,name,rank,show],i)=>register({
   id:'l'+i,k,x,y,name,rank,show,kind:'place',terms:normalize(name.join(' '))
@@ -156,7 +161,7 @@ function loadBook(){
 let locked=false, book=loadBook();
 const run=()=>book.runs[book.current], done=()=>new Set(run().done);
 const get=id=>items.get(id)||run().notes.find(n=>n.id===id);
-const label=o=>o.name?o.name[lang]:o.title;
+const label=o=>o.name?(typeof atlasTerm==='function'?atlasTerm(o.id,o.name):o.name[lang]):o.title;
 function commit(){
   if(locked||!save('book',JSON.stringify(book))){
     toast(t('Журнал хранится только до закрытия. Экспортируйте копию.','Session only. Export your journal before closing.'),6000);
@@ -167,7 +172,7 @@ function commit(){
 const params=new URLSearchParams(location.search);
 const requestedLang=params.get('lang')||read('lang')||navigator.language;
 let lang=/^ru/i.test(requestedLang)?0:1;
-const t=(ru,en)=>lang?en:ru, nameOf=k=>A.names[k][lang], typeOf=j=>A.legend[j][lang];
+const t=(ru,en)=>lang?en:ru, nameOf=k=>typeof atlasTerm==='function'?atlasTerm('region.'+k,A.names[k]):A.names[k][lang], typeOf=j=>A.legend[j][lang];
 const idOf=slug=>K.find(n=>A.slugs[n]===slug);
 const islandRequest=params.get('region')==='anna-island';
 let islandFocus=false;
@@ -178,8 +183,9 @@ let region=linkedRegion||idOf(read('region'))||3;
 let mode=!islandRequest&&linkedRegion&&params.get('view')!=='world'?'detail':'world';
 // The all-pins choice belongs to the current visit only. Legacy view=detail
 // links describe the map viewport, never consent to reveal its contents.
-let revealedRegion=null;
-const allPinsShown=()=>mode==='detail'&&revealedRegion===region;
+let revealedRegion=null,pinsHidden=false;
+const hasPinConsent=()=>mode==='detail'&&revealedRegion===region;
+const allPinsShown=()=>hasPinConsent()&&!pinsHidden;
 const spoilerFree=()=>!active.size&&!allPinsShown();
 let page='map', openGroup=-1, search='', mobileOpen=false, collapsed=mode==='world'&&!params.has('types')&&!params.has('route');
 let selected=null, placing=false, hideDone=read('hide')==='1', namesOn=true;

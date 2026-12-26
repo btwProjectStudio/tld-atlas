@@ -46,7 +46,6 @@ function fulmarSupplies(){
  row('select:l626',ico('target'),t('Завод «Хиберния»','Hibernia Processing'),ico('next'))+row('select:l628',ico('target'),t('Причал под маяком','Lighthouse dock'),ico('next'));
 }
 
-const trackCount=k=>annaGrid[k].points.length+t(' ориентиров',' landmarks');
 function focusIsland(){
  islandFocus=true;
  const [a,b]=rotatedSize(8150,8100);
@@ -66,12 +65,39 @@ function trackGuide(n){
  title(name,levelName())+note(summary)+'<b>'+a+'</b>'+note(first)+'<b>'+b+'</b>'+note(second)+
  (n?'':fulmarSupplies())+'</details>';
 }
+const islandSymbols=[
+ ['key','Ключ от локомотива','Locomotive key'],
+ ['cylinder','Восковой цилиндр','Wax cylinder'],
+ ['switch','Разъезд или стрелка','Yard or switch'],
+ ['tank','Вода или топливо','Water or fuel'],
+ ['heater','Обогреватель Маклауда','McLeod’s heater'],
+ ['bridge','Мост или мостки','Bridge or walkway'],
+ ['train','Локомотив','Locomotive'],
+ ['gate','Ворота','Rail gate'],
+ ['sealed','Закрытая шахта','Sealed mine'],
+ ['passage','Пещера или проход, тип входа не уточнён','Cave or passage, entrance type unknown']
+];
+function islandPinStrip(){
+ const filtered=active.size>0,show=allPinsShown();
+ const counts=annaKeys.map(k=>regionTotal(k));
+ const prompt=filtered?t('По фильтру','Filtered pins'):show?t('Все метки острова','All island pins'):railTitle();
+ return `<div class="islandPins" role="navigation" aria-label="${railTitle()}">
+  <div><b>${prompt}</b><span>${pinCountText(counts.reduce((a,b)=>a+b,0))}</span></div>
+  <div>${annaKeys.map((k,i)=>{
+    const text=prompt+' · '+nameOf(k)+' · '+pinCountText(counts[i]);
+    return btn('islandPins:'+k,null,`<b>${i||t('Порт','Port')}</b><small>${counts[i]}</small>`,'',
+      `aria-label="${esc(text)}" title="${esc(text)}" ${k===region?'aria-current="page"':''}`);
+  }).join('')}</div>
+ </div>`;
+}
 function sectionPanel(){
  const sheet=annaGrid[region];
- return title(sheet.title[lang])+note(t('Схема без масштаба. Рельеф и положение ориентиров показаны приблизительно.','Not to scale. Terrain and landmark positions are approximate.'))+
+ return islandPinStrip()+title(sheet.title[lang])+
+ note(t('Метки привязаны к ориентирам на схеме. Положение приблизительное.','Pins use schematic landmarks. Positions are approximate.'))+
+ trackGuide(region-25)+filters()+
  btn('rail:0','world',railTitle(),'secondary')+
  title(t('Переходы','Connections'))+
  sheet.exits.map(({to})=>row('region:'+to,swatch(crossings(region,to)[0]),nameOf(to),ico('next',16))).join('')+
- btn('sectionRoute','route',t('Построить маршрут','Plan a route'),'accent')+trackGuide(region-25)+
+ btn('sectionRoute','route',t('Построить маршрут','Plan a route'),'accent')+
  '<div class="annaPlaces">'+title(t('Ориентиры','Landmarks'),sheet.points.length)+'</div>'+sheet.points.map(({key})=>itemRow(get(key),nameOf(region))).join('');
 }

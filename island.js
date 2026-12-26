@@ -96,7 +96,7 @@ const annaExitIndex={},annaPoint={},annaProjected={};
  for(const [id,x,y] of [[448,1420,848],[449,2555,817],[628,1825,353]])annaProjected['l'+id]=annaWorld(x,y);
  Object.assign(grid[19],{
   center:[2020,710],rail:'M1420 848C1580 842 1610 693 1770 734S1920 950 2180 908S2300 788 2555 817',
-  sidings:'M1600 778Q1670 815 1745 805L1840 774M2060 911Q2170 963 2300 864',
+  sidings:'M1596.1 772.6Q1670 815 1745 805L1843.9 768.2M2060 911Q2170 963 2304.8 875.4',
   rocks:[[1548,505,98,148,-.38],[2340,492,94,219,.1],[1770,1030,200,58,0],[2440,1030,92,75,.3]],
   details:[['beacon',1810,373],['wharf',1960,592],['depot',1785,682],['depot',1704,860],['hut',2290,667],['bridge',2000,894,.32],['church',1630,968]]
  });
@@ -116,9 +116,9 @@ const annaExitIndex={},annaPoint={},annaProjected={};
  exit(26,1306,860,19);exit(26,570,1870,27);
  Object.assign(grid[27],{
   center:[794,2630],rail:'M570 1990C595 2140 800 2160 796 2387C793 2550 653 2590 711 2745C760 2870 1018 2834 1110 2954Q1179 3055 1260 3116',
-  sidings:'M725 2186C670 2122 378 2120 425 2309C453 2420 589 2368 603 2290C610 2180 668 2200 720 2228Q795 2258 796 2360M709 2660C755 2620 799 2556 795 2456',
+  sidings:'M725 2186C670 2122 378 2120 425 2309C453 2420 589 2368 603 2290C610 2180 668 2200 720 2228Q795 2258 796 2360M697.7 2658.8C755 2620 799 2556 786.4 2453.4',
   rocks:[[988,2131,83,164,-.2],[432,2550,84,120,-.48],[1120,2682,120,168,.64],[831,3080,231,96,.31],[1027,3244,78,129,-.41],[629,2990,65,136,-.7]],
-  details:[['car',758,2271,1.15],['car',782,2325,1.4],['shed',615,2440,.3],['wreck',758,2574,-.92]]
+  details:[['car',768,2263.4,.912],['car',792.8,2323.1,1.398],['shed',615,2440,.3],['wreck',758,2574,-.92]]
  });
  point(27,540,2362,'rail','yard','Разворотная петля','Turnaround loop');
  point(27,674,2344,'depot','depot','Ремонтное депо','Repair depot',-.14);
@@ -148,7 +148,7 @@ const annaExitIndex={},annaPoint={},annaProjected={};
   sidings:'M3180 2673Q3260 2614 3370 2515Q3419 2461 3416 2380',
   water:'M2944 2130C3002 2110 3090 2160 3053 2205Q3010 2243 3040 2290Q2938 2314 2909 2240Q2885 2166 2944 2130Z',
   rocks:[[3190,2188,95,162,.15],[2900,2352,108,44,.25],[3638,2211,63,117,.37],[3550,2700,85,90,.73],[3108,3075,80,138,-.33],[2801,3321,77,66,0]],
-  details:[['car',3290,2577,-.82],['car',3333,2538,-.81],['shed',3185,2489,.22],['tent',3574,2258],['falls',2985,2128],['barrier',3406,2930,1.66]]
+  details:[['car',3293.9,2581.8,-.706],['car',3338,2543.5,-.723],['shed',3185,2489,.22],['tent',3574,2258],['falls',2985,2128],['barrier',3406,2930,1.66]]
  });
  point(29,3080,2730,'rail','switch','Развилка к поезду','Train junction');
  point(29,2853,2532,'cave','arch','Тоннель','Rail tunnel',.58);
@@ -160,11 +160,14 @@ const annaExitIndex={},annaPoint={},annaProjected={};
  point(29,3080,2314,'cave','sealed','Закрытая шахта','Sealed mine');
  exit(29,2710,3120,28);exit(29,3460,1975,30);exit(29,2690,2427,31);
  Object.assign(grid[30],{
+  // The climb is on foot. Keep it clear of the lower pool and the
+  // adjacent ridge. These paths are separate from the travel graph.
+  walk:'M3429 1602 C3393 1589 3395 1533 3352 1519 Q3325 1516 3316 1486 C3303 1433 3249 1431 3253 1503 Q3258 1552 3216 1574 C3131 1618 3092 1558 3007 1572 Q2967 1583 2944 1575 C2884 1547 2848 1621 2795 1636',
   center:[3216,1220],rail:'M2670 820C2880 893 3160 750 3290 1100S3428 1439 3460 1860',
-  sidings:'M3330 1204C3390 1286 3490 1410 3434 1617M2790 837Q2840 785 2930 820',
+  sidings:'M3330 1204C3390 1286 3490 1410 3434 1617M2789.7 842.6Q2840 785 2930 820',
   water:'M2742 998Q2778 975 2803 980Q2811 977 2820 946L2844 946Q2842 978 2836 985Q2854 990 2867 1006Q2893 1052 2963 1052C3026 1108 2952 1180 2865 1143Q2797 1172 2758 1114T2742 998Z M3044 1527Q2994 1481 3058 1440T3158 1436Q3259 1493 3184 1545Q3122 1533 3044 1527Z',
   rocks:[[2800,660,63,116,.38],[3404,920,64,146,-.31],[3075,1232,134,74,-.36],[3654,1550,85,180,.32],[2870,1374,93,76,.56],[3261,1729,89,80,.72]],
-  details:[['falls',2829,951],['reeds',2808,1112],['car',3408,1377,1.18],['wreck',3521,1394,-.12],['shed',3120,642],['switch',3362,1280]]
+  details:[['falls',2829,951],['reeds',2808,1112],['car',3392.1,1382.1,1.270],['wreck',3521,1394,-.12],['shed',3120,642],['switch',3362,1280]]
  });
  point(30,2852,777,'water','tank','Бак с водой','Water tank');
  point(30,3026,965,'cabin','hut','Дом у берега','Waterside house',.25);
@@ -176,10 +179,12 @@ const annaExitIndex={},annaPoint={},annaProjected={};
  point(30,3463,1513,'rail','yard','Восточный разъезд','Eastern yard');
  exit(30,2670,820,19);exit(30,3460,1860,29);exit(30,2770,1640,31,true);
  Object.assign(grid[31],{
+  // Two approaches, with a gap at the existing timber boards.
+  walk:'M2628 1679 C2594 1683 2607 1716 2574 1720 Q2535 1724 2520 1751 M2310 1926 C2283 1964 2235 1932 2205 1955 Q2184 1973 2196 2036',
   center:[2050,1930],rail:'M2575 2372C2414 2280 2407 2127 2196 2036S1997 1775 1652 1738',
-  sidings:'M2054 1933C1976 1802 1955 1724 1720 1690',
+  sidings:'M2049.8 1937.7C1976 1802 1955 1724 1720 1690',
   rocks:[[1496,1456,164,92,-.62],[1870,1390,154,100,.21],[1499,2084,125,236,.68],[1797,2320,173,92,-.44],[2154,2353,101,153,.82],[2290,1638,87,234,-.74],[2593,1979,81,164,.57],[1334,1797,58,65,.4]],
-  details:[['shed',1485,1732],['shed',1503,1813],['car',1938,1752,.43],['car',2004,1795,.79],['board',2474,1764,-.27],['board',2331,1883,-1.12],['car',1804,1767,.25]]
+  details:[['shed',1485,1732],['shed',1503,1813],['car',1929.7,1762.5,.660],['car',1978.6,1813.5,.940],['board',2474,1764,-.27],['board',2331,1883,-1.12],['car',1804,1767,.25]]
  });
  point(31,1702,1746,'depot','hangar','Укрытие поезда','Train shelter',.16);
  point(31,1874,1782,'rail','engine','Поезд','Prototype train',.42);
@@ -188,4 +193,88 @@ const annaExitIndex={},annaPoint={},annaProjected={};
  point(31,2387,1808,'bridge','board','Мостки между скалами','Cliff walkways',-.64);
  point(31,2425,2187,'sign','barrier','Ворота','Rail gate',.85);
  exit(31,2575,2372,29);exit(31,2654,1676,30,true);
+})();
+
+// Append only. The ordinal within the section is part of the journal key.
+// Coordinates come from the existing diagram. Do not scatter multiple finds
+// in the same room or use a drawing position as a measured game position.
+const annaPinInfo=new Map();
+(()=>{
+ function add(n,j,name=null,detail=null,sign=j){
+  const [k,x,y,title]=atlas.places[n],id='m'+k+'-'+atlas.hits[k].length;
+  atlas.hits[k].push([j,x,y]);
+  annaPinInfo.set(id,{anchor:'l'+n,name:name||title,detail,sign});
+ }
+ const cylinder=(n,num,ru,en)=>add(n,34,['Восковой цилиндр № '+num,'Wax cylinder #'+num],[ru,en],'cylinder');
+ // A cave marker does not imply a loading screen, a den or the presence of loot.
+ const cave=n=>add(n,39,null,null,'passage');
+ const branch=n=>add(n,39,null,null,'switch');
+ const tank=n=>add(n,39,null,null,'tank');
+ const depot=n=>add(n,14,null,['Здесь можно отремонтировать поезд.','The train can be repaired here.']);
+ // 1 • Port approach
+ add(749,18);
+ branch(750);
+ add(751,14);
+ cylinder(751,14,'Проверьте открытый шкаф в хижине.','Check the open cupboard inside the cabin.');
+ add(752,39,null,null,'bridge');
+ add(753,16);
+ add(753,52,['Топор · возможная находка','Hatchet · possible find'],['Осмотрите верх склада.','Search the upper part of the warehouse.']);
+ tank(754);
+ cave(755);
+ // 2 • Two independent recordings at the same depot.
+ branch(758);
+ depot(759);
+ cylinder(759,12,'Первый этаж, рабочая зона мастерской.','Ground floor, workshop area.');
+ cylinder(759,15,'Верхний этаж, рядом с койками.','Upstairs, near the bunks.');
+ add(759,25,['Койки в депо','Depot bunks'],['Спальное помещение наверху.','Sleeping quarters upstairs.']);
+ add(759,39,['Обогреватель Маклауда','McLeod’s heater'],['Осмотрите помещения депо. Для обогревателя нужен китовый жир.','Check the depot rooms. The heater runs on whale oil.'],'heater');
+ tank(760);
+ cave(761);
+ branch(762);
+ add(763,18);
+ cave(764);
+ // 3 • The headland cabin is reached via the coastal passage.
+ branch(768);
+ add(769,26,['Печь на разъезде','Yard stove']);
+ add(769,25,['Травяная лежанка','Grass bed']);
+ add(770,31);
+ add(771,39,null,['Проход через скалы ведёт к хижине на мысу.','Follow the passage through the rocks to the headland cabin.'],'passage');
+ add(772,14);
+ cylinder(772,13,'Осмотрите полку у камина.','Check the shelf by the fireplace.');
+ add(772,26,['Камин','Fireplace']);
+ cave(773);
+ // 4 • Closed structures are not open-building or traversable tunnel pins.
+ branch(776);
+ add(777,18);
+ depot(778);
+ cylinder(778,10,'Осмотрите верхний этаж депо.','Search the upper floor of the depot.');
+ add(779,39,['Закрытый подъёмный мост','Closed lift bridge'],['Не планируйте переход по этому мосту.','Do not plan a crossing here.'],'bridge');
+ add(780,14);
+ cylinder(780,9,'Внутри будки со стороны острова Анна.','Inside the hut on the Anna Island side.');
+ add(781,41);
+ add(781,53,['Нож · возможная находка','Knife · possible find'],['Проверьте лагерь у обломков.','Search the camp near the wreckage.']);
+ add(782,69,atlas.legend[69]);
+ add(783,39,null,['Вход закрыт. Сквозного перехода нет.','Sealed entrance. No through route.'],'sealed');
+ // 5 • Keep the exit itself interactive. Use the falls as a local approach.
+ tank(787);
+ add(788,14);
+ add(789,69,atlas.legend[69]);
+ cave(790);
+ cave(791);
+ tank(792);
+ add(793,23,['Подход к тросу на участок 6','Approach to the Section 6 rope'],['От каскада ищите тропу к тросу. На поезде добирайтесь через участок 4.','Look for the rope trail by the falls. Trains go via Section 4.']);
+ branch(794);
+ // 6 • The workshop and office are separate stops.
+ cylinder(798,8,'Рабочая зона под навесом у локомотива.','In the covered work area beside the locomotive.');
+ add(799,39,null,['Ключ ищите в соседнем домике.','Look for the key in the nearby office.'],'train');
+ add(800,14);
+ add(800,39,['Ключ от локомотива','Locomotive key'],['Проверьте стол в домике у поезда.','Check the desk in the train office.'],'key');
+ add(800,35,['Первый дневник Алисы Маклауд','Alice McLeod’s first journal']);
+ cylinder(800,7,'В домике у поезда, рядом с дневником.','Inside the train office, near the journal.');
+ add(800,25,['Кровать','Bed']);
+ add(800,26,['Печь','Stove']);
+ add(800,54,['Тяжёлый молот · возможная находка','Heavy hammer · possible find'],['Проверьте кухню в домике.','Check the kitchen in the office.']);
+ add(801,28);
+ add(802,39,null,['Мостки ведут от троса к путям.','The walkways connect the rope to the tracks.'],'bridge');
+ add(803,39,null,null,'gate');
 })();

@@ -15,7 +15,7 @@ const frameCheck=(()=>{
  function report(){
   const {idle,frames,input,duration,relative,longTasks}=result;
   const ms=v=>v.toFixed(1)+(lang?' ms':' мс');
-  return ['BPS Maps · r'+PACK.revision+' · '+PACK.tag,
+  return ['BPS Maps · '+PACK.tag,
    t('Покой','Idle')+' · '+ms(idle.median)+' · n='+idle.n,
    t('Кадры','Frames')+' · '+(duration/1000).toFixed(1)+t(' с',' s')+' · n='+frames.n+
     ' · p50 '+ms(frames.median)+' · p95 '+ms(frames.p95)+' · max '+ms(frames.max)+' · >50 '+t('мс','ms')+' × '+frames.long,

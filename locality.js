@@ -16,6 +16,7 @@ function vicinityName(p){
  return vicinityCache.get(id);
 }
 function describeVicinity(p){
+ if(p.anchor)return nameOf(p.k)+' · '+esc(label(get(p.anchor)));
  if(!p.j)return nameOf(p.k);
  const named=byRegion[p.k].filter(o=>o.kind==='place'&&o.rank===2&&o.show&&!/^(cave|house|cabin|trailers?|bridge|car|tunnel|tree|exit|camp)$/i.test(o.name[1]));
  let best,dist=Infinity;

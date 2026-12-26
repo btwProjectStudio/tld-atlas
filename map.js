@@ -6,19 +6,25 @@ const geom=new Map();
 function path(d){if(d instanceof Path2D)return d;if(!geom.has(d))geom.set(d,new Path2D(d));return geom.get(d)}
 let turns=0,position=null,holdTimer=null;
 const temporaryAngles=new Map();
+// All rotations use the same full-circle scale. Older sessions stored
+// signed offsets. Read them without clamping west to south.
+function compassAngle(value){
+ const n=Number(value);
+ return Number.isFinite(n)?((Math.round(n)%360)+360)%360:0;
+}
 function storeAngle(key,value){
  temporaryAngles.set(key,value);save('north.'+key,value);
 }
 function mapOffset(k=region){
  const key=mode==='world'?'world':k;
  if(temporaryAngles.has(key))return temporaryAngles.get(key);
- return clamp(Number(read('north.'+key))||0,-180,180);
+ return compassAngle(read('north.'+key));
 }
 let angleCache={};
 function orientation(){
  const key=mode==='world'?'world':region;
  if(angleCache.key!==key||angleCache.turns!==turns){
-  const deg=turns*90+mapOffset(),rad=deg*Math.PI/180;
+  const deg=mapOffset(),rad=deg*Math.PI/180;
   angleCache={key,turns,deg,rad,c:Math.cos(rad),s:Math.sin(rad)};
  }
  return angleCache;
@@ -38,7 +44,18 @@ function baseScale(){
  const [a,b]=rotatedSize(...targetBox().slice(2)),compact=mobile(),world=mode==='world';
  const side=world?(compact?32:w<700?62:93):(compact?96:142);
  const v=world?(compact?(h<415?112:207):160):(compact?(h<415?128:242):178);
- return Math.max(.002,Math.min((w-side)/a,Math.max(85,h-v)/b));
+ if(!world&&!compact&&region===3){
+  // Leave room for the instrument strip and printed coordinates at fit.
+  let pad=collapsed&&w>(h-148)*a/b+784?148:196;
+  // Diagonal sheets need the vertical margin. Free it gradually on short
+  // desktops so the cabin names can stay beside the shore when rotated.
+  const need=clamp((b*.119+pad-h)/95,0,1);
+  pad-=(pad-100)*need*clamp((b-4000)/640,0,1);
+  return Math.max(.002,Math.min((w-170)/a,Math.max(85,h-pad)/b));
+ }
+ const diagonal=!world&&!compact?Math.abs(orientation().c*orientation().s)*2:0;
+ const pad=v-(collapsed?64:38)*diagonal;
+ return Math.max(.002,Math.min((w-side)/a,Math.max(85,h-pad)/b));
 }
 function constrain(){
  const [x,y,a,b]=targetBox(),[vw,vh]=viewSize();
@@ -48,7 +65,7 @@ function constrain(){
 // Fit the sheet between the left edge and the controls on the right.
 function sheetCenter(){
  const [x,y,a,b]=targetBox();
- const [u,v]=mode==='world'?[0,0]:unrotate(mobile()?29:40,mobile()?-6:4);
+ const [u,v]=mode==='world'?[0,0]:unrotate(mobile()?29:40,!mobile()&&region===3?0:mobile()?-6:4);
  return [x+a/2+u/fit,y+b/2+v/fit];
 }
 function sheetFitted(){
@@ -189,10 +206,20 @@ function forest(k,x,y,land){
  woods[k].forEach((art,i)=>{ctx.fillStyle=colors[i];ctx.fill(art)});
  ctx.restore();
 }
+// A survey is chosen by region, never by the screen size of a pond.
+function overviewWater(k){
+ if(k>=26)return terrain[k][1];
+ const key=k===3?'water':'banks'+k;
+ return spruceCache[key]??=(k===3?lakeBanks():plateWater(k,terrain[k][1]));
+}
 function paintLand(k,overview=false){
+ if(k===3&&!overview&&!mobile()){paintLakeSheet();return}
+ if(!overview&&!mobile()&&regionalSheets[k]){regionalLand(k);return}
  if(k>=26){paintAnnaLand(k,overview);return}
  const [x,y,a,b]=A.boxes[k],[,,,,,free]=terrain[k];
- const [land,sea]=overview&&z<.07?tinyAreas[k]:terrain[k];
+ const [land,waterPath]=overview&&z<.07?tinyAreas[k]:terrain[k];
+ const detailed=overview&&!mobile();
+ const sea=detailed?overviewWater(k):waterPath;
  ctx.save();ctx.translate(x,y);
  const thin=1/z, ink=day?'#55736f':'#729994';
  if(!overview){
@@ -219,6 +246,7 @@ function paintLand(k,overview=false){
  relief(k,land,overview);
  if(sea){
   ctx.save();ctx.clip(free,'evenodd');
+  if(detailed){ctx.beginPath();ctx.rect(0,0,a,b);ctx.clip()}
   const water=ctx.createLinearGradient(0,0,a*.6,b);
   water.addColorStop(0,day?'#a1dfeb':'#41999e');water.addColorStop(1,day?'#6eb6ce':'#14627e');
   fill(sea,water);
@@ -229,11 +257,12 @@ function paintLand(k,overview=false){
    line(sea,'#b4faff1c',96,[thin*.7,thin*6]);
   }
   ctx.restore();
-  line(sea,day?'#43879b':'#74cbda',Math.max(2,1.05*thin));
+  line(sea,day?'#43879b':'#74cbda',detailed?clamp(.85*thin,1.6,10):Math.max(2,1.05*thin));
   ctx.restore();
  }
  if(!overview)settlement(k,x,y,land,sea);
- paintInfrastructure(k,overview);
+ if(detailed&&civilPlates[k]){if(z>.055)civilDrawing(k,true)}
+ else paintInfrastructure(k,overview);
  ctx.restore();
 }
 function graticule(){
@@ -318,7 +347,19 @@ function fits(x,y,a,b){
 }
 const labelsByScale=new Map();
 function landmarkLabels(){
- if(isTrack(region))return sectionLabels();
+ const published=regionalLocal()?regionalLayout(region):null;
+ if(isTrack(region)){
+  sectionLabels(!!published);
+  if(published)lakeLettering(region,z/fit>=1.82?published.close:published.rows);
+  return;
+ }
+ if(published)lakeLettering(region,z/fit>=1.82?published.close:published.rows);
+ if(published&&namesOn)regionalExits();
+ const print=lakeLocal();
+ if(print){
+  if(namesOn)lakeLandmarkIcons();
+  lakeLettering();lakeSupplement();
+ }
  if(!namesOn)return;
  const priority=p=>p.rank===3?15:p.id==='l192'?14:p.id==='l620'?12:profiles[p.id]?11:p.name[0]===nameOf(region)?9:/Office|Trapper|Hydro|Forestry|Camp|Homestead|Lodge|Factory|Church/.test(p.name[1])?7:picture(p)?5:1;
  const cacheKey=[region,z>.39,lang].join('/');
@@ -328,6 +369,9 @@ function landmarkLabels(){
   labelsByScale.set(cacheKey,order);
  }
  for(const [p,special,important] of order){
+  if(!mobile()&&transitRoot(p)&&p.rank!==3)continue;
+  if(print&&(lakeCaptionIds.has(p.id)||lakeInkIds.has(p.id)))continue;
+  if(published&&(p.rank===3||published.ids.has(p.id)||z/fit>=1.82&&published.extra.some(t=>'l'+t[0]===p.id)))continue;
   const [x,y]=screen(p.x,p.y),exit=p.rank===3,txt=label(p);
   if(x<6-overscan||x>w-6+overscan||y<12-overscan||y>h-12+overscan)continue;
 
@@ -350,7 +394,7 @@ function landmarkLabels(){
     }
    }else if(!exit&&fits(x,y,19,19)){
     const sw=under(p)?'#a8d7fc':profiles[p.id]?'#ffbd76':'#a3dac8';
-    circle(x,y,9.5,'#152c36',sw,1.1);ctx.save();ctx.translate(x,y);line(illustrations[special],sw,1.4);ctx.restore();
+    drawLandmark(x,y,special,sw);
     hits.push([x,y,11,11,p]);occupied.push([x,y,20,20]);
    }
    continue;
@@ -361,8 +405,7 @@ function landmarkLabels(){
   }else{
    if(special){
     const sw=under(p)?'#a8d7fc':profiles[p.id]?'#ffbb77':special==='water'?'#86def7':'#98ebd3';
-    circle(x,y,10.5,'#132932',sw,1.3);
-    ctx.save();ctx.translate(x,y);line(illustrations[special],sw,1.5);ctx.restore();
+    drawLandmark(x,y,special,sw);
    }else circle(x,y,3,'#ecf2e7','#183038',1.8);
    words(txt,tx,cy,day?'#173842':'#f1f5ee',day?'#eaf0e7f2':'#172e36f2',width);
   }
@@ -375,18 +418,43 @@ let pinCache={};
 function pinGroups(){
  if(spoilerFree())return;
  const progress=done();
- const size=active.size===1?(mobile()?37:33):z<fit*2.15?(mobile()?51:49):(mobile()?45:39);
+ // The radius is in screen pixels. A single cell at overview covers
+ // roughly the size of one small symbol, even on the large mainland sheets.
+ const small=!mobile()&&z<fit*2.15;
+ const size=mobile()?(active.size===1?37:z<fit*2.15?51:45):small?(region===3&&z*A.boxes[3][2]<640?38:28):34;
  const level=Math.round(Math.log2(z)*16);
- const key=[region,mode,run().level,size,level,[...active].join(','),hideDone?run().done.join(','):'*'].join('/');
+ const key=[region,mode,run().level,size,level,lang,w,h,orientation().rad,[...active].join(','),hideDone?run().done.join(','):'*'].join('/');
  if(pinCache.key!==key){
  const groups=new Map(),radius=size/Math.pow(2,level/16);
  const cells=[];
- for(const p of mapItems()){
+ const pins=mapItems(),blocked=new Set();
+ if(small&&(lakeLocal()||regionalLocal())&&!isTrack(region)){
+  // Reserve the closest label positions first. Keep uncovered real
+  // anchors and combine obscured neighbours before moving any caption.
+  const text=lakeLettering(region,region===3?lakeType:regionalLayout(region).rows,true);
+  for(const p of pins){
+   const [x,y]=screen(p.x,p.y);
+   if(text.some(t=>Math.abs(x-t.x)<t.a/2+16&&Math.abs(y-t.y)<t.b/2+16))blocked.add(p);
+  }
+ }
+ if(!mobile()){
+  // Centre on a real symbol. Prioritise entrances and independent
+  // sightings over an unlocated inventory printed beside a building.
+  const rank=p=>p.entrySite?0:p.sheetSite?6.5:p.j===11||p.j===12?1:categories[p.j]===2?2:
+    categories[p.j]===0?3:categories[p.j]===1?4:categories[p.j]===3?5:6;
+  pins.sort((p,q)=>Number(blocked.has(p))-Number(blocked.has(q))||rank(p)-rank(q));
+ }
+ for(const p of pins){
   const tx=Math.floor(p.x/radius),ty=Math.floor(p.y/radius);
-  let group;
-  for(let u=tx-1;u<=tx+1&&!group;u++)for(let v=ty-1;v<=ty+1&&!group;v++){
+  const sheltered=blocked.has(p),reach=sheltered?3:1;
+  let group,limit=radius*radius*(sheltered?(w<1400?6.25:4):1);
+  for(let u=tx-reach;u<=tx+reach;u++)for(let v=ty-reach;v<=ty+reach;v++){
    const existing=groups.get(u*65536+v);
-   if(existing)group=existing.find(([o])=>(p.x-o.x)**2+(p.y-o.y)**2<radius*radius);
+   if(!existing)continue;
+   for(const candidate of existing){
+    const o=candidate[0],distance=(p.x-o.x)**2+(p.y-o.y)**2;
+    if(distance<limit){group=candidate;limit=distance}
+   }
   }
   if(!group){
    const key=tx*65536+ty;
@@ -396,55 +464,108 @@ function pinGroups(){
   group.push(p);
  }
  pinCache={key,cells:cells.map(pack=>{
-   const palette=pack.length>1&&pack.some(o=>o.j!==pack[0].j)?[...new Set(pack.map(o=>color[categories[o.j]]))]:null;
+   const palette=pack.length>1&&pack.some(o=>o.j!==pack[0].j||o.sign!==pack[0].sign||o.anchor&&o.name!==pack[0].name)?[...new Set(pack.map(o=>color[categories[o.j]]))]:null;
    return {pack,palette};
  })};
  }
  for(const {pack,palette} of pinCache.cells){
   const p=pack[0];let [x,y]=screen(p.x,p.y);
   if(x<-22-overscan||x>w+22+overscan||y<-22-overscan||y>h+22+overscan)continue;
-  drawPin(x,y,pack,palette,progress);
+  // At a shared anchor the selected silhouette replaces the underlying
+  // group badge. Its list remains available on the next click.
+  const pointed=selected&&pack.length>1&&pack.find(o=>o.id===selected);
+  if(!pointed&&pack.length>1&&typeof roofBadge==='function'){
+   const badge=roofBadge(pack,x,y);
+   if(badge)[x,y]=badge;
+  }
+  const door=passageTarget({pack});
+  if(door){
+   entranceMark(door,x,y,pack);
+  }else if(pointed&&pointed.x===p.x&&pointed.y===p.y){
+   hits.push([x,y,17,17,{pack}]);
+   occupied.push([x,y,31,31]);
+  }else drawPin(x,y,pack,palette,progress,small);
  }
 }
-function drawPin(x,y,pack,palette,progress){
-  const p=pack[0],multi=pack.length>1,mixed=!!palette;
-  const c=mixed?'#bce3d8':pinColor(p.j);
-  circle(x,y+2,15,'#0e203687');
-  circle(x,y,13.3,multi?'#172d37':'#10252d',c,2.4);
-  if(multi){
-    if(!mixed&&!active.size){
-     ctx.save();ctx.translate(x-8,y-8);ctx.scale(.65,.65);line(markPaths[p.j],c,2.2);ctx.restore();
-     circle(x+10,y-10,8,c,'#10252d',1.3);font(10);words(String(pack.length),x+10,y-9.5,'#12262a');
-    }else{
-     if(mixed){
-
-      palette.forEach((col,i)=>{ctx.beginPath();ctx.arc(x,y,13.3,i*6.283/palette.length,(i+1)*6.283/palette.length);ctx.strokeStyle=col;ctx.lineWidth=2.7;ctx.stroke()});
-     }
-     font(12);words(String(pack.length),x,y+1,'#f1f8e9');
-    }
+// Leave the terrain visible between the strokes of a landmark.
+function drawLandmark(x,y,icon,ink){
+ const shape=illustrations[icon];
+ ctx.save();ctx.translate(x,y);
+ line(shape,'#0b202b',4.55);line(shape,ink,1.8);
+ ctx.restore();
+}
+const focusCorners=new Path2D('M-18 -9V-15Q-18 -18-15 -18H-9 M9 -18H15Q18 -18 18 -15V-9 M18 9V15Q18 18 15 18H9 M-9 18H-15Q-18 18-18 15V9');
+function drawPin(x,y,pack,palette,progress,small=false){
+ const p=pack[0],n=pack.length,checked=n===1&&progress.has(p.id);
+ const showStamp=(o,x,y,s)=>{
+  ctx.drawImage(signStamp(o.j,o.sign),x-s/2,y-s/2,s,s);
+  if(o.reviewBank&&o.j===69){
+   box(x-11,y-13,11,12,3,'#f5c984','#0d252f');
+   font(10);words('?',x-5.5,y-6,'#0b212b');
   }
-  else if(markPaths[p.j]){
-   ctx.save();ctx.translate(x-10.5,y-10.5);ctx.scale(.875,.875);line(markPaths[p.j],c,2);ctx.restore();
+ };
+ if(!mobile()&&(small||palette||p.reviewBank)){
+  // Main silhouette is the record at the hit centre. In a mixed group
+  // the small +N badges stand for OTHER records, not units.
+  if(transitRoot(p))ctx.drawImage(signStamp(39,'passage'),x-(small?14:16),y-(small?14:16),small?24:29,small?24:29);
+  else showStamp(p,x-(n>1?2:0),y-(n>1?2:0),small?24:29);
+  if(n>1||checked){
+   const count=checked?'✓':(palette?'+':'')+(palette?n-1:n);
+   const tw=count.length*5.45+5,tx=x+13-tw/2,ty=y+8;
+   box(tx-tw/2,ty-6,tw,12,3,checked?'#75f4c8':'#0a1e27',checked?'#0c2e33':pinColor(p.j));
+   font(9.5);words(count,tx,ty+.45,checked?'#12373a':'#fff5dc');
   }
-  if(progress.has(p.id)&&!multi){circle(x+9,y-9,7,'#5de4be');font(10);words('✓',x+9,y-8,'#103a35')}
-  occupied.push([x,y,29,29]);hits.push([x,y,16,16,multi?{pack}:p]);
+  const span=small?25:31,r=small?14:17;
+  occupied.push([x,y,span,span]);hits.push([x,y,r,r,n>1?{pack}:p]);
+  return;
+ }
+ if(palette){
+  // A packed group describes several types. Keep its number centred
+  // and use a thin colour bar instead of implying a single item.
+  const width=n>99?31:n>9?26:23;
+  box(x-width/2+3,y-13,width-1,20,4,'#688888','#0b2129');
+  box(x-width/2,y-10,width,23,4,'#0d2530','#92b7b7');
+  font(n>99?11:12);words(String(n),x,y,'#f1f8ed');
+  const step=(width-5)/palette.length;
+  for(let i=0;i<palette.length;i++){
+   ctx.fillStyle=palette[i];ctx.fillRect(x-width/2+3+i*step,y+8,step-1,2.4);
+  }
+ }else{
+  const long=p.j>=46&&p.j<=51;
+  const badge=checked||n>1;
+  showStamp(p,x-(badge?2:0),y+(badge?2:0),badge?long?30:28:long?35:32);
+  if(n>1||checked){
+   // The top right corner contains the muzzle or the arrow head.
+   const b=n>99?23:n>9?18:14,tx=long?x-15+b/2:x+15-b/2;
+   const ink=checked?'#75f4c8':pinColor(p.j);
+   box(tx-b/2-1,y-16,b+2,15,4,'#0a1f29');
+   box(tx-b/2,y-15,b,13,3,ink);
+   if(checked){
+    ctx.beginPath();ctx.moveTo(tx-3.5,y-9);ctx.lineTo(tx-1,y-6);ctx.lineTo(tx+4,y-11);
+    ctx.strokeStyle='#082f31';ctx.lineWidth=2;ctx.stroke();
+   }else{
+    font(10);words(String(n),tx,y-8,'#0b232c');
+   }
+  }
+ }
+ occupied.push([x,y,31,31]);hits.push([x,y,17,17,n>1?{pack}:p]);
 }
 function drawSelection(p){
  if(!p||p.k!==region||hideDone&&run().done.includes(p.id))return;
  const [x,y]=screen(p.x,p.y);
  if(x<-24-overscan||x>w+24+overscan||y<-24-overscan||y>h+24+overscan)return;
- if(hit(x,y)!==p&&(!p.aliasOf||hit(x,y)?.id!==p.aliasOf)){
+ if(!passageTarget(p)&&hit(x,y)!==p&&(!p.aliasOf||hit(x,y)?.id!==p.aliasOf)){
   if(p.j){
    if(!pinAllowed(p.j))return;
    drawPin(x,y,[p],null,done());
   }else if(p.kind==='place'){
    const icon=picture(p)||'flag';
-   circle(x,y,12,'#132932','#ffbb77',1.4);
-   ctx.save();ctx.translate(x,y);line(illustrations[icon],'#ffbb77',1.6);ctx.restore();
+   drawLandmark(x,y,icon,'#ffcb8c');
    hits.push([x,y,15,15,p]);
   }
  }
- circle(x,y,20,null,'#142527',5);circle(x,y,20,null,'#ffb457',2.6);
+ ctx.save();ctx.translate(x,y);
+ line(focusCorners,'#10252e',5);line(focusCorners,'#ffc075',2.3);ctx.restore();
 }
 function drawNotes(){
  for(const p of run().notes){
@@ -466,10 +587,14 @@ function paintScene(){
  reserveControls();
  if(mode==='world')worldLabels();
  else{
+  if(lakeLocal())lakeArchitecture();
+  else if(regionalLocal())regionalArchitecture();
+  if(typeof caveEngravings==='function')caveEngravings();
   pinGroups();drawNotes();
   const o=get(selected);
   if(o&&o.k===region&&o.j)occupied.push([...screen(o.x,o.y),44,44]);
   landmarkLabels();
+  if(regionalLocal())regionalObjectDetails();
   drawOrigin();drawSelection(o);
  }
 }
@@ -497,7 +622,7 @@ function primeMotion(){
  });
 }
 function panScene(prime=false){
- const current=run(),key=[mode,region,islandFocus,w,h,day,lang,orientation().deg,namesOn,revealedRegion,selected,originPin,
+ const current=run(),key=[mode,region,islandFocus,w,h,day,lang,orientation().deg,namesOn,allPinsShown(),selected,originPin,
   route.join(','),[...active].join(','),hideDone,book.current,current.level,current.done.length].join('/');
  const pad=clamp(Math.round(Math.max(w,h)*.19),144,272),a=w+pad*2,b=h+pad*2;
  if(!prime&&!motion&&readyMotion){
@@ -592,13 +717,41 @@ function updateCoords(){
  const value=`${head}   X ${Math.round(u-x0)}   Y ${Math.round(v-y0)}${yaw===null?'':'  ·  '+azimuth(yaw)}`;
  if($('coords').textContent!==value)$('coords').textContent=value;
 }
+// A mixed cluster should not suggest that every pin is the same item.
+// Preview distinct silhouettes on hover and keep the full list one click away.
+let hoverPack=null,hoverLang;
+function groupPreview(pack){
+ const breakdown=new Map();
+ for(const p of pack){
+  const key=p.sign||p.j;
+  if(!breakdown.has(key))breakdown.set(key,{p,n:0});
+  breakdown.get(key).n++;
+ }
+ const icons=[...breakdown.values()].sort((a,b)=>b.n-a.n);
+ const anchor=pack[0].anchor;
+ const name=anchor&&pack.every(p=>p.anchor===anchor)?esc(label(get(anchor))):'';
+ return (name?'<strong>'+name+'</strong>':'')+'<div class="hoverSigns">'+
+   icons.slice(0,5).map(({p,n})=>'<span>'+glyph(p.j,20,p.sign)+(n>1?n:'')+'</span>').join('')+
+   (icons.length>5?'…':'')+'</div>'+pinCountText(pack.length)+t(' · открыть список',' · view list');
+}
 function hoverAt(e,x,y,o){
  const tt=$('hover');
  if(e.pointerType==='touch'||placing||!o||hands.size){tt.hidden=true;return}
- const text=o.to?nameOf(o.to):o.pack?o.pack.length+t(' меток · открыть список',' pins · view list'):label(o);
- if(tt.textContent!==text)tt.textContent=text;
- tt.hidden=false;tt.style.left=clamp(x-tt.offsetWidth/2,4,w-tt.offsetWidth-5)+'px';
- tt.style.top=(y<50?y+24:y-tt.offsetHeight-21)+'px';
+ if(hoverSite(tt,x,y,o))return;
+ clearPeek(tt);
+ if(o.pack){
+  if(hoverPack!==o.pack||hoverLang!==lang||!tt.firstElementChild){
+   tt.innerHTML=groupPreview(o.pack);hoverPack=o.pack;hoverLang=lang;
+  }
+ }else{
+  hoverPack=null;
+  const text=(o.to?nameOf(o.to):label(o))+(o.reviewBank?t(' · место требует сверки',' · location needs verification'):'');
+  if(tt.textContent!==text||tt.firstElementChild)tt.textContent=text;
+ }
+ tt.hidden=false;
+ const width=tt.offsetWidth,height=tt.offsetHeight;
+ tt.style.left=clamp(x-width/2,4,w-width-5)+'px';
+ tt.style.top=(y<height+25?y+24:y-height-21)+'px';
 }
 function quickPin(x,y){
  if(mode==='world'){const k=hit(x,y)?.to;if(k){changeRegion(k)}else toast(t('Сначала откройте регион','Open a region first'));return}
@@ -615,7 +768,7 @@ function hit(x,y){
   if(Math.abs(dx)>rx||Math.abs(dy)>ry)continue;
   if(!target?.pack&&!target?.j)return nearest||target;
   const distance=dx*dx+dy*dy;
-  if(distance<=rx*rx&&distance<best){nearest=target;best=distance;if(!distance)break}
+  if((distance<=rx*rx||target?.pack&&Math.abs(dx)<=15&&Math.abs(dy)<=15)&&distance<best){nearest=target;best=distance;if(!distance)break}
  }
  return nearest;
 }
@@ -649,7 +802,7 @@ canvas.onpointermove=e=>{
  const [x,y]=pointer(e);
  if(e.pointerType!=='touch'){position=[x,y];if(!old)updateCoords()}
  if(!old){
-  const target=hit(x,y);
+  const target=targetAt(x,y);
   hoverAt(e,x,y,target);
   canvas.style.cursor=placing?'crosshair':target?'pointer':'grab';
   return;
@@ -680,14 +833,17 @@ canvas.onpointerup=canvas.onpointercancel=e=>{
   else toast(t('Выберите точку внутри листа.','Pick a point inside the sheet.'));
   return;
  }
- const o=mode==='world'&&e.pointerType==='mouse'?worldFocus.pick(x,y):hit(x,y);
+ const o=mode==='world'&&e.pointerType==='mouse'?worldFocus.pick(x,y):targetAt(x,y);
  // A highlighted item may cover its group at a shared building anchor.
  const pack=o?.pack||(o?.j&&selected===o.id&&hits.find(h=>h[4]?.pack?.includes(o))?.[4].pack);
- if(pack){prevTap=null;showPack(pack)}
- else if(o?.island){prevTap=null;openAnna(0)}
+ const doorway=mode==='detail'&&passageTarget(o);
+ if(doorway){
+  prevTap=null;closePopup();openInterior(doorway.id);
+ }else if(pack){prevTap=null;showPack(pack)}
  else if(o?.to)changeRegion(o.to);
  else if(o?.rank===3&&annaExitIndex[o.id.slice(1)])changeRegion(annaExitIndex[o.id.slice(1)][0]);
  else if(o){
+  if(o.j&&spoilerFree()&&siteFor(o)){openInterior(o.id);return}
   selectItem(o.id,false);
   if(siteFor(o)&&!outdoors(o)&&!o.deck&&!isTrack(o.k))openInterior(o.id);
  }
@@ -735,20 +891,33 @@ preview.onkeydown=e=>{if(e.key==='Enter')resetCamera()};
 
 // Map symbols stay on their drawing coordinates. A separate label can sit
 // beside a roof, a portal or a switch without concealing the feature itself.
-function sectionLabels(){
+function sectionLabels(permanent=false){
  const sheet=annaGrid[region],nodes=[];
+ // Protect the deck joints and both approaches on the illustrated sheet.
+ if(permanent){
+  for(const [art,x,y] of sheet.details){
+   if(art!=='board')continue;
+   const [u,v]=screen(...annaWorld(x,y));
+   const e=clamp(182*z,20,180);
+   occupied.push([u,v,e,e,'roof']);
+  }
+ }
  for(const a of [...sheet.exits,...sheet.points]){
   const o=get(a.key),[u,v]=screen(o.x,o.y);
   if(u<0-overscan||v<0-overscan||u>w+overscan||v>h+overscan)continue;
   const r=clamp(z*(a.to?46:69),10,34);
   nodes.push({a,o,u,v,r});
-  occupied.push([u,v,2*r,2*r]);
-  hits.push([u,v,r+1,r+1,o]);
+  occupied.push([u,v,2*r,2*r,permanent&&a.art==='board'?'roof':null]);
+  // A building may contain several finds. The printed caption remains a
+  // separate target while the symbol opens the list at the building.
+  if(!hits.some(([x,y,d,,p])=>(p?.pack||p?.j)&&(x-u)**2+(y-v)**2<=d*d))
+   hits.push([u,v,r+1,r+1,o]);
  }
  if(!namesOn)return;
  const fs=clamp(10.7+z*4,11,15);
  font(fs);
  for(const {a,o,u,v,r} of nodes){
+  if(permanent&&!a.to&&regionalLayout(region).ids.has(a.key))continue;
   const txt=label(o),exit=!!a.to,tw=ctx.measureText(txt).width;
   let bw=Math.min(215,tw+31),bh=fs+10;
   const side=u>w/2?1:-1;

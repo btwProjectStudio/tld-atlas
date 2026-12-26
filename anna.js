@@ -7,7 +7,7 @@ function annaLayer(k){
  const local=v=>{if(!v)return null;const p=new Path2D();p.addPath(new Path2D(v),matrix);return p};
  const outer=local(a.shape),water=local(a.water),rail=local(a.rail+a.sidings);
  const free=new Path2D();free.rect(-80,-80,a.box[2]+160,a.box[3]+160);
- return [outer,water,rail,null,[],free];
+ return [outer,water,rail,null,[],free,local(a.walk)];
 }
 function annaFeature(kind,x,y,angle=0){
  ctx.save();ctx.translate(x,y);ctx.rotate(angle);
@@ -112,30 +112,8 @@ function annaFeature(kind,x,y,angle=0){
  }
  ctx.restore();
 }
-function paintAnnaLand(k,overview){
- const a=annaGrid[k],rand=rng(k*871+9),scale=z*2,px=1/scale;
- const hill=day?'#8aa29a':'#263f45',rim=day?'#728c85':'#648684';
- const land=path(a.shape),lake=path(a.water),rails=path(a.rail+a.sidings);
- const named=a.points.concat(a.exits);
- ctx.save();ctx.translate(30500,2130);ctx.scale(2,2);
- const [gx,gy,gw,gh]=a.box,x=(gx-30500)/2,y=(gy-2130)/2;
- const bw=gw/2,bh=gh/2;
- if(a.coast){
-  const seaLine=path(a.coast);
-  const c=day?'#8fbeba':'#163b47';
-  for(const s of overview?[56,24]:[235,178,132,88,50,24]){
-   line(seaLine,day?'#527f896b':'#64929969',s+px*1.25);
-   line(seaLine,c,s);
-  }
- }
- const grad=ctx.createLinearGradient(x,y,x+bw*.48,y+bh);
- grad.addColorStop(0,day?'#e4f0dc':'#3e6260');grad.addColorStop(.58,day?'#d2e7d4':'#305352');grad.addColorStop(1,day?'#e6f0dd':'#29494c');
- fill(land,grad);line(land,rim,1.3*px);
- ctx.save();ctx.clip(land);
- for(const d of [92,52,21])line(land,day?'#5c79751f':'#0d253224',d);
- if(!overview)line(land,day?'#5c79754d':'#97b6aa51',38,[px*.8,px*5.5]);
- // Separate bands of rock with hachures. Decorative elements stop at water,
- // railway clearances and entrances. There is no footpath generator.
+function annaRidges(k,rand=rng(k*871+9)){
+ const a=annaGrid[k];
  const heights=[];
  for(const [u,v,l,b,ang] of a.rocks){
   const ridge=new Path2D();
@@ -147,9 +125,44 @@ function paintAnnaLand(k,overview){
   }
   ridge.closePath();heights.push(ridge);
  }
+ return heights;
+}
+function paintAnnaLand(k,overview,plate=false){
+ const a=annaGrid[k],rand=rng(k*871+9),scale=z*2,px=1/scale;
+ const hill=day?'#8aa29a':'#263f45',rim=day?'#728c85':'#648684';
+ const land=path(a.shape),lake=path(a.water),rails=path(a.rail+a.sidings);
+ const named=a.points.concat(a.exits);
+ ctx.save();ctx.translate(30500,2130);ctx.scale(2,2);
+ const [gx,gy,gw,gh]=a.box,x=(gx-30500)/2,y=(gy-2130)/2;
+ const bw=gw/2,bh=gh/2;
+ if(a.coast&&!plate){
+  const seaLine=path(a.coast);
+  const c=day?'#8fbeba':'#163b47';
+  for(const s of overview?[56,24]:[235,178,132,88,50,24]){
+   line(seaLine,day?'#527f896b':'#64929969',s+px*1.25);
+   line(seaLine,c,s);
+  }
+ }
+ const grad=ctx.createLinearGradient(x,y,x+bw*.48,y+bh);
+ grad.addColorStop(0,day?'#e4f0dc':'#3e6260');grad.addColorStop(.58,day?'#d2e7d4':'#305352');grad.addColorStop(1,day?'#e6f0dd':'#29494c');
+ if(!plate)fill(land,grad);line(land,rim,1.3*px);
+ ctx.save();ctx.clip(land);
+ for(const d of [92,52,21])line(land,day?'#5c79751f':'#0d253224',d);
+ if(!overview)line(land,day?'#5c79754d':'#97b6aa51',38,[px*.8,px*5.5]);
+ // Separate bands of rock with hachures. Decorative elements stop at water,
+ // railway clearances and entrances. There is no footpath generator.
+ const heights=annaRidges(k,rand);
  const wipe=new Path2D();wipe.rect(x,y,bw,bh);wipe.addPath(lake);
  ctx.save();ctx.clip(wipe,'evenodd');
  for(const d of heights){
+  if(plate){
+   // Directional shading is engraved into the paper. Keep that relief
+   // visible through the broken crest and the cool shadow on its foot.
+   ctx.save();ctx.clip(d);
+   line(d,day?'#3854622c':'#0e242f4a',25);
+   line(d,day?'#f8ffed77':'#a0bbbf61',14,[.8,5.1]);
+   ctx.restore();continue;
+  }
   line(d,day?'#9bb49c60':'#142b3566',88);
   line(d,day?'#bacbb3':'#395355',62);line(d,day?'#99afa0':'#627b76',43);
   line(d,day?'#afbfad':'#273f44',40);
@@ -161,7 +174,7 @@ function paintAnnaLand(k,overview){
  ctx.restore();
  // Build stand silhouettes in a single batch. Coordinates are stable across
  // zoom levels. Canopy positions are symbolic and contain no resource pins.
- if(!overview||scale>.07){
+ if(!plate&&(!overview||scale>.07)){
   const probe=surface(2,2).getContext('2d');
   probe.lineWidth=106;probe.lineJoin='round';probe.lineCap='round';
   const shadow=new Path2D(),pines=new Path2D(),tops=new Path2D();
@@ -186,7 +199,7 @@ function paintAnnaLand(k,overview){
   ctx.save();ctx.clip(lake,'evenodd');line(lake,'#71d9ea48',44);line(lake,'#b8f5ff52',17);ctx.restore();
   line(lake,day?'#487b99':'#8fdbdf',Math.max(1.7,px));
  }
- if(!overview||scale>.17){
+ if(!plate&&(!overview||scale>.17)){
   for(const [u,v,l,b] of a.rocks){
    if(Math.max(l,b)>123)mountain(u,v+20,Math.min(l,b)*1.4);
   }
@@ -199,7 +212,7 @@ function paintAnnaLand(k,overview){
  ctx.lineCap='round';
  if(!overview||scale>.105){
   for(const art of a.details)annaFeature(...art);
-  for(const p of named)if(p.art!=='lift')annaFeature(p.art,p.x,p.y,p.angle);
+  for(const p of named)if(p.art!=='lift'&&(!plate||!regionalSheets[k].anchors.some(row=>row[0]===p.key)))annaFeature(p.art,p.x,p.y,p.angle);
  }
  ctx.restore();
  if(a.coast)line(a.coast,day?'#507e74':'#82a39b',Math.max(1.1,1.15*px));

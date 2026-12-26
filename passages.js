@@ -12,6 +12,28 @@ const exitIndex={
 };
 const specialExits={...exitIndex,114:[11],134:[3],21:[17,16],234:[5]};
 const exitsTo=(from,to)=>byRegion[from].filter(p=>p.kind==='place'&&exitIndex[p.id.slice(1)]?.includes(to));
+// World-map connections are schematic. Bends separate nearby lines without
+// moving the exits or creating a new junction where two lines cross.
+const worldPassages=(()=>{
+ const bends={'18-15-0':-.65,'22-5-2':-.75,'7-13-2':.60};
+ const pairs={'7-13-2':[439,442],'7-13-0':[441,645]};
+ function link(start,end,kind,bend,oneWay=false){
+  const {x,y}=start,{x:u,y:v}=end;
+  const control=[(x+u)/2-(v-y)*bend,(y+v)/2+(u-x)*bend];
+  return {start,end,kind,oneWay,control,d:`M${x} ${y} Q${control[0]} ${control[1]} ${u} ${v}`};
+ }
+ return A.edges.flatMap(([a,b,kind])=>{
+  const id=[a,b,kind].join('-');
+  // The door locks behind the player. Only the window leads back in.
+  if(id==='3-22-0')return [link(get('l425'),get('l654'),0,.12,true),link(get('l653'),get('l425'),0,.12,true)];
+  const [start,end]=pairs[id]?.map(n=>get('l'+n))||[exitsTo(a,b)[0],exitsTo(b,a)[0]];
+  return start&&end?[link(start,end,kind,bends[id]??.12)]:[];
+ });
+})();
+function activePassage(edge){
+ const a=edge.start.k,b=edge.end.k;
+ return route.some((k,i)=>i>0&&((route[i-1]===a&&k===b)||(!edge.oneWay&&route[i-1]===b&&k===a)));
+}
 const travelNotes={
  '3-8':['От дальнего конца железной дороги идите через тоннель. В топи держитесь насыпи, лёд у камышей ненадёжен.','Follow the rails through the tunnel. Keep to the embankment across the muskeg to avoid weak ice.'],
  '3-10':['У хижины зверолова найдите пещеру. Между ней и парком Милтона два подъёма по тросам. Отдохните перед подъёмом.','Find the cave near Trapper’s Homestead. Allow stamina for the two rope climbs between the cave and Milton Park.'],

@@ -99,6 +99,7 @@ function zoom(f,x=w/2,y=h/2,repositioned=false){
  constrain();duringMove();
 }
 function duringMove(){
+ if(!moving)worldFocus.hide();
  autoTrail=false;moving=true;clearTimeout(stopTimer);frame();
 }
 function finishGesture(){
@@ -255,24 +256,22 @@ function inFrame(x,y,a=0,b=0,margin=3){
  return Math.abs(x+a/2-cx)*z<=vw/2+a*z/2+margin&&Math.abs(y+b/2-cy)*z<=vh/2+b*z/2+margin;
 }
 function connections(){
- const center=k=>{const [x,y,a,b]=A.boxes[k];return [x+a/2,y+b/2]};
- const onPath=([a,b])=>route.some((k,i)=>i&&((k===a&&route[i-1]===b)||(k===b&&route[i-1]===a)));
- for(const edge of A.edges.slice().sort((a,b)=>onPath(a)-onPath(b))){
-  const [a,b,kind]=edge,lit=onPath(edge);
-  const pick=(k,r)=>{
-   const anchors=exitsTo(k,r);
-   const p=anchors[Math.min(anchors.length-1,kind===0&&[7,13].includes(k)?1:0)];
-   if(!p)return center(k);
-   return [p.x,p.y]
-  };
-  const [x,y]=pick(a,b),[u,v]=pick(b,a);
-  const d=`M${x} ${y} Q${(x+u)/2-(v-y)*.12} ${(v+y)/2+(u-x)*.12} ${u} ${v}`;
+ // Unselected connections first, then the active itinerary.
+ for(const lit of (route.length?[false,true]:[false]))for(const edge of worldPassages){
+  if(route.length&&activePassage(edge)!==lit)continue;
+  const {start:{x,y},end:{x:u,y:v},kind,d,oneWay,control}=edge;
   line(d,day?'#f4f3e3':'#142d33',(lit?6:3)/z);
   if(kind===1){
    line(d,lit?'#ffbf57':day?'#846437':passColor(1),(lit?8:5)/z,[1.15/z,4.35/z]);
    line(d,lit?'#ffbf57':day?'#916623':passColor(1),(lit?4.7:3.3)/z);
    line(d,day?'#ecefd8':'#172a32',(lit?2.3:1.55)/z);
   }else line(d,lit?'#ffcc6f':passColor(kind),(lit?3.5:1.6)/z,passDash(kind).map(v=>v/z));
+  if(oneWay&&Math.hypot(u-x,v-y)*z>20){
+   const mx=(x+2*control[0]+u)/4,my=(y+2*control[1]+v)/4;
+   ctx.save();ctx.translate(mx,my);ctx.rotate(Math.atan2(v-y,u-x));ctx.scale(1/z,1/z);
+   const arrow='M-4 -4L4 0L-4 4Z';
+   line(arrow,'#102632',2);fill(arrow,lit?'#ffcc6f':passColor(kind));ctx.restore();
+  }
   for(const [a1,b1] of [[x,y],[u,v]])circle(a1,b1,(lit?4:2.6)/z,lit?'#ffcc6f':passColor(kind),'#102632',1/z);
  }
 }
@@ -315,7 +314,12 @@ function focusPack(pack){
  constrain();duringMove();
 }
 function fits(x,y,a,b){
- return !occupied.some(([u,v,c,d])=>Math.abs(u-x)<(c+a)/2+3&&Math.abs(v-y)<(d+b)/2+3);
+ const xPad=a/2+3,yPad=b/2+3;
+ for(let i=occupied.length-1;i>=0;i--){
+  const q=occupied[i];
+  if(Math.abs(q[1]-y)<q[3]/2+yPad&&Math.abs(q[0]-x)<q[2]/2+xPad)return false;
+ }
+ return true;
 }
 const illustrations={
  church:'M-6 7V0L0-4L6 0V7Z M0-4V-10M-3-8H3M-1 7V3H1V7',
@@ -588,7 +592,7 @@ function paint(){
    motionSheet.style.display='none';motion=null;
   }
   readyMotion=null;
-  paintScene();primeMotion();
+  paintScene();worldFocus.refresh();primeMotion();
  }
  mini();
  const zoomLabel=$('zoom'),zoomText=(z/fit).toFixed(1)+'×';if(zoomLabel&&zoomLabel.textContent!==zoomText)zoomLabel.textContent=zoomText;
@@ -638,8 +642,8 @@ function updateCoords(){
  const value=`${head}   X ${Math.round(u-x0)}   Y ${Math.round(v-y0)}${yaw===null?'':'  ·  '+azimuth(yaw)}`;
  if($('coords').textContent!==value)$('coords').textContent=value;
 }
-function hoverAt(e,x,y){
- const o=hit(x,y),tt=$('hover');
+function hoverAt(e,x,y,o){
+ const tt=$('hover');
  if(e.pointerType==='touch'||placing||!o||hands.size){tt.hidden=true;return}
  const text=o.to?nameOf(o.to):o.pack?o.pack.length+t(' меток · открыть список',' pins · view list'):label(o);
  if(tt.textContent!==text)tt.textContent=text;
@@ -653,7 +657,7 @@ function quickPin(x,y){
  $('hover').hidden=true;editNote(null,u,v);
 }
 canvas.oncontextmenu=e=>{e.preventDefault();if(e.pointerType!=='touch'&&!hands.size)quickPin(...pointer(e))};
-canvas.onpointerleave=()=>{position=null;$('hover').hidden=true;updateCoords()};
+canvas.onpointerleave=()=>{position=null;worldFocus.clear();$('hover').hidden=true;updateCoords()};
 function hit(x,y){
  let nearest=null,best=Infinity;
  for(let i=hits.length-1;i>=0;i--){
@@ -676,7 +680,7 @@ function pair(){
  return [(x+a)/2,(y+b)/2,Math.max(3,Math.hypot(x-a,y-b))];
 }
 canvas.onpointerdown=e=>{
- cancelWheel();
+ worldFocus.clear();cancelWheel();
  if(e.button!==0)return;
  gestureBox=canvas.getBoundingClientRect();
  canvas.setPointerCapture(e.pointerId);
@@ -688,9 +692,17 @@ canvas.onpointerdown=e=>{
  canvas.classList.add('grabbing');
 };
 canvas.onpointermove=e=>{
- const [x,y]=pointer(e),old=hands.get(e.pointerId);
+ const old=hands.get(e.pointerId);
+ if(!old&&mode==='world'&&e.pointerType==='mouse'&&!placing){
+  worldFocus.move(e);return;
+ }
+ const [x,y]=pointer(e);
  if(e.pointerType!=='touch'){position=[x,y];if(!old)updateCoords()}
- if(!old){hoverAt(e,x,y);canvas.style.cursor=placing?'crosshair':hit(x,y)?'pointer':'grab';return}
+ if(!old){
+  const target=hit(x,y);hoverAt(e,x,y,target);
+  canvas.style.cursor=placing?'crosshair':target?'pointer':'grab';
+  return;
+ }
  if(hands.size===1){
   if(!moved&&Math.hypot(x-startPos[0],y-startPos[1])<4)return;
   moved=true;clearTimeout(holdTimer);const [dx,dy]=unrotate(x-old[0],y-old[1]);cx-=dx/z;cy-=dy/z;hands.set(e.pointerId,[x,y]);
@@ -717,7 +729,7 @@ canvas.onpointerup=canvas.onpointercancel=e=>{
   else toast(t('Выберите точку внутри листа.','Pick a point inside the sheet.'));
   return;
  }
- const o=hit(x,y);
+ const o=mode==='world'&&e.pointerType==='mouse'?worldFocus.pick(x,y):hit(x,y);
  // A highlighted item may cover its group at a shared building anchor.
  const pack=o?.pack||(o?.j&&selected===o.id&&hits.find(h=>h[4]?.pack?.includes(o))?.[4].pack);
  if(pack){prevTap=null;showPack(pack)}

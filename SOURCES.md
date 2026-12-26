@@ -24,6 +24,12 @@ Eight indoor pins share their building's position on the sheet. Angler’s Den u
 - https://www.reddit.com/r/thelongdark/comments/1eudzzt
 - https://www.reddit.com/r/thelongdark/comments/1em75qv
 
+### Привязка на схеме · r25
+
+Ещё 16 значков связаны с шестью существующими карточками по набору оборудования и этажам в BPS Maps. Это лесная вышка и хижина зверолова на Загадочном озере, Тихая хижина, Охотничий домик, Брошенная вышка и Хижина альпиниста. Координаты зданий в исходном указателе сохранены. Обводка повторяет внешний контур на схеме. Линии переходов показывают связь между выходами. Они не описывают точную траекторию движения или границы загрузки региона в игре.
+
+Sixteen additional symbols use the existing equipment lists and floors for Forestry Lookout, Trapper’s Cabin, Mindful Cabin, Hunting Lodge, Abandoned Lookout and Mountaineer’s Hut. Original building coordinates remain in the index. The highlight follows the outer shape on the sheet. Connections link existing exits. Their curves do not describe the exact in-game trail or loading boundary.
+
 ## Personal records
 
 Location frequencies use the active player's journal on this device. A completed inspection counts once per playthrough ID, site, floor and difficulty. Item names match either language in the catalogue. Quantity is irrelevant. An unfinished inspection contributes no observation. A missing sample has no numeric value. A Wilson interval cannot account for selection bias, game updates or missed items. No player sample table ships with this version.

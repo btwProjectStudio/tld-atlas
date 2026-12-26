@@ -34,7 +34,15 @@ if(items.get('m13-273')?.j===14)anchorSymbol('l620',undefined,'m13-273');
 for(const [site,fixtures] of Object.entries({
  l620:[['m13-213',28],['m13-226',25],['m13-235',26]],
  l181:[['m3-63',25],['m3-188',28],['m3-228',26]],
- l398:[['m6-91',25],['m6-119',26]]
+ l398:[['m6-91',25],['m6-119',26]],
+ // Rows of fixed equipment beside an unambiguous building on the sheet.
+ // No random loot, wildlife or shared structures are moved by proximity.
+ l174:[['m3-72',25],['m3-235',26]],
+ l196:[['m3-74',25],['m3-239',26],['m3-189',28],['m3-261',29]],
+ l56:[['m16-261',25],['m16-317',26]],
+ l93:[['m9-89',25],['m9-123',26],['m9-100',28]],
+ l353:[['m4-215',25],['m4-286',26]],
+ l288:[['m7-245',25],['m7-285',26],['m7-260',28]]
 }))for(const [id,j] of fixtures)anchorSymbol(id,j,site,site);
 const inside=(k,x,y)=>{
   const b=A.boxes[k];return !!b&&x>=b[0]&&y>=b[1]&&x<=b[0]+b[2]&&y<=b[1]+b[3];

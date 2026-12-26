@@ -67,10 +67,19 @@ function applyRotation(){
 function pinCountText(n){
  return lang?n+(n===1?' pin':' pins'):n+' '+(n%100>=11&&n%100<=14?'меток':n%10===1?'метка':[2,3,4].includes(n%10)?'метки':'меток');
 }
+const labelSteps=[];
+function labelOffset(radius,n,i){
+ let ring=labelSteps[radius];
+ if(!ring){
+  ring=Array.from({length:n},(_,m)=>[radius*Math.cos(2*Math.PI*m/n),radius*Math.sin(2*Math.PI*m/n)]);
+  labelSteps[radius]=ring;
+ }
+ return ring[i];
+}
 function worldLabels(){
  const small=w<720,compact=w<590||h<420;
  const ordered=K.filter(k=>inFrame(...A.boxes[k])).map(k=>{
-  const [a,b,c,d]=A.boxes[k], [x0,y0]=screen(a+c/2,b+d/2);
+  const [a,b,c,d]=A.boxes[k], [x0,y0]=mobile()?screen(a+c/2,b+d/2):screen(...worldFocus.anchor(k));
   return {k,x0,y0};
  });
  const placed=[], crowded=compact&&ordered.length>9;
@@ -112,6 +121,12 @@ function worldLabels(){
    align(ordered.slice(half),2,padTop+top+gap,w-4,2*hh-top,cols);
   }
  }else{
+  // Keep the land of narrow passes visible beside its callout on desktop.
+  if(!mobile())for(const {k,x0,y0} of ordered){
+   const [,,a,b]=A.boxes[k];
+   if(Math.min(a,b)*z<86)occupied.push([x0,y0,18,18]);
+  }
+  if(!mobile())worldFocus.reserveLinks();
   const priority=k=>route.includes(k)?2:k===region?1:0;
   ordered.sort((a,b)=>priority(b.k)-priority(a.k)||nameOf(b.k).length-nameOf(a.k).length);
   for(const p of ordered){
@@ -122,7 +137,8 @@ function worldLabels(){
    for(let radius=0;radius<Math.min(475,Math.max(w,h));radius+=9){
     const steps=radius?Math.ceil(radius*.59):1;
     for(let i=0;i<steps;i++){
-     const a=2*Math.PI*i/steps,tx=clamp(x0+radius*Math.cos(a),bw/2+5,w-bw/2-5),ty=clamp(y0+radius*Math.sin(a),bh/2+5,h-bh/2-5);
+     const [dx,dy]=labelOffset(radius,steps,i);
+     const tx=clamp(x0+dx,bw/2+5,w-bw/2-5),ty=clamp(y0+dy,bh/2+5,h-bh/2-5);
      const dd=(tx-x0)**2+(ty-y0)**2;
      if(dd<best&&fits(tx,ty,bw,bh)){best=dd;x=tx;y=ty}
     }
@@ -216,7 +232,10 @@ function paintOcean(){
 }
 const topo={};
 function relief(k,land,overview){
- const [x,y,w0,h0]=A.boxes[k];
+ // At island scale all these features are subpixel. Defer geometry until
+ // the first close crop and then reuse the existing cliff survey.
+ if(overview&&z<=.11)return;
+ const [x,y]=A.boxes[k];
  if(!topo[k]){
   const r=rng(81*k),lines=new Path2D(),ridges=new Path2D(),rocks=new Path2D(),snowcaps=new Path2D();
   // Hachures around mapped ledges and cave mouths, without guessing hill summits.
@@ -255,7 +274,7 @@ function relief(k,land,overview){
  const {lines,ridges,rocks,snowcaps}=topo[k];
  ctx.save();ctx.clip(land,'evenodd');
  const cliffs=ridgesByRegion[k][3];
- if(!overview&&cliffs){
+ if(cliffs){
   ctx.save();ctx.clip(cliffs,'evenodd');
   ctx.fillStyle=day?'#345e578c':'#081e2fba';ctx.fill(ridges);
   ctx.fillStyle=day?'#f0efdc9e':'#c5dace68';ctx.fill(snowcaps);

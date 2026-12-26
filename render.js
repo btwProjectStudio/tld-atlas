@@ -1,6 +1,7 @@
 'use strict';
 // A single bounded terrain sheet plus a sharp crop when zoomed in.
 // UI, routes, filters, bearings and hit testing remain live while panning.
+let worldResolution=0;
 let previousSheet=null,basemap=null,sharp=null,miniLayer=null;
 // Keep at most one previous orientation on desktop. A layer contains only terrain.
 // The 4.1 MP ceiling adds at most 15.7 MiB of RGBA pixels, excluding GPU overhead.
@@ -188,14 +189,16 @@ function landscape(){
  }
 
  if(large){
-  ctx.fillStyle=day?'#76aebc':'#143a4b';
-  ctx.fillRect(cx-vw/(2*z)-5,cy-vh/(2*z)-5,vw/z+10,vh/z+10);
+  // Extend the same ocean gradient beyond the raster when the world turns.
+  const ocean=ctx.createLinearGradient(0,0,0,15200);
+  ocean.addColorStop(0,day?'#98c6ce':'#102e3e');ocean.addColorStop(1,day?'#76aebc':'#143a4b');
+  ctx.fillStyle=ocean;ctx.fillRect(cx-vw/(2*z)-5,cy-vh/(2*z)-5,vw/z+10,vh/z+10);
  }
- if(needsCrop&&sharp&&(inside&&scale/sharp.resolution>.6||!moving&&!painting))blitLayer(sharp);
- else blitLayer(basemap);
+ const layer=needsCrop&&sharp&&(inside&&scale/sharp.resolution>.6||!moving&&!painting)?sharp:basemap;
+ blitLayer(layer);
  if(large){
+  if(!overscan)worldResolution=layer.resolution;
   connections();
-  if(z>.15)for(const k of K)if(inFrame(...A.boxes[k]))siteIndex(k);
  }else siteIndex(region);
  graticule();
 }

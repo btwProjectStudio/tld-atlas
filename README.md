@@ -28,25 +28,29 @@ Open **TLD-Atlas.html** in a browser with JavaScript enabled. Try **Regions → 
 
 On a phone or tablet, open **TLD-Atlas.pdf** in the same folder. Start on **page 51**. Pages 53–74 are spoiler-free. Detailed maps start on page 79. If your reader ignores links, enter the page number.
 
-### 📱 Take the atlas offline
+### 📱 Using the offline edition on your phone
 
-Tap a region, spread two fingers to zoom in and switch languages. On the right, the PDF opens the same region from its index. Search, filters and routes are available in HTML.
+Tap a region and pinch to zoom. In the PDF, tap a region in the index to jump to its map. Use the HTML edition for search, filters and routes.
 
-![Mobile HTML gestures and PDF navigation](assets/EN-Mobile.gif)
+### 🎯 72 filters · 6 groups · 6,669 indexed pins in the beta
 
-### 🎯 72 filters · 6 groups · 6,669 indexed pins
+Open **Filters** with an empty search box to see all types. Counts apply to the current region or the whole island. You can combine types. Each pin marks a possible location. The map never reads your save.
 
-Open **Filters** with an empty search box to see all types. Counts apply to the current region or the whole island. You can combine types. Each pin marks a possible location. The atlas never reads your save.
+For example, select **Mystery Lake → Filters → Hatchet**. The beta lists 433 pins in this region, including 9 places to look for a hatchet.
 
-<details><summary>Watch search, filters and routes · Reveals hatchet locations</summary>
+### [BPS Maps online](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · Quick start
 
-![Find Lake Cabins](assets/EN-Search.gif)
+![Find a region, then search for a workbench](media/search-en.gif)
 
-**🎯 Browse all 72 filters.** The count next to each type is for the current region. In this example, Mystery Lake has 433 indexed pins across all types, including 9 hatchet pins.
+<details><summary>Log a find and take your journal to another device</summary>
 
-![Scroll through the full list and select Hatchet](assets/EN-Filters.gif)
+**Record your finds.** Select the floor or area, then add an item and its quantity.
 
-![Plan a route to Desolation Point](assets/EN-Route.gif)
+![Log items and update quantities](media/finds-en.gif)
+
+**Move your journal.** Export it, transfer the JSON file and import it on the other device. Save your photos separately.
+
+![Export and import the journal on another device](media/transfer-en.gif)
 
 </details>
 
@@ -60,7 +64,7 @@ The atlas covers Survival mode on Pilgrim, Voyageur and Stalker. Iron Road is pa
 
 If you spot an error, include the region, nearest landmark and game version in your report.
 
-[Report a map error](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=map.yml) · [Report an atlas issue](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=viewer.yml) · [Credits](CREDITS.md#en) · [Terms of use](LICENSE) · [Release history](CHANGELOG.md#en)
+[Report a map error](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=map.yml) · [Report an atlas issue](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=viewer.yml) · [BPS Maps and map sources](CREDITS.md#en) · [Terms of use](LICENSE) · [Release history](CHANGELOG.md#en)
 
 ### ❤️ Support BPS MAPS
 
@@ -104,25 +108,29 @@ Assembly, interface, RU/EN localization — [fatalist_btw / btw Project Studio](
 
 На телефоне или планшете откройте **TLD-Atlas.pdf** в той же папке. Оглавление на **странице 1**. Схемы без спойлеров на страницах 3–24, подробные карты начинаются с 29-й. Если переходы не работают, введите номер страницы.
 
-### 📱 Атлас на телефоне
+### 📱 Офлайн-версия на телефоне
 
-Выберите регион касанием, разведите пальцы для увеличения и смените язык. Справа тот же регион открывается из оглавления PDF. Поиск, фильтры и маршруты доступны в HTML.
+Выберите регион касанием и разведите пальцы для увеличения. В PDF нажмите на название региона в оглавлении. Поиск, фильтры и маршруты доступны в HTML.
 
-![Жесты в HTML и навигация в PDF](assets/RU-Mobile.gif)
+### 🎯 72 фильтра · 6 категорий · 6 669 меток в бете
 
-### 🎯 72 фильтра · 6 категорий · 6 669 меток
+Откройте **Фильтры** с пустой строкой поиска, чтобы увидеть все типы. Числа показывают количество меток в выбранном регионе или на всём острове. Можно включить несколько типов сразу. Метки указывают возможные места находок. Карта не читает ваше сохранение.
 
-Откройте **Фильтры** с пустой строкой поиска, чтобы увидеть все типы. Числа показывают количество меток в выбранном регионе или на всём острове. Можно включить несколько типов сразу. Метки указывают возможные места находок. Атлас не читает ваше сохранение.
+Например, выберите **Загадочное озеро → Фильтры → Топор**. В бете у этого региона 433 метки, из них 9 показывают, где искать топор.
 
-<details><summary>Посмотреть поиск, фильтры и маршруты · Видны места появления топоров</summary>
+### [BPS Maps онлайн](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · Быстрый старт
 
-![Поиск домиков у озера](assets/RU-Search.gif)
+![Поиск региона и верстака](media/search-ru.gif)
 
-**🎯 Пролистайте все 72 фильтра.** Рядом с каждым типом показано число меток в выбранном регионе. На Загадочном озере в этом примере 433 метки. Из них 9 показывают, где можно найти топор.
+<details><summary>Как записать находку и перенести журнал на другое устройство</summary>
 
-![Прокрутка всех фильтров и выбор топора](assets/RU-Filters.gif)
+**Запишите находку.** Выберите этаж или зону, добавьте предмет и укажите количество.
 
-![Маршрут в Зону запустения](assets/RU-Route.gif)
+![Запись предметов и изменение количества](media/finds-ru.gif)
+
+**Перенесите журнал.** Экспортируйте записи, перенесите файл JSON и импортируйте его на другом устройстве. Сохраните фотографии отдельно.
+
+![Экспорт и импорт журнала на другом устройстве](media/transfer-ru.gif)
 
 </details>
 
@@ -136,7 +144,7 @@ Assembly, interface, RU/EN localization — [fatalist_btw / btw Project Studio](
 
 Если заметили ошибку, укажите регион, ближайший ориентир и версию игры.
 
-[Ошибка на карте](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=map-ru.yml) · [Проблема с атласом](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=viewer-ru.yml) · [Авторство](CREDITS.md#ru) · [Условия использования](LICENSE) · [История выпусков](CHANGELOG.md#ru)
+[Ошибка на карте](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=map-ru.yml) · [Проблема с атласом](https://github.com/btwProjectStudio/tld-atlas/issues/new?template=viewer-ru.yml) · [Авторство и источники карт](CREDITS.md#ru) · [Условия использования](LICENSE) · [История выпусков](CHANGELOG.md#ru)
 
 ### ❤️ Поддержать BPS MAPS
 

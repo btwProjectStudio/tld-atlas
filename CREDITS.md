@@ -1,33 +1,33 @@
-# The Long Dark · BPS MAPS
+# BPS Maps · The Long Dark
 
 **[English](#en) · [Русский](#ru)**
 
 <a name="en"></a>
 
-## Credits
+## BPS Maps
 
-Assembly, interface, RU/EN localization — [fatalist_btw / btw Project Studio](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
+**[fatalist_btw / btw Project Studio](https://github.com/btwProjectStudio)** develops BPS Maps, designs the interface and maintains the Russian and English editions.
 
-**Regional maps** — [HokuOwl](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617).
+### Map sources and rights
 
-Earlier map contributors include IvanHXZ, Whiteberry, stmSantana, Stray Wolf, The Riddler and Jah Hat.
+The beta includes regional maps from [the original guide and its author credits](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). The online edition uses its own schematic drawings. Its place index, coordinates and generalized contours still derive from the beta. See [data sources and limitations](https://github.com/btwProjectStudio/tld-atlas/blob/gh-pages/SOURCES.md).
 
-This is an unofficial fan atlas for The Long Dark by Hinterland Studio. Game assets, maps and third-party works belong to their respective owners. This repository does not grant permission to redistribute those works. The ZIP includes the Inter and Oswald licenses in the `Fonts` folder.
+BPS Maps is an independent fan project for The Long Dark. Rights to the game and external materials remain with their respective owners. [BPS Maps terms](LICENSE) apply only to original work by the project. The beta ZIP contains font licenses in the `Fonts` folder.
 
-[← Back to the atlas](README.md#en)
+[← Back to BPS Maps](README.md#en)
 
 ---
 
 <a name="ru"></a>
 
-## Авторство
+## BPS Maps
 
-Сборка, интерфейс, RU/EN локализация — [fatalist_btw / btw Project Studio](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
+**[fatalist_btw / btw Project Studio](https://github.com/btwProjectStudio)** разрабатывает BPS Maps, создаёт интерфейс и выпускает русскую и английскую версии.
 
-**Карты регионов** — [HokuOwl](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617).
+### Источники карт и права
 
-Над ранними картами работали IvanHXZ, Whiteberry, stmSantana, Stray Wolf, The Riddler и Jah Hat.
+В бету входят карты регионов из [исходного руководства со списком авторов](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). В онлайн-версии используются собственные схемы BPS Maps. Названия мест, координаты и обобщённые контуры по-прежнему основаны на данных беты. Подробнее в [описании источников и ограничений](https://github.com/btwProjectStudio/tld-atlas/blob/gh-pages/SOURCES.md).
 
-Это неофициальный фанатский атлас по игре The Long Dark от Hinterland Studio. Права на игру, исходные карты и сторонние материалы остаются у их правообладателей. Этот репозиторий не даёт разрешения на распространение чужих работ. Лицензии шрифтов Inter и Oswald находятся в папке `Fonts` внутри архива.
+BPS Maps — независимый фанатский проект по The Long Dark. Права на игру и сторонние материалы остаются у их правообладателей. [Условия BPS Maps](LICENSE) распространяются только на оригинальные работы проекта. Лицензии шрифтов находятся в папке `Fonts` внутри ZIP-архива беты.
 
-[← Вернуться к атласу](README.md#ru)
+[← Вернуться к BPS Maps](README.md#ru)

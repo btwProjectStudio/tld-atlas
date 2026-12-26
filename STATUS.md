@@ -4,9 +4,17 @@
 
 ## RU
 
-**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r22](https://github.com/btwProjectStudio/tld-atlas/commit/1d89684130644373429d15d0440011c32bc2f318) · `d4873a885a308a4d`**
+**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r23](https://github.com/btwProjectStudio/tld-atlas/commit/b21e37c6a7a58c019855e8122663caa1411cf5ce) · `d9588f96a0aca51c`**
 
 [Условия использования](LICENSE) · [Инструкция](UPDATES.md#ru) · [Обратная связь](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Очередь](ROADMAP.md#ru) · [История до r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
+
+### Авторство BPS Maps и иллюстрации · r23
+
+[GitHub Pages](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51929068741) развернул r23. [Разработка и локализация](CREDITS.md#ru) отделены от [источников карт](https://github.com/btwProjectStudio/tld-atlas/blob/gh-pages/SOURCES.md). В README вместо старых иллюстраций беты показаны поиск, запись находок и перенос журнала в онлайн-версии. Архивы прежних выпусков не менялись.
+
+- В сборке сайта обновились только сведения об источниках и номер сборки с контрольной суммой. Приложение, метки, маршруты, контуры и файлы лицензий совпадают с r22.
+- Семь проверок пройдены. В Chromium проверены все 22 региона офлайн, импорт записей из r6 и обновление с r19, r21 и r22. После обновления с r22 сохранились оба тестовых профиля, незавершённые осмотры и личное фото на нужном этаже. Новый текст об источниках доступен без сети. Сохранены ZIP с тестами, автономный HTML и SHA-256.
+- Открытый вопрос — независимая сверка координат и контуров в игре и проверка разрешений на унаследованные данные. Изменение документации этот вопрос не решает.
 
 ### Поиск находок · r22
 
@@ -60,9 +68,17 @@
 
 ## EN
 
-**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r22](https://github.com/btwProjectStudio/tld-atlas/commit/1d89684130644373429d15d0440011c32bc2f318) · `d4873a885a308a4d`**
+**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r23](https://github.com/btwProjectStudio/tld-atlas/commit/b21e37c6a7a58c019855e8122663caa1411cf5ce) · `d9588f96a0aca51c`**
 
 [Terms of use](LICENSE) · [Instructions](UPDATES.md#en) · [Feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Next steps](ROADMAP.md#en) · [History through r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
+
+### Project authorship and illustrations · r23
+
+[GitHub Pages](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51929068741) deployed r23. [Development and localization](CREDITS.md#en) and [map sources](https://github.com/btwProjectStudio/tld-atlas/blob/gh-pages/SOURCES.md) now have separate sections. The README replaces old beta previews with online search, personal finds and journal transfer demos. Previous release archives are unchanged.
+
+- The only web changes are the source notes and build manifest. Application logic, pins, routes, contours and license files match r22.
+- Seven checks passed. Chromium covered 22 offline regions, import from r6 and updates from r19, r21 and r22. Both test profiles, incomplete inspections and the personal photo on the correct floor survived the r22 update. The new source notes were available offline. The source ZIP, portable HTML and SHA-256 sums are backed up.
+- Independent in-game verification of coordinates and contours and a review of permissions for inherited data remain open.
 
 ### Personal finds in search · r22
 
@@ -117,8 +133,8 @@ Archived measurements in the r19 CHECKS.md cover separate changes. On a 4× thro
 ## SHA-256
 
 ```text
-418902a4099484d6213c00d8cea77b9428e1097fe22b0f883b94282054b2fa7d  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r22.html
-4afbadf3ede2311181632a74131bec1272643d0299b777eafd3185bd38403903  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r22.zip
+4655fd7cdea1218de06a68ead2749cf499491d8505c3205e71cf9d34f489bc99  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r23.html
+b46d95ce04fd87dd3aff5cf693c7b7dee2defeceafb6ad083d29b744bf656c0e  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r23.zip
 ```
 
-[r21 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a87fbf12e3da3177fd9ec733fbe34ea9e290946a/STATUS.md#sha-256)
+[r22 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a7cfce9e6e7e74f4fa0ffebc7b0a0b960472f5c4/STATUS.md#sha-256) · [r21 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a87fbf12e3da3177fd9ec733fbe34ea9e290946a/STATUS.md#sha-256)

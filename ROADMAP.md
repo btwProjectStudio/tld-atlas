@@ -6,6 +6,8 @@
 
 ### Ближайшие проверки
 
+**Вариант только со ссылками подготовлен:** локально проверен отдельный вариант r20 без загрузки/кэширования/встраивания сторонних кадров; реестр разрешений 143 URL, 113 страниц. Перед возможным выпуском определить права на геометрию и данные. Возможность вернуть разрешённые кадры отдельными партиями после подтверждения.
+
 **r20 локально, выпуск на паузе:** уточнить разрешения на наследованные координаты/геометрию, сторонние изображения и компиляции; вариант ссылок на оригиналы вместо копий кадров; отдельно проверить условия добровольной поддержки. Не удалять предыдущие публикации и не переписывать историю без решения владельца. Техническая дельта и тесты сохранены.
 
 0. Аудит происхождения карт, изображений и источников. Спорные раскладки исключены из r19, но прошлые публикации и право на остальные материалы требуют отдельной проверки. Не считать ссылку, атрибуцию или отсутствие прямого упоминания разрешением. Подготовить фактический ответ автору обращения.
@@ -37,6 +39,8 @@
 ## EN
 
 ### Next checks
+
+**Link-only alternative prepared:** tested local r20 variant with no third-party screenshot loading/caching/embedding; permission inventory covers 143 URLs, 113 source pages. Geometry and data permissions remain unresolved. Authorized images could be restored selectively after documented permission.
 
 **Local r20, release paused:** confirm scope of permissions for inherited coordinates/geometry, third-party imagery and data compilations; consider original-page links rather than copies of images; clarify optional support terms separately. No deletion of earlier releases or history rewrite pending owner decision. Source delta and tests saved privately.
 

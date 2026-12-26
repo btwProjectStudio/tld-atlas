@@ -6,21 +6,15 @@
 
 ### Ближайшие проверки
 
-**Вариант только со ссылками подготовлен:** локально проверен отдельный вариант r20 без загрузки/кэширования/встраивания сторонних кадров; реестр разрешений 143 URL, 113 страниц. Перед возможным выпуском определить права на геометрию и данные. Возможность вернуть разрешённые кадры отдельными партиями после подтверждения.
+1. Составить независимый набор точек и контуров. Начать с Пепельного каньона, входа в Логово рыбака, перехода к водопаду и станций осмотра. Сначала фиксировать наблюдения в игре и метод перевода координат, затем сопоставлять ID. Сохранить журнал и ссылки. В резервной копии есть инструмент для подготовки проверяемых замен.
+2. Перепроверить спорные материалы прежних сборок и условия использования. Отдельно проверить поддержку проекта. Не выдавать наличие ссылки или исходного файла за разрешение.
+3. Проверить работу на реальных телефонах и мониторах, включая 240 Гц. Сравнить время кадра при повороте, масштабировании, открытии здания и возврате в конец списка. Проверить доступность хранилища фото в мобильном Safari.
+4. Для каждой сложности собирать собственные наблюдения о находках и животных. Не смешивать смену стаи с шансом встретить её в конкретной точке.
 
-**r20 локально, выпуск на паузе:** уточнить разрешения на наследованные координаты/геометрию, сторонние изображения и компиляции; вариант ссылок на оригиналы вместо копий кадров; отдельно проверить условия добровольной поддержки. Не удалять предыдущие публикации и не переписывать историю без решения владельца. Техническая дельта и тесты сохранены.
+### Как собрать независимую карту
 
-0. Аудит происхождения карт, изображений и источников. Спорные раскладки исключены из r19, но прошлые публикации и право на остальные материалы требуют отдельной проверки. Не считать ссылку, атрибуцию или отсутствие прямого упоминания разрешением. Подготовить фактический ответ автору обращения.
-
-1. Сравнить GPU и время показа кадра при зуме на реальном ПК и телефоне. При DPR 2 и 2,25 сохранить исходную текстуру до совпадения пикселей.
-2. Локальная r20 ускоряет переход к последнему зданию и обратно блоками отложенной отрисовки. Проверить редкие паузы и физические устройства. Повторный выбор «Все» и подсказка Главного ангара исправлены в r19.
-3. Оставить замеры троса у костра за мостом и в проходе между тросами отдельно от Высокого луга до подтверждения привязки. Для планов этажей нужны подтверждённые входы и переходы. Для животных на «Страданиях» нужны независимые данные о численности.
-
-### Рецепты в зданиях · r19
-
-- **Главный ангар.** В подсказке `71.upper.shelves` явно назвать кашу «Камбер» на обоих языках. В английской версии уточнить, что искать стоит на полке под микроволновкой на кухне второго этажа. Это [описание находки игрока](https://www.bladerunner900.co.uk/tld/special_recipe_loper_finds.htm).
-- **Одинокий маяк.** [В r18](https://github.com/btwProjectStudio/tld-atlas/blob/3319b565e7b812364dd64600fffbed5cb3a21890/rooms.js#L260-L265) после разделения здания на этажи подсказка `398.main.board` осталась привязана к удалённой зоне. Показать варианты поиска рыбных котлет в общей карточке маяка. В [обсуждении Steam](https://steamcommunity.com/app/305620/discussions/16/596270699756156978/?ctp=2) упомянуты ступени возле вершины. [Игроки также сообщают](https://www.reddit.com/r/thelongdark/comments/14jqq6f/) о находке под шкафчиком. Не назначать доске этаж или координаты без подтверждения.
-- **Приёмка.** Проверить все семь рецептов из `recipeSites` на обоих языках. У каждой подсказки должна быть доступная точка либо общая карточка здания. Сохранить прежние ссылки и отметки этажей. Наблюдения не дают частоты появления.
+- **По регионам.** Заменять по одному проверенному региону, сохраняя прежние ID. Так игроки не теряют доступ к остальным регионам. До завершения остаются неоднородные источники и нужны проверки стыков.
+- **Отдельный комплект.** Вести независимую карту целиком в закрытой рабочей копии. Проще проверить происхождение всех слоёв вместе. До общей замены публичная версия дольше зависит от старых данных.
 
 ### Ориентиры между прохождениями
 
@@ -40,21 +34,15 @@
 
 ### Next checks
 
-**Link-only alternative prepared:** tested local r20 variant with no third-party screenshot loading/caching/embedding; permission inventory covers 143 URLs, 113 source pages. Geometry and data permissions remain unresolved. Authorized images could be restored selectively after documented permission.
+1. Rebuild the spatial index and terrain from first-hand observations, starting with Ash Canyon, Angler’s Den, the approach to the falls and inspection stops. Record field measurements and grid calibration before matching stable IDs. Retain journal references and links. A staging tool is included in the private backup.
+2. Review earlier material, permissions and the terms for voluntary support separately. A credit or link does not establish permission.
+3. Measure frame times during rotation, zoom, entry and list return on physical phones and high refresh displays, including 240 Hz. Check photo storage in mobile Safari.
+4. Gather first-hand findings by preset. Pack rotation does not predict an encounter at a pin.
 
-**Local r20, release paused:** confirm scope of permissions for inherited coordinates/geometry, third-party imagery and data compilations; consider original-page links rather than copies of images; clarify optional support terms separately. No deletion of earlier releases or history rewrite pending owner decision. Source delta and tests saved privately.
+### Independent map options
 
-0. Audit the provenance of maps, images and sources. Disputed layouts were removed in r19; prior releases and rights to other material require separate review. Neither attribution nor lack of a direct mention constitutes permission. Prepare a factual reply.
-
-1. Measure GPU load and presentation time during zoom on physical devices. Keep the original texture at DPR 2 and 2.25 pending pixel parity.
-2. Speed up jumping to the last building and back. End still creates hundreds of rows. Repeated All actions and the Main Hangar recipe hint were addressed in r19.
-3. Keep the rope surveys by the campfire beyond the bridge and between the ropes separate from High Meadow until the link is verified. Floor plans need confirmed entrances and connections. Misery wildlife abundance needs independent evidence.
-
-### Recipe hints · r19
-
-- **Main Hangar.** Name Camber Flight Porridge in both languages at `71.upper.shelves`. Mention the upstairs kitchen shelf under the microwave in English. This is a [reported find](https://www.bladerunner900.co.uk/tld/special_recipe_loper_finds.htm).
-- **Lonely Lighthouse.** The [r18 floor split](https://github.com/btwProjectStudio/tld-atlas/blob/3319b565e7b812364dd64600fffbed5cb3a21890/rooms.js#L260-L265) left `398.main.board` pointing at a removed zone. Put Coastal Fishcakes hints on the building card. Players report finds [on steps near the top](https://steamcommunity.com/app/305620/discussions/16/596270699756156978/?ctp=2) and [under a locker](https://www.reddit.com/r/thelongdark/comments/14jqq6f/). Leave the board's floor and coordinates unassigned pending evidence.
-- **Acceptance.** All seven entries in `recipeSites` should lead to a reachable inspection stop or building hint in both languages. Preserve saved checks and deep links. Reports do not establish spawn rates.
+- **Region by region.** Preserve access and journal IDs as verified regions replace older ones. During the transition the project has mixed origins and needs extra tests at each boundary.
+- **A separate data set.** Assemble the whole map privately. Easier to verify provenance for all layers at once, but the live map relies on the older data for longer.
 
 ### Landmarks across playthroughs
 

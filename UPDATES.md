@@ -6,7 +6,7 @@
 
 ### Как быстро найти здание
 
-На [Загадочном озере](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=mystery-lake) откройте «Здания и пещеры». Выберите «С фото» или «Планы». Первыми идут места текущего региона. Прокрутите список вниз или нажмите «Показать ещё». Если пользуетесь клавиатурой, нажмите End на строке, чтобы сразу перейти к последнему объекту. Вернувшись из карточки через «Все объекты», вы увидите ту же строку и фильтр.
+На [Загадочном озере](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=mystery-lake) откройте «Здания и пещеры». Выберите «С моими фото» или «Планы». Фильтр фотографий покажет только объекты с добавленными вами снимками. Первыми идут места текущего региона. Прокрутите список вниз или нажмите «Показать ещё». Если пользуетесь клавиатурой, нажмите End на строке, чтобы сразу перейти к последнему объекту. Вернувшись из карточки через «Все объекты», вы увидите ту же строку и фильтр.
 
 ### Как продолжить поиск с клавиатуры
 
@@ -15,8 +15,6 @@
 ### Обратный путь без повторного выбора регионов
 
 Во вкладке «Маршрут» выберите начало и конец пути. Нажмите «Поменять местами». Открытые подсказки по ориентирам останутся на месте. Повторный Enter вернёт исходное направление. Если вы меняете уже показанный маршрут, старая линия исчезнет. Нажмите «Показать маршрут», когда закончите выбор.
-
-В [карточке Высокого луга](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=ash-canyon&point=l304&site=l304&floor=0) раскройте «Рядом с лугом». Костёр за мостом и проход между тросами — два разных места. У каждого своя строка наблюдений для «Незваного гостя» версии 2.27.
 
 ### Переключение фильтров с клавиатуры
 
@@ -32,15 +30,13 @@
 
 Выберите в поиске место из другого региона. На телефоне снова нажмите лупу, на компьютере — клавишу `/`. Результат останется на прежнем месте. При новом запросе первыми снова пойдут места из текущего региона.
 
-[В карточке Золотой шахты](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=ash-canyon&point=l292&site=l292&floor=0) вынесли замер тяжёлого молота в раздел «Перед входом». Проверьте развалины снаружи.
+### Как сохранить фото этажа
 
-### На льду или у соседнего дома?
-
-[Руины рыбацкого домика](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=ash-canyon&point=l621&site=l621&floor=0) и сгоревший дом рядом — два разных места. У хижины на льду в выборке из ста сохранений нашли трос в 41 случае, фонарь в 22. Это наблюдения для «Незваного гостя» версии 2.27. Проверьте сложность перед поиском. При пустой выдаче по нескольким словам можно сменить её прямо под запросом.
+Откройте этаж, затем «Мои фото» → «Добавить фото». Выберите свой JPEG, PNG или WebP. Карта сохраняет на устройстве уменьшенную копию без исходных метаданных. Она доступна в этом браузере для всех прохождений. Фотографии не входят в экспорт журнала. Храните оригиналы отдельно.
 
 ### Как найти предмет в здании
 
-На сложности «Незваный гость» введите **монтировка логово рыбака** или **рыбака prybar**. Порядок слов свободный. В результатах появится карточка здания, если для выбранной сложности есть подходящие данные. Само совпадение не гарантирует находку. Для просмотра следующих строк длинного списка нажмите «Показать ещё».
+Если вы нашли монтировку в Логове рыбака, запишите её на нужном этаже и завершите осмотр. На той же сложности введите **монтировка логово рыбака** или **рыбака prybar**. Порядок слов свободный. В карточке можно сравнить свои завершённые осмотры по сложностям. До трёх осмотров показан только счётчик. Если нет данных, процент остаётся пустым.
 
 ### Как продолжить осмотр с пропущенной точки
 
@@ -58,7 +54,7 @@
 
 ### Find a building
 
-Open Sites & caves in [Mystery Lake](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=mystery-lake) and choose Photos or Plans. Local sites appear first. Scroll down or select Show more. Press End on a row to reach the last site. Returning from a card restores your row and filter.
+Open Sites & caves in [Mystery Lake](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=mystery-lake) and choose With my photos or Plans. The photo filter lists only sites where you added pictures. Local sites appear first. Scroll down or select Show more. Press End on a row to reach the last site. Returning from a card restores your row and filter.
 
 ### Continue searching with the keyboard
 
@@ -67,8 +63,6 @@ Search for `lake` and use Tab to reach a result under Places. Press Enter to ope
 ### Planning the return trip
 
 Choose your start and destination in Route, then select Swap endpoints. The local trails list stays open. Press Enter again to restore the original direction. Changing a displayed route clears its old line. Select Show route when you are ready.
-
-On the [High Meadow card](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=ash-canyon&point=l304&site=l304&floor=0), expand Near the meadow. The campfire across the bridge and the passage between the rope climbs have separate survey results for Interloper v2.27.
 
 ### Using filters with a keyboard
 
@@ -84,15 +78,13 @@ Look for the longest interval and p95. A p95 of 18 ms means 95% of browser anima
 
 Open a place in another region. Tap the magnifier on your phone or press `/` on desktop to return to the same row. Starting a new query puts places from your current region first.
 
-The [Gold Mine card](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=ash-canyon&point=l292&site=l292&floor=0) now separates the heavy hammer survey from interior loot. Check the ruins outside the entrance.
+### Save a floor photo
 
-### On the ice or at the house?
-
-The [destroyed fishing hut](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=ash-canyon&point=l621&site=l621&floor=0) and the burned house nearby are separate locations. In 100 Interloper saves on v2.27, the hut yielded a rope in 41 saves and a storm lantern in 22. Check your difficulty before searching. An empty multi-word search now offers a shortcut to difficulty settings.
+Open a floor and select My photos → Add photo. Choose your own JPEG, PNG or WebP. A smaller copy without the original metadata stays in this browser across playthroughs. Photos are excluded from journal exports. Keep the originals separately.
 
 ### Find an item at a specific site
 
-On Interloper, try **Angler’s Den prybar** or **prybar Angler**. The search uses evidence for the selected difficulty. A match does not guarantee a spawn. Choose **Show more** to expand a long section.
+If you find a prybar at Angler’s Den, log it on the correct floor and finish that inspection. On the same difficulty search for **Angler’s Den prybar** or **prybar Angler**. A site card lets you compare your completed inspections by difficulty. Only the counts are shown until you have three inspections. Missing observations have no percentage.
 
 ### Pick up where you left off
 

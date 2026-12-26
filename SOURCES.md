@@ -10,6 +10,17 @@
 
 The beta's place index and coordinates came from [the regional maps in the original guide, with author credits](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). This edition still uses the beta data for pins and generalized land and water contours. The background, symbols and landscape drawings are BPS Maps schematics. Relief is illustrative. Building and vegetation symbols do not indicate measured footprints. Independent in-game verification and a review of permissions remain open. [BPS Maps terms](LICENSE) apply only to original contributions.
 
+### Остров Анна · Anna Island · r28
+
+На карте мира порт и шесть участков образуют один остров. Проект использует собственные схематические рисунки. Описания игры и прохождений помогают узнать отдельные объекты и связи между ними. Они не дают координат, расстояний, точного берега, профилей высот или мест каждого дерева. Ниже перечислены текстовые ориентиры. В игре ещё нужно проверить положение объектов, изгибы путей и русла. Новых точек добычи и численных шансов эти схемы не добавляют.
+
+Port Remnant and six track sections form one island on the world map. The original drawings are diagrams. The descriptions below identify landmarks and connections. They do not establish coordinates, distances, coastline geometry, elevations or tree positions. Track alignment, landmark positions and watercourses still need in-game checks. No loot coordinates or spawn rates are inferred from the drawings.
+
+- [Iron Road](https://www.thelongdark.com/iron-road/) · остров и железная дорога / island and railway
+- [2.60](https://steamdb.info/patchnotes/26450964/) · депо, замёрзшее озеро, мост, тоннель и ворота / depots, frozen lake, lift bridge, tunnel and gate
+- [Путь от порта / Leaving the port](https://www.reddit.com/r/thelongdark/comments/1xhosls/a_quick_guide_to_kickstart_your_iron_road_run_for/) · каскад и трос / falls and rope
+- [Путевые ориентиры / Railway landmarks](https://vgtimes.com/guides/173538-the-long-dark-iron-road-all-16-wax-cylinder-locations.html) · укрытие поезда и будка охраны / train shelter and guard hut
+
 ### Ориентиры и рельеф · r27
 
 Подписи островов, Дальнего края и океана на карте мира расставлены редакцией атласа. Названия и связь регионов проверялись по описаниям [Дальнего края](https://www.thelongdark.com/expansion/) и [острова Анна](https://www.thelongdark.com/iron-road/). Карта Анны показывает порт, шесть участков, рельсы и трос. Берег и границы участков условны. У порта есть собственная подробная карта.

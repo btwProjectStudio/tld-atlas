@@ -83,24 +83,24 @@ function requestCrop(job){
  if(painting)return true;
  try{
   if(!painter){
-   const code=[path,fill,line,circle,font,words,forest,paintLand,paintInfrastructure,roundedSurvey,buildSurvey,
+   const code=[path,fill,line,circle,font,words,forest,annaLayer,annaFeature,paintAnnaLand,paintLand,paintInfrastructure,roundedSurvey,buildSurvey,
     shadeCliffs,rng,mountain,coastline,paintOcean,relief,settlement,inFrame,overland,terrainSurface].join('\n');
    const defs=`'use strict';
-let ctx,w,h,cx,cy,z,day,lang,small,terrain,landforms,infrastructure,K,A,byRegion;
+let ctx,w,h,cx,cy,z,day,lang,small,terrain,landforms,infrastructure,annaGrid,K,A,byRegion;
 const clamp=${clamp},mobile=()=>small,t=(a,b)=>lang?b:a;
 const viewSize=()=>[w,h],surface=(a,b)=>new OffscreenCanvas(Math.ceil(a),Math.ceil(b));
 const geom=new Map(),woods={},ridgesByRegion={},shell={},tinyAreas={},topo={},hamlets={};
 const coast=coastline();
 self.onmessage=({data})=>{
  if(data.init){
-  ({landforms,infrastructure,K,A,byRegion}=data);terrain=buildSurvey();return;
+  ({landforms,infrastructure,annaGrid,K,A,byRegion}=data);terrain=buildSurvey();return;
  }
  const {x,y,a,b,resolution,world,k,raster}=data;
  ({day,lang,small}=data);
  const c=terrainSurface(x,y,a,b,resolution,raster);
  if(world){
   paintOcean();
-  for(const n of K)if(inFrame(...A.boxes[n],100))overland(n);
+  for(const n of K)if(inFrame(...(annaGrid[n]?.box||A.boxes[n]),100))overland(n);
  }else paintLand(k);
  const image=c.transferToImageBitmap();
  self.postMessage({...data,c:image},[image]);
@@ -124,7 +124,7 @@ self.onmessage=({data})=>{
     if(!moving)frame();
    };
    const points=Object.fromEntries(K.map(k=>[k,byRegion[k].map(({x,y,id,j})=>({x,y,id,j}))]));
-   painter.postMessage({init:true,K,A:{boxes:A.boxes,hits:A.hits},byRegion:points,landforms,infrastructure});
+   painter.postMessage({init:true,K,A:{boxes:A.boxes,hits:A.hits},byRegion:points,landforms,infrastructure,annaGrid});
   }
   painting=true;painterTimer=setTimeout(stopPainter,6000);
   painter.postMessage(job);return true;
@@ -139,7 +139,7 @@ function bake(world,bounds,resolution,detail,key,raster=null){
   turns=0;angleCache={key:world?'world':region,turns:0,deg:0,c:1,s:0,rad:0};
   if(world){
    paintOcean();
-   for(const k of K)if(inFrame(...A.boxes[k],100))overland(k);
+   for(const k of K)if(inFrame(...worldBox(k),100))overland(k);
   }else paintLand(region);
  }finally{[ctx,w,h,z,cx,cy,turns]=state;angleCache={}}
  return {key,c,resolution,x,y,a,b,raster};
@@ -203,7 +203,7 @@ function landscape(){
  graticule();
 }
 function mini(){
- const hide=onAnna()||mode==='world'||mobile()||w<650||h<645;
+ const hide=mode==='world'||mobile()||w<650||h<645;
  if(preview.hidden!==hide)preview.hidden=hide;
  if(preview.hidden)return;
  const m=preview.getContext('2d'),[x,y,a,b]=targetBox(),s=Math.min(298/a,182/b),x0=160-a*s/2,y0=101-b*s/2;
@@ -243,7 +243,8 @@ function noFiltersCount(k){
 // Blend map sheet boundaries into the surrounding Pacific. Keep all survey
 // coordinates intact, including the shoreline all the way to the sheet edge.
 function overland(k){
- if(![4,6,12,19,23].includes(k)){paintLand(k,true);return}
+ if(annaGrid[k]){paintAnnaLand(k,true);return}
+ if(![4,6,12,23].includes(k)){paintLand(k,true);return}
  const [x,y,a,b]=A.boxes[k];
  const scale=Math.min(z,1800/Math.max(a,b)),layer=surface(a*scale+2,b*scale+2),base=ctx;
  try{

@@ -15,13 +15,12 @@ function changeRegion(k,{preserve=false,reveal=false,filter=null}={}){
  if(filter!==null&&pinAllowed(filter))active.add(filter);
  revealedRegion=null;
  originPin=null;turns=0;position=null;region=k;mode='detail';selected=null;placing=false;
- if(reveal)showAllPins();
+ if(isTrack(k)){active.clear();namesOn=true}
+ else if(reveal)showAllPins();
  if(!preserve){page='map';search='';if(!route.length)meridian=k}
  mobileOpen=false;$('popup').hidden=true;resetCamera(true);render();
 }
 function pickPage(id){
- if(onAnna()&&id==='route'){if(!annaPlan)return startAnnaRoute()}
- if(onAnna()&&id!=='route')annaPlan=null;
  closePopup();placing=false;search='';
  mobileOpen=!(mobile()&&page===id&&mobileOpen);collapsed=false;page=id;
  if(id==='route'&&!route.length){meridian=region;if(destination===region)destination=region===3?4:3}
@@ -91,7 +90,6 @@ async function share(){
  catch{dialog(t('Скопируйте ссылку','Copy this link'),`<input readonly value="${esc(linkURL(true))}">`);$('dialog').querySelector('input').select()}
 }
 function focusSearch(){
- if(onAnna())annaPlan=null;
  const keep=page==='map'&&!!search;
  const reuse=keep&&!collapsed&&!placing&&$('search')?.value===search;
  mobileOpen=true;collapsed=false;page='map';placing=false;closePopup();
@@ -126,9 +124,6 @@ function action(raw,source,keyboard=false){
   case 'returnfloor':returnSite=false;if(viewing)showInterior(floorIndex);return;
   case 'home':goHome();return;
   case 'rail':openAnna(j);return;
-  case 'annaRoute':startAnnaRoute();return;
-  case 'annaSwap':if(annaPlan)editAnnaRoute({a:annaPlan.b,b:annaPlan.a});return;
-  case 'annaVia':editAnnaRoute({climb:!!j});return;
   case 'exits':exitDialog();return;
   case 'origin':originPin=v&&originPin!==v&&get(v)?v:null;$('dialog').close();closePopup();toast(originPin?t('Точка отсчёта задана. Выберите цель.','Origin set. Select a destination.'):t('Отсчёт от центра','Using the map centre'));return;
   case 'compass':navigation();return;
@@ -152,6 +147,7 @@ function action(raw,source,keyboard=false){
   case 'levels':levels();return;
   case 'site-level':levels(true);return;
   case 'level':chooseLevel(j);return;
+  case 'landmarks':pickPage('map');$('list').querySelector('.annaPlaces')?.scrollIntoView({block:'start'});return;
   case 'buildings':siteList();return;
   case 'insidePin':{
    const p=get(selected),site=p?.fixtureSite&&get(p.fixtureSite),zone=site&&profiles[site.id]?.layout[j];
@@ -214,7 +210,7 @@ function action(raw,source,keyboard=false){
   case 'offline':offlineDialog();return;
   case 'download':cacheAll();return;
   
-  case 'names':namesOn=!namesOn;toolbar();return;
+  case 'names':namesOn=!namesOn;toolbar();frame();return;
   case 'close':$('dialog').close();return;
   case 'dismiss':{
    const back=keyboard&&page==='map'&&search&&popupReturn;
@@ -262,7 +258,6 @@ function action(raw,source,keyboard=false){
   }
   case 'done':case 'star':flip(run()[a==='star'?'stars':'done'],selected);commit();list(true);popup();toolbar();return;
   case 'place':
-   if(onAnna())return toast(t('Сначала откройте карту региона с координатами.','Open a surveyed regional map first.'));
    closePopup();if(mode==='world'){mode='detail';turns=0;resetCamera()}
    placing=!placing;mobileOpen=false;break;
   case 'cancel':placing=false;break;
@@ -278,7 +273,9 @@ function action(raw,source,keyboard=false){
   case 'export':$('dialog').close();exportBook();return;
   case 'import':$('dialog').close();$('import').click();return;
   case 'swap':changeEndpoints(destination,meridian);return;
-  case 'trace':route=shortest(meridian,destination);showWorld();return;
+  case 'sectionRoute':meridian=region;destination=region===31?19:31;route=[];pickPage('route');return;
+  case 'rope':useRope=!!j;changeEndpoints(meridian,destination);syncURL();return;
+  case 'trace':route=shortest(meridian,destination);showWorld();if(route.every(k=>annaKeys.includes(k)))focusIsland();return;
   case 'untrace':route=[];break;
   default:return;
  }
@@ -296,7 +293,6 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  const el=e.target;
- if(el.id==='annaFrom'||el.id==='annaTo')editAnnaRoute({a:+$('annaFrom').value,b:+$('annaTo').value});
  if(el.id==='from'||el.id==='to'){
   changeEndpoints(+$('from').value,+$('to').value);
  }
@@ -363,10 +359,15 @@ function boot(){
   }
  }
  const oldSheet=/^[0-6]$/.test(params.get('rail')||'')?+params.get('rail'):null;
- if(requestedAnna!==undefined&&mode!=='world'&&!selected&&!$('dialog').open){
-  const j=/^([0-6])-([0-6])-([01])$/.exec(params.get('journey')||'');
-  openAnna(requestedAnna,!requestedAnna&&j?{a:+j[1],b:+j[2],climb:j[3]==='1'}:null);
- }else if(oldSheet!==null)openAnna(oldSheet);
+ if(!selected&&!$('dialog').open){
+  const legacy=/^([0-6])-([0-6])-([01])$/.exec(params.get('journey')||'');
+  if(islandRequest&&legacy){
+   useRope=legacy[3]==='1';meridian=annaKeys[+legacy[1]];destination=annaKeys[+legacy[2]];
+   route=shortest(meridian,destination);page='route';collapsed=false;render();measure();focusIsland();
+  }else if(oldSheet!==null)openAnna(oldSheet);
+  else if(islandRequest&&!route.length)openAnna(0);
+  else if(mode==='world'&&route.length&&route.every(k=>annaKeys.includes(k)))focusIsland();
+ }
  document.fonts.ready.then(frame);startOffline();
 }
 boot();

@@ -59,12 +59,14 @@ const inside=(k,x,y)=>{
 };
 const links=k=>[...new Set(A.edges.flatMap(([a,b])=>k===a?[b]:k===b?[a]:[]))];
 const crossings=(k,n)=>A.edges.filter(([a,b])=>(a===k&&b===n)||(b===k&&a===n)).map(e=>e[2]);
-function shortest(start,end){
+let useRope=paramsAtStart();
+function paramsAtStart(){return new URLSearchParams(location.search).get('rope')!=='0'}
+function shortest(start,end,allowRope=useRope){
   const paths=[[start]],seen=new Set([start]);
   for(const path of paths){
     const u=path.at(-1);
     if(u===end)return path;
-    for(const n of links(u)) if(!seen.has(n)){paths.push([...path,n]);seen.add(n)}
+    for(const n of links(u)) if(!seen.has(n)&&(allowRope||!crossings(u,n).includes(4))){paths.push([...path,n]);seen.add(n)}
   }
   return [];
 }
@@ -167,20 +169,13 @@ const requestedLang=params.get('lang')||read('lang')||navigator.language;
 let lang=/^ru/i.test(requestedLang)?0:1;
 const t=(ru,en)=>lang?en:ru, nameOf=k=>A.names[k][lang], typeOf=j=>A.legend[j][lang];
 const idOf=slug=>K.find(n=>A.slugs[n]===slug);
-// The six track sheets have their own shareable names. No spatial index
-// entries are created from diagram geometry or inherited from Port Remnant.
-const annaSlug=n=>n?'anna-track-'+n:'anna-island';
-const requestedAnna=Array.from({length:7},(_,i)=>i).find(i=>annaSlug(i)===params.get('region'));
-let annaSheet=null;
-const onAnna=()=>annaSheet!==null&&mode==='detail'&&region===19;
-function leaveAnna(){
- if(annaSheet===null)return;
- annaSheet=null;annaPlan=null;clearAnnaHover();
-}
-const linkedRegion=(requestedAnna!==undefined?19:null)||idOf(params.get('region'))||items.get(params.get('point'))?.k||items.get(params.get('site'))?.k;
+const islandRequest=params.get('region')==='anna-island';
+let islandFocus=false;
+function leaveAnna(){islandFocus=false}
+const linkedRegion=(islandRequest?19:null)||idOf(params.get('region'))||items.get(params.get('point'))?.k||items.get(params.get('site'))?.k;
 let region=linkedRegion||idOf(read('region'))||3;
 // Remembering the last region never counts as selecting one on the world map.
-let mode=linkedRegion&&params.get('view')!=='world'?'detail':'world';
+let mode=!islandRequest&&linkedRegion&&params.get('view')!=='world'?'detail':'world';
 // The all-pins choice belongs to the current visit only. Legacy view=detail
 // links describe the map viewport, never consent to reveal its contents.
 let revealedRegion=null;
@@ -201,7 +196,6 @@ const visibleTypes=()=>types.filter(pinAllowed);
 let active=new Set((params.get('types')||'').split(',').map(Number).filter(x=>types.includes(x)&&pinAllowed(x)));
 if(params.get('pins')==='none'||active.size===visibleTypes().length)active.clear();
 function mapItems(k=region){
- if(onAnna())return [];
  if(!active.size&&(!allPinsShown()||k!==region))return [];
  const checks=hideDone?done():null;
  return byRegion[k].filter(p=>p.j&&pinAllowed(p.j)&&(!active.size||active.has(p.j))&&!checks?.has(p.id));
@@ -213,8 +207,8 @@ function linkURL(includePoint=false){
   let url=new URL(location.href);
   url.hash='';url.search='';
   const q=url.searchParams;
-  q.set('region',onAnna()?annaSlug(annaSheet):A.slugs[region]);q.set('lang',t('ru','en'));
-  if(onAnna()&&annaPlan&&page==='route')q.set('journey',[annaPlan.a,annaPlan.b,+annaPlan.climb].join('-'));
+  q.set('region',mode==='world'&&islandFocus?'anna-island':A.slugs[region]);q.set('lang',t('ru','en'));
+  if(route.length&&!useRope&&route.some(isTrack))q.set('rope','0');
   q.set('view',mode);
   if(active.size&&active.size<visibleTypes().length)q.set('types',[...active].join(','));
   else q.set('pins','none');

@@ -1,8 +1,8 @@
 'use strict';
 const regionTotal=k=>active.size?mapItems(k).length:!hideDone?noFiltersCount(k):byRegion[k].filter(p=>p.j&&pinAllowed(p.j)&&(!hideDone||!run().done.includes(p.id))).length;
-const passColor=j=>['#bdebd9','#ffda96','#ff984f','#76dfff'][j];
-const passDash=j=>[[2,4],[],[7,5],[1,5]][j];
-const passName=j=>[t('Пеший переход','Walking connection'),t('Железная дорога','Railway'),t('Пещера, шахта или тоннель','Cave, mine or tunnel'),t('Катер «Фулмар»','Fulmar boat')][j];
+const passColor=j=>['#bdebd9','#ffda96','#ff984f','#76dfff','#91f2d0'][j];
+const passDash=j=>[[2,4],[],[7,5],[1,5],[4,4]][j];
+const passName=j=>[t('Пеший переход','Walking connection'),t('Железная дорога','Railway'),t('Пещера, шахта или тоннель','Cave, mine or tunnel'),t('Катер «Фулмар»','Fulmar boat'),t('Трос','Rope climb')][j];
 function swatch(j){
  const d=passDash(j)||[[],[3,5],[]][j-4];
  return `<svg width="62" height="24" viewBox="0 0 62 24" aria-hidden="true" fill="none" stroke="${passColor(j)||['#f5f2d9','#c4d6c3','#79cbdc'][j-4]}" stroke-width="2.5" stroke-linecap="round">
@@ -52,7 +52,7 @@ function navigation(){
 }
 function northOffset(n){
  turns=0;
- storeAngle(mode==='world'?'world':onAnna()?'anna':region,clamp(n,-180,180));
+ storeAngle(mode==='world'?'world':region,clamp(n,-180,180));
  applyRotation();
 }
 function applyRotation(){
@@ -114,7 +114,8 @@ function coastalName(key,phrase){
  const text=phrase.toUpperCase(),sea=key==='ocean',far=key==='far';
  const curve=shores[key],len=curve.length*z;
  const or=orientation(),upright=or.c*(far?7900:10090)+or.s*(sea?600:3650)>=0;
- const at=s=>curve.point((upright?s:len-s)/z);
+ let offset=0;
+ const at=s=>{const [x,y]=curve.point((upright?s:len-s)/z);return [x,y+offset]};
  const factor=clamp(Math.pow(z/.041,.66),.65,1.28);
  const preferred=Math.round((sea?32:far?20:20)*factor);
  const min=sea?17:13;
@@ -122,7 +123,7 @@ function coastalName(key,phrase){
  const halo=day?'#d9f3edcf':'#0a2733df';
  const glyphs=Array.from(text);
  ctx.save();ctx.letterSpacing='0px';ctx.textAlign='center';ctx.textBaseline='middle';
- for(let size=Math.max(min,preferred);size>=min;size-=1){
+ for(offset of sea?[0,14,30,51,75]:[0,-12,-25,-41])for(let size=Math.max(min,preferred);size>=min;size-=1){
   font(size, !sea);
   const widths=glyphs.map(g=>g===' '?size*.55:ctx.measureText(g).width);
   const core=widths.reduce((x,y)=>x+y,0);
@@ -167,7 +168,7 @@ function worldNames(crowded,placed){
  coastalName('island',t('Остров Большого Медведя','Great Bear Island'));
  coastalName('ocean',t('Тихий океан','Pacific Ocean'));
  const names=[
-  ['anna',t('Остров Анна','Anna Island'),29750,5230,15,0]
+  ['anna',t('Остров Анна','Anna Island'),34480,1450,16,0]
  ];
  ctx.save();
  for(const [key,name,u,v,base,blue] of names){
@@ -193,7 +194,7 @@ function worldNames(crowded,placed){
      near.push([port.x+offset,port.y+direction*((port.bh+bh)/2+5)]);
     }
    }
-   if(w<1160)targets.unshift(...near);
+   if(w<1160)targets.push(...near);
    else targets.splice(1,0,...near);
   }
   for(const [sx,sy] of targets){
@@ -215,8 +216,8 @@ function worldNames(crowded,placed){
 }
 function worldLabels(){
  const small=w<720,compact=w<590||h<420;
- const ordered=K.filter(k=>inFrame(...A.boxes[k])).map(k=>{
-  const [a,b,c,d]=A.boxes[k], [x0,y0]=mobile()?screen(a+c/2,b+d/2):screen(...worldFocus.anchor(k));
+ const ordered=K.filter(k=>inFrame(...worldBox(k))).map(k=>{
+  const [a,b,c,d]=worldBox(k), [x0,y0]=mobile()?screen(a+c/2,b+d/2):screen(...worldFocus.anchor(k));
   return {k,x0,y0};
  });
  const placed=[], crowded=compact&&ordered.length>9;
@@ -260,16 +261,18 @@ function worldLabels(){
  }else{
   // Keep the land of narrow passes visible beside its callout on desktop.
   if(!mobile())for(const {k,x0,y0} of ordered){
-   const [,,a,b]=A.boxes[k];
-   if(Math.min(a,b)*z<86)occupied.push([x0,y0,18,18]);
+   const [,,a,b]=worldBox(k);
+   if((!annaGrid[k]&&Math.min(a,b)*z<86)||(k===19&&z<.022))occupied.push([x0,y0,18,18]);
   }
   if(!mobile())worldFocus.reserveLinks();
-  const priority=k=>route.includes(k)?2:k===region?1:0;
+  const priority=k=>k===19?5:isTrack(k)?4:route.includes(k)?2:0;
   ordered.sort((a,b)=>priority(b.k)-priority(a.k)||nameOf(b.k).length-nameOf(a.k).length);
   for(const p of ordered){
-   const {k,x0,y0}=p,fs=small?11:12;
+   const {k,x0,y0}=p,tight=!!annaGrid[k]&&z<.057,fs=tight&&z<.032?10:tight||small||z<.028?11:12;
+   p.tight=tight;p.fs=fs;
+   p.caption=tight&&isTrack(k)?(z<.021?String(k-25):t('Участок ','Section ')+(k-25)):nameOf(k);
    font(fs);
-   const bw=Math.min(w-8,Math.max(83,Math.ceil(ctx.measureText(nameOf(k)).width)+20)),bh=39;
+   const bw=Math.min(w-8,Math.max(tight?24:z<.028?61:83,Math.ceil(ctx.measureText(p.caption).width)+(tight||z<.028?12:20))),bh=tight?(k===19&&z>=.022?32:21):z<.022?22:z<.028?32:39;
    let x,y,best=Infinity;
    for(let radius=0;radius<Math.min(475,Math.max(w,h));radius+=9){
     const steps=radius?Math.ceil(radius*.59):1;
@@ -290,18 +293,22 @@ function worldLabels(){
   ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x,y);ctx.lineWidth=2.8;ctx.strokeStyle='#112633aa';ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle='#b9dbcfcc';ctx.stroke();
   circle(x0,y0,2.4,'#bbf2e3','#102834',1.2);ctx.restore();
  }
- for(const {k,x,y,bw,bh,wraps} of placed){
+ for(const {k,x,y,bw,bh,wraps,tight,caption,fs} of placed){
   const lit=route.includes(k),focus=k===region&&!route.length,strong=lit||focus;
   if(!crowded)box(x-bw/2,y-bh/2+2,bw,bh,7,'#0b20295c');
   box(x-bw/2,y-bh/2,bw,bh,7,lit?'#ffb56f':focus?'#6de8c8':crowded?'#0c222ecd':'#0c222eee',strong?'#f4fcdd':crowded?'#61808075':'#759d9d');
-  const str=nameOf(k),col=strong?'#102732':'#f3fcfa',n=regionTotal(k);
-  font(crowded?Math.min(11,Math.max(8.7,bh*.31)):small?11:12);
+  const str=caption||nameOf(k),col=strong?'#102732':'#f3fcfa',n=regionTotal(k);
+  font(crowded?Math.min(11,Math.max(8.7,bh*.31)):fs||12);
+  if(!crowded&&bh<=22){
+   words(str,x,y,col,null,bw-6);
+   hits.push([x,y,bw/2,bh/2,{to:k}]);continue;
+  }
   if(wraps&&str.includes(' ')&&bh>32){
    const i=str.split('').map((s,i)=>s===' '?i:null).filter(Boolean).sort((a,b)=>Math.abs(a-str.length/2)-Math.abs(b-str.length/2))[0];
    words(str.slice(0,i),x,y-11,col,null,bw-6);words(str.slice(i+1),x,y,col,null,bw-6);
   }else words(str,x,y-bh*.155,col,null,bw-7);
   font(crowded?clamp(bh*.30,8,10):10,false);
-  const countText=pinCountText(n);
+  const countText=isTrack(k)?trackCount(k):pinCountText(n);
   words(countText,x,y+bh*.27,strong?'#15363d':'#92dfcc',null,bw-8);
   hits.push([x,y,bw/2,bh/2,{to:k}]);
  }

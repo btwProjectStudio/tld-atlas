@@ -11,6 +11,17 @@ const worldFocus=(()=>{
  const geometry=new Map(),anchors=new Map();
  let client=null,row=null,current=null,scheduled=0,shown=null,pending=0;
  function shape(k){
+  if(k==='anna'){
+   if(!geometry.has(k)){
+    const island=new Path2D();island.addPath(new Path2D(annaOutline),new DOMMatrix().scale(2));
+    geometry.set(k,island);
+   }
+   return geometry.get(k);
+  }
+  if(annaGrid[k]){
+   if(!geometry.has('a'+k))geometry.set('a'+k,annaLayer(k)[0]);
+   return geometry.get('a'+k);
+  }
   const small=worldResolution<.07,key=small?-k:k;
   if(geometry.has(key))return geometry.get(key);
   // Positive signed area is the exterior winding in the sheet's Y-down frame.
@@ -26,6 +37,7 @@ const worldFocus=(()=>{
   geometry.set(key,result);return result;
  }
  function anchor(k){
+  if(annaGrid[k])return annaWorld(...annaGrid[k].center);
   if(anchors.has(k))return anchors.get(k);
   const [x,y,a,b]=A.boxes[k],land=tinyAreas[k][0];
   let u=a/2,v=b/2,best=Infinity;
@@ -42,6 +54,7 @@ const worldFocus=(()=>{
   const nodes=new Set();
   for(const edge of worldPassages){
    const {start,end,control:[u,v]}=edge;
+   if(annaGrid[start.k]||annaGrid[end.k])continue;
    nodes.add(start);nodes.add(end);
    if(route.length&&activePassage(edge)){
     for(const t of [.25,.5,.75]){
@@ -61,9 +74,9 @@ const worldFocus=(()=>{
   const [u,v]=pointAt(x,y);
   // Overlaps follow the same stacking order as overland().
   for(let i=K.length-1;i>=0;i--){
-   const k=K[i],[a,b,c,d]=A.boxes[k],dx=u-a,dy=v-b;
+   const k=K[i],[a,b,c,d]=worldBox(k),dx=u-a,dy=v-b;
    if(dx< -6||dy< -6||dx>c+6||dy>d+6)continue;
-   if(probe.isPointInPath(shape(k),dx,dy))return k===19&&!active.size&&!route.length?{to:k,island:true}:{to:k};
+   if(probe.isPointInPath(shape(k),dx,dy))return {to:k};
   }
   return null;
  }
@@ -83,7 +96,7 @@ const worldFocus=(()=>{
   if(shown===k)return;
   // A bounded transparent overlay keeps pointer motion off the terrain
   // renderer, the worker and the full label-placement pass.
-  const [u,v,a,b]=A.boxes[k],[x,y]=screen(u,v),[mx,my]=screen(u+a/2,v+b/2);
+  const [u,v,a,b]=worldBox(k),[x,y]=screen(u,v),[mx,my]=screen(u+a/2,v+b/2);
   const [rw,rh]=rotatedSize(a*z,b*z),label=hits.find(q=>q[4].to===k);
   const [tx,ty,rx,ry]=label||[mx,my,0,0];
   const left=Math.max(0,Math.floor(Math.min(mx-rw/2,tx-rx)-12));
@@ -141,7 +154,7 @@ const worldFocus=(()=>{
    const target=pick(...position);
    updateCoords();canvas.style.cursor=target?'pointer':'grab';
    if(!$('hover').hidden)$('hover').hidden=true;
-   present(target?.to);
+   present(target?.island?'anna':target?.to);
    if(scheduled){cancelAnimationFrame(scheduled);draw()}
   });
  }
@@ -156,20 +169,20 @@ const worldFocus=(()=>{
    return;
   }
   shown=null;
-  if(row?.isConnected){present(+row.dataset.a.split(':')[1])}
+  if(row?.isConnected){present(row.dataset.a==='rail:0'?'anna':+row.dataset.a.split(':')[1])}
   else if(client&&document.elementFromPoint(...client)===canvas){
    const b=canvas.getBoundingClientRect();
    const target=pick(client[0]-b.left,client[1]-b.top);
-   present(target?.to);canvas.style.cursor=target?'pointer':'grab';
+   present(target?.island?'anna':target?.to);canvas.style.cursor=target?'pointer':'grab';
   }else hide();
   if(scheduled){cancelAnimationFrame(scheduled);draw()}
  }
- const list=$('list'),selector='button[data-a^="region:"]';
+ const list=$('list'),selector='button[data-a^="region:"],button[data-a="rail:0"]';
  function highlight(e){
   if(mode!=='world'||e.pointerType==='touch'||mobile())return;
   const next=e.target.closest(selector);
   if(!next||row===next)return;
-  client=null;row=next;present(+row.dataset.a.split(':')[1]);
+  client=null;row=next;present(row.dataset.a==='rail:0'?'anna':+row.dataset.a.split(':')[1]);
  }
  function unhighlight(e){
   if(row&&!row.contains(e.relatedTarget))clear();

@@ -412,19 +412,12 @@ body[data-view=world] #stamp{left:50%;transform:translateX(-50%);bottom:12px}
 
 
 .railentry{border:1px solid var(--line);margin:10px 0;border-radius:12px;padding:12px;background:var(--ui)}
-.railmap{position:relative;width:100%;aspect-ratio:390/238;min-height:132px;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#163d46,#10242e);border:1px solid #3e6469}
-.railmap>svg{width:100%;height:100%;position:absolute}
-.railmap .depot{position:absolute;transform:translate(-50%,-50%);border:2px solid #f3c583;border-radius:2rem;color:#ffe7c0;background:#0c202a;height:clamp(32px,10vw,40px);min-width:clamp(32px,10vw,40px);font-size:15px;box-shadow:0 2px 6px #0005;font-weight:bold}
-.railmap button.current,.railmap button:hover{background:#ffcb88;border-color:#fff1ce;color:#0f272c}
-.railkey span{display:inline-flex;align-items:center;gap:4px;font-size:12px}
-.railkey span svg{max-width:37px}.railcard{background:var(--ui);border-radius:14px;padding:15px}.railcard h3{margin:0;color:var(--teal)}
 .leg{margin:0 0 7px 29px}.leg summary{font-size:13px;font-weight:600}
-body.day .railentry>svg:first-child,body.day .railkey span:first-child svg{filter:brightness(.6)}
+body.day .railentry>svg:first-child{filter:brightness(.6)}
 
 
 .mybearing{display:flex;justify-content:space-between;align-items:center;color:var(--teal)}
 .mybearing button{min-height:32px}
-@media (max-width:370px){.railmap .depot{height:30px;min-width:30px;font-size:13px}.railmap{min-height:151px}.railkey span{font-size:11px}}
 
 #series button{flex:1;padding:5px 1px;min-height:38px;min-width:0}
 .vicinity .row small{white-space:nowrap}.vicinity .row{padding-block:9px}
@@ -572,11 +565,6 @@ dialog[open]>.body,#list{background:var(--panel)}
 .maptop .islandRail{min-height:43px;padding:8px 13px;color:#ffce90;font-size:13px;font-weight:700;gap:7px;white-space:nowrap}
 .maptop .islandRail:hover,.maptop .islandRail:focus-visible{background:#23434a;border-color:#ffc783}
 body.day .maptop .islandRail{color:#744911;background:#fff9de}
-.railkey span:last-child{color:var(--teal)}
-@media(min-width:801px) and (min-height:511px){
- dialog:has(.railmap){width:min(502px,92%)}
- .railkey{margin-top:7px}
-}
 @media(min-width:801px) and (max-width:1080px){
  .maptop .islandRail{padding:7px 9px;font-size:12px;gap:4px}
  body:not(.collapsed) .maptop .islandRail svg{display:none}
@@ -584,25 +572,14 @@ body.day .maptop .islandRail{color:#744911;background:#fff9de}
 
 /* Anna Island, regional sheet and connections */
 .annaMap #coords{width:auto;font:600 11px/1.6 system-ui,Arial,sans-serif;letter-spacing:.15px}
-.annaMap .maptop .segments [data-a="rail:0"]{color:#8ce4ce}
-.annaMap .maptop .segments [data-a="rail:0"].active{background:#75e4c4;color:#0d2b37}
 .annaMap .maptop .segments [data-a="mode:world"]{border:0}
-.annaMap .annaKey{display:flex;align-items:center;gap:15px;padding:8px 14px;min-height:37px}
-.annaKey span{display:inline-flex;align-items:center;gap:7px;font-size:12px;white-space:nowrap}
-.annaKey svg{width:39px;height:17px}
-.annaKey span+span svg{color:#87f5dd}
-.annaMap .annaRow{padding-top:10px;padding-bottom:10px;min-height:55px}
-.annaRow em{font-weight:700;color:#ffca8a;background:#3d3830;border:1px solid #625043;border-radius:8px;font-size:14px}
-.annaRow>svg:first-child{color:#9fe0d3;width:27px}
-.annaRow b{font-size:13px;font-weight:650}
-.annaRow small{display:block;color:#9bbcbe;font-size:12px;margin-top:3px}
-.annaRow.current{color:var(--teal);background:#183c3e}
-.annaInfo .secondary,.annaIndex~.secondary{margin-top:14px}
-.annaGuide{margin-top:18px;border:1px solid #36515a;border-radius:10px;overflow:hidden;padding:0 12px}
-.annaGuide summary{font-weight:650;cursor:pointer;padding:14px 0;color:#83ebd2;font-size:13px}
-.annaGuide h4{font-size:13px;margin:12px 0 2px}
 .annaWays{margin:10px 0 12px}
 .annaWays button{font-size:12px;flex:1;padding:8px 4px;line-height:1.35}
 @media(min-width:801px) and (max-width:1130px){
  .annaMap:not(.collapsed) #stamp{display:none}
 }
+
+.annaGuide{margin:12px 0;padding:12px 14px;border:1px solid #68b7ae45;border-radius:12px}
+.annaGuide summary{cursor:pointer;font-size:14px;font-weight:650}
+.annaGuide[open] summary{margin-bottom:14px}
+.annaGuide b{font-size:13px}

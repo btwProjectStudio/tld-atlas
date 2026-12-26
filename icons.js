@@ -101,6 +101,7 @@ for(const [type,ids] of Object.entries({
  water:[58,211],cave:[409]
 }))for(const n of ids)landmarkTypes.set('l'+n,type);
 function picture(p){
+ if(annaPoint[p.id])return annaPoint[p.id].icon;
  const explicit=landmarkTypes.get(p.id);
  if(explicit)return explicit;
  const name=p.name[1].toLowerCase();

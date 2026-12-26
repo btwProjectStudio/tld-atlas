@@ -44,6 +44,14 @@ function levels(returnTo=false){
  oddsButton(returnTo?'site':'')+insights(l)+commonChances(l)+regionalSurvey()+wildlife(l)+btn('close','check',t('Готово','Done'),'accent'));
 }
 function pointFacts(o){
+ if(isTrack(o.k)&&o.rank!==3){
+  const symbol=annaPoint[o.id]?.art;
+  if(symbol==='lift')return note(t('Закрытый подъёмный мост. Будка охраны стоит на стороне Анны. Переход на соседний остров здесь недоступен.','Closed lift bridge. Look for the guard hut on the Anna Island side. This crossing does not lead to another playable area.'));
+  if(symbol==='cascade')return note(t('У каскада ищите трос к участку 6. Для поездки по рельсам выберите маршрут через участок 4.','Look near the falls for the rope to Section 6. By rail, take the branch in Section 4.'));
+  if(symbol==='board')return note(t('Мостки ведут от троса между скалами к железной дороге. Ориентируйтесь по воротам и укрытию поезда.','From the rope, follow the walkways between the cliffs towards the tracks. Look for the gate and the train shelter.'));
+  if(symbol==='depot')return note(t('Депо для ремонта поезда. Уточните состояние пути и стрелок перед поездкой.','Train repair depot. Check the track condition and switches before setting out.'));
+  return note(t('Ориентир на схеме. Положение приблизительное, игровые координаты пока не подтверждены.','This is a schematic landmark. The position is approximate and its game coordinates are unverified.'));
+ }
  const stories={
  187:t('Бурелом — участок с поваленными деревьями и сгоревшей хижиной на пути от железной дороги к дому зверолова. Это ориентир.','Deadfall Area is a landmark with fallen trees and a burned-out cabin between the railway and Trapper’s Homestead.'),
  198:t('Именной ориентир у дома зверолова. Ищите останки Макса на снегу. Содержимое карманов зависит от прохождения.','A named landmark near Trapper’s Homestead. Look for Max’s body in the snow. Loot varies by playthrough.'),
@@ -51,7 +59,6 @@ function pointFacts(o){
  };
  if(stories[o.id.slice(1)]&&o.kind==='place')return note(stories[o.id.slice(1)]);
  if(o.id==='l654')return '';
- if(o.id==='l448'||o.id==='l449')return note(t('Откройте схему, чтобы выбрать участок.','Open the diagram to select a track section.'));
  if(destinations(o).length)return '';
  if(o.rank===3)return note(t('Переход. Проверьте направление и снаряжение перед выходом.','Passage. Check direction and supplies before leaving.'));
  if(o.j===67)return note(levelName()+' · '+factFor(67,run().level));

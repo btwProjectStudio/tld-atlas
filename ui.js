@@ -6,7 +6,7 @@ const note=s=>`<p class="note">${s}</p>`;
 const title=(s,side='')=>`<div class="sect"><h3>${s}</h3>${side}</div>`;
 const chips=(a,s,on)=>btn(a,null,s,on?'active':'',`aria-pressed="${on}"${a==='all'&&!on?' aria-haspopup="dialog"':''}`);
 const toolsTitle=()=>t('Фильтры','Filters');
-const area=()=>onAnna()?(annaSheet?trackLabel(annaSheet):railTitle()):mode==='world'?t('Остров Большого Медведя','Great Bear Island'):nameOf(region);
+const area=()=>mode==='world'?(islandFocus?railTitle():t('Остров Большого Медведя','Great Bear Island')):nameOf(region);
 const sections=()=>[['map','map',t('Карта','Map')],['route','route',t('Маршрут','Route')],['book','book',t('Журнал','Journal')]];
 function header(){
  const buttonSet=sections().map(([tab,ic,str])=>btn('page:'+tab,ic,str,page===tab?'active':'')).join('');
@@ -26,11 +26,11 @@ function toolbar(){
  const world=mode==='world';
  const showAll=allPinsShown();
  const switcher=[['detail','layers',t('Все метки','All pins'),showAll],['world','world',t('Карта мира','World map'),world]];
- const top=onAnna()?annaToolbar():`<div class="maptop">
+ const top=`<div class="maptop">
   ${tip('collapse',collapsed?'next':'back',t('Боковая панель','Side panel'),'float sidebtn')}
   ${btn('regions',null,esc(area())+ico('down',15),'float mregion')}
-  <div class="segments float">${switcher.map(([m,icon,s,on])=>btn('mode:'+m,icon,s,on?'active':'',`aria-pressed="${on}"${m==='detail'&&!on?' aria-haspopup="dialog"':''}`)).join('')}</div>
-  ${!world&&region===19&&!mobile()?btn('rail:0',null,landmarkSymbol('rail')+t('Остров Анна','Anna Island'),'float islandRail',`title="${t('Открыть карту острова Анна','Open Anna Island map')}"`):''}
+  <div class="segments float">${switcher.filter(([m])=>m!=='detail'||world||!isTrack(region)).map(([m,icon,s,on])=>btn('mode:'+m,icon,s,on?'active':'',`aria-pressed="${on}"${m==='detail'&&!on?' aria-haspopup="dialog"':''}`)).join('')}</div>
+  ${!world&&annaKeys.includes(region)&&!mobile()?btn('rail:0',null,landmarkSymbol('rail')+t('Остров Анна','Anna Island'),'float islandRail',`title="${t('Открыть карту острова Анна','Open Anna Island map')}"`):''}
   ${tip('search','search',t('Поиск','Search'),'float msearch')}
  </div>`;
  $('tools').innerHTML=top+`
@@ -38,27 +38,27 @@ function toolbar(){
   <div class="float">${tip('in','plus',t('Приблизить','Zoom in'))}<output id="zoom"></output>${tip('out','minus',t('Отдалить','Zoom out'))}${tip('fit','fit',t('Показать целиком','Fit map'))}</div>
   <div class="float">${tip('theme',day?'moon':'sun',t('Переключить тему','Switch theme'))}${tip('legend','list',t('Условные обозначения','Legend'))}${tip('copy','share',t('Скопировать ссылку','Copy link'))}</div>
  </div>
- <div class="corner">${onAnna()?'<div class="float annaKey">'+annaLegend()+'</div>':world?'':sitesButton()+tip('exits','route',t('Переходы','Exits'),'float exits')}${onAnna()?'':world?btn('regions','layers',t('Все регионы','All regions'),'float'):(active.size?btn('results','target',t('Метки','Pins')+' · '+mapItems().length,'float'):spoilerFree()?btn('names','eye',namesOn?t('Названия','Labels'):t('Показать названия','Show labels'),'float '+(namesOn?'enabled':'')):btn('none','eye',t('Скрыть спойлеры','Hide spoilers'),'float'))}
+ <div class="corner">${world?'':(isTrack(region)?btn('landmarks','layers',t('Ориентиры','Landmarks'),'float'):sitesButton())+tip('exits','route',t('Переходы','Exits'),'float exits')}${world?btn('regions','layers',t('Все регионы','All regions'),'float'):(active.size?btn('results','target',t('Метки','Pins')+' · '+mapItems().length,'float'):spoilerFree()?btn('names','eye',namesOn?t('Названия','Labels'):t('Показать названия','Show labels'),'float '+(namesOn?'enabled':'')):btn('none','eye',t('Скрыть спойлеры','Hide spoilers'),'float'))}
  </div>
  ${placing?btn('cancel','close',t('Укажите точку на карте','Pick a spot on the map'),'choose'):''}`;
  $('map').setAttribute('aria-label',area());
  $('mini').setAttribute('aria-label',t('Обзор региона','Overview'));
  document.title=area()+' · BPS MAPS · The Long Dark · v2.0.0 stable';
  document.body.classList.toggle('day',day);
- document.body.dataset.view=mode;document.body.classList.toggle('annaMap',onAnna());
+ document.body.dataset.view=mode;document.body.classList.toggle('annaMap',mode==='detail'&&isTrack(region));
  frame();
 }
 function cover(){
  const ptitle=page==='route'?t('Маршрут','Route'):page==='book'?t('Журнал','Journal'):page==='regions'?t('Регионы','Regions'):area();
  $('cover').innerHTML=`<button type="button" data-a="${page==='map'?'regions':'page:map'}">
-  <small>${page==='map'?(mode!=='world'&&region===19?(onAnna()&&!annaSheet?t('Железная дорога','Iron Road'):t('Остров Анна','Anna Island')):t('Большой Медведь','Great Bear Island')):'THE LONG DARK'}</small>
+  <small>${page==='map'?(mode!=='world'&&annaKeys.includes(region)?railTitle():t('Большой Медведь','Great Bear Island')):'THE LONG DARK'}</small>
   <span>${ptitle} ${ico(page==='map'?'down':'back',21)}</span></button>${tip('hide','close',t('Закрыть','Close'),'hide')}`;
  $('query').innerHTML=['map','regions'].includes(page)?`<label class="input">${ico('search',18)}<input type="search" autocomplete="off" id="search" value="${esc(search)}" placeholder="${page==='regions'?t('Найти регион','Find a region'):t('Поиск по острову','Search the island')}" aria-label="${t('Поиск','Search')}"><kbd>/</kbd></label>`:'';
 }
 function regionRow(k){
  const n=K.indexOf(k)+1;
- const cnt=regionTotal(k);
- return row('region:'+k,`<em>${String(n).padStart(2,'0')}</em>`,nameOf(k),`<small>${cnt}</small>`+ico('next',15),region===k&&mode!=='world'&&!onAnna()?'current':'');
+ const cnt=isTrack(k)?trackCount(k):regionTotal(k);
+ return row('region:'+k,`<em>${String(n).padStart(2,'0')}</em>`,nameOf(k),`<small>${cnt}</small>`+ico('next',15),region===k&&mode!=='world'?'current':'');
 }
 // One pass per filter list, including checked pins from the active run.
 // Pin types and regions are immutable. Recompute the user's progress for each
@@ -111,7 +111,7 @@ function itemRow(o,label2=nameOf(o.k)){
 }
 function filters(){
  const stats=pinTotals();
- let s=title(toolsTitle(),btn('clear','clear',t('Сбросить','Reset'),'link',spoilerFree()?'disabled':''));
+ let s=(mode==='detail'&&region===19?trackGuide(0):'')+title(toolsTitle(),btn('clear','clear',t('Сбросить','Reset'),'link',spoilerFree()?'disabled':''));
  s+=`<div class="segments filterActions">${chips('none',t('Без спойлеров','Spoiler-free'),spoilerFree())}${chips('all',t('Все метки','All pins'),allPinsShown())}</div>`;
  if(mode==='detail')s+=quickFilters(stats);
  if(allPinsShown())s+=note(t('Видны все доступные метки. Выберите тип, чтобы оставить только его.','All available pins are visible. Choose a type to show only those pins.'));
@@ -190,8 +190,7 @@ function searchPanel(){
   for(const id of personal.keys())if(!profiles[id])matchSite(id);
  }
  const localNotes=run().notes.filter(n=>normalize(n.title+' '+n.body).includes(gear));
- let s=railMatch(gear)?railButton(railSection(gear)):'';
- if(!mobile()&&!railSection(gear)&&gear.length>=3)s+=annaDirectory(gear);
+ let s=railMatch(gear)&&!railSection(gear)?railButton():'';
  if(result.regions.length)s+=title(t('Регионы','Regions'),result.regions.length)+result.regions.map(regionRow).join('');
  if(localNotes.length)s+=title(t('Свои метки','My pins'))+searchRows('notes',localNotes,n=>itemRow(n));
  if(result.types.length){
@@ -239,7 +238,7 @@ function choosePinRegion(){
  function refresh(){
   const words=normalize(query.value).split(' ');
   rows.innerHTML=order.filter(k=>words.every(word=>regions[k].includes(word))).map(k=>
-   row('pinsIn:'+k,ico('layers',17),esc(nameOf(k)),`<small>${noFiltersCount(k)}</small>`+ico('next',14))
+   row('pinsIn:'+k,ico('layers',17),esc(nameOf(k)),`<small>${isTrack(k)?trackCount(k):noFiltersCount(k)}</small>`+ico('next',14))
   ).join('')||note(t('Регион не найден. Проверьте название.','No regions found. Check the name.'));
   $('dialog').querySelector('.body').scrollTop=0;
  }
@@ -253,10 +252,8 @@ function choosePinRegion(){
 function regionsPanel(){
  const result=search?searchFor(search,region).regions:K;
  const q=normalize(search);
- const extra=mobile()?'':annaDirectory(q);
- return btn('mode:world','world',t('Весь остров','Island overview'),'accent')+(!q||railMatch(q)?railButton(railSection(q)):'')+
-  (result.length?title(t('Регионы и переходы','Regions and passages'),result.length)+result.map(regionRow).join(''):'')+
-  (!railSection(q)?extra:'');
+ return btn('mode:world','world',t('Карта мира','World map'),'accent')+(!q||railMatch(q)&&!railSection(q)?railButton():'')+
+  (result.length?title(t('Регионы и переходы','Regions and passages'),result.length)+result.map(regionRow).join(''):'');
 }
 function resultsPanel(){
  const entries=mapItems(),pages=Math.max(1,Math.ceil(entries.length/60));
@@ -264,12 +261,11 @@ function resultsPanel(){
  return btn('page:map','back',toolsTitle(),'link')+title(nameOf(region),entries.length)+(entries.length?entries.slice(resultPage*60,resultPage*60+60).map((o,i)=>itemRow(o,'№ '+(1+i+resultPage*60)+' · '+coords(o))).join(''):note(t('Здесь нет таких меток. Проверьте другие регионы.','No such pins here. Try another region.')))+
  (pages>1?`<div class="split">${tip('prev','back',t('Назад','Back'))}${resultPage+1} / ${pages}${tip('next','next',t('Далее','Next'))}</div>`:'');
 }
-function coords(p){const [x,y]=A.boxes[p.k];return 'X '+Math.round(p.x-x)+'   Y '+Math.round(p.y-y)}
+function coords(p){if(isTrack(p.k))return t('Схема без масштаба','Not to scale');const [x,y]=A.boxes[p.k];return 'X '+Math.round(p.x-x)+'   Y '+Math.round(p.y-y)}
 function estimate(){
  return +pace>=1&&+pace<=1440?t('≈ ','≈ ')+Math.round((shortest(meridian,destination).length-1)*pace)+t(' мин',' min'):'';
 }
 function routePanel(){
- if(onAnna()&&annaPlan)return annaRoutePanel();
  const choose=(id,s,v)=>`<label class="field">${s}<select id="${id}">${[...K].sort((a,b)=>nameOf(a).localeCompare(nameOf(b),t('ru','en'))).map(k=>`<option value="${k}" ${v===k?'selected':''}>${nameOf(k)}</option>`).join('')}</select></label>`;
  return choose('from',t('Откуда','From'),meridian)+choose('to',t('Куда','To'),destination)+btn('swap','switch',t('Поменять местами','Swap endpoints'),'link')+
  '<div id="routePlan">'+routePlan()+'</div>';
@@ -285,9 +281,10 @@ function changeEndpoints(from,to){
 }
 function routePlan(){
  const trail=shortest(meridian,destination);
- return (trail.length>1?btn('trace','route',t('Показать маршрут','Show route'),'accent')+
+ return (isTrack(meridian)||isTrack(destination)?'<div class="segments annaWays">'+chips('rope:0',t('Без троса','No rope'),!useRope)+chips('rope:1',t('Можно по тросу','Allow rope'),useRope)+'</div>':'')+
+ (trail.length>1?btn('trace','route',t('Показать маршрут','Show route'),'accent')+
  title(t('Переходы','Transitions'),trail.length-1)+trail.map((k,i)=>{
-  const segment=i?crossings(trail[i-1],k).map(j=>[t('Пешком','On foot'),t('Железная дорога','Railway'),t('Пещера или шахта','Cave or mine'),t('Катер «Фулмар»','Fulmar boat')][j]).join(' / '):t('Старт','Start');
+  const segment=i?crossings(trail[i-1],k).map(j=>[t('Пешком','On foot'),t('Железная дорога','Railway'),t('Пещера или шахта','Cave or mine'),t('Катер «Фулмар»','Fulmar boat'),t('Трос','Rope climb')][j]).join(' / '):t('Старт','Start');
   return row('step:'+k,`<em>${i+1}</em>`,`<small>${segment}</small>${nameOf(k)}`,ico('next',16))+(i?legInfo(trail[i-1],k):'');
  }).join('')+
  `<label class="field">${t('Ваш темп в минутах за переход','Your average minutes per link')}<input id="pace" value="${pace||''}" type="number" min="1" max="1440" placeholder="${t('По желанию','Optional')}"></label><strong id="eta">${estimate()}</strong>`+
@@ -321,7 +318,7 @@ function bookPanel(){
  ${btn('tallies','target',t('Проверки меток','Pin checks')+' · '+Object.keys(r.tallies).filter(k=>+k[0]===r.level).length,'stockBtn secondary')}
  <label class="field">${t('Записи','Field notes')}<textarea id="log" maxlength="20000" rows="3" placeholder="${t('Где оставлены припасы, что взять с собой…','Where you left supplies, what to bring…')}">${esc(r.journal)}</textarea></label>
  <div id="bookTabs">${bookTabs()}</div>`+
- (onAnna()?'':btn('place','pin',t('Добавить метку','Add pin'),'accent'))+note(t('Записи видны только в этом профиле браузера. Обновление карты их сохраняет. Другие игроки их не видят. Для переноса на другое устройство сохраните копию.','Saved in this browser profile through map updates. Other players cannot see your entries. Export a copy to move your journal to another device.'))+
+ (btn('place','pin',t('Добавить метку','Add pin'),'accent'))+note(t('Записи видны только в этом профиле браузера. Обновление карты их сохраняет. Другие игроки их не видят. Для переноса на другое устройство сохраните копию.','Saved in this browser profile through map updates. Other players cannot see your entries. Export a copy to move your journal to another device.'))+
  `<div class="split">${btn('export','save',t('Экспорт','Export'),'secondary')}${btn('import','upload',t('Импорт','Import'),'secondary')}</div>${btn('transfer','i',t('Как перенести журнал','How to transfer a journal'),'link tutorial')}`;
 }
 function list(keep=false){
@@ -334,7 +331,7 @@ function list(keep=false){
  const tab=current?.dataset.a;
  const focus=keep&&page==='map'&&el.contains(document.activeElement)&&document.activeElement.dataset.a;
  const repeat=focus&&/^(group:\d+|toggle:\d+|bulk:\d+|quick:\d+|visited|none|all|clear)$/.test(focus);
- el.innerHTML=page==='book'?bookPanel():page==='regions'?regionsPanel():page==='route'?routePanel():page==='results'?resultsPanel():search?searchPanel():onAnna()?annaPanel():filters();
+ el.innerHTML=page==='book'?bookPanel():page==='regions'?regionsPanel():page==='route'?routePanel():page==='results'?resultsPanel():search?searchPanel():mode==='detail'&&isTrack(region)?sectionPanel():filters();
  el.scrollTop=keep?old:0;
  if(current&&(!mobile()||mobileOpen)){
   if(runSelect)$('run')?.focus({preventScroll:true});
@@ -347,7 +344,6 @@ function list(keep=false){
  }
  const countHere=page!=='map'||!active.size?0:mode==='world'?K.reduce((n,k)=>n+mapItems(k).length,0):mapItems().length;
  $('foot').innerHTML=page==='map'?(active.size?btn('results','target',t('Показать метки','Browse pins')+' · '+countHere,'accent')+tip('clear','clear',t('Сбросить','Reset'),'secondary'):btn('place','pin',t('Добавить метку','Add a pin'),'accent')):(mobile()?btn('hide','map',t('Вернуться к карте','Back to map'),'secondary'):'');
- if(onAnna()&&page==='map')$('foot').innerHTML=annaSheet?btn('rail:0','back',t('Весь остров Анна','All of Anna Island'),'secondary'):btn('region:19','map',t('Карта порта','Port map'),'secondary');
  $('foot').hidden=!$('foot').innerHTML;
  restoreSearchPosition();
 }
@@ -405,7 +401,7 @@ function selectItem(id,move=true){
  const p=get(id);if(!p)return;
  if(p.j&&!allowed(p.j))return levels();
  if(p.j&&!pinAllowed(p.j))return compareOdds(p.j,'');
- const jump=region!==p.k||mode==='world'||onAnna();
+ const jump=region!==p.k||mode==='world';
  leaveAnna();
  region=p.k;
  mode='detail';
@@ -437,7 +433,7 @@ function popup(){
  <div class="mybearing">${btn('origin:'+o.id,'target',originPin===o.id?t('Снять точку отсчёта','Clear origin'):t('Я здесь','I am here'),'link')}<strong>${bearingTo(o)}</strong></div>
  ${destinations(o).map(k=>btn('region:'+k,'route',nameOf(k),'accent')+note(passTip(o.k,k))).join('')}
  ${o.id==='l654'?note(passTip(22,3)):''}
- ${[6,19].includes(o.k)&&['l626','l627','l628','l448','l449','l390','l404'].includes(o.id)?railButton(o.id==='l448'?1:o.id==='l449'?5:0):''}
+ ${[6,19].includes(o.k)&&['l626','l627','l628','l390','l404'].includes(o.id)?railButton():''}
  <div class="split">
  ${btn('done','check',checked?t('Проверено','Checked'):t('Отметить','Mark checked'),checked?'secondary marked':'secondary')}
  ${tip('star','star',starred?t('Убрать из избранного','Unsave'):t('В избранное','Save place'),starred?'secondary marked':'secondary')}

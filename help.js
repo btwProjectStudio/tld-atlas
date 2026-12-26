@@ -19,7 +19,7 @@ function about(){
  const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
  dialog(t('О карте','About the map'),
  `<div class="calling"><img src="assets/explorer.webp" width="79" height="79" alt="BPS MAPS"><div><strong>THE LONG DARK</strong><small>BPS MAPS · v2.0.0 stable · ${t('сборка','build')} ${PACK.revision}</small>${link('https://github.com/btwProjectStudio','fatalist_btw / btw Project Studio')}</div></div>`+
- note(t('На карте 22 региона и переходные зоны. Нажмите «Остров Анна» на обзоре или в Порт-Ремнанте. Выберите один из шести участков и постройте маршрут по рельсам или с переходом по тросу. Границы на острове условные. Нажмите Esc или логотип, чтобы вернуться к карте мира. Ваши заметки, метки и находки сохранятся.','Explore 22 regions and connecting zones. Select Anna Island on the overview or in Port Remnant. Choose one of six sections and plan a rail or mixed route. Boundaries on the island are schematic. Press Esc or select the logo to return to the world map. Your notes, pins and finds stay saved.'))+
+ note(t('На карте 28 регионов и переходных зон. Нажмите «Остров Анна», чтобы приблизить порт и шесть участков пути. Откройте участок по его названию или контуру. Карты участков схематичны. В маршрутах можно отключить трос. Esc возвращает к карте мира. Ваши заметки, метки и находки сохранятся.','Explore 28 regions and connecting zones. Select Anna Island to zoom to the port and six track sections. Select a title or a region outline to explore it. Section maps are schematic. You can exclude the rope climb in route options. Esc returns to the world map. Your notes, pins and finds stay saved.'))+
  `<div class="split">${btn('legend','list',t('Обозначения','Legend'),'secondary')}${btn('theme',day?'moon':'sun',t('Тема','Theme'),'secondary')}</div>`+
  row('timing',ico('timing'),t('Проверить плавность','Check smoothness'),ico('next'))+
  railButton()+title(t('Быстрый старт','Quick start'))+
@@ -42,7 +42,7 @@ function about(){
  `<div class="social">${link('https://www.donationalerts.com/r/fatalist_btw','DonationAlerts')}${link('https://www.twitch.tv/fatalist_btw','Twitch')}${link('https://www.youtube.com/@fatalist_btw','YouTube')}</div>`);
 }
 function legend(){
- const names=[0,1,2,3].map(passName);
+ const names=[0,1,2,3,4].map(passName);
  const marks=[['flag','Именной ориентир','Named landmark'],['cave','Вход в пещеру или шахту','Cave or mine entrance'],['cabin','Строение','Building'],['church','Церковь','Church'],['beacon','Маяк','Lighthouse'],['depot','Склад, гараж или сарай','Warehouse, garage or barn'],['trailer','Вагончик','Trailer'],['bunker','Бункер','Bunker'],['fishHut','Рыбацкий домик','Ice fishing hut'],['ruins','Разрушенное строение','Ruined structure'],['tower','Вышка','Tower'],['rail','Железная дорога','Railway'],['power','Электростанция или плотина','Power plant or dam'],['water','Водоём','Water'],['cross','Могила или мемориал','Grave or memorial'],['tree','Лес или бурелом','Forest or deadfall'],
  ["bridge", "Мост или эстакада", "Bridge or trestle"],
  ["blind", "Охотничья засидка", "Hunting blind"],

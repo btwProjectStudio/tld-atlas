@@ -1,312 +1,209 @@
 'use strict';
-// An editorial island sheet. All coordinates here are layout units, never game
-// positions. The port retains its own regional sheet, keys and personal pins.
-const annaAreas=[
- {label:[622,108],box:[28,0,1192,900],name:['Порт-Ремнант','Port Remnant']},
- {label:[290,220],box:[72,40,480,368],name:['Два разъезда','Two yards']},
- {label:[218,560],box:[12,348,488,424],name:['Ремонтное депо','Repair depot']},
- {label:[574,765],box:[274,551,590,345],name:['Замёрзший пруд','Frozen pond']},
- {label:[961,618],box:[710,385,490,456],name:['Развилка','Rail junction']},
- {label:[982,221],box:[746,59,455,397],name:['Водопад','Waterfall']},
- {label:[643,419],box:[395,233,538,386],name:['Поезд и домик','Train and hut']}
-];
-const annaBoxes=i=>annaAreas[i].box;
-const annaCaption=i=>annaAreas[i].name[lang];
-const railMode=(i,j)=>ropeLink(i,j)?t('Пешком по тросу','Rope climb'):t('По рельсам','By rail');
-function annaEntry(i,context='',action=i?'rail:'+i:'region:19'){
- const text=context||(i?annaCaption(i):pinCountText(regionTotal(19)));
- return row(action,i?'<em>'+i+'</em>':landmarkSymbol('rail',20),'<b>'+trackLabel(i)+'</b><small>'+text+'</small>',ico('next',16),'annaRow'+(i&&onAnna()&&annaSheet===i?' current':''));
+// The same map art is used at overview, detail and worker resolutions.
+// Stroke widths are drawing units. Only labels and hit areas use CSS pixels.
+function annaLayer(k){
+ const a=annaGrid[k],[x,y]=a.box;
+ const matrix=new DOMMatrix().translate(30500-x,2130-y).scale(2);
+ const local=v=>{if(!v)return null;const p=new Path2D();p.addPath(new Path2D(v),matrix);return p};
+ const outer=local(a.shape),water=local(a.water),rail=local(a.rail+a.sidings);
+ const free=new Path2D();free.rect(-80,-80,a.box[2]+160,a.box[3]+160);
+ return [outer,water,rail,null,[],free];
 }
-function annaDirectory(query=''){
- const match=railSection(query);
- if(match)return annaEntry(match);
- const all=annaAreas.map((_,i)=>i).slice(1).filter(i=>!query||railMatch(query)||normalize(annaAreas[i].name.join(' ')).includes(query));
- return all.length?title(railTitle(),all.length)+all.map(i=>annaEntry(i)).join(''):'';
-}
-function annaPanel(){
- const n=annaSheet;
- if(!n)return '<div class="annaIndex">'+title(t('Регионы острова','Island regions'),'07')+
-  annaAreas.map((_,i)=>annaEntry(i)).join('')+'</div>'+
-  note(t('Выберите участок на карте. Цветом обозначены условные границы.','Select a section on the map. Shaded boundaries are approximate.'))+
-  btn('annaRoute','route',t('Проложить маршрут','Plan a route'),'secondary')+
-  '<details class="annaGuide"><summary>'+t('Порт и рейс «Фулмара»','Port and Fulmar crossing')+'</summary>'+trackInfo(0).slice(1).map((text,i)=>i%2?'<h4>'+text+'</h4>':note(text)).join('')+fulmarSupplies()+'</details>';
- const [name,summary,a,first,b,second]=trackInfo(n);
- return '<div class="annaInfo">'+title(name)+note(summary)+
-  title(t('Переходы','Connections'),trackLinks[n].length)+
-  trackLinks[n].map(i=>annaEntry(i,railMode(i,n))).join('')+
-  btn('annaRoute','route',t('Маршрут отсюда','Plan from here'),'secondary')+
-  '<details class="annaGuide"><summary>'+t('Ориентиры и находки','Landmarks and loot')+'</summary><small>'+levelName()+'</small><h4>'+a+'</h4>'+note(first)+'<h4>'+b+'</h4>'+note(second)+'</details>'+
-  note(t('Показаны связи между участками. Берег и границы условные.','Connections between sections. Shoreline and boundaries are schematic.'))+'</div>';
-}
-let annaPlan=null;
-function annaPath(a,b,climb){
- const queue=[[a]],seen=new Set([a]);
- for(const path of queue){
-  const u=path.at(-1);if(u===b)return path;
-  for(const v of trackLinks[u]){
-   if(seen.has(v)||!climb&&ropeLink(u,v))continue;
-   seen.add(v);queue.push([...path,v]);
-  }
- }
- return [];
-}
-function annaRoutePanel(){
- const {a,b,climb}=annaPlan;
- const choose=(id,s,v)=>'<label class="field">'+s+'<select id="'+id+'">'+annaAreas.map((_,k)=>'<option value="'+k+'" '+(v===k?'selected':'')+'>'+trackLabel(k)+'</option>').join('')+'</select></label>';
- const path=annaPath(a,b,climb);
- return title(railTitle())+choose('annaFrom',t('Откуда','From'),a)+choose('annaTo',t('Куда','To'),b)+
-  btn('annaSwap','switch',t('Поменять местами','Swap endpoints'),'link')+
-  '<div class="segments annaWays">'+chips('annaVia:0',t('Только рельсы','Rail only'),!climb)+chips('annaVia:1',t('Можно по тросу','Allow rope'),climb)+'</div>'+
-  (a===b?note(t('Выберите другой конечный участок.','Choose a different destination.')):
-  title(t('Переходы','Connections'),path.length-1)+path.map((k,i)=>annaEntry(k,i?railMode(path[i-1],k):t('Начало пути','Start'))).join(''))+
-  btn('rail:0','back',t('Ко всем участкам','All sections'),'secondary');
-}
-function openAnna(n,plan=null){
- if(!Number.isInteger(n)||n<0||n>6)return;
- if(mobile()){railway(n);return}
- cancelWheel();worldFocus.clear();clearAnnaHover();
- $('dialog').close();$('popup').hidden=$('hover').hidden=true;
- annaSheet=n;annaPlan=plan;region=19;mode='detail';page=plan?'route':'map';
- originPin=selected=viewing=revealedRegion=position=popupReturn=null;
- turns=0;search='';active.clear();openGroup=-1;route=[];meridian=19;
- mobileOpen=placing=false;collapsed=false;namesOn=true;
- render();measure();resetCamera();
-}
-function editAnnaRoute(patch){
- if(!onAnna()||!annaPlan)return;
- const next={...annaPlan,...patch};
- if(!trackLinks[next.a]||!trackLinks[next.b])return;
- annaPlan=next;
- const target=document.activeElement?.id,actionKey=document.activeElement?.dataset?.a;
- list(true);syncURL();frame();
- if(target==='annaFrom'||target==='annaTo')$(target).focus({preventScroll:true});
- else if(actionKey?.startsWith('anna'))$('list').querySelector('[data-a="'+actionKey+'"]')?.focus({preventScroll:true});
-}
-function startAnnaRoute(){
- const a=annaSheet||0;
- openAnna(0,{a,b:a===6?0:6,climb:false});
-}
-function annaToolbar(){
- const back=annaSheet?btn('rail:0','back',railTitle()):btn('rail:0','layers',railTitle(),'active');
- const tog=btn('mode:world','world',t('Карта мира','World map'));
- return '<div class="maptop">'+tip('collapse',collapsed?'next':'back',t('Боковая панель','Side panel'),'float sidebtn')+
-  '<div class="segments float">'+back+tog+'</div></div>';
-}
-function annaLegend(){
- return '<span>'+swatch(1)+t('Рельсы','Track')+'</span><span><svg width="37" height="14" aria-hidden="true"><path d="M2 7H36" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/></svg>'+t('Трос','Rope')+'</span>';
-}
-
-// Sectors share their borders. Only the shoreline and radial seams carry an
-// illustrative contour. The connections below use the rail graph in rail.js.
-const annaArt=(()=>{
- const probe=document.createElement('canvas').getContext('2d');
- function trace(points,noise){
-  const r=rng(317);
-  const pts=[];
-  function edge(a,b){
-   const [x,y]=a,[u,v]=b;
-   if(Math.hypot(u-x,v-y)<8){pts.push(a);return}
-   const k=(r()-.5)*noise;
-   const c=[(x+u)/2+(y-v)*k,(y+v)/2+(u-x)*k];
-   edge(a,c);edge(c,b);
-  }
-  for(let i=1;i<points.length;i++)edge(points[i-1],points[i]);
-  pts.push(points.at(-1));return pts;
- }
- const toPath=(p,close=false)=>new Path2D('M'+p.map(v=>v.join(' ')).join('L')+(close?'Z':''));
- const shore=toPath(trace([[564,23],[597,62],[636,46],[676,13],[740,32],[770,70],[832,58],[875,95],[946,69],[992,95],[1045,163],[1101,196],[1120,269],[1186,333],[1165,396],[1127,419],[1161,458],[1152,514],[1183,524],[1131,613],[1099,615],[1072,689],[1011,764],[943,785],[889,763],[840,797],[757,804],[716,844],[658,824],[589,869],[533,862],[484,834],[455,844],[376,796],[310,791],[286,756],[213,737],[171,682],[125,663],[73,565],[110,526],[65,480],[114,441],[77,373],[132,337],[120,300],[169,225],[252,177],[226,146],[310,107],[344,128],[395,113],[444,56],[496,79],[564,23]],.195),true);
- const inner=[[476,297],[755,266],[888,436],[766,598],[448,590],[383,408]];
- const outer=[[409,-40],[803,-40],[1270,416],[881,948],[314,941],[-60,392]];
- const corners=[[],[[1270,-40]],[[1270,948]],[],[[-60,948]],[[-60,-40]]];
- const rims=[[[474,156]],[[717,136]],[[987,453]],[[863,714]],[[310,679]],[[225,364]]];
- const seams=inner.map((q,i)=>trace([q,...rims[i],outer[i]],.10));
- const cores=inner.map((q,i)=>trace([q,inner[(i+1)%6]],.18));
- const ids=[0,5,4,3,2,1],zones=[],borders=[];
- ids.forEach((id,i)=>{
-  const j=(i+1)%6;
-  zones[id]=toPath([...seams[i],...corners[i],...seams[j].slice().reverse(),...cores[i].slice().reverse()],true);
-  borders.push(toPath(cores[i]),toPath(seams[i]));
- });
- zones[6]=toPath(cores.flat(),true);
- const links=[
-  [0,1,'M610 164C562 135 536 199 471 179S383 221 308 275'],
-  [1,2,'M308 275C262 315 217 287 203 354S121 415 166 480Q173 497 206 509'],
-  [2,3,'M206 509C300 549 235 648 331 680S431 764 491 731Q523 706 565 709'],
-  [3,4,'M565 709C639 687 679 773 752 717S872 762 953 680Q993 651 1016 566'],
-  [4,5,'M1016 566C1048 520 1117 478 1074 393S1046 317 988 279'],
-  [5,0,'M988 279C907 227 890 151 819 178S775 237 705 196Q645 152 610 164'],
-  [4,6,'M1016 566C924 540 892 569 829 527S754 525 703 496Q666 470 629 478'],
-  [5,6,'M988 279C941 310 884 336 840 336S741 371 724 416Q710 465 629 478']
- ].map(([a,b,d])=>({a,b,path:new Path2D(d)}));
- const nodes=[[610,164],[308,275],[206,509],[565,709],[1016,566],[988,279],[629,478]];
- const pick=(u,v)=>{
-  if(!probe.isPointInPath(shore,u,v))return null;
-  for(const id of [6,...ids])if(probe.isPointInPath(zones[id],u,v))return id;
-  return null;
+function annaFeature(kind,x,y,angle=0){
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+ const edge=day?'#344d52':'#0b212a',timber=day?'#967558':'#a07754',snow=day?'#eaf1e4':'#c3d6c6';
+ const stroke=(d,c,w)=>line(d,c,w);
+ const area=(d,c,w=2.5)=>{fill(d,c);if(w)line(d,edge,w)};
+ const rect=(x,y,w,h,c,b=0)=>{
+  ctx.fillStyle=c;ctx.fillRect(x,y,w,h);
+  if(b){ctx.strokeStyle=edge;ctx.lineWidth=b;ctx.strokeRect(x,y,w,h)}
  };
- return {shore,links,zones,borders,nodes,pick};
-})();
-const annaTargets=annaAreas.map((_,n)=>({sector:n}));
-let annaHover=null;
-function annaHighlight(n){
- if(annaHover===n)return;
- annaHover=n;
- if(onAnna())frame();
-}
-function clearAnnaHover(){annaHighlight(null)}
-function annaPick(x,y){
- const id=annaArt.pick(...pointAt(x,y));
- return id===null?null:annaTargets[id];
-}
-function paintAnna(){
- const {shore,zones,links,borders,nodes}=annaArt;
- const sea=day?'#92becc':'#103243';
- const [a,b]=viewSize();
- ctx.fillStyle=sea;ctx.fillRect(cx-a/z,cy-b/z,2*a/z,2*b/z);
- const watercolor=day?'#457e9040':'#72bfc333';
- for(const width of [144,103,71,46,26,12]){
-  line(shore,watercolor,width+1.25/z);line(shore,sea,width);
+ function roof(u,v,width,height,rust=false){
+  const x=u-width/2,y=v-height/2;
+  rect(x+7,y+11,width+4,height+2,'#061b2875');
+  rect(x+2,y+7,width-4,height,timber,2);
+  rect(x,y,width,height,rust?'#b6704d':'#8caca9',2.8);
+  rect(x+2,y+1,width-4,height/2,rust?'#e19d6b':snow);
+  rect(x,y+height/2-1,width,2,'#496061');
+  rect(x+width*.73,y+height*.14,7,9,'#69432f',1.8);
+  for(let px=x+6;px<x+width-10;px+=14)rect(px,y+height+1,7,4,'#ffdea2',1);
+  rect(x+width*.46,y+height,8,7,'#40352d');
  }
- const rand=rng(526);
- for(let i=0;i<130;i++){
-  const x=rand()*1820-300,y=rand()*1300-200;
-  ctx.save();ctx.translate(x,y);line('M-12 0q3-3 6 0t6 0t6 0t6 0M-6 4q3-3 6 0t6 0',watercolor,1/z);ctx.restore();
- }
- fill(shore,day?'#a1beab':'#21434a');
- ctx.save();ctx.clip(shore);
- const wash=day?['#c4cdaa','#c2d7bf','#b2cdaf','#c8cfb2','#bbd3cb','#b4cabb','#9abcb1']:
- ['#405859','#335956','#2b4d50','#345352','#304f54','#355753','#224449'];
- const routeNodes=annaPlan?annaPath(annaPlan.a,annaPlan.b,annaPlan.climb):[];
- for(let i=0;i<7;i++){
-  fill(zones[i],wash[i]);
-  if(routeNodes.includes(i))fill(zones[i],'#fba95335');
-  if(i===annaSheet&&i)fill(zones[i],day?'#effede6e':'#55e7c137');
-  else if(annaSheet&&!routeNodes.length)fill(zones[i],day?'#39596834':'#0a1f2c56');
- }
- for(const width of [94,65,41,20,8])line(shore,day?'#3a555718':'#0b1c2440',width);
- // Contour bands and small ridge vignettes are illustrative, as on the
- // world map. They are never exposed to the marker or journal indexes.
- for(const [x,y,scale,theta] of [[504,411,.97,-.6],[629,329,.82,.16],[355,381,.84,.16],[474,627,.85,.4],[893,630,.53,-.42],[789,285,.58,-.35],[362,176,.4,-.54],[166,452,.37,.31]]){
-  ctx.save();ctx.translate(x,y);ctx.rotate(theta);ctx.scale(scale,scale);
-  const c='M-81 19Q-111-21-46-35T52-22Q119-26 94 6T-10 55Q-60 61-81 19Z';
-  for(let i=0;i<5;i++){
-   ctx.save();ctx.scale(1.34-i*.16,1.44-i*.18);fill(c,day?'#46645212':'#071c2516');line(c,day?'#314e472d':'#94c4bb23',1/z);ctx.restore();
+ function bents(lift){
+  rect(-63,-14,126,37,'#0d202689');
+  rect(-63,-19,126,38,timber,3);
+  for(let i=-60;i<=58;i+=7)rect(i,-18,3,36,'#dbc19b');
+  for(const a of [-1,1]){
+   rect(-66,a*16-3,132,5,lift?'#b34a36':'#764832',1.6);
+   for(let i=-60;i<=60;i+=24)rect(i-3,a*17-4,6,9,lift?'#ee8f5d':'#efc892',1.5);
   }
-  ctx.rotate(-theta);
-  for(const [u,v,r] of [[-53,27,42],[45,20,49],[0,28,69]])mountain(u,v,r);
-  ctx.restore();
+  if(lift)for(const x of [-47,47]){
+   rect(x-5,-24,10,48,'#df8d55',2);
+   stroke('M'+(x-2)+' -22v44',edge,2);
+  }
  }
- for(const [x,y] of [[323,324],[451,236],[638,240],[861,222],[984,353],[762,421],[450,490],[593,544],[779,576],[1007,491],[825,730],[625,798],[392,732],[310,623],[256,435],[912,390],[553,311],[331,522]]){
-  for(let i=0;i<18;i++){
-   ctx.save();ctx.translate(x+(rand()-.5)*95,y+(rand()-.5)*67);
-   const r=.62+rand()*.82;ctx.scale(r,r);
-   fill('M0-12L4-5H2L6 0H-6L-2-5H-4Z',day?'#345e4d72':'#0c282f9c');
-   line('M-5-1L-2-5H-3L0-12',day?'#e7e4c08a':'#83bdb869',.7/z);
+ switch(kind){
+ case 'hut':roof(0,0,66,43);roof(-15,25,26,16,true);break;
+ case 'church':roof(0,0,70,37);roof(18,-21,23,26);stroke('M18 -17v-34m-8 9h16',edge,4);break;
+ case 'shed':roof(0,0,36,23,true);break;
+ case 'depot':roof(0,0,105,54,true);roof(-25,29,53,24);rect(14,32,28,18,timber,2);break;
+ case 'hangar':roof(0,-16,130,38,true);rect(-64,1,128,29,'#253337',3);rect(-60,28,129,8,timber,2);break;
+ case 'ruin':
+  stroke('M-42 26V-26H24M42 -17V26H4M-14 26H-42M-36 19L-5 -18M8 16L26 -5',edge,10);
+  stroke('M-42 26V-26H24M42 -17V26H4M-14 26H-42M-36 19L-5 -18M8 16L26 -5','#c6966b',5);break;
+ case 'tank':
+  rect(-18,-16,38,47,'#12283265');
+  for(const x of [-14,12])rect(x,-15,5,45,timber,2);
+  area('M-21 -10V12Q0 24 21 12V-10Z','#9a5e3a');
+  area('M-22 -10C-22 -34 22 -34 22 -10C22 8 -22 8 -22 -10Z',snow);
+  stroke('M-20 1Q0 12 20 1M-20 7Q0 18 20 7',edge,2);break;
+ case 'engine':
+ case 'car':
+ case 'wreck':{
+  const c=kind==='car'?'#ad523d':kind==='wreck'?'#936553':'#26363a';
+  rect(-25,-8,55,26,'#0b192c80');rect(-27,-11,54,22,c,2.4);
+  rect(-23,-8,46,5,kind==='engine'?'#7b8b89':'#da9363');
+  if(kind==='engine'){
+   rect(-32,-14,22,28,'#b04432',2);rect(23,-10,8,20,'#ce8644',1);
+   circle(11,0,6,'#262d32',snow,2);
+  }else if(kind==='wreck')stroke('M-21 -9L-4 9L4 -9L19 9',edge,4);
+  else for(const i of [-17,0,17])rect(i,-11,2,22,'#674537');
+  break;
+ }
+ case 'yard':rect(-34,-3,68,10,timber,2);for(let i=-31;i<34;i+=6)rect(i,-2,2,8,'#dfb483');break;
+ case 'bridge':bents(false);break;
+ case 'lift':bents(true);break;
+ case 'board':
+  rect(-45,-8,90,19,'#13212796');
+  for(const u of [-7,6])rect(-49,u,99,4,timber,2);
+  for(let i=-47;i<=47;i+=7)rect(i,-10,5.5,20,'#e2bd82',.9);
+  break;
+ case 'wharf':rect(-16,-32,45,75,timber,2);rect(-47,22,76,15,'#c7a775',2);break;
+ case 'arch':
+ case 'sealed':
+ case 'mouth':
+  area('M-33 12L-32 -5 -21 -24 -2 -32 21 -20 31 1 32 12Z',day?'#697c79':'#52646b');
+  area('M-21 11Q-21 -17 0 -18Q21 -18 21 11Z','#0a1c24',2);
+  stroke('M-32 0L-19 -22 -2 -28 16 -20 30 -1',snow,3.8);
+  if(kind!=='mouth')stroke('M-22 16V-12H22V16M-28 -13H28',timber,6);
+  if(kind==='sealed')stroke('M-22 12L21 -11M20 12L-21 -12','#d7a47c',4);
+  break;
+ case 'gate':case 'switch':case 'barrier':
+  rect(-21,-3,41,7,kind==='barrier'?'#d36d47':'#edd29b',1.4);
+  for(const x of [-21,16])rect(x,-12,6,25,'#e0cba3',1.4);
+  break;
+ case 'rope':
+  stroke('M-26 13L-18 -9 0 -15 12 1 27 -3','#172c31',9);
+  stroke('M-26 13L-18 -9 0 -15 12 1 27 -3','#e09858',5);break;
+ case 'tent':area('M-26 13L-8 -17H14L26 13Z','#cd9552');area('M-26 13L-8 -17 3 13Z',snow);break;
+ case 'bench':rect(-22,-7,44,15,timber,2.3);rect(-13,-12,7,13,snow,1.3);rect(-19,8,6,6,edge);rect(14,8,6,6,edge);break;
+ case 'beacon':circle(0,0,23,snow,edge,2);circle(0,0,16,'#a14839',edge,2);circle(0,0,8,'#fee39a',edge,2);break;
+ case 'cascade':case 'falls':
+  for(const [u,v] of kind==='cascade'?[[0,-46],[-30,0],[30,3]]:[[0,0]]){
+   ctx.save();ctx.translate(u,v);
+   stroke('M-35 -19Q0 -32 35 -19','#132731',13);
+   area('M-21 -20Q0 -27 21 -20L28 21Q0 14 -28 21Z','#4daac1',1.6);
+   for(const i of [-16,-7,4,13])stroke('M'+i+' -19l3 36','#a7edeb',3);
+   stroke('M-29 17Q-21 9 -14 17T1 17T16 17T31 17','#d0f9f8',6);
    ctx.restore();
-  }
- }
- for(const seam of borders){
-  line(seam,day?'#60847590':'#112b36aa',2.4/z);
-  line(seam,day?'#f6ffdfb8':'#a7d8c986',.95/z);
- }
- for(const id of [annaSheet||null,moving?null:annaHover]){
-  if(id===null)continue;
-  const over=id===annaHover;
-  if(over)fill(zones[id],'#83ffe325');
-  line(zones[id],day?'#38564c':'#0e3338',5/z);
-  line(zones[id],day?'#007761':over?'#acfbe3':'#61deb8',2.15/z);
+  }break;
+ case 'ice':stroke('M-24 -4l13 6 12 -5 9 10 14 -2','#bce3d6',2);break;
+ case 'reeds':for(let i=-23;i<24;i+=4)stroke('M'+i+' 11l-2 -'+(14+Math.abs(i)%10),'#c4ab70',2.3);break;
  }
  ctx.restore();
- line(shore,day?'#447476':'#83aaa7',1.45/z);
- graticule();
- const scale=clamp(.65+z*.55,.85,1.65)/z;
- for(const {a,b,path} of links){
-  const on=routeNodes.some((n,i)=>i>0&&((n===a&&routeNodes[i-1]===b)||(n===b&&routeNodes[i-1]===a)));
-  if(on)line(path,day?'#e8952a99':'#ffd1705c',14*scale);
-  if(ropeLink(a,b)){
-   line(path,'#10323b',5*scale);
-   line(path,on?'#ffc76e':'#7df6db',2.6*scale,[4*scale,5*scale]);
-  }else{
-   line(path,'#10252e',6.9*scale);
-   ctx.lineCap='butt';
-   line(path,on?'#ffde8c':'#da975a',9*scale,[1.3*scale,4.7*scale]);
-   line(path,on?'#fff5b4':'#ffd599',4.4*scale);
-   line(path,'#48382e',2.1*scale);
-   ctx.lineCap='round';
-  }
- }
- for(let i=0;i<7;i++){
-  const [x,y]=nodes[i];
-  circle(x,y,5*scale,'#173040','#ffe6a9',1.8*scale);
-  circle(x,y,2*scale,'#ffd688');
- }
 }
-function annaLabels(){
- const order=annaAreas.map((_,i)=>i);
- if(annaSheet)order.unshift(...order.splice(annaSheet,1));
- const plan=annaPlan?annaPath(annaPlan.a,annaPlan.b,annaPlan.climb):[];
- const compact=w<665||h<518||z<.42;
- const coords=[];
- for(const id of order){
-  const [x0,y0]=screen(...annaAreas[id].label),[ax,ay]=screen(...annaArt.nodes[id]);
-  if((x0<0||x0>w||y0<0||y0>h)&&(ax<0||ax>w||ay<0||ay>h))continue;
-  const tag=trackLabel(id),sub=id?annaCaption(id):pinCountText(regionTotal(19)),fs=compact?11:w>1080?14:13;
-  font(fs);let bw=Math.ceil(ctx.measureText(tag).width)+22;
-  const detail=!compact||annaSheet===id&&id;
-  font(11,false);if(detail)bw=Math.max(bw,Math.ceil(ctx.measureText(sub).width)+22);
-  const bh=detail?43:29;
-  let winner;
-  for(let r=0;r<=169&&!winner;r+=8){
-   const count=r?16:1;
-   for(let i=0;i<count;i++){
-    const u=r*Math.cos(2*Math.PI*i/count),v=r*Math.sin(2*Math.PI*i/count);
-    const x=clamp(x0+u,bw/2+7,w-bw/2-7),y=clamp(y0+v,bh/2+8,h-bh/2-8);
-    if(!fits(x,y,bw,bh))continue;
-    winner={x,y};break;
-   }
-  }
-  if(!winner)continue;
-  const {x,y}=winner;
-  occupied.push([x,y,bw,bh]);
-  coords.push({x,y,ax,ay,bw,bh,id,tag,sub,fs,detail});
-  if(Math.abs(x-ax)>bw/2||Math.abs(y-ay)>bh/2){
-   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ax,ay);
-   ctx.strokeStyle='#102734';ctx.lineWidth=2.8;ctx.stroke();
-   ctx.strokeStyle='#e7e4cb';ctx.lineWidth=1;ctx.stroke();
+function paintAnnaLand(k,overview){
+ const a=annaGrid[k],rand=rng(k*871+9),scale=z*2,px=1/scale;
+ const hill=day?'#8aa29a':'#263f45',rim=day?'#728c85':'#648684';
+ const land=path(a.shape),lake=path(a.water),rails=path(a.rail+a.sidings);
+ const named=a.points.concat(a.exits);
+ ctx.save();ctx.translate(30500,2130);ctx.scale(2,2);
+ const [gx,gy,gw,gh]=a.box,x=(gx-30500)/2,y=(gy-2130)/2;
+ const bw=gw/2,bh=gh/2;
+ if(a.coast){
+  const seaLine=path(a.coast);
+  const c=day?'#8fbeba':'#163b47';
+  for(const s of overview?[56,24]:[235,178,132,88,50,24]){
+   line(seaLine,day?'#527f896b':'#64929969',s+px*1.25);
+   line(seaLine,c,s);
   }
  }
- // Keep the adjacent sectors accessible when the view is fitted to one
- // section. Anchor each exit on the shared boundary, never to a place pin.
- if(annaSheet){
-  const gates=[[0,1,472,179],[1,2,200,365],[2,3,319,675],[3,4,861,711],[4,5,1087,434],[5,0,737,213],[4,6,828,527],[5,6,818,339]];
-  for(const [a,b,u,v] of gates){
-   if(a!==annaSheet&&b!==annaSheet)continue;
-   const dest=a===annaSheet?b:a;
-   if(coords.some(q=>q.id===dest))continue;
-   const [px,py]=screen(u,v);
-   if(px< -66||px>w+66||py< -66||py>h+66)continue;
-   const rope=ropeLink(a,b);
-   const name='↗ '+trackLabel(dest)+(rope?t(' · Трос',' · Rope'):'');
-   font(12);const bw=Math.ceil(ctx.measureText(name).width)+19,bh=27;
-   const x=clamp(px,bw/2+12,w-bw/2-12);
-   for(const dy of [0,-36,36,-72,72]){
-    const y=clamp(py+dy,24,h-24);
-    if(!fits(x,y,bw,bh))continue;
-    occupied.push([x,y,bw,bh]);
-    box(x-bw/2,y-bh/2,bw,bh,7,annaHover===dest?'#f7ffec':rope?'#81e4cc':'#ffbf7e','#102933');
-    words(name,x,y,'#122b35');
-    hits.push([x,y,bw/2,bh/2,annaTargets[dest]]);
-    break;
-   }
+ const grad=ctx.createLinearGradient(x,y,x+bw*.48,y+bh);
+ grad.addColorStop(0,day?'#e4f0dc':'#3e6260');grad.addColorStop(.58,day?'#d2e7d4':'#305352');grad.addColorStop(1,day?'#e6f0dd':'#29494c');
+ fill(land,grad);line(land,rim,1.3*px);
+ ctx.save();ctx.clip(land);
+ for(const d of [92,52,21])line(land,day?'#5c79751f':'#0d253224',d);
+ if(!overview)line(land,day?'#5c79754d':'#97b6aa51',38,[px*.8,px*5.5]);
+ // Separate bands of rock with hachures. Decorative elements stop at water,
+ // railway clearances and entrances. There is no footpath generator.
+ const heights=[];
+ for(const [u,v,l,b,ang] of a.rocks){
+  const ridge=new Path2D();
+  for(let i=0;i<42;i++){
+   const t=i*Math.PI/21,r=1+.101*Math.sin(5*t)+rand()*.16;
+   const h=Math.cos(t)*l*r,j=Math.sin(t)*b*r;
+   const U=u+h*Math.cos(ang)-j*Math.sin(ang),V=v+j*Math.cos(ang)+h*Math.sin(ang);
+   if(i)ridge.lineTo(U,V);else ridge.moveTo(U,V);
+  }
+  ridge.closePath();heights.push(ridge);
+ }
+ const wipe=new Path2D();wipe.rect(x,y,bw,bh);wipe.addPath(lake);
+ ctx.save();ctx.clip(wipe,'evenodd');
+ for(const d of heights){
+  line(d,day?'#9bb49c60':'#142b3566',88);
+  line(d,day?'#bacbb3':'#395355',62);line(d,day?'#99afa0':'#627b76',43);
+  line(d,day?'#afbfad':'#273f44',40);
+  fill(d,hill);
+  line(d,day?'#748482':'#132631',18);
+  if(!overview||scale>.29)line(d,day?'#51655f':'#738486',22,[3.2,6]);
+  line(d,day?'#667d7b':'#6d8382',2);
+ }
+ ctx.restore();
+ // Build stand silhouettes in a single batch. Coordinates are stable across
+ // zoom levels. Canopy positions are symbolic and contain no resource pins.
+ if(!overview||scale>.07){
+  const probe=surface(2,2).getContext('2d');
+  probe.lineWidth=106;probe.lineJoin='round';probe.lineCap='round';
+  const shadow=new Path2D(),pines=new Path2D(),tops=new Path2D();
+  const trees=Math.round(bw*bh/1270);
+  for(let j=0;j<trees;j++){
+   const u=x+rand()*bw,v=y+rand()*bh,s=6+rand()*7;
+   if(Math.cos(u/77+v/132)+Math.sin(v/94-u/237)+.52*Math.cos(v/39)<-.41)continue;
+   if(!probe.isPointInPath(land,u,v)||probe.isPointInPath(lake,u,v)||probe.isPointInStroke(rails,u,v))continue;
+   if(heights.some(p=>probe.isPointInPath(p,u,v))||named.some(p=>(p.x-u)**2+(p.y-v)**2<2700))continue;
+   if(a.details.some(([,px,py])=>(px-u)**2+(py-v)**2<2300))continue;
+   shadow.moveTo(u-s,v+3);shadow.lineTo(u+s*1.48,v+6);shadow.lineTo(u+s*.43,v-s);shadow.closePath();
+   pines.moveTo(u-s,v);pines.lineTo(u-s*.44,v-s);pines.lineTo(u-s*.78,v-s*.88);
+   pines.lineTo(u,v-s*2.15);pines.lineTo(u+s*.77,v-s*.88);pines.lineTo(u+s*.46,v-s);pines.lineTo(u+s,v);pines.closePath();
+   tops.moveTo(u-s*.73,v-s*.94);tops.lineTo(u,v-s*2.15);tops.lineTo(u+s*.4,v-s*1.5);tops.lineTo(u,v-s*1.68);tops.closePath();
+  }
+  ctx.fillStyle='#061d2338';ctx.fill(shadow);
+  ctx.fillStyle=day?'#5a886f':'#183638';ctx.fill(pines);
+  ctx.fillStyle=day?'#93b7a3':'#7a9e91';ctx.fill(tops);
+ }
+ if(a.water){
+  fill(lake,day?'#85c3d2':'#207d96');
+  ctx.save();ctx.clip(lake,'evenodd');line(lake,'#71d9ea48',44);line(lake,'#b8f5ff52',17);ctx.restore();
+  line(lake,day?'#487b99':'#8fdbdf',Math.max(1.7,px));
+ }
+ if(!overview||scale>.17){
+  for(const [u,v,l,b] of a.rocks){
+   if(Math.max(l,b)>123)mountain(u,v+20,Math.min(l,b)*1.4);
   }
  }
- for(const {x,y,bw,bh,id,tag,sub,fs,detail} of coords){
-  const current=annaSheet===id&&id>0,hover=!moving&&annaHover===id,active=plan.includes(id)||current;
-  const edge=hover?'#a0ffdd':active?'#e9fff0':'#91b6b6';
-  box(x-bw/2,y-bh/2+2,bw,bh,7,'#081b2475');
-  box(x-bw/2,y-bh/2,bw,bh,7,current?'#76e5c4':active?'#ffd18d':hover?'#234550':'#0c232ef7',edge);
-  font(fs);words(tag,x,y-(detail?7:0),active?'#0c2d34':'#f6fcf9');
-  if(detail){font(11,false);words(sub,x,y+9,active?'#12333a':'#9ae3ce')}
-  hits.push([x,y,bw/2,bh/2,annaTargets[id]]);
+ ctx.lineCap='butt';
+ const s=clamp(7.5,2.1*px,12*px);
+ line(rails,day?'#81918a':'#192e33',s*2.6);
+ line(rails,day?'#485859':'#c19d71',s*2.34,[s*.33,s*1.18]);
+ line(rails,'#20343d',s*1.42);line(rails,day?'#ab713b':'#f3c284',s*.98);line(rails,'#20343d',s*.46);
+ ctx.lineCap='round';
+ if(!overview||scale>.105){
+  for(const art of a.details)annaFeature(...art);
+  for(const p of named)if(p.art!=='lift')annaFeature(p.art,p.x,p.y,p.angle);
  }
+ ctx.restore();
+ if(a.coast)line(a.coast,day?'#507e74':'#82a39b',Math.max(1.1,1.15*px));
+ // The closed lift bridge projects a short way beyond the shoreline.
+ for(const p of a.points)if(p.art==='lift'&&(!overview||scale>.105))annaFeature(p.art,p.x,p.y,p.angle);
+ ctx.restore();
 }

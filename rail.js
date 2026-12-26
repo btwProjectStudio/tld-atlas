@@ -1,10 +1,8 @@
 'use strict';
 const railMatch=q=>/железн|анна|анны|ж д участ|ветка пути|ремнант|участок|участка|путев|поезд|фулмар|anna|remnant|section|track|iron road|train|fulmar|cauldron/.test(q);
-const railSection=q=>Number(q.match(/(?:участок|участка|участке|ветка|ветка пути|section|track)\s*0?([1-6])(?: |$)/)?.[1]||0);
+const railSection=q=>Number(q.match(/(?:участок пути|track section|участок|участка|участке|ветка|ветка пути|section|track)\s*0?([1-6])(?: |$)/)?.[1]||0);
 const railTitle=()=>t('Остров Анна','Anna Island');
-const railButton=(i=0)=>row('rail:'+i,swatch(1),'<b>'+railTitle()+'</b><small>'+(i?trackLabel(i):t('Карта острова · 6 участков','Island map · 6 track sections'))+'</small>',ico('next'),'railentry');
-const trackLinks=[[1,5],[0,2],[1,3],[2,4],[3,5,6],[4,0,6],[4,5]];
-const ropeLink=(a,b)=>a+b===11;
+const railButton=(i=0)=>row('rail:'+i,swatch(1),'<b>'+railTitle()+'</b><small>'+(i?trackLabel(i):t('Порт и 6 участков на карте мира','Port and 6 sections on the world map'))+'</small>',ico('next'),'railentry');
 function trackInfo(n){
  const hard=run().level>=3;
  const pages=[
@@ -47,41 +45,33 @@ function fulmarSupplies(){
  (lv===1||lv===3?'<small>'+t('По отчётам игроков после обновления 2.61. Сверьте с ящиком катера.','Player reports after 2.61. Confirm in the boat locker.')+'</small>':'')+note(report)+
  row('select:l626',ico('target'),t('Завод «Хиберния»','Hibernia Processing'),ico('next'))+row('select:l628',ico('target'),t('Причал под маяком','Lighthouse dock'),ico('next'));
 }
-function railway(n){
- if(!trackLinks[n])return;
+
+const trackCount=k=>annaGrid[k].points.length+t(' ориентиров',' landmarks');
+function focusIsland(){
+ islandFocus=true;
+ const [a,b]=rotatedSize(8150,8100);
+ z=clamp(Math.min((w-178)/a,(h-170)/b),fit,.42);
+ const [dx,dy]=unrotate(32/z,-6/z);
+ cx=34550+dx;cy=6180+dy;constrain();frame();syncURL();
+}
+function openAnna(n=0){
+ if(!annaKeys[n])return;
+ $('dialog').close();cancelWheel();worldFocus.clear();
+ if(n){changeRegion(annaKeys[n]);return}
+ goHome();region=19;focusIsland();render();
+}
+function trackGuide(n){
  const [name,summary,a,first,b,second]=trackInfo(n);
- const track='M192 30 C145 30 109 34 71 60 S34 138 55 158 Q86 207 190 207 T334 156 Q362 105 316 62 T192 30 M334 156 Q318 185 280 157 T199 121';
- const foot='M316 62 Q285 83 263 80 T199 121';
- const diagram=`<div class="railmap" data-rail="${n}"><svg preserveAspectRatio="none" viewBox="0 0 390 238" aria-hidden="true">
- <defs>
- <pattern id="gridR" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#bce3e5" opacity=".079"/></pattern>
- <g id="railPine"><path d="M0-9 5-2H3L7 5H-7L-3-2H-5Z" fill="#152f34"/><path d="M0-9 5-2 0-5-5-2Z" fill="#7fa49e"/></g>
- </defs>
- <rect width="390" height="238" fill="url(#gridR)"/>
- <g stroke-linecap="round" fill="none">
- <path d="M34 107C38 38 111 19 184 19Q248 15 287 38T354 106Q368 142 336 177T205 219Q115 228 66 191T34 107Z" fill="#264342" stroke="#69958a" stroke-width="1.3"/>
- <path d="M21 108C28 33 104 9 184 9Q257 2 295 27T367 102Q382 147 345 186T205 231Q110 239 56 198T21 108Z" stroke="#739da5" stroke-width="1.2" opacity=".32"/>
- <path d="M72 145 107 85 120 102 139 68 167 133 155 142 114 147Z" fill="#18343b" stroke="#435e5e"/>
- <path d="M86 121 107 85 120 102 139 68 155 104 139 90 132 100 129 96 114 121 107 101Z" fill="#9abdb6"/>
- <path d="M126 107 139 68 136 89Z M116 100 107 85 107 98Z" fill="#5c817e"/>
- <path d="${track}" stroke="#0d252c" stroke-width="10"/>
- <path d="${track}" stroke="#e0b07b" stroke-width="9" stroke-dasharray="1 5"/>
- <path d="${track}" stroke="#ffc478" stroke-width="4.4"/>
- <path d="${track}" stroke="#20323a" stroke-width="1.8"/>
- <path d="${foot}" stroke="#102c33" stroke-width="5"/>
- <path d="${foot}" stroke="#8ef4ce" stroke-width="2.6" stroke-dasharray="3 5"/>
- </g>
- ${[[95,159],[113,154],[126,166],[145,160],[175,178],[189,169],[214,170],[223,181],[292,119],[302,129],[312,114]].map(([x,y])=>`<use href="#railPine" x="${x}" y="${y}"/>`).join('')}
- </svg></div>`;
- const links=trackLinks[n].map(i=>row('rail:'+i,ropeLink(i,n)?glyph(20):swatch(1),
-  `<b>${trackLabel(i)}</b><small>${ropeLink(i,n)?t('Пешком по тросу','Rope climb'):t('Железная дорога','Railway')}</small>`,ico('next'))).join('');
- dialog(railTitle(),diagram+`<div class="split railkey"><span>${swatch(1)}${t('Рельсы','Track')}</span><span><svg width="37" height="18" aria-hidden="true"><path d="M3 9H34" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/></svg>${t('Пешком по тросу','Rope climb')}</span></div>`+
- note(t('Схема без масштаба. Нажмите номер участка или порт.','Diagram not to scale. Select a section or the port.'))+
- title(trackLabel(n),levelName())+`<div class="railcard"><h3>${name}</h3>${note(summary)}<b>${a}</b>${note(first)}<b>${b}</b>${note(second)}</div>`+title(t('Соседние участки','Connections'))+links+
- (n===0?fulmarSupplies():btn('rail:0','back',t('Порт и рейс «Фулмара»','Port and Fulmar'),'link')));
- const card=document.querySelector('.railmap');
- [[192,30],[71,60],[55,158],[190,207],[334,156],[316,62],[199,121]].forEach(([x,y],i)=>{
-  card.insertAdjacentHTML('beforeend',btn('rail:'+i,null,i||t('Порт','Port'),'depot'+(i===n?' current':''),`aria-label="${trackLabel(i)}" aria-pressed="${i===n}" style="top:${y/2.38}%;left:${x/3.9}%"`));
- });
- syncURL();
+ return '<details class="annaGuide"><summary>'+t('Ориентиры и советы','Landmarks and tips')+'</summary>'+
+ title(name,levelName())+note(summary)+'<b>'+a+'</b>'+note(first)+'<b>'+b+'</b>'+note(second)+
+ (n?'':fulmarSupplies())+'</details>';
+}
+function sectionPanel(){
+ const sheet=annaGrid[region];
+ return title(sheet.title[lang])+note(t('Схема без масштаба. Рельеф и положение ориентиров показаны приблизительно.','Not to scale. Terrain and landmark positions are approximate.'))+
+ btn('rail:0','world',railTitle(),'secondary')+
+ title(t('Переходы','Connections'))+
+ sheet.exits.map(({to})=>row('region:'+to,swatch(crossings(region,to)[0]),nameOf(to),ico('next',16))).join('')+
+ btn('sectionRoute','route',t('Построить маршрут','Plan a route'),'accent')+trackGuide(region-25)+
+ '<div class="annaPlaces">'+title(t('Ориентиры','Landmarks'),sheet.points.length)+'</div>'+sheet.points.map(({key})=>itemRow(get(key),nameOf(region))).join('');
 }

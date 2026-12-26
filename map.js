@@ -10,13 +10,13 @@ function storeAngle(key,value){
  temporaryAngles.set(key,value);save('north.'+key,value);
 }
 function mapOffset(k=region){
- const key=mode==='world'?'world':onAnna()?'anna':k;
+ const key=mode==='world'?'world':k;
  if(temporaryAngles.has(key))return temporaryAngles.get(key);
  return clamp(Number(read('north.'+key))||0,-180,180);
 }
 let angleCache={};
 function orientation(){
- const key=mode==='world'?'world':onAnna()?'anna':region;
+ const key=mode==='world'?'world':region;
  if(angleCache.key!==key||angleCache.turns!==turns){
   const deg=turns*90+mapOffset(),rad=deg*Math.PI/180;
   angleCache={key,turns,deg,rad,c:Math.cos(rad),s:Math.sin(rad)};
@@ -30,7 +30,7 @@ const screen=(x,y)=>{const [u,v]=rotate((x-cx)*z,(y-cy)*z);return [u+w/2,v+h/2]}
 const pointAt=(x,y)=>{const [u,v]=unrotate((x-w/2)/z,(y-h/2)/z);return [cx+u,cy+v]};
 let overscan=0;
 const viewSize=()=>rotatedSize(w+overscan*2,h+overscan*2);
-function targetBox(){if(onAnna())return annaBoxes(annaSheet);return mode==='world'?[0,0,32000,14400]:A.boxes[region]}
+function targetBox(){return mode==='world'?[0,0,40100,14400]:A.boxes[region]}
 function frame(){
  if(!dirty)dirty=requestAnimationFrame(()=>{dirty=0;paint()});
 }
@@ -190,6 +190,7 @@ function forest(k,x,y,land){
  ctx.restore();
 }
 function paintLand(k,overview=false){
+ if(k>=26){paintAnnaLand(k,overview);return}
  const [x,y,a,b]=A.boxes[k],[,,,,,free]=terrain[k];
  const [land,sea]=overview&&z<.07?tinyAreas[k]:terrain[k];
  ctx.save();ctx.translate(x,y);
@@ -251,7 +252,9 @@ function connections(){
  // Unselected connections first, then the active itinerary.
  for(const lit of (route.length?[false,true]:[false]))for(const edge of worldPassages){
   if(route.length&&activePassage(edge)!==lit)continue;
-  const {start:{x,y},end:{x:u,y:v},kind,d,oneWay,control}=edge;
+  const {kind,d,oneWay,control}=edge;
+  const [x,y]=worldEnd(edge.start),[u,v]=worldEnd(edge.end);
+  if(!lit&&kind===4&&z<.036)continue;
   line(d,day?'#f4f3e3':'#142d33',(lit?6:3)/z);
   if(kind===1){
    line(d,lit?'#ffbf57':day?'#846437':passColor(1),(lit?8:5)/z,[1.15/z,4.35/z]);
@@ -315,6 +318,7 @@ function fits(x,y,a,b){
 }
 const labelsByScale=new Map();
 function landmarkLabels(){
+ if(isTrack(region))return sectionLabels();
  if(!namesOn)return;
  const priority=p=>p.rank===3?15:p.id==='l192'?14:p.id==='l620'?12:profiles[p.id]?11:p.name[0]===nameOf(region)?9:/Office|Trapper|Hydro|Forestry|Camp|Homestead|Lodge|Factory|Church/.test(p.name[1])?7:picture(p)?5:1;
  const cacheKey=[region,z>.39,lang].join('/');
@@ -456,12 +460,11 @@ function paintScene(){
  hits=[];occupied=[];if(mode!=='world'&&document.body.classList.contains('compactWorld'))document.body.classList.remove('compactWorld');
  ctx.setTransform(px,0,0,px,overscan*px,overscan*px);ctx.lineJoin='round';ctx.lineCap='round';
  background();ctx.save();ctx.translate(w/2,h/2);ctx.rotate(orientation().rad);ctx.scale(z,z);ctx.translate(-cx,-cy);
- if(onAnna())paintAnna();else landscape();
+ landscape();
  ctx.restore();
  if(!moving){ctx.fillStyle=grain();ctx.fillRect(0,0,w,h)}
  reserveControls();
  if(mode==='world')worldLabels();
- else if(onAnna())annaLabels();
  else{
   pinGroups();drawNotes();
   const o=get(selected);
@@ -494,7 +497,7 @@ function primeMotion(){
  });
 }
 function panScene(prime=false){
- const current=run(),key=[mode,region,annaSheet,annaPlan?annaPlan.a+'-'+annaPlan.b+'-'+annaPlan.climb:'',w,h,day,lang,orientation().deg,namesOn,revealedRegion,selected,originPin,
+ const current=run(),key=[mode,region,islandFocus,w,h,day,lang,orientation().deg,namesOn,revealedRegion,selected,originPin,
   route.join(','),[...active].join(','),hideDone,book.current,current.level,current.done.length].join('/');
  const pad=clamp(Math.round(Math.max(w,h)*.19),144,272),a=w+pad*2,b=h+pad*2;
  if(!prime&&!motion&&readyMotion){
@@ -572,7 +575,7 @@ function drawOrigin(){
  circle(x,y,16,'#103b4666','#64fff1',2);circle(x,y,5,'#64fff1','#102126',1.8);
 }
 function updateCoords(){
- if(onAnna()){
+ if(mode==='detail'&&isTrack(region)){
   const value=t('Схема без масштаба','Diagram not to scale');
   if($('coords').textContent!==value)$('coords').textContent=value;
   return;
@@ -598,14 +601,13 @@ function hoverAt(e,x,y,o){
  tt.style.top=(y<50?y+24:y-tt.offsetHeight-21)+'px';
 }
 function quickPin(x,y){
- if(onAnna())return toast(t('Без точных координат метки недоступны.','Pins need a surveyed position.'));
  if(mode==='world'){const k=hit(x,y)?.to;if(k){changeRegion(k)}else toast(t('Сначала откройте регион','Open a region first'));return}
  const [u,v]=pointAt(x,y).map(Math.round);
  if(!inside(region,u,v))return toast(t('Выберите место внутри региона','Choose a spot in this region'));
  $('hover').hidden=true;editNote(null,u,v);
 }
 canvas.oncontextmenu=e=>{e.preventDefault();if(e.pointerType!=='touch'&&!hands.size)quickPin(...pointer(e))};
-canvas.onpointerleave=()=>{position=null;worldFocus.clear();if(onAnna())clearAnnaHover();$('hover').hidden=true;updateCoords()};
+canvas.onpointerleave=()=>{position=null;worldFocus.clear();$('hover').hidden=true;updateCoords()};
 function hit(x,y){
  let nearest=null,best=Infinity;
  for(let i=hits.length-1;i>=0;i--){
@@ -615,7 +617,7 @@ function hit(x,y){
   const distance=dx*dx+dy*dy;
   if(distance<=rx*rx&&distance<best){nearest=target;best=distance;if(!distance)break}
  }
- return nearest||(onAnna()?annaPick(x,y):null);
+ return nearest;
 }
 const hands=new Map();
 let moved=false,startPos,prevTap;
@@ -628,7 +630,7 @@ function pair(){
  return [(x+a)/2,(y+b)/2,Math.max(3,Math.hypot(x-a,y-b))];
 }
 canvas.onpointerdown=e=>{
- worldFocus.clear();if(onAnna())clearAnnaHover();cancelWheel();
+ worldFocus.clear();cancelWheel();
  if(e.button!==0)return;
  gestureBox=canvas.getBoundingClientRect();
  canvas.setPointerCapture(e.pointerId);
@@ -648,8 +650,7 @@ canvas.onpointermove=e=>{
  if(e.pointerType!=='touch'){position=[x,y];if(!old)updateCoords()}
  if(!old){
   const target=hit(x,y);
-  if(onAnna())annaHighlight(target?.sector??null);
-  else hoverAt(e,x,y,target);
+  hoverAt(e,x,y,target);
   canvas.style.cursor=placing?'crosshair':target?'pointer':'grab';
   return;
  }
@@ -683,18 +684,12 @@ canvas.onpointerup=canvas.onpointercancel=e=>{
  // A highlighted item may cover its group at a shared building anchor.
  const pack=o?.pack||(o?.j&&selected===o.id&&hits.find(h=>h[4]?.pack?.includes(o))?.[4].pack);
  if(pack){prevTap=null;showPack(pack)}
- else if(o?.island||o?.sector!=null){
-  prevTap=null;
-  if(o.island)openAnna(0);
-  else if(o.sector===0)changeRegion(19);
-  else if(o.sector===annaSheet){page='map';collapsed=false;search='';annaPlan=null;render();measure();resetCamera()}
-  else openAnna(o.sector);
- }
+ else if(o?.island){prevTap=null;openAnna(0)}
  else if(o?.to)changeRegion(o.to);
- else if(!mobile()&&o?.k===19&&(o.id==='l448'||o.id==='l449'))openAnna(o.id==='l448'?1:5);
+ else if(o?.rank===3&&annaExitIndex[o.id.slice(1)])changeRegion(annaExitIndex[o.id.slice(1)][0]);
  else if(o){
   selectItem(o.id,false);
-  if(siteFor(o)&&!outdoors(o)&&!o.deck)openInterior(o.id);
+  if(siteFor(o)&&!outdoors(o)&&!o.deck&&!isTrack(o.k))openInterior(o.id);
  }
  else{
   closePopup();
@@ -737,3 +732,56 @@ preview.onclick=e=>{
  constrain();frame();
 };
 preview.onkeydown=e=>{if(e.key==='Enter')resetCamera()};
+
+// Map symbols stay on their drawing coordinates. A separate label can sit
+// beside a roof, a portal or a switch without concealing the feature itself.
+function sectionLabels(){
+ const sheet=annaGrid[region],nodes=[];
+ for(const a of [...sheet.exits,...sheet.points]){
+  const o=get(a.key),[u,v]=screen(o.x,o.y);
+  if(u<0-overscan||v<0-overscan||u>w+overscan||v>h+overscan)continue;
+  const r=clamp(z*(a.to?46:69),10,34);
+  nodes.push({a,o,u,v,r});
+  occupied.push([u,v,2*r,2*r]);
+  hits.push([u,v,r+1,r+1,o]);
+ }
+ if(!namesOn)return;
+ const fs=clamp(10.7+z*4,11,15);
+ font(fs);
+ for(const {a,o,u,v,r} of nodes){
+  const txt=label(o),exit=!!a.to,tw=ctx.measureText(txt).width;
+  let bw=Math.min(215,tw+31),bh=fs+10;
+  const side=u>w/2?1:-1;
+  let tag;
+  for(const compact of [false,true]){
+   if(compact)bw=bh;
+   for(const gap of [3,14,26]){
+    const dy=r+gap+bh/2,dx=r+gap+bw/2;
+    const offsets=[[0,dy],[0,-dy],[dx*side,0],[-dx*side,0]];
+    for(const sy of [1,-1])for(const sx of [side,-side])offsets.push([sx*bw*.4,sy*dy],[sx*dx,sy*dy*.8]);
+    for(const [x,y] of offsets){
+     const tx=u+x,ty=v+y;
+     if(tx-bw/2<4-overscan||tx+bw/2>w+overscan-4||ty-bh/2<4-overscan||ty+bh/2>h+overscan-4||!fits(tx,ty,bw,bh))continue;
+     tag={tx,ty,compact};break;
+    }
+    if(tag)break;
+   }
+   if(tag)break;
+  }
+  if(!tag)continue;
+  const {tx,ty,compact}=tag;
+  const ink=exit?'#122831':'#f4fcf6',accent=exit?'#ffd097':a.icon==='water'?'#86def7':'#98ebd3';
+  const dx=tx-u,dy=ty-v,dist=Math.hypot(dx,dy),off=Math.min(r*.75,dist);
+  const reach=Math.min((bw/2)/Math.abs(dx),(bh/2)/Math.abs(dy));
+  ctx.beginPath();ctx.moveTo(u+dx*off/dist,v+dy*off/dist);ctx.lineTo(tx-dx*reach,ty-dy*reach);
+  ctx.strokeStyle=day?'#22454e':'#c3dcd9';ctx.lineWidth=1;ctx.stroke();
+  box(tx-bw/2,ty-bh/2,bw,bh,7,exit?'#f0aa68':'#0b242ee6',exit?'#ffe0b5':'#598386');
+  const ix=compact?tx:tx-bw/2+12;
+  if(exit)words('↗',ix,ty+.6,ink,null,14);
+  else{
+   ctx.save();ctx.translate(ix,ty);ctx.scale(.82,.82);line(illustrations[a.icon],accent,1.6);ctx.restore();
+  }
+  if(!compact)words(txt,tx+8,ty+.5,ink,null,bw-28);
+  occupied.push([tx,ty,bw,bh]);hits.push([tx,ty,bw/2+1,bh/2+1,o]);
+ }
+}

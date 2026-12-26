@@ -8,17 +8,21 @@ const exitIndex={
  416:[17],417:[25],638:[18],639:[16],636:[15],652:[17,18],635:[15],
  651:[16,18],412:[17,16],634:[15],431:[4],432:[12],642:[3],433:[5],
  653:[3],447:[4],434:[14],643:[5],637:[15],649:[9],747:[6],748:[23],
- 626:[19],628:[6]
+ 626:[19],628:[6],...annaExitIndex
 };
 const specialExits={...exitIndex,114:[11],134:[3],21:[17,16],234:[5]};
 const exitsTo=(from,to)=>byRegion[from].filter(p=>p.kind==='place'&&exitIndex[p.id.slice(1)]?.includes(to));
 // World-map connections are schematic. Bends separate nearby lines without
 // moving the exits or creating a new junction where two lines cross.
+const worldEnd=p=>annaProjected[p.id]||[p.x,p.y];
 const worldPassages=(()=>{
  const bends={'18-15-0':-.65,'22-5-2':-.75,'7-13-2':.60};
  const pairs={'7-13-2':[439,442],'7-13-0':[441,645]};
  function link(start,end,kind,bend,oneWay=false){
-  const {x,y}=start,{x:u,y:v}=end;
+  const [x,y]=worldEnd(start),[u,v]=worldEnd(end);
+  if(kind===3)return {start,end,kind,oneWay,control:[29550,4400],
+    d:'M'+x+' '+y+' C30300 9010 29050 6850 30080 4470 S32200 1370 '+u+' '+v};
+  if(annaGrid[start.k])bend=0;
   const control=[(x+u)/2-(v-y)*bend,(y+v)/2+(u-x)*bend];
   return {start,end,kind,oneWay,control,d:`M${x} ${y} Q${control[0]} ${control[1]} ${u} ${v}`};
  }
@@ -63,6 +67,13 @@ const travelNotes={
 };
 const threeWay=['Общая пещера с тремя выходами. Возьмите свет и отмечайте пройденные развилки. Третий выход ведёт в другой район Дальней территории.','A shared cave with three exits. Carry a light and mark forks as you pass. The third exit leads to another Far Territory region.'];
 for(const k of ['16-17','16-18','17-18'])travelNotes[k]=threeWay;
+for(const [a,b,kind] of A.edges){
+ if(!isTrack(a)&&!isTrack(b))continue;
+ travelNotes[[Math.min(a,b),Math.max(a,b)].join('-')]=kind===4?
+  ['Переход по тросу у водопадов и мосткам. Поезд идёт через участок 4.','Use the rope near the waterfalls and the walkways. Trains go via Section 4.']:
+  a===29&&b===31?['Путь к укрытию поезда проходит через развилку на участке 4.','The branch at Section 4 leads to the train shelter.']:
+  ['Железнодорожный переход. Проверьте стрелки и ворота перед отправлением.','Rail connection. Check switches and gates before leaving.'];
+}
 function passTip(a,b){return travelNotes[[Math.min(a,b),Math.max(a,b)].join('-')]?.[lang]||''}
 function exitNotes(a,b){
  return note(passTip(a,b))+exitsTo(a,b).map((o,i,all)=>btn('select:'+o.id,'target',t('Показать выход','Locate exit')+(all.length>1?' '+(i+1):''),'link')).join('');

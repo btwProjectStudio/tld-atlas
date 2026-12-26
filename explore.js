@@ -123,7 +123,7 @@ const variants={165:46,166:46,372:102};
 const buildings=/\b(office|forestry lookout|house|cabin|cabins|residence|garage|lodge|store|shed|workshop|control tower|weather station|church|dam|warehouse|warehouses|hut|huts|prepper cache|hangar|trailer|trailers|bunkhouse|bunkhouses|barn|barns|lighthouse|terminal|farmhouse|basement|power plant|cottage|bunker|depot|train station|bank|credit union|shelter|homestead)\b/i;
 const under=p=>!!p&&(['l401','l403','l411','l412','l413','l414','l415','l651','l652','l747','l748'].includes(p.id)||[11,12,13,18].includes(p.j)||p.kind==='place'&&p.rank!==3&&/\b(cave|caves|mine|tunnels?|cavern|coalmine)\b/i.test(p.name[1])&&!/mine road|to the mine|entrance to the mine/i.test(p.name[1]));
 const outdoors=p=>['l124','l187','l198','l437','l661'].includes(p?.id);
-const siteFor=p=>!!p&&(under(p)||p.id==='l152'||!!profiles[p.id]||[14,15,17,19].includes(p.j)||(p.kind==='place'&&p.rank!==3&&p.show&&buildings.test(p.name[1])&&!/destroyed|derelict|by the |^to |key required|washed out|inside guard|footpath|gate|old schoolhouse|exit|entrance|code/i.test(p.name[1])));
+const siteFor=p=>!!p&&!isTrack(p.k)&&(under(p)||p.id==='l152'||!!profiles[p.id]||[14,15,17,19].includes(p.j)||(p.kind==='place'&&p.rank!==3&&p.show&&buildings.test(p.name[1])&&!/destroyed|derelict|by the |^to |key required|washed out|inside guard|footpath|gate|old schoolhouse|exit|entrance|code/i.test(p.name[1])));
 const sites=Object.fromEntries(K.map(k=>[k,byRegion[k].filter(siteFor).sort((a,b)=>(!!profiles[b.id])-(!!profiles[a.id])||!!a.j-!!b.j)]));
 const sitesButton=()=>btn('buildings',null,glyph(14,17)+t('Здания и пещеры','Sites & caves'),'float');
 function siteBadges(p){

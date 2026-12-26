@@ -22,6 +22,12 @@ function roundedSurvey(s,scale=0.28){
 function buildSurvey(){
  const rows={};
  for(const k of K){
+  if(k>=26){
+   rows[k]=annaLayer(k);
+   shell[k]=rows[k][0];tinyAreas[k]=rows[k].slice(0,2);
+   ridgesByRegion[k]=[null,null,null,null];
+   continue;
+  }
   const [,,width,height]=A.boxes[k];
   const [base,lake,shelf,high,deep,cliff]=landforms[k];
   const major=d=>d.split('M').filter(t=>t.length>140).map(t=>'M'+t).join('');

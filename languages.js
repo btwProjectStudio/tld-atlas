@@ -1990,6 +1990,7 @@ const atlasES={
 function intoES(text){
  if(!text)return text;
  if(Object.hasOwn(atlasES,text))return atlasES[text];
+ if(text.includes(' (DLC). '))return text.split(' (DLC). ').map(intoES).join(' (DLC). ');
  if(text.startsWith('Recipe · '))return 'Receta · '+intoES(text.slice(9));
  if(text.startsWith('Wax cylinder #'))return text.replace('Wax cylinder #','Cilindro de cera n.º ');
  return text;

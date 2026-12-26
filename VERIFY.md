@@ -2,12 +2,12 @@
 
 [English](#en) · [Русский](#ru) · [Español](#es) · [GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/download/v2.0.0-beta/BPS-Maps-v2.0.0-beta-RU-EN-ES.zip)
 
-**BPS-Maps-v2.0.0-beta-RU-EN-ES.zip** · 17 469 667 bytes
+**BPS-Maps-v2.0.0-beta-RU-EN-ES.zip** · 17 469 680 bytes
 
 ## SHA-256
 
 ```text
-3565da395a695cd3f68debb3a500e8121e81073247a02c6b1c9bb7f6fb215dbf
+786b0db91694949e8e5f3d81b5d7f34be94fc07051740bcb2d25c82bf336b252
 ```
 
 <a name="en"></a>

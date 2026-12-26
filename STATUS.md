@@ -2,7 +2,7 @@
 
 [English](#en) · [Русский](#ru) · [Español](#es) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta)
 
-[Web · 8dbdeefc](https://github.com/btwProjectStudio/tld-atlas/tree/8dbdeefc54fb029b3719eca076695a946fb4f4fb) · Build `7524740aa8adedbe` · [SHA-256](VERIFY.md) · 27.12.2026
+[Web · fe3bc4ae](https://github.com/btwProjectStudio/tld-atlas/tree/fe3bc4aedff6ec23e07e65f53d4c49d0e49c1c3a) · Build `a79e1e8967bc673b` · [SHA-256](VERIFY.md) · 27.12.2026
 
 <a name="en"></a>
 

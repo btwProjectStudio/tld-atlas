@@ -10,15 +10,19 @@
 
 The beta's place index and coordinates came from [the regional maps in the original guide, with author credits](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). This edition still uses the beta data for pins and generalized land and water contours. The background, symbols and landscape drawings are BPS Maps schematics. Relief is illustrative. Building and vegetation symbols do not indicate measured footprints. Independent in-game verification and a review of permissions remain open. [BPS Maps terms](LICENSE) apply only to original contributions.
 
-### Ориентиры и рельеф · r26
+### Ориентиры и рельеф · r27
 
-На обзорной карте ПК подписи островов, Дальнего края и океана расставлены редакцией атласа. Названия и связь регионов проверялись по описаниям [Дальнего края](https://www.thelongdark.com/expansion/) и [острова Анна](https://www.thelongdark.com/iron-road/). Штриховка показывает скалы в пределах имеющихся контуров. Данных о высоте и проходимости склонов нет. Номера на местном маршруте обозначают порядок ориентиров. На отдельной схеме острова Анна рельсы и переход по тросу обозначены разными линиями.
+Подписи островов, Дальнего края и океана на карте мира расставлены редакцией атласа. Названия и связь регионов проверялись по описаниям [Дальнего края](https://www.thelongdark.com/expansion/) и [острова Анна](https://www.thelongdark.com/iron-road/). Карта Анны показывает порт, шесть участков, рельсы и трос. Берег и границы участков условны. У порта есть собственная подробная карта.
 
-У Хижины зверолова теперь одна отметка на месте общего ориентира двух маршрутов. Сведения из прежней карточки доступны отдельно для сохранения записей игрока. Содержимое здания привязано к этой отметке условно.
+На региональных картах вода показана по имеющимся контурам без прямых соединений между ними. Дороги и рельсы уточнены по контурам скал. Если для продолжения дороги недостаточно данных, оставлен разрыв. У 11 мостов и эстакад значки стоят в центре нарисованного пролёта. Это привязки к схеме. Высоты, точная линия дорог и проходимость в игре требуют проверки. Маршруты доступны только между регионами и участками Анны.
 
-The desktop overview labels for the two islands, Far Territory and the ocean are editorial. See the [expansion](https://www.thelongdark.com/expansion/) and [Iron Road](https://www.thelongdark.com/iron-road/) descriptions for the territories and connections. Hatching uses the existing rock outlines. Elevations and slope traversability remain unknown. Local route numbers indicate landmark order. The separate Anna Island diagram distinguishes rail links from the rope crossing.
+У Хижины зверолова одна отметка. Прежняя карточка доступна отдельно для сохранения записей игрока. Содержимое здания привязано к этой отметке условно.
 
-Trapper’s Homestead has one marker at the shared landmark of two routes. Old personal entries remain accessible through a separate record. Indoor equipment uses a schematic building position.
+The world captions are editorial. See the [expansion](https://www.thelongdark.com/expansion/) and [Iron Road](https://www.thelongdark.com/iron-road/) descriptions for the territories and connections. The Anna Island map shows the port, six sections, tracks and the rope link. Shoreline and section boundaries are schematic. The port retains its own detailed map.
+
+Water follows existing outlines without straight joins between contours. Road and rail alignments take mapped cliffs into account. Road gaps indicate uncertain alignments. Eleven bridge and trestle symbols sit at the centre of their drawn spans. Elevation, exact alignments and passage conditions still require checks in the game. Routes are available between regions and between Anna Island sections only.
+
+Trapper’s Homestead has one marker. The previous record remains accessible for existing journal entries. Indoor equipment uses a schematic building position.
 
 ## Метки в зданиях · Indoor pins
 
@@ -56,7 +60,7 @@ The pack rotation percentage describes a roll for an eligible pack, never a poin
 
 ## Navigation
 
-The graph distinguishes directions and entrances. Local walking lines show the order of landmarks. Intermediate vertices, the top-down inspection diagrams, relative floor layouts, port access points and the six rail sections are schematic. Game collisions, doors, rope state, weather, weak ice and narrative progress need to be checked in play. The game does not feed its camera or saves into the atlas. Geographic north in the app is the top of each unrotated sheet.
+The graph distinguishes directions and entrances. Routing connects regions and Anna Island sections. Intermediate vertices, the top-down inspection diagrams, relative floor layouts, port access points and the six rail sections are schematic. Game collisions, doors, rope state, weather, weak ice and narrative progress need to be checked in play. The game does not feed its camera or saves into the atlas. Geographic north in the app is the top of each unrotated sheet.
 
 - https://steamdb.info/patchnotes/27218006/
 - https://www.reddit.com/r/thelongdark/comments/1yhj4zl/has_the_recent_update_lowered_the_resource/

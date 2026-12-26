@@ -83,17 +83,17 @@ function requestCrop(job){
  if(painting)return true;
  try{
   if(!painter){
-   const code=[path,fill,line,circle,font,words,forest,paintLand,roundedSurvey,buildSurvey,
+   const code=[path,fill,line,circle,font,words,forest,paintLand,paintInfrastructure,roundedSurvey,buildSurvey,
     shadeCliffs,rng,mountain,coastline,paintOcean,relief,settlement,inFrame,overland,terrainSurface].join('\n');
    const defs=`'use strict';
-let ctx,w,h,cx,cy,z,day,lang,small,terrain,landforms,survey,K,A,byRegion;
+let ctx,w,h,cx,cy,z,day,lang,small,terrain,landforms,infrastructure,K,A,byRegion;
 const clamp=${clamp},mobile=()=>small,t=(a,b)=>lang?b:a;
 const viewSize=()=>[w,h],surface=(a,b)=>new OffscreenCanvas(Math.ceil(a),Math.ceil(b));
 const geom=new Map(),woods={},ridgesByRegion={},shell={},tinyAreas={},topo={},hamlets={};
 const coast=coastline();
 self.onmessage=({data})=>{
  if(data.init){
-  ({landforms,survey,K,A,byRegion}=data);terrain=buildSurvey();return;
+  ({landforms,infrastructure,K,A,byRegion}=data);terrain=buildSurvey();return;
  }
  const {x,y,a,b,resolution,world,k,raster}=data;
  ({day,lang,small}=data);
@@ -124,7 +124,7 @@ self.onmessage=({data})=>{
     if(!moving)frame();
    };
    const points=Object.fromEntries(K.map(k=>[k,byRegion[k].map(({x,y,id,j})=>({x,y,id,j}))]));
-   painter.postMessage({init:true,K,A:{boxes:A.boxes,hits:A.hits},byRegion:points,landforms,survey});
+   painter.postMessage({init:true,K,A:{boxes:A.boxes,hits:A.hits},byRegion:points,landforms,infrastructure});
   }
   painting=true;painterTimer=setTimeout(stopPainter,6000);
   painter.postMessage(job);return true;
@@ -203,7 +203,7 @@ function landscape(){
  graticule();
 }
 function mini(){
- const hide=!!footpath||mode==='world'||mobile()||w<650||h<645;
+ const hide=onAnna()||mode==='world'||mobile()||w<650||h<645;
  if(preview.hidden!==hide)preview.hidden=hide;
  if(preview.hidden)return;
  const m=preview.getContext('2d'),[x,y,a,b]=targetBox(),s=Math.min(298/a,182/b),x0=160-a*s/2,y0=101-b*s/2;
@@ -215,7 +215,10 @@ function mini(){
   for(let i=0;i<2;i++)if(src[i]){brush.fillStyle=i?'#3e94a6':'#517469';brush.fill(src[i],'evenodd')}
   const cliff=ridgesByRegion[region][3];
   if(cliff){brush.fillStyle='#31464e';brush.fill(cliff,'evenodd')}
-  for(let i=2;i<5;i++)if(src[i]){brush.strokeStyle=['','','#4ba9ac','#f9bd88','#dfede3'][i];brush.lineWidth=1.6/s;brush.stroke(src[i])}
+  brush.save();brush.clip(src[5],'evenodd');
+  brush.lineJoin='round';
+  for(let i=2;i<=3;i++)if(src[i]){brush.strokeStyle=i===2?'#f9bd88':'#b6cabe';brush.lineWidth=1.6/s;brush.stroke(src[i])}
+  brush.restore();
   miniLayer={region,c};
  }
  // Ignore changes smaller than one pixel of the 320 × 202 backing bitmap.

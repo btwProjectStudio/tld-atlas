@@ -52,7 +52,7 @@ function navigation(){
 }
 function northOffset(n){
  turns=0;
- storeAngle(mode==='world'?'world':region,clamp(n,-180,180));
+ storeAngle(mode==='world'?'world':onAnna()?'anna':region,clamp(n,-180,180));
  applyRotation();
 }
 function applyRotation(){
@@ -60,8 +60,7 @@ function applyRotation(){
  const ratio=z/fit;
  fit=baseScale();z=clamp(ratio*fit,.72*fit,mode==='world'?.45:5);
  position=null;constrain();toolbar();
- if(footpath&&autoTrail)fitWalk(!!selected);
- else if(selected)revealSelection();
+ if(selected)revealSelection();
  frame();
 }
 function pinCountText(n){
@@ -79,14 +78,95 @@ function labelOffset(radius,n,i){
 // Area names are typeset in screen pixels once the 22 interactive labels
 // have been placed. Anchors are typographic positions, not map pins.
 let areaNames=[];
+// Cartographic baselines in world units. The first two follow the open water
+// just outside the western and northern shore. Distances along the curve,
+// rather than the Bezier parameter, determine spacing and text orientation.
+function letteringPath(curves){
+ const result=[];
+ let [x,y]=curves[0],d=0;
+ result.push([x,y,d]);
+ for(let j=1;j<curves.length;j++){
+  const [a,b,c,e,u,v]=curves[j],sx=x,sy=y;
+  for(let i=1;i<=28;i++){
+   const k=i/28,r=1-k;
+   const nx=r*r*r*sx+3*r*r*k*a+3*r*k*k*c+k*k*k*u;
+   const ny=r*r*r*sy+3*r*r*k*b+3*r*k*k*e+k*k*k*v;
+   d+=Math.hypot(nx-x,ny-y);x=nx;y=ny;result.push([x,y,d]);
+  }
+ }
+ return {
+  length:d,
+  point(t){
+   t=clamp(t,0,d);
+   let lo=0,hi=result.length-1;
+   while(hi-lo>1){const mid=(lo+hi)>>1;if(result[mid][2]<t)lo=mid;else hi=mid}
+   const [x,y,p]=result[lo],[u,v,q]=result[hi],s=(t-p)/(q-p);
+   return screen(x+(u-x)*s,y+(v-y)*s);
+  }
+ };
+}
+const shores={
+ far:letteringPath([[180,5650],[1590,4400,3750,4290,5130,3210],[6260,2310,7100,1800,8410,1700]]),
+ island:letteringPath([[9320,2180],[11350,730,12810,2580,14760,1470],[16200,650,16700,-1320,19410,-1600]]),
+ ocean:letteringPath([[18550,14200],[21700,15750,26650,15200,30350,13650]])
+};
+function coastalName(key,phrase){
+ const text=phrase.toUpperCase(),sea=key==='ocean',far=key==='far';
+ const curve=shores[key],len=curve.length*z;
+ const or=orientation(),upright=or.c*(far?7900:10090)+or.s*(sea?600:3650)>=0;
+ const at=s=>curve.point((upright?s:len-s)/z);
+ const factor=clamp(Math.pow(z/.041,.66),.65,1.28);
+ const preferred=Math.round((sea?32:far?20:20)*factor);
+ const min=sea?17:13;
+ const ink=sea?(day?'#124d67':'#a0def4'):(day?'#103c43':'#d6f4ea');
+ const halo=day?'#d9f3edcf':'#0a2733df';
+ const glyphs=Array.from(text);
+ ctx.save();ctx.letterSpacing='0px';ctx.textAlign='center';ctx.textBaseline='middle';
+ for(let size=Math.max(min,preferred);size>=min;size-=1){
+  font(size, !sea);
+  const widths=glyphs.map(g=>g===' '?size*.55:ctx.measureText(g).width);
+  const core=widths.reduce((x,y)=>x+y,0);
+  const gap=Math.min(size*(sea?.60:far?.36:.225),(len*.966-core)/(glyphs.length-1));
+  if(gap<size*.062)continue;
+  const length=core+gap*(glyphs.length-1);
+  // Stay on the same shoreline even when a larger label wins priority.
+  for(const anchor of [.5,.36,.64,.20,.80]){
+   let s=(len-length)*anchor;
+   const chars=[];let x1=Infinity,x2=-Infinity,y1=Infinity,y2=-Infinity;
+   for(let i=0;i<glyphs.length;i++){
+    const g=glyphs[i],r=widths[i]*.5;
+    s+=r;
+    const [x,y]=at(s),[a,b]=at(s-8),[u,v]=at(s+8);
+    s+=r+gap;
+    if(g===' ')continue;
+    const angle=Math.atan2(v-b,u-a);
+    const ca=Math.abs(Math.cos(angle)),sa=Math.abs(Math.sin(angle));
+    const dx=r*ca+size*.49*sa+1.6,dy=size*.49*ca+r*sa+2;
+    if(x-dx<5||x+dx>w-5||y-dy<6||y+dy>h-6||!fits(x,y,dx*2,dy*2))break;
+    x1=Math.min(x1,x-dx);x2=Math.max(x2,x+dx);y1=Math.min(y1,y-dy);y2=Math.max(y2,y+dy);
+    chars.push({g,x,y,angle,dx,dy});
+   }
+   if(chars.length!==text.replaceAll(' ','').length)continue;
+   for(const {g,x,y,angle,dx,dy} of chars){
+    ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+    ctx.strokeStyle=halo;ctx.lineWidth=sea?4:3.5;ctx.strokeText(g,0,0);
+    ctx.fillStyle=ink;ctx.fillText(g,0,0);ctx.restore();
+    occupied.push([x,y,dx*2,dy*2]);
+   }
+   if(!overscan)areaNames.push({key,text,x:(x1+x2)/2,y:(y1+y2)/2,bw:x2-x1,bh:y2-y1,size,chars});
+   ctx.restore();return;
+  }
+ }
+ ctx.restore();
+}
 function worldNames(crowded,placed){
  if(!overscan)areaNames=[];
  if(mobile()||crowded)return;
  const scale=clamp(w/1320,.79,1.15);
+ coastalName('far',t('Дальний край','Far Territory'));
+ coastalName('island',t('Остров Большого Медведя','Great Bear Island'));
+ coastalName('ocean',t('Тихий океан','Pacific Ocean'));
  const names=[
-  ['far',t('Дальний край','Far Territory'),5350,2420,18,0],
-  ['island',t('Остров Большого Медведя','Great Bear Island'),15500,240,19,0],
-  ['ocean',t('Тихий океан','Pacific Ocean'),24950,14300,19,1],
   ['anna',t('Остров Анна','Anna Island'),29750,5230,15,0]
  ];
  ctx.save();
@@ -122,6 +202,10 @@ function worldNames(crowded,placed){
    const fg=blue?(day?'#083e55':'#a6e2fc'):(day?'#0c393a':'#d2f3e7');
    const bg=day?'#e4f4e9':'#0b2630';
    words(text,x,y,fg,bg,bw);
+   if(x+bw/2+13<w&&fits(x+bw/2+6,y,12,bh)){
+    ctx.save();ctx.translate(x+bw/2+6,y);
+    line('M-3 -4L1 0L-3 4',bg,4);line('M-3 -4L1 0L-3 4',fg,1.8);ctx.restore();
+   }
    occupied.push([x,y,bw,bh]);
    if(!overscan)areaNames.push({key,text,x,y,bw,bh,size});
    break;

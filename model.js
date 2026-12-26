@@ -30,7 +30,7 @@ function anchorSymbol(id,j,anchor,site=null){
  p.indexXY=[p.x,p.y];p.x=target.x;p.y=target.y;
  if(site)p.fixtureSite=site;
 }
-// Trapper's Homestead is the landmark at the end of both local walks.
+// Trapper’s Homestead uses the main landmark rather than its equipment inset.
 // The second cabin caption was in an equipment callout on the old sheet.
 // Preserve its legacy journal key, but use one destination in both locales.
 {
@@ -167,7 +167,17 @@ const requestedLang=params.get('lang')||read('lang')||navigator.language;
 let lang=/^ru/i.test(requestedLang)?0:1;
 const t=(ru,en)=>lang?en:ru, nameOf=k=>A.names[k][lang], typeOf=j=>A.legend[j][lang];
 const idOf=slug=>K.find(n=>A.slugs[n]===slug);
-const linkedRegion=idOf(params.get('region'))||items.get(params.get('point'))?.k||items.get(params.get('site'))?.k;
+// The six track sheets have their own shareable names. No spatial index
+// entries are created from diagram geometry or inherited from Port Remnant.
+const annaSlug=n=>n?'anna-track-'+n:'anna-island';
+const requestedAnna=Array.from({length:7},(_,i)=>i).find(i=>annaSlug(i)===params.get('region'));
+let annaSheet=null;
+const onAnna=()=>annaSheet!==null&&mode==='detail'&&region===19;
+function leaveAnna(){
+ if(annaSheet===null)return;
+ annaSheet=null;annaPlan=null;clearAnnaHover();
+}
+const linkedRegion=(requestedAnna!==undefined?19:null)||idOf(params.get('region'))||items.get(params.get('point'))?.k||items.get(params.get('site'))?.k;
 let region=linkedRegion||idOf(read('region'))||3;
 // Remembering the last region never counts as selecting one on the world map.
 let mode=linkedRegion&&params.get('view')!=='world'?'detail':'world';
@@ -191,6 +201,7 @@ const visibleTypes=()=>types.filter(pinAllowed);
 let active=new Set((params.get('types')||'').split(',').map(Number).filter(x=>types.includes(x)&&pinAllowed(x)));
 if(params.get('pins')==='none'||active.size===visibleTypes().length)active.clear();
 function mapItems(k=region){
+ if(onAnna())return [];
  if(!active.size&&(!allPinsShown()||k!==region))return [];
  const checks=hideDone?done():null;
  return byRegion[k].filter(p=>p.j&&pinAllowed(p.j)&&(!active.size||active.has(p.j))&&!checks?.has(p.id));
@@ -202,17 +213,17 @@ function linkURL(includePoint=false){
   let url=new URL(location.href);
   url.hash='';url.search='';
   const q=url.searchParams;
-  q.set('region',A.slugs[region]);q.set('lang',t('ru','en'));
+  q.set('region',onAnna()?annaSlug(annaSheet):A.slugs[region]);q.set('lang',t('ru','en'));
+  if(onAnna()&&annaPlan&&page==='route')q.set('journey',[annaPlan.a,annaPlan.b,+annaPlan.climb].join('-'));
   q.set('view',mode);
   if(active.size&&active.size<visibleTypes().length)q.set('types',[...active].join(','));
   else q.set('pins','none');
   if(route.length)q.set('route',[route[0],route.at(-1)].map(k=>A.slugs[k]).join(','));
-  if(includePoint&&footpath&&mode!=='world')q.set('walk',String(footpath.index));
   if(includePoint&&$('dialog').open){
     const train=$('dialog').querySelector('[data-rail]');
     if(train){q.set('rail',train.dataset.rail);return url.href}
     if(viewing&&$('findSlot')){
-      q.set('region',A.slugs[viewing.k]);q.delete('view');q.set('site',viewing.id);
+      q.set('region',A.slugs[viewing.k]);q.delete('journey');q.delete('view');q.set('site',viewing.id);
       q.set('floor',String(floorIndex));q.set('point',viewing.id);
       if($('roomSlot')?.dataset.stop)q.set('stop',$('roomSlot').dataset.stop);
       return url.href;

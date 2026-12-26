@@ -433,11 +433,6 @@ body.day .railentry>svg:first-child,body.day .railkey span:first-child svg{filte
 
 #offset{display:grid;grid-template-columns:minmax(58px,1fr) max-content max-content;gap:8px}#offset input{width:100%;padding:10px;min-width:0}#offset .accent,#offset .secondary{width:auto;padding-inline:12px}
 
-.walkguide{padding:10px 12px;border-radius:12px;background:var(--ui);margin:9px 0}
-.walkguide p,#popup .walkguide p{font-size:13px;margin:0 0 7px;line-height:1.55}.walkguide .link{min-height:32px;padding:2px 0;justify-content:flex-start}
-.walkguide small{display:block;color:var(--muted);font-size:11px}.walkguide .segments{margin:0 0 10px}
-button.endwalk{position:absolute;left:18px;top:82px;padding:8px 11px;background:#102832;color:#7afce2}
-@media (max-width:800px){button.endwalk{top:auto;bottom:93px;left:10px}}
 
 .floor{margin:14px 0}.floor .split{margin-bottom:7px}.floor b{font-size:14px}.floor figcaption{font-size:12px;color:var(--muted);margin:7px 0}
 .plan{position:relative;background:radial-gradient(ellipse at center,#1d3645,#0b1922);aspect-ratio:340/216;border:1px solid #3c6063;border-radius:12px}
@@ -458,9 +453,6 @@ button.endwalk{position:absolute;left:18px;top:82px;padding:8px 11px;background:
 .intel strong{text-align:right;white-space:normal;overflow-wrap:anywhere;max-width:60%}
 
 
-.itinerary{display:flex;flex-wrap:wrap;gap:6px 12px;color:#b9d1db;font-size:12px;margin:6px 0 10px}
-.itinerary b{color:#10262d;background:#6af2d1;display:inline-block;width:17px;line-height:17px;text-align:center;border-radius:50%}
-.itinerary .here{color:#ffcb87}.itinerary .here b{background:#ffbc74}
 
 .rateGrid{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 .rateGrid th,.rateGrid td{padding:9px 5px;text-align:right;border-bottom:1px solid #ffffff16}
@@ -477,16 +469,13 @@ button.endwalk{position:absolute;left:18px;top:82px;padding:8px 11px;background:
 #vicinity canvas{display:block;width:100%;height:auto;border-radius:7px;touch-action:pan-y}
 #vicinity small{display:block;margin:10px 0}#vicinity small b{color:#ffbd6b}#vicinity .row>b{color:#89fcda}
 
-.segments.floors button,.walkguide .segments button{flex:1 1 auto;min-width:max-content;white-space:nowrap}
-.walkguide .segments{flex-wrap:wrap}
+.segments.floors button{flex:1 1 auto;min-width:max-content;white-space:nowrap}
 #vicinity summary{display:flex;align-items:center;gap:6px;min-height:44px;font-size:13px;font-weight:650;color:#85e6d2}
 #vicinity summary svg{display:inline-block;margin:0}#vicinity summary::after{content:"＋";margin-left:auto;font-size:16px}
 #vicinity[open] summary::after{content:"−"}
 @media(max-height:510px) and (orientation:landscape){#popup{max-height:calc(100% - 104px)}}
 
 @media(max-width:500px) and (max-height:640px){
- #popup:has(.walkguide){max-height:36%}
- #popup .itinerary{gap:4px 8px}#popup .walkguide{padding:9px}
 }
 
 .rail .rose{position:relative}
@@ -591,4 +580,29 @@ body.day .maptop .islandRail{color:#744911;background:#fff9de}
 @media(min-width:801px) and (max-width:1080px){
  .maptop .islandRail{padding:7px 9px;font-size:12px;gap:4px}
  body:not(.collapsed) .maptop .islandRail svg{display:none}
+}
+
+/* Anna Island, regional sheet and connections */
+.annaMap #coords{width:auto;font:600 11px/1.6 system-ui,Arial,sans-serif;letter-spacing:.15px}
+.annaMap .maptop .segments [data-a="rail:0"]{color:#8ce4ce}
+.annaMap .maptop .segments [data-a="rail:0"].active{background:#75e4c4;color:#0d2b37}
+.annaMap .maptop .segments [data-a="mode:world"]{border:0}
+.annaMap .annaKey{display:flex;align-items:center;gap:15px;padding:8px 14px;min-height:37px}
+.annaKey span{display:inline-flex;align-items:center;gap:7px;font-size:12px;white-space:nowrap}
+.annaKey svg{width:39px;height:17px}
+.annaKey span+span svg{color:#87f5dd}
+.annaMap .annaRow{padding-top:10px;padding-bottom:10px;min-height:55px}
+.annaRow em{font-weight:700;color:#ffca8a;background:#3d3830;border:1px solid #625043;border-radius:8px;font-size:14px}
+.annaRow>svg:first-child{color:#9fe0d3;width:27px}
+.annaRow b{font-size:13px;font-weight:650}
+.annaRow small{display:block;color:#9bbcbe;font-size:12px;margin-top:3px}
+.annaRow.current{color:var(--teal);background:#183c3e}
+.annaInfo .secondary,.annaIndex~.secondary{margin-top:14px}
+.annaGuide{margin-top:18px;border:1px solid #36515a;border-radius:10px;overflow:hidden;padding:0 12px}
+.annaGuide summary{font-weight:650;cursor:pointer;padding:14px 0;color:#83ebd2;font-size:13px}
+.annaGuide h4{font-size:13px;margin:12px 0 2px}
+.annaWays{margin:10px 0 12px}
+.annaWays button{font-size:12px;flex:1;padding:8px 4px;line-height:1.35}
+@media(min-width:801px) and (max-width:1130px){
+ .annaMap:not(.collapsed) #stamp{display:none}
 }

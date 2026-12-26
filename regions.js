@@ -56,12 +56,14 @@ const worldFocus=(()=>{
  function pick(x,y){
   const label=hit(x,y);
   if(label||mode!=='world')return label;
+  const anna=areaNames.find(q=>q.key==='anna');
+  if(anna&&Math.abs(anna.x-x)<=anna.bw/2&&Math.abs(anna.y-y)<=anna.bh/2)return {to:19,island:true};
   const [u,v]=pointAt(x,y);
   // Overlaps follow the same stacking order as overland().
   for(let i=K.length-1;i>=0;i--){
    const k=K[i],[a,b,c,d]=A.boxes[k],dx=u-a,dy=v-b;
    if(dx< -6||dy< -6||dx>c+6||dy>d+6)continue;
-   if(probe.isPointInPath(shape(k),dx,dy))return {to:k};
+   if(probe.isPointInPath(shape(k),dx,dy))return k===19&&!active.size&&!route.length?{to:k,island:true}:{to:k};
   }
   return null;
  }

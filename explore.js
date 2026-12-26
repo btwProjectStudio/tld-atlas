@@ -364,7 +364,7 @@ function showInterior(i=0,maintainPhotos=false){
  const attr=at<0?'':` data-stop="${esc(selectedStop)}"`;
  const scene=stops.length?`<div id="roomSlot"${attr}>${room(o,area,Math.max(0,at))}</div>`:'';
  const falls=o.id==='l620'&&area.key==='yard'?btn('select:l297','target',t('Широкий водопад на карте','Locate Broad Falls'),'link'):'';
- dialog(esc(label(o)),header+cabinArchive(o)+detail+photoCard(o)+scene+falls+linkedCards(o)+vicinityCard()+walkDetails(o)+siteLoot(o,spec)+'<div id="findSlot"></div>');
+ dialog(esc(label(o)),header+cabinArchive(o)+detail+photoCard(o)+scene+falls+linkedCards(o)+vicinityCard()+siteLoot(o,spec)+'<div id="findSlot"></div>');
  if(wide)$("dialog").classList.add("widePlan");
  enablePhotos(o);if(showPhotos&&$('photos'))$('photos').open=true;findForm();
  enableVicinity(o);

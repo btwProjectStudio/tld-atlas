@@ -1,8 +1,8 @@
 'use strict';
-const railMatch=q=>/железн|анна|анны|ремнант|участок|участка|путев|поезд|фулмар|anna|remnant|section|track|iron road|train|fulmar|cauldron/.test(q);
-const railSection=q=>Number(q.match(/(?:участок|участка|участке|section|track)\s*([1-6])(?: |$)/)?.[1]||0);
+const railMatch=q=>/железн|анна|анны|ж д участ|ветка пути|ремнант|участок|участка|путев|поезд|фулмар|anna|remnant|section|track|iron road|train|fulmar|cauldron/.test(q);
+const railSection=q=>Number(q.match(/(?:участок|участка|участке|ветка|ветка пути|section|track)\s*0?([1-6])(?: |$)/)?.[1]||0);
 const railTitle=()=>t('Остров Анна','Anna Island');
-const railButton=(i=0)=>row('rail:'+i,swatch(1),'<b>'+railTitle()+'</b><small>'+(i?trackLabel(i):t('Железная дорога · 6 участков','Iron Road · 6 track sections'))+'</small>',ico('next'),'railentry');
+const railButton=(i=0)=>row('rail:'+i,swatch(1),'<b>'+railTitle()+'</b><small>'+(i?trackLabel(i):t('Карта острова · 6 участков','Island map · 6 track sections'))+'</small>',ico('next'),'railentry');
 const trackLinks=[[1,5],[0,2],[1,3],[2,4],[3,5,6],[4,0,6],[4,5]];
 const ropeLink=(a,b)=>a+b===11;
 function trackInfo(n){

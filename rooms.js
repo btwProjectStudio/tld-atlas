@@ -159,7 +159,6 @@ async function copySite(){
  const url=new URL(location.protocol==='file:'?'https://btwprojectstudio.github.io/tld-atlas/':new URL('./',location.href));
  url.search=new URLSearchParams({region:A.slugs[viewing.k],lang:t('ru','en'),point:viewing.id,site:viewing.id,floor:String(floorIndex)});
  if($('roomSlot')?.dataset.stop)url.searchParams.set('stop',$('roomSlot').dataset.stop);
- if(footpath?.stops.includes(viewing))url.searchParams.set('walk',String(footpath.index));
  const button=document.querySelector('[data-a="site-copy"]');
  try{
   await navigator.clipboard.writeText(url.href);

@@ -8,6 +8,7 @@ const chips=(a,s,on)=>btn(a,null,s,on?'active':'',`aria-pressed="${on}"${a==='al
 const toolsTitle=()=>t('Фильтры','Filters');
 const area=()=>mode==='world'?(islandFocus?railTitle():t('Остров Большого Медведя','Great Bear Island')):nameOf(region);
 const sections=()=>[['map','map',t('Карта','Map')],['route','route',t('Маршрут','Route')],['book','book',t('Журнал','Journal')]];
+const feedbackControl=kind=>typeof mapFeedback==='undefined'?'':mapFeedback.button(kind);
 function header(){
  const buttonSet=sections().map(([tab,ic,str])=>btn('page:'+tab,ic,str,page===tab?'active':'')).join('');
  const status=offlineStatus();
@@ -16,6 +17,7 @@ function header(){
   ${levelButton()}
   ${btn('offline',status[0],`<span>${status[1]}</span>`,'cloud '+(offlineReady?'ready':''),`aria-label="${status[1]}"`)}
   ${flags()}
+  ${feedbackControl('bar')}
   ${tip('info','i',t('О карте','About this map'))}</div>`;
  $('mobile').innerHTML=btn('regions','layers',t('Регионы','Regions'),page==='regions'&&mobileOpen?'active':'')+
   btn('page:map','filter',toolsTitle(),page==='map'&&mobileOpen?'active':'')+
@@ -424,7 +426,7 @@ function fixtureLinks(p){
 function popup(){
  $('hover').hidden=true;
  const o=get(selected),starred=run().stars.includes(o.id),checked=run().done.includes(o.id);
- $('popup').innerHTML=`<div class="split"><small>${nameOf(o.k)} · ${coords(o)}</small>${tip('dismiss','close',t('Закрыть','Close'))}</div>
+ $('popup').innerHTML=`<div class="split"><small>${nameOf(o.k)} · ${coords(o)}</small>${feedbackControl('compact')}${tip('dismiss','close',t('Закрыть','Close'))}</div>
  <h2>${objIcon(o)} ${esc(label(o))}</h2>
  ${isCustom(o)?`<p>${esc(o.body)}</p>`:o.fixtureSite?fixtureLinks(o):pointFacts(o)}
  ${siteFor(o)?btn('enter:'+o.id,'next',outdoors(o)?t('Мои фото и сведения','My photos and details'):under(o)?t('Осмотреть пещеру или тоннель','Explore cave or tunnel'):t('Осмотреть объект','Explore site'),'accent'):''}
@@ -446,6 +448,8 @@ function dialog(title,content){
  const d=$('dialog');d.classList.remove('widePlan');d.setAttribute('aria-labelledby','dialogHeading');
  d.innerHTML=`<div class="split dialogTitle"><h2 id="dialogHeading">${title}</h2>${tip('close','close',t('Закрыть','Close'))}</div><div class="body">${content}</div>`;
  d.querySelector('.dialogTitle').addEventListener('wheel',forwardWheel,{passive:false});
+ if(d.querySelector('#findSlot'))d.querySelector('.dialogTitle button').insertAdjacentHTML('beforebegin',feedbackControl('compact'));
+ d.querySelector('.calling')?.insertAdjacentHTML('afterend',feedbackControl('inline'));
  const warning=d.querySelector('.spoilerNotice');
  if(warning){warning.id='spoilerExplanation';d.setAttribute('aria-describedby',warning.id)}
  else d.removeAttribute('aria-describedby');

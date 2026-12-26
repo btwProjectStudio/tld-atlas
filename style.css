@@ -583,3 +583,31 @@ body.day .maptop .islandRail{color:#744911;background:#fff9de}
 .annaGuide summary{cursor:pointer;font-size:14px;font-weight:650}
 .annaGuide[open] summary{margin-bottom:14px}
 .annaGuide b{font-size:13px}
+
+/* Feedback stays reachable while viewing a pin or an interior. */
+.feedbackBtn {flex:none;gap:7px;min-height:36px;color:var(--teal)}
+.feedbackBtn span {display:none}
+.feedbackBtn svg,#feedbackTitle svg {color:var(--teal)}
+.feedbackBtn.inline {width:100%;margin:12px 0 0;background:#16383c;border:1px solid #29605e;min-height:42px}
+.feedbackBtn.inline span {display:inline}
+.feedbackBtn.compact {padding:8px;margin-left:auto}
+#mapFeedback {width:min(434px,94vw);max-height:88dvh}
+#mapFeedback .dialogTitle {padding:12px 14px 12px 21px}
+#mapFeedback .dialogTitle button {min-width:40px;min-height:40px}
+#mapFeedback .body {padding-top:18px;line-height:1.55}
+#mapFeedback .feedbackPlace {display:flex;align-items:flex-start;gap:11px;background:var(--dark);padding:14px;border:1px solid #34525c;border-radius:11px;margin:16px 0 12px;cursor:pointer;font-weight:650}
+#mapFeedback input {width:18px;height:18px;flex:none;padding:0;margin:2px 0 0;accent-color:var(--teal);cursor:pointer}
+#mapFeedback input:focus-visible {outline:2px solid var(--teal);outline-offset:3px}
+#feedbackLocation {display:block;overflow-wrap:anywhere;line-height:1.45;color:#bef5e4;margin-top:4px;font-size:13px}
+#mapFeedback input:not(:checked)+span small {color:var(--muted);text-decoration:line-through}
+#mapFeedback .feedbackPrivacy {color:#b6c8cf;font-size:13px}
+#mapFeedback .accent {display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;font-weight:750;border-radius:9px;text-decoration:none;margin-top:17px;font-size:15px}
+#mapFeedback .accent:hover {background:#94f5dc}
+#mapFeedback .accent:focus-visible {outline-color:var(--dark);outline-offset:-4px}
+#mapFeedback .feedbackHint {display:block;text-align:center;margin-top:10px;line-height:1.4}
+@media(min-width:1440px) and (min-height:511px){#head .feedbackBtn.bar span{display:inline}}
+@media(min-width:801px) and (max-width:1320px){#head .brand span,#head .actions .level span{display:none}#head .actions button{padding-inline:6px}}
+@media(min-width:801px) and (max-width:900px){#head nav button svg{display:none}}
+@media(max-width:410px){#head .brand img{display:none}#head .actions .feedbackBtn{padding-inline:6px}}
+@media(max-width:350px){#head .brand strong{font-size:15px}#head .actions button{min-width:30px}}
+@media(max-width:310px){#head .brand img{display:block}#head .brand strong{display:none}}

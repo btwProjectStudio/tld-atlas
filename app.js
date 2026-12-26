@@ -200,6 +200,7 @@ function action(raw,source,keyboard=false){
   }
   case 'theme':$('dialog').close();day=!day;save('palette',day?'day':'night');toolbar();return;
   case 'legend':legend();return;
+  case 'feedback':mapFeedback.open(source);return;
   case 'info':about();return;
   case 'timing':frameCheck.open();return;
   case 'timingStart':frameCheck.start();return;

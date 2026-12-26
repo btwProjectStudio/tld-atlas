@@ -4,9 +4,13 @@
 
 ## RU
 
-### Карта мира и остров Анна на ПК
+### Остров Анна на общей карте
 
-На карте мира выберите [«Остров Анна»](https://btwprojectstudio.github.io/tld-atlas/?region=anna-island&lang=ru&view=detail&pins=none). Нажмите на участок или найдите его по номеру. На [участке 5](https://btwprojectstudio.github.io/tld-atlas/?region=anna-track-5&lang=ru&view=detail&pins=none) нажмите «Маршрут отсюда». По рельсам путь к участку 6 проходит через 4. С вариантом «Можно по тросу» доступен прямой переход. Участки показаны условно. У [Порт-Ремнанта](https://btwprojectstudio.github.io/tld-atlas/?region=port-remnant&lang=ru&view=detail&pins=none) своя карта с метками.
+В [веб-версии для ПК](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=ru&view=world&pins=none) теперь 28 регионов и переходных зон. [Остров Анна](https://btwprojectstudio.github.io/tld-atlas/?region=anna-island&lang=ru&view=world&pins=none) объединяет [Порт-Ремнант](https://btwprojectstudio.github.io/tld-atlas/?region=port-remnant&lang=ru&view=detail&pins=none) и шесть участков пути. Нажмите на название острова, чтобы приблизить его. Выберите участок по контуру, подписи или через поиск. В порт можно вернуться с участков 1 и 5.
+
+На [участке 4](https://btwprojectstudio.github.io/tld-atlas/?region=anna-track-4&lang=ru&view=detail&pins=none) найдите подъёмный мост и будку охраны. Кнопка «Названия» убирает подписи и оставляет рисунки. На [участке 5](https://btwprojectstudio.github.io/tld-atlas/?region=anna-track-5&lang=ru&view=detail&pins=none) откройте боковую панель и нажмите «Построить маршрут». Вариант «Без троса» ведёт на участок 6 через участок 4. Вариант «Можно по тросу» допускает прямой переход. Кнопка «Остров Анна» возвращает к семи областям острова. Esc открывает весь мир.
+
+Участки показаны схематически. 43 ориентира помогают узнать места по описаниям. Рельеф, положение объектов и расстояния требуют сверки в игре. Точки добычи по этим рисункам не рассчитаны.
 
 ### Дороги и вода
 
@@ -60,9 +64,13 @@
 
 ## EN
 
-### World map and Anna Island on desktop
+### Anna Island on the world map
 
-Select [Anna Island](https://btwprojectstudio.github.io/tld-atlas/?region=anna-island&lang=en&view=detail&pins=none) on the world map. Choose a section or search by number. In [Section 5](https://btwprojectstudio.github.io/tld-atlas/?region=anna-track-5&lang=en&view=detail&pins=none), choose Plan from here. The rail trip to Section 6 goes via Section 4. Allow rope adds a direct link. Boundaries are schematic. [Port Remnant](https://btwprojectstudio.github.io/tld-atlas/?region=port-remnant&lang=en&view=detail&pins=none) has a separate map with its own pins.
+The [desktop website](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=en&view=world&pins=none) now covers 28 regions and connecting zones. [Anna Island](https://btwprojectstudio.github.io/tld-atlas/?region=anna-island&lang=en&view=world&pins=none) includes [Port Remnant](https://btwprojectstudio.github.io/tld-atlas/?region=port-remnant&lang=en&view=detail&pins=none) and six track sections. Select the island title to zoom in. Click an outline or a label, or find a section by name. Sections 1 and 5 both connect to the port.
+
+On [Section 4](https://btwprojectstudio.github.io/tld-atlas/?region=anna-track-4&lang=en&view=detail&pins=none), look for the lift bridge and guard hut. Select Labels to see the drawings unobstructed. On [Section 5](https://btwprojectstudio.github.io/tld-atlas/?region=anna-track-5&lang=en&view=detail&pins=none), open the side panel and choose Plan a route. No rope takes you to Section 6 via Section 4. Allow rope enables a direct crossing. Select Anna Island for the seven areas together, or press Esc for the whole world.
+
+The six diagrams show 43 landmarks. Terrain, positions and distances still need in-game checks. No loot locations were inferred from these drawings.
 
 ### Roads and water
 

@@ -4,9 +4,21 @@
 
 ## RU
 
-**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=ru&view=world&pins=none) · [r27](https://github.com/btwProjectStudio/tld-atlas/commit/48084a63827c0cccf4ff36295362e4511393e4ef) · `24fe98bfbbe66a4c`**
+**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=ru&view=world&pins=none) · [r28](https://github.com/btwProjectStudio/tld-atlas/commit/4308f5ab1934fded2db1f2b1635c710c5c4078b3) · `50513c73ec7952ca`**
 
 [Условия использования](LICENSE) · [Инструкция](UPDATES.md#ru) · [Обратная связь](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Очередь](ROADMAP.md#ru) · [История до r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
+
+### Порт и шесть участков Анны на общей карте · r28
+
+[Открыть остров Анна](https://btwprojectstudio.github.io/tld-atlas/?region=anna-island&lang=ru&view=world&pins=none) · [Публикация Pages](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51951914606) · [Изменения с r27](https://github.com/btwProjectStudio/tld-atlas/compare/48084a63827c0cccf4ff36295362e4511393e4ef...4308f5ab1934fded2db1f2b1635c710c5c4078b3)
+
+- На общей карте 28 регионов и переходных зон. Порт-Ремнант сохранил подробную карту и 124 метки. Участки 1–6 получили собственные контуры, ссылки, поиск, мини-карты и 43 ориентира. Название приближает весь остров. Нажатие на территорию или подпись открывает нужный регион.
+- Добавлены семь железнодорожных связей и один переход по тросу. Маршрут 5 → 6 без троса проходит через 4. Закрытый мост на соседний остров не считается выходом. Линий маршрутов между метками внутри регионов нет.
+- В локальном Chromium проверены подписи и клики по 28 регионам, 14 выходов с участков и оба входа из порта, 784 пары регионов с тросом и без него, ссылки r27, журнал при обновлении, 6 790 состояний карточек, RU/EN и повороты 0°, 43° и 90°. Проверка 7 568 точек рельсов по контурам схемы не выявила пересечений воды или защитных зон скал. Геометрия в игре не измерялась.
+- На r27 и r28 при 0° и 43° на каждую серию из 96 синтетических событий перемещения мыши приходилось 12 обновлений координат и ноль полных перерисовок карты. Окно 1920×1080, графическое ускорение отключено. Реальные FPS и задержка устройств неизвестны.
+- Восстановление из частной копии BPS-Maps-web-r28.bundle и повторная сборка дали те же файлы сайта. Контрольная сумма внизу. Бета и руководство Steam остались прежними.
+
+**Что дальше.** Сверить в игре участки 4–6, затем порт и участки 1–3. До калибровки берег, рельеф, положение объектов и расстояния приблизительны. Ориентиры не задают места выпадения предметов. Новые места добычи, частоты появления, точные русла и планы помещений требуют собственных подтверждений.
 
 ### Дороги, вода и участки острова Анна на ПК · r27
 
@@ -130,9 +142,21 @@
 
 ## EN
 
-**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=en&view=world&pins=none) · [r27](https://github.com/btwProjectStudio/tld-atlas/commit/48084a63827c0cccf4ff36295362e4511393e4ef) · `24fe98bfbbe66a4c`**
+**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?region=mystery-lake&lang=en&view=world&pins=none) · [r28](https://github.com/btwProjectStudio/tld-atlas/commit/4308f5ab1934fded2db1f2b1635c710c5c4078b3) · `50513c73ec7952ca`**
 
 [Terms of use](LICENSE) · [Instructions](UPDATES.md#en) · [Feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Next steps](ROADMAP.md#en) · [History through r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
+
+### Port Remnant and six Anna Island sections on the world map · r28
+
+[Open Anna Island](https://btwprojectstudio.github.io/tld-atlas/?region=anna-island&lang=en&view=world&pins=none) · [Pages deployment](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51951914606) · [Changes since r27](https://github.com/btwProjectStudio/tld-atlas/compare/48084a63827c0cccf4ff36295362e4511393e4ef...4308f5ab1934fded2db1f2b1635c710c5c4078b3)
+
+- The desktop site now has 28 regions and connecting zones. Port Remnant retains its detail sheet and 124 pins. Sections 1–6 have their own boundaries, links, search entries, minimaps and 43 landmarks. Select the island title to zoom in or select a region by its label or terrain.
+- Seven railway links and one rope connection join the network. With the rope disabled the route from 5 to 6 goes through 4. The closed bridge to the next island is excluded. No paths between individual pins were added.
+- Local Chromium checks covered labels and terrain clicks for all 28 regions, 14 section exits, both entrances from the port, 784 ordered region pairs with and without rope, r27 links, journal migration, 6,790 card states, Russian and English, and rotation at 0°, 43° and 90°. At 7,568 samples along the schematic tracks the drawing showed no overlap with water or the rock buffers. In-game geometry was not measured.
+- On both r27 and r28, at 0° and 43°, each burst test of 96 synthetic pointer events produced 12 coordinate updates with no full map repaint. The viewport was 1920×1080 with GPU acceleration disabled. Real frame rates and physical input latency remain unmeasured.
+- The private BPS-Maps-web-r28.bundle snapshot was restored and rebuilt. The site files matched exactly. See the checksum below. The beta and Steam guide are unchanged.
+
+**Next steps.** Calibrate Sections 4–6, then the port and Sections 1–3 in the game. Shoreline, terrain, positions and distances are approximate. These landmarks do not determine loot locations. Loot, spawn rates, stream courses and interior layouts require independent verification.
 
 ### Desktop roads, water and Anna Island sections · r27
 
@@ -257,7 +281,7 @@ Archived measurements in the r19 CHECKS.md cover separate changes. On a 4× thro
 ## SHA-256
 
 ```text
-ec3e6056424e6a55cce19260b63fa875de9f960623df096e16f849a2920dadfc  BPS-Maps-web-r27.bundle
+1eb9dc61069e72310f49650b5a90c5f4a6ca47ca95e767b320a1ecb99efb6623  BPS-Maps-web-r28.bundle
 ```
 
-[r26 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/6b7c0542350ec91a2437e539b800f6879bff3ce9/STATUS.md#sha-256) · [r25 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/5b8d41d5504009524eb654f419c3acedad82dbc7/STATUS.md#sha-256) · [r24 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/1d94343bc207f4a388e236ee7e64dfa99107ac56/STATUS.md#sha-256) · [r23 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/993f2450854bbfa38bb8faef81880d884f0b02b6/STATUS.md#sha-256) · [r22 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a7cfce9e6e7e74f4fa0ffebc7b0a0b960472f5c4/STATUS.md#sha-256) · [r21 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a87fbf12e3da3177fd9ec733fbe34ea9e290946a/STATUS.md#sha-256)
+[r27 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/1e02bdfce7593a3ed8b76d15bc17cac32379108a/STATUS.md#sha-256) · [r26 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/6b7c0542350ec91a2437e539b800f6879bff3ce9/STATUS.md#sha-256) · [r25 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/5b8d41d5504009524eb654f419c3acedad82dbc7/STATUS.md#sha-256) · [r24 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/1d94343bc207f4a388e236ee7e64dfa99107ac56/STATUS.md#sha-256) · [r23 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/993f2450854bbfa38bb8faef81880d884f0b02b6/STATUS.md#sha-256) · [r22 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a7cfce9e6e7e74f4fa0ffebc7b0a0b960472f5c4/STATUS.md#sha-256) · [r21 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a87fbf12e3da3177fd9ec733fbe34ea9e290946a/STATUS.md#sha-256)

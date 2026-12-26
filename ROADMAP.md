@@ -16,7 +16,7 @@
 6. Для двух самых сложных режимов записать места находок молота с версией игры и сложностью. Возвращать метки по подтверждённым точкам, без автоматического переноса всего набора из других режимов.
 7. Проверить с игровыми замерами спорные места на дорогах. Начать с шахты Лэнгстон и Вечного водопада, Отрезанного перевала и моста у Елового водопада. Для каждого разрыва записать оба конца и повороты. По этим данным уточнить дороги, ручьи и обрывы. Маршруты между метками исключены.
 8. Сверить в игре 11 мостов и эстакад, оба берега и пригодность переходов. Проверить пересечения железной дороги с водой на Загадочном озере, в Одинокой топи, на Перевале странствий, в Порт-Ремнанте, Ущелье и на Дальней ж/д ветке. Отдельно проверить Вырубку, Домики у озера, Хижину зверолова и другие одноимённые постройки.
-9. Собрать собственные ориентиры порта, депо, разъездов и троса на острове Анна. Сверить берег и границы шести участков. Вносить предметы в эти области только с подтверждёнными координатами и сложностью. Сохранять существующие ссылки и записи игроков.
+9. На Анне уже есть шесть отдельных карт и 43 схематических ориентира. Сначала сверить в игре связку 5 → 6 и ветку 4 → 6, затем узлы у порта и участки 1–3. Для каждого участка записать версию игры, выходы, повороты, мосты, тоннели, воду и хотя бы три опорные точки, проверить четвёртую независимо. При недостатке данных сохранять пометку о схеме. Исправлять расположение с сохранением ссылок и записей журнала. Для добычи отдельно подтвердить сложность и место.
 
 ### Как собрать независимую карту
 
@@ -51,7 +51,7 @@ The [desktop website](https://btwprojectstudio.github.io/tld-atlas/?region=myste
 6. Collect hammer observations on the two hardest presets with game version and difficulty. Restore individual pins as they are verified without importing an entire easier preset.
 7. Survey road gaps around Langston Mine and the waterfall, Sundered Pass and Spruce Falls Bridge. Record both ends and bends in game to refine roads, water and cliffs. Pin-to-pin routing is out of scope.
 8. Verify 11 bridge and trestle spans, both banks and crossing conditions. Check rail and water overlaps in Mystery Lake, Forlorn Muskeg, Transfer Pass, Port Remnant, the Ravine and Far Range Branch Line. Check Clearcut, Lake Cabins, Trapper’s Homestead and buildings with duplicate names.
-9. Collect original reference points for the port, depots, junctions and rope on Anna Island. Calibrate the shoreline and six section boundaries. Require confirmed coordinates and difficulty before adding loot. Keep existing links and journal records intact.
+9. Anna Island now has six section sheets and 43 schematic landmarks. Verify 5 → 6 and 4 → 6 in the game first, then the port junctions and Sections 1–3. Record the game build, exits, bends, bridges, tunnels, water and at least three reference points per section. Use a fourth point as an independent check. Keep the schematic notice until supported, preserve links and journal records, and confirm location and difficulty separately for loot.
 
 ### Independent map options
 

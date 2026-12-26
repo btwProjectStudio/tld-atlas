@@ -16,7 +16,7 @@ const mapFeedback=(()=>{
  function context(){
   const url=new URL('https://btwprojectstudio.github.io/tld-atlas/');
   const q=url.searchParams;
-  q.set('lang',t('ru','en'));
+  q.set('lang',languageCode());
   const inSite=$('dialog').open&&$('findSlot')&&viewing&&items.has(viewing.id);
   const point=inSite?items.get(viewing.id):!$('popup').hidden?items.get(selected):null;
   const parts=['The Long Dark'];
@@ -31,11 +31,11 @@ const mapFeedback=(()=>{
      const zone=currentZone();
      q.set('site',point.id);
      q.set('floor',String(floorIndex));
-     if(zone.key!=='site'&&zones[zone.key])parts.push(zones[zone.key][lang]);
+     if(zone.key!=='site'&&zones[zone.key])parts.push(localized(zones[zone.key]));
      const stop=$('roomSlot')?.dataset.stop;
      if(stop&&stationList(point,zone).some(id=>String(id)===stop)){
       q.set('stop',stop);
-      if(inspection[stop])parts.push(inspection[stop][lang]);
+      if(inspection[stop])parts.push(localized(inspection[stop]));
      }
     }
    }

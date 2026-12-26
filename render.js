@@ -88,7 +88,7 @@ function requestCrop(job){
    const defs=`'use strict';
 let ctx,w,h,cx,cy,z,day,lang,small,terrain,landforms,infrastructure,civilPlates,channelBeds,annaGrid,K,A,byRegion,lakeGrove,regionalSheets;
 const spruceCache={};
-const clamp=${clamp},mobile=()=>small,t=(a,b)=>lang?b:a;
+const clamp=${clamp},mobile=()=>small,t=(a,b)=>lang===2?({"P A C I F I C   O C E A N":"O C É A N O   P A C Í F I C O","F A R   T E R R I T O R Y":"T E R R I T O R I O   L E J A N O","Anna Island":"Isla de Anna","Great Bear Island":"Isla del Gran Oso"}[b]||b):lang?b:a;
 const viewSize=()=>[w,h],surface=(a,b)=>new OffscreenCanvas(Math.ceil(a),Math.ceil(b));
 const geom=new Map(),woods={},ridgesByRegion={},shell={},tinyAreas={},topo={},hamlets={};
 const coast=coastline();

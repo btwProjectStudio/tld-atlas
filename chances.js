@@ -4,7 +4,7 @@ const density=[
 ];
 const animalName=()=>[t('Волки','Wolves'),t('Лесные волки','Timberwolves'),t('Медведи','Bears'),t('Лоси','Moose'),t('Олени','Deer'),t('Кролики','Rabbits'),t('Рыба','Fish'),t('Убыль со временем','Population decline'),t('Чутьё животных','Sense of smell')];
 function densityName(n){
- return lang?['None','Low','Medium','High','Very high'][n]:['Нет','Низкая','Средняя','Высокая','Очень высокая'][n];
+ return lang===2?['Nula','Baja','Media','Alta','Muy alta'][n]:lang?['None','Low','Medium','High','Very high'][n]:['Нет','Низкая','Средняя','Высокая','Очень высокая'][n];
 }
 function behavior(l){
  return [
@@ -39,13 +39,13 @@ function levels(returnTo=false){
  returnSite=returnTo;
  const l=run().level;
  dialog(t('Сложность','Difficulty'),note(t('Режим сохраняется для текущего прохождения. Выберите строку, чтобы сравнить добычу и животных.','The setting is saved per run. Pick a row to compare loot and wildlife.'))+
- experience.map((x,i)=>row('level:'+i,'<em>'+('I II III IV V'.split(' ')[i])+'</em>',`<b>${x[lang]}</b><small>${x[lang+2]}</small>`,l===i?ico('check'):'',l===i?'current':'')).join('')+
+ experience.map((x,i)=>row('level:'+i,'<em>'+('I II III IV V'.split(' ')[i])+'</em>',`<b>${localized(x)}</b><small>${localized(x,2)}</small>`,l===i?ico('check'):'',l===i?'current':'')).join('')+
  (returnTo?btn('returnfloor','back',label(viewing),'link'):'')+
  oddsButton(returnTo?'site':'')+insights(l)+commonChances(l)+regionalSurvey()+wildlife(l)+btn('close','check',t('Готово','Done'),'accent'));
 }
 function pointFacts(o){
  if(isTrack(o.k)&&o.rank!==3){
-  if(o.anchor)return (o.detail?note(o.detail[lang]):'')+
+  if(o.anchor)return (o.detail?note(localized(o.detail)):'')+
    note(t('Метка указывает на ориентир. Точная позиция в игре не измерена.','This pin uses a landmark. The exact in-game position is unmeasured.'))+
    btn('select:'+o.anchor,'target',esc(label(get(o.anchor))),'link');
   const symbol=annaPoint[o.id]?.art;

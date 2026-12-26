@@ -118,22 +118,23 @@ const atlasWords={
   "print.l654": "Lower Dam"
  }
 };
+atlasWords.es=Object.fromEntries(Object.entries(atlasWords.en).map(([id,en])=>[id,intoES(en)]));
 let plateLocale='';
-function atlasLocale(){return plateLocale||(lang?'en':'ru')}
+function atlasLocale(){return plateLocale||(languageCode())}
 function atlasLookup(id,locale){
  const table=atlasWords[locale],parent=atlasWords[locale.split('-')[0]];
  return table?.[id]||parent?.[id];
 }
 function atlasTerm(id,pair){
- if(!id||id[0]==='m')return pair[lang];
- return atlasLookup(id,atlasLocale())||atlasWords[lang?'en':'ru'][id]||pair[lang];
+ if(!id||id[0]==='m')return localized(pair);
+ return atlasLookup(id,atlasLocale())||atlasWords[languageCode()][id]||localized(pair);
 }
 function mapCaption(id,pair){
- const locale=atlasLocale(),base=lang?'en':'ru';
+ const locale=atlasLocale(),base=languageCode();
  const display=atlasLookup('print.'+id,locale)||atlasLookup(id,locale)||
-  atlasWords[base]['print.'+id]||atlasWords[base][id]||pair[lang];
+  atlasWords[base]['print.'+id]||atlasWords[base][id]||localized(pair);
  const out=pair.slice();
- if(display!==pair[lang].replaceAll('|',' '))out[lang]=display;
+ if(lang===2||display!==localized(pair).replaceAll('|',' '))out[lang===2?1:lang]=display;
  return out;
 }
 // Add alternative search terms without losing legacy deep links and aliases.

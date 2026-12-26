@@ -687,7 +687,7 @@ function headingBetween(o,u,v){
  return (Math.round(Math.atan2(u-o.x,o.y-v)*180/Math.PI)+720)%360;
 }
 function azimuth(angle){
- const dir=lang?['N','NE','E','SE','S','SW','W','NW']:['С','СВ','В','ЮВ','Ю','ЮЗ','З','СЗ'];
+ const dir=lang===2?['N','NE','E','SE','S','SO','O','NO']:lang?['N','NE','E','SE','S','SW','W','NW']:['С','СВ','В','ЮВ','Ю','ЮЗ','З','СЗ'];
  return angle===null?'':String(angle).padStart(3,'0')+'° '+dir[Math.round(angle/45)%8];
 }
 function bearingTo(p){

@@ -88,7 +88,7 @@ function specialRate(j,l){
  if(j===124)return t('С дополнением','With DLC');
  if(j===125&&l>=3)return t('Нет в обычной добыче','Outside standard loot');
  if(j===67||j===cougarHide)return t('Зависит от настроек пумы','Depends on cougar settings');
- if(sourceByItem.has(j))return sourceByItem.get(j)[lang];
+ if(sourceByItem.has(j))return localized(sourceByItem.get(j));
  return '';
 }
 const animals=new Set([61,62,63,64,65,66,67,107,108,114,...['Smallmouth bass','Lake whitefish','Rainbow trout','Coho salmon','Burbot','Goldeye','Red Irish lord','Rockfish','Crow','Aurora wolf','Aurora bear','Poisoned wolf'].map(gearId)]);
@@ -165,9 +165,9 @@ function myFloors(j,from){
    const [id,s]=key.split(':'),p=get(id),zone=+s,a=profiles[id]?.layout[zone];
    if(!siteFor(p))return '';
    const data=floorSamples(j,p,zone,index);
-   return `<details class="personalArea" ${from==='site'&&id===viewing?.id&&zone===floorIndex?'open':''}><summary>${esc(label(p))} · ${zones[a?.key||'site'][lang]} · ${nameOf(p.k)}</summary>
+   return `<details class="personalArea" ${from==='site'&&id===viewing?.id&&zone===floorIndex?'open':''}><summary>${esc(label(p))} · ${localized(zones[a?.key||'site'])} · ${nameOf(p.k)}</summary>
    <table class="rateGrid"><thead><tr><th>${t('Сложность','Mode')}</th><th>${t('Нашёл','Hits')}</th><th>%</th><th>${t('Интервал','Interval')}</th></tr></thead><tbody>
-   ${data.map(([h,n],l)=>`<tr class="${l===run().level?'isMode':''}"><td>${experience[l][lang]}</td><td>${n?h+'/'+n:'—'}</td><td>${n>=3?Math.round(100*h/n)+'%':'—'}</td><td>${Wilson(h,n)}</td></tr>`).join('')}</tbody></table>
+   ${data.map(([h,n],l)=>`<tr class="${l===run().level?'isMode':''}"><td>${localized(experience[l])}</td><td>${n?h+'/'+n:'—'}</td><td>${n>=3?Math.round(100*h/n)+'%':'—'}</td><td>${Wilson(h,n)}</td></tr>`).join('')}</tbody></table>
    ${btn('gearFloor:'+id+':'+zone+':'+j,'bag',t('Записать находку','Log this item'),'link')}</details>`;
   }).join('');
 }
@@ -277,9 +277,9 @@ function oddsCatalog(from,restore=false){
   if(lastGroup===group&&lastQuery===query)return;
   lastGroup=group;lastQuery=query;
   const keys=query.split(' ').filter(Boolean);
-  const hits=all.filter(j=>(group===0||group===1&&figures.has(j)||group===2&&animals.has(j)||group===3&&recorded.has(j))&&keys.every(word=>normalize((extNames[j]||A.legend[j]).join(' ')+' '+(typeIndex[j]||'')).includes(word)));
+  const hits=all.filter(j=>(group===0||group===1&&figures.has(j)||group===2&&animals.has(j)||group===3&&recorded.has(j))&&keys.every(word=>normalize(namesForSearch((extNames[j]||A.legend[j]))+' '+(typeIndex[j]||'')).includes(word)));
   const scope=group===3?note(t('Находки и проверки меток из всех прохождений на выбранной сложности, включая проверки без находок.','Finds and pin checks across all runs on this difficulty, including checks with no finds.')):'';
-  $('oddRows').innerHTML=title(experience[run().level][lang],hits.length)+scope+(group===1?note(t('Правила игры с числовыми значениями и ваши проверки на выбранной сложности.','Game rules with numeric values and your checks on this difficulty.')):'')+(!hits.length?note(t('Нет записей по этому фильтру.','No matching records.')):'')+hits.map(j=>row('compare:'+j+':'+from,oddsIcon(j),`<b>${lootName(j)}</b><small>${j in species&&level<4?t('Численность · ','Abundance · '):''}${factFor(j,level,k)}${j===19?t(' · полные',' · stocked'):''}</small>`,ico('next',16))).join('');
+  $('oddRows').innerHTML=title(localized(experience[run().level]),hits.length)+scope+(group===1?note(t('Правила игры с числовыми значениями и ваши проверки на выбранной сложности.','Game rules with numeric values and your checks on this difficulty.')):'')+(!hits.length?note(t('Нет записей по этому фильтру.','No matching records.')):'')+hits.map(j=>row('compare:'+j+':'+from,oddsIcon(j),`<b>${lootName(j)}</b><small>${j in species&&level<4?t('Численность · ','Abundance · '):''}${factFor(j,level,k)}${j===19?t(' · полные',' · stocked'):''}</small>`,ico('next',16))).join('');
  };
  const buttons=[...$('oddsGroups').children];
  buttons.forEach((b,i)=>b.onclick=()=>{
@@ -304,7 +304,7 @@ function pendingFloorFinds(j){
    if(rows.has(key)||complete.has(level+':'+key))continue;
    const p=get(f.site),layout=profiles[f.site]?.layout;
    if(!siteFor(p)||f.zone>=(layout?.length??1))continue;
-   const zone=zones[layout?.[f.zone]?.key||'site'][lang];
+   const zone=localized(zones[layout?.[f.zone]?.key||'site']);
    rows.set(key,row('gearFloor:'+key+':'+j,ico('bag',16),`<b>${esc(label(p))}</b><small>${nameOf(p.k)} · ${zone}</small>`,ico('next',16)));
   }
  }
@@ -319,10 +319,10 @@ function compareOdds(j,from){
  const source=scopeOf(from),focus=source?.j&&source.j!==j?null:source,k=source?.k||region;
  const point=from==='pin'&&get(selected)?.j===j?get(selected):null;
  const sites=[...new Set([...(gearStops[j]||[]).map(n=>'l'+n),...Object.keys(profiles).filter(id=>!get(id).aliasOf&&profiles[id].layout.some(z=>z.fixed.includes(j)))])];
- const status=experience.map((x,l)=>`<div class="split intel ${l===run().level?'isMode':''}"><b>${x[lang]}</b><strong>${factFor(j,l,k)}</strong></div>`).join('');
+ const status=experience.map((x,l)=>`<div class="split intel ${l===run().level?'isMode':''}"><b>${localized(x)}</b><strong>${factFor(j,l,k)}</strong></div>`).join('');
  const caption=j===88||j===89?t('Фиксированная находка в Золотой шахте. Это правило для указанного места в стандартном выживании.','Fixed find in Gold Mine. Applies to this location in standard Survival.'):j in species?t('Относительная численность в настройках выживания. Она не определяет, сколько животных окажется у знака.','Relative abundance in survival settings. Actual numbers at a pin vary.'):j===19?cacheNote(run().level):t('Стандартные режимы выживания. Если замеров нет, вероятность остаётся неизвестной.','Standard survival presets. Missing samples leave the probability unknown.');
  dialog(lootName(j),`<div class="oddsTop">${btn('catalog:'+from,'back',t('Все категории','All categories'),'link')}${point?btn('observe:'+point.id,'target',t('Моя проверка','My check'),'link'):from==='site'&&viewing?btn('returnfloor','map',t('К объекту','Back to site'),'link'):''}</div>`+
- siteComparison(focus,j)+note(caption)+status+(gearRules[j]?note(gearRules[j][lang]):'')+pendingFloorFinds(j)+recordsFor(j)+myFloors(j,from)+wildRoll(j,k)+animalEvidence(j)+(j===64?btn('compare:107','paw',lootName(107),'link'):'')+
+ siteComparison(focus,j)+note(caption)+status+(gearRules[j]?note(localized(gearRules[j])):'')+pendingFloorFinds(j)+recordsFor(j)+myFloors(j,from)+wildRoll(j,k)+animalEvidence(j)+(j===64?btn('compare:107','paw',lootName(107),'link'):'')+
  (sites.length?title(t('Объекты для осмотра','Sites to check'))+sites.map(id=>row((siteFor(get(id))?'enter:':'select:')+id,ico('target',15),`<b>${label(get(id))}</b><small>${nameOf(get(id).k)}</small>`,ico('next',15))).join(''):'')+
  (j<82&&allowed(j)?`<details><summary>${t('Метки на карте','Pins on map')}</summary>${surveyRows(j)}</details>`:''));
 }
@@ -352,7 +352,7 @@ function recordsFor(j){
  }
  return title(t('Мои проверки по местам','My checks by location'))+
  note(t('Успехи и проверки на одной сложности. Количество указано отдельно.','Positive checks over visits on each preset. Quantities are listed separately.'))+
- [...counts.values()].map(({p,l,hits,checks,sum})=>row('select:'+p.id,objIcon(p),`<b>${p.anchor?esc(label(p))+' · ':''}${nameOf(p.k)} · ${coords(p)}</b><small>${experience[l][lang]} · ${t('Всего','Total')} ${sum}</small>`,`<strong>${checks>=3?Math.round(hits*100/checks)+'% · ':''}${hits}/${checks}</strong>`,'rate')).join('');
+ [...counts.values()].map(({p,l,hits,checks,sum})=>row('select:'+p.id,objIcon(p),`<b>${p.anchor?esc(label(p))+' · ':''}${nameOf(p.k)} · ${coords(p)}</b><small>${localized(experience[l])} · ${t('Всего','Total')} ${sum}</small>`,`<strong>${checks>=3?Math.round(hits*100/checks)+'% · ':''}${hits}/${checks}</strong>`,'rate')).join('');
 }
 function tallyList(){
  const data=Object.entries(run().tallies).map(([key,n])=>[get(key.slice(2)),+key[0],n]);

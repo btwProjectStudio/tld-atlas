@@ -6,7 +6,7 @@ const experience=[
  ['Незваный гость','Interloper','Мало ресурсов, ограниченный набор инструментов','Low supplies, restricted tools'],
  ['Страдания','Misery','Мало ресурсов, дополнительные недуги','Low supplies, extra afflictions']
 ];
-const levelName=()=>experience[run().level][lang];
+const levelName=()=>localized(experience[run().level]);
 const levelButton=()=>btn('levels','mountain',`<span>${levelName()}</span>`,'level',`aria-label="${t('Сложность','Difficulty')} · ${levelName()}" title="${levelName()}"`);
 let optionList,siteReturn;
 let viewing=null, floorIndex=0,returnSite=false,selectedStop=null;
@@ -20,7 +20,7 @@ function chooseLevel(n){
 const extNames={
  82:['Спальник','Bedroll'],83:['Огниво','Firestriker'],84:['Ножовка','Hacksaw'],85:['Штормовой фонарь','Storm lantern'],86:['Лупа','Magnifying lens'],87:['Монтировка','Prybar'],88:['Технический рюкзак','Technical backpack'],89:['Альпинистские кошки','Crampons'],90:['Еда','Food'],91:['Питьевая вода','Potable water'],92:['Одежда','Clothing'],93:['Спички','Matches'],94:['Медикаменты','Medicine'],95:['Дрова','Firewood'],96:['Металлолом','Scrap metal'],97:['Ткань','Cloth'],98:['Керосин','Lamp fuel'],99:['Боеприпасы','Ammunition'],100:['Швейный набор','Sewing kit'],101:['Инструменты','Tools'],102:['Винтовка Барб','Barb’s rifle'],103:['Рецепт','Recipe card']
 };
-const lootName=j=>(extNames[j]||A.legend[j])[lang];
+const lootName=j=>localized(extNames[j]||A.legend[j]);
 const zones={
  entrance:['Верхняя ГЭС','Upper Dam'],spillway:['Нижняя ГЭС','Lower Dam'],lounge:['Комната отдыха','Break room'],main:['Внутри','Inside'],site:['Весь объект','Full site'],lower:['Первый этаж','Ground floor'],upper:['Второй этаж','Upstairs'],cellar:['Подвал','Basement'],forge:['Горн','Forge'],shop:['Мастерская','Workshop'],kitchen:['Кухня','Kitchen'],cabin:['Жилая зона','Living area'],office:['Кабинет','Office'],garage:['Гараж','Garage'],store:['Магазин','Shop'],hold:['Трюм','Hold'],deck:['Каюта','Cabin'],vault:['Хранилище','Vault'],mine:['Шахта','Mine'],bench:['Верстак','Workbench'],hall:['Зал','Hall'],yard:['Снаружи','Outside'],machine:['Машинный зал','Turbine hall'],locker:['Раздевалка','Locker room'],hangar:['Ангар','Hangar']
 };
@@ -214,7 +214,7 @@ function siteList(){
    if(tab===2&&!captures[p.id]?.length)return false;
    if(tab===3&&!samplePlans[p.id]&&!profiles[p.id]?.layout.some(z=>guideOf(p,z)))return false;
    if(!q)return true;
-   if(!siteTerms.has(p.id))siteTerms.set(p.id,normalize((p.terms||p.name.join(' '))+' '+regions[p.k]));
+   if(!siteTerms.has(p.id))siteTerms.set(p.id,normalize((p.terms||namesForSearch(p.name))+' '+regions[p.k]));
    return siteTerms.get(p.id).includes(q);
   });
   const here=find(named),away=find(q||tab?remote:remote.filter(p=>profiles[p.id]));
@@ -322,7 +322,7 @@ function guidance(p,zone){
 }
 function siteLoot(o,spec){
  const lv=run().level,n=+o.id.slice(1),rates=[];
- const add=(j,s)=>rates.push(row('compare:'+j+':site',oddsIcon(j),'<b>'+esc(j===103?recipeSites[n][lang]:lootName(j))+'</b>','<strong>'+s+'</strong>','rate'));
+ const add=(j,s)=>rates.push(row('compare:'+j+':site',oddsIcon(j),'<b>'+esc(j===103?localized(recipeSites[n]):lootName(j))+'</b>','<strong>'+s+'</strong>','rate'));
  const cache=cacheAt(o);
  if(cache)rates.push(`<div class="split intel"><b>${cacheNote(lv)}</b><strong>${lv<3?'≈ 33%':'0%'}</strong></div>`);
  for(const [j,ids] of Object.entries(gearStops))if(ids.includes(n)&&+j>=117)add(+j,lv>=3&&+j>=118&&+j<=123?'0%':t('Ориентир','Search area'));
@@ -341,7 +341,7 @@ function siteLoot(o,spec){
 
  out+=oddsButton('site')+neighborhood(o)+`<details><summary>${t('В регионе','Region')} · ${nameOf(o.k)}</summary>
  ${commonChances(lv)}
- ${note(experience[lv][lang+2]+'. '+behavior(lv))}
+ ${note(localized(experience[lv],2)+'. '+behavior(lv))}
  ${lv>=3?note(t('Обычные топоры, ножи, винтовки и револьверы · 0%','Standard hatchets, knives, rifles and revolvers · 0%')):''}
  ${note(t('Метки укрытий и входов','Shelter and entrance pins')+' · '+potential)}
  ${inspectionDirectory(o.k)}
@@ -358,7 +358,7 @@ function showInterior(i=0,maintainPhotos=false){
  const area=areas[floorIndex];
  const header=`<div class="insideTop">${btn('buildings','back',t('Все объекты','All sites'),'link')}${btn('site-level','mountain',levelName()+ico('down',14),'link')}</div>
  <div class="split"><small>${nameOf(o.k)}</small><div class="split">${tip('site-copy','share',t('Ссылка на зону','Link to area'),'link')}${btn('select:'+o.id,'target',t('На карту','Locate'),'link')}</div></div>`;
- const detail=(areas.length>1?`<div class="segments floors">${areas.map((a,n)=>chips('floor:'+n,zones[a.key][lang],floorIndex===n)).join('')}</div>`:'')+
+ const detail=(areas.length>1?`<div class="segments floors">${areas.map((a,n)=>chips('floor:'+n,localized(zones[a.key]),floorIndex===n)).join('')}</div>`:'')+
  (area.fixed.length?title(t('Оснащение','Facilities'))+`<div class="fixtures">${area.fixed.map(j=>`<span>${glyph(j,18)} ${typeOf(j)}</span>`).join('')}</div>`:'');
  // Rebuilding a card after a difficulty change should keep the selected fixture,
  // but checked state always comes from the current playthrough and difficulty.
@@ -374,7 +374,7 @@ function showInterior(i=0,maintainPhotos=false){
 }
 function findRow(f,j,full=false){
  const p=get(f.site),zone=profiles[f.site]?.layout[f.zone]?.key||'site';
- const sub=[full?nameOf(p.k)+' · '+label(p):'',zone==='site'?'':zones[zone][lang],f.level!==run().level?experience[f.level][lang]:''].filter(Boolean).join(' · ');
+ const sub=[full?nameOf(p.k)+' · '+label(p):'',zone==='site'?'':localized(zones[zone]),f.level!==run().level?localized(experience[f.level]):''].filter(Boolean).join(' · ');
  return `<div class="found">${btn((full?'findSite:':'findEdit:')+j,null,`<span>${esc(f.title)}<small>${esc(sub)}</small></span>`,'findTitle')}<div>${tip('changeQty:'+j+':-1','minus',t('Уменьшить','Decrease'),'secondary')}<strong>${f.qty}</strong>${tip('changeQty:'+j+':1','plus',t('Увеличить','Increase'),'secondary')}${tip('removeFind:'+j,'trash',t('Удалить','Delete'),'link')}</div></div>`;
 }
 function findList(){
@@ -414,7 +414,7 @@ function surveyReport(){
 }
 const gearSuggestions=[];
 function gearOptions(){
- return gearSuggestions[lang]??=[...new Set(gearByTitle.values())].map(lootName).sort((a,b)=>a.localeCompare(b,lang?'en':'ru')).map(v=>`<option value="${esc(v)}"></option>`).join('');
+ return gearSuggestions[lang]??=[...new Set(gearByTitle.values())].map(lootName).sort((a,b)=>a.localeCompare(b,languageCode())).map(v=>`<option value="${esc(v)}"></option>`).join('');
 }
 function findForm(index=-1){
  const box=$('findSlot');if(!box)return;
@@ -429,7 +429,7 @@ function findForm(index=-1){
  <label>${t('Шт.','Qty')}<input type="number" inputmode="numeric" name="qty" value="${edit?.qty||1}" min="1" max="9999" required></label>
  <button type="submit" class="accent">${ico(edit?'check':'plus',17)}${edit?t('Изменить','Update'):t('Добавить','Add')}</button></form>`+
  r.finds.map((f,i)=>here(f)?findRow(f,i):'').join('')+surveyReport()+
- (old.length?`<details><summary>${t('Старые отметки без количества','Legacy checks without quantities')}</summary>${old.map(([key,v])=>{const [lev,,,j]=key.split(':');return note(experience[lev][lang]+' · '+(extNames[j]||A.legend[j]||['Предмет','Item'])[lang]+' · '+(v?t('Найдено','Found'):t('Не найдено','Not found')))}).join('')}</details>`:'');
+ (old.length?`<details><summary>${t('Старые отметки без количества','Legacy checks without quantities')}</summary>${old.map(([key,v])=>{const [lev,,,j]=key.split(':');return note(localized(experience[lev])+' · '+localized(extNames[j]||A.legend[j]||['Предмет','Item'])+' · '+(v?t('Найдено','Found'):t('Не найдено','Not found')))}).join('')}</details>`:'');
  const form=$('finding');
  // Reuse a single list across floors. It is needed only for a manual entry.
  const field=form.elements.nameOfItem;

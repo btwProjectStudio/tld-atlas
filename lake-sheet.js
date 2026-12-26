@@ -195,7 +195,7 @@ function lakeLettering(k=3,rows=lakeType,preview=false){
   }
   const padX=roof?roof.a/2:2,padY=roof?roof.b/2:2;
   if(tx+padX<left||tx-padX>right||ty+padY<top||ty-padY>bottom)continue;
-  const raw=(k===3&&main?mapCaption(key,[ru,en]):[ru,en])[lang];
+  const raw=k===3&&main?mapCaption(key,[ru,en])[lang?1:0]:k!==3?(lang?en:ru):t(ru,en);
   if(!raw?.trim())continue;
   const forms=atlasCaptionPlan(raw,size,limit,locale);
   const edge=Math.min(u,sw-u,v,sh-v)*z;

@@ -93,10 +93,10 @@ function disablePhotoCard(card){
 function refreshPhotoCard(p,card){
  const zone=photoZone(),all=captures[p.id]?.length||0,here=zonePhotos(p.id,zone).length;
  card.querySelector('#photoCount').textContent=String(all);
- card.querySelector('#photoScope').textContent=zones[zone][lang]+' · '+(here||t('Фото пока нет','No photos yet'));
+ card.querySelector('#photoScope').textContent=localized(zones[zone])+' · '+(here||t('Фото пока нет','No photos yet'));
  card.querySelector('#otherPhotoZones').innerHTML=(profiles[p.id]?.layout||[]).map((a,i)=>{
   const count=zonePhotos(p.id,a.key).length;
-  return count&&zone!==a.key?btn('floor:'+i,null,zones[a.key][lang]+' · '+count,'secondary'):'';
+  return count&&zone!==a.key?btn('floor:'+i,null,localized(zones[a.key])+' · '+count,'secondary'):'';
  }).join('');
  card.querySelector('#photoAdd').disabled=photoBusy;
 }
@@ -140,7 +140,7 @@ async function showCapture(p,i){
  host.replaceChildren();
  if(!list.length)return;
  const n=clamp(i,0,list.length-1),key=list[n];
- const labelText=t('Фото','Photo')+' '+(n+1)+' / '+list.length+' · '+zones[zone][lang];
+ const labelText=t('Фото','Photo')+' '+(n+1)+' / '+list.length+' · '+localized(zones[zone]);
  host.innerHTML=`<div class="split">${list.length>1?btn('still:'+((n+list.length-1)%list.length),null,'‹','secondary','aria-label="'+t('Предыдущее фото','Previous photo')+'"'):''}
  <small aria-live="polite">${labelText}</small>
  ${list.length>1?btn('still:'+((n+1)%list.length),null,'›','secondary','aria-label="'+t('Следующее фото','Next photo')+'"'):''}</div>

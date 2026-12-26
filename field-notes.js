@@ -42,14 +42,14 @@ function fieldCard(o){
  const list=fieldAt(o.id).filter(q=>!active.size||active.has(q.j));
  if(!list.length)return '';
  return '<div class="fieldCard">'+title(t('Где искать','Where to look'),esc(levelName()))+list.map(q=>
-  row('fieldSpot:'+fieldRecords.indexOf(q),fieldIcon(q),'<b>'+esc(q.name[lang])+'</b><small>'+esc(q.detail[lang])+'</small>',ico(q.stop?'fit':'target',14),'fieldLine')
+  row('fieldSpot:'+fieldRecords.indexOf(q),fieldIcon(q),'<b>'+esc(localized(q.name))+'</b><small>'+esc(localized(q.detail))+'</small>',ico(q.stop?'fit':'target',14),'fieldLine')
  ).join('')+'</div>';
 }
 function showFieldBook(){
  if(region!==16||mode!=='detail'||mobile())return;
  const level=run().level;
  const list=fieldRecords.filter(q=>!q.levels||q.levels.includes(level));
- let html='<div class="presetGrid">'+experience.map((name,i)=>chips('fieldLevel:'+i,name[lang],level===i)).join('')+'</div>'+
+ let html='<div class="presetGrid">'+experience.map((name,i)=>chips('fieldLevel:'+i,localized(name),level===i)).join('')+'</div>'+
   note(t('Смена сложности применяется к текущему прохождению. Места поиска основаны на наблюдениях. Количество и шанс появления неизвестны.','Changing difficulty updates this run. Search hints come from reports. Quantities and odds are unknown.'));
  for(const exact of [true,false]){
   const rows=list.filter(q=>!!q.levels===exact);
@@ -58,8 +58,8 @@ function showFieldBook(){
   for(const q of rows){
    const site=get(q.site),n=fieldRecords.indexOf(q);
    const target=q.stop?'fieldSpot:'+n:'select:'+site.id;
-   html+='<div class="clue">'+row(target,fieldIcon(q),'<b>'+esc(q.name[lang])+'</b><small>'+esc(label(site))+'</small>',ico(q.stop?'fit':'target',16),'fieldLine')+
-    note(esc(q.detail[lang]))+(q.stop?btn('select:'+site.id,'target',t('Показать здание','Show building'),'link'):'')+'</div>';
+   html+='<div class="clue">'+row(target,fieldIcon(q),'<b>'+esc(localized(q.name))+'</b><small>'+esc(label(site))+'</small>',ico(q.stop?'fit':'target',16),'fieldLine')+
+    note(esc(localized(q.detail)))+(q.stop?btn('select:'+site.id,'target',t('Показать здание','Show building'),'link'):'')+'</div>';
   }
  }
  dialog(nameOf(region),html);

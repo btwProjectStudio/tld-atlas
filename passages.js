@@ -74,7 +74,7 @@ for(const [a,b,kind] of A.edges){
   a===29&&b===31?['Путь к укрытию поезда проходит через развилку на участке 4.','The branch at Section 4 leads to the train shelter.']:
   ['Железнодорожный переход. Проверьте стрелки и ворота перед отправлением.','Rail connection. Check switches and gates before leaving.'];
 }
-function passTip(a,b){return travelNotes[[Math.min(a,b),Math.max(a,b)].join('-')]?.[lang]||''}
+function passTip(a,b){return localized(travelNotes[[Math.min(a,b),Math.max(a,b)].join('-')])||''}
 function exitNotes(a,b){
  return note(passTip(a,b))+exitsTo(a,b).map((o,i,all)=>btn('select:'+o.id,'target',t('Показать выход','Locate exit')+(all.length>1?' '+(i+1):''),'link')).join('');
 }

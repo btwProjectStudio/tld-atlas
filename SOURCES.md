@@ -2,13 +2,15 @@
 
 ## Карта и данные · Map data
 
-Разработка BPS Maps, интерфейс и локализация на русском и английском языках — **fatalist_btw / btw Project Studio**.
+Разработка BPS Maps, интерфейс и локализация на русском, английском и испанском языках — **fatalist_btw / btw Project Studio**.
 
 Индекс мест и координаты беты получены из [карт регионов в исходном руководстве со списком авторов](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). В этой версии они по-прежнему используются для меток и обобщённых контуров суши и воды. Схемы, рельеф и значки нарисованы для BPS Maps. Рельеф условный, а значки построек и растительности не передают их точные размеры. Независимая сверка данных в игре и проверка разрешений ещё не завершены. [Условия BPS Maps](LICENSE) охватывают только собственные материалы проекта.
 
-**fatalist_btw / btw Project Studio** develops BPS Maps and maintains its interface and Russian and English editions.
+**fatalist_btw / btw Project Studio** develops BPS Maps and maintains its interface and Russian, English and Spanish editions.
 
 The beta's place index and coordinates came from [the regional maps in the original guide, with author credits](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). This edition still uses the beta data for pins and generalized land and water contours. The background, symbols and landscape drawings are BPS Maps schematics. Relief is illustrative. Building and vegetation symbols do not indicate measured footprints. Independent in-game verification and a review of permissions remain open. [BPS Maps terms](LICENSE) apply only to original contributions.
+
+**fatalist_btw / btw Project Studio** desarrolla la interfaz y las ediciones en ruso, inglés y español. Las coordenadas de la beta proceden de las guías citadas arriba. Los planos son orientativos. Los nombres en español son traducciones del proyecto y pueden diferir de los del juego.
 
 ### Остров Анна · Anna Island · r28
 

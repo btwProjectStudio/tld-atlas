@@ -119,6 +119,7 @@ function applyRotation(fitted){
  frame();
 }
 function pinCountText(n){
+ if(lang===2)return n+(n===1?' marcador':' marcadores');
  return lang?n+(n===1?' pin':' pins'):n+' '+(n%100>=11&&n%100<=14?'меток':n%10===1?'метка':[2,3,4].includes(n%10)?'метки':'меток');
 }
 const labelSteps=[];

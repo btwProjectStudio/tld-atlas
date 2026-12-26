@@ -83,7 +83,7 @@ function hoverSite(tt,x,y,target){
  if(cave.length){
   html+='<div class="peekLevels">'+cave.map(c=>esc(nameOf(get(c.a).k)+' ↔ '+nameOf(get(c.b).k))).join('<br>')+'</div>';
  }else if(areas.length>1){
-  html+='<div class="peekLevels">'+areas.map(a=>esc(zones[a.key][lang])).join(' · ')+'</div>';
+  html+='<div class="peekLevels">'+areas.map(a=>esc(localized(zones[a.key]))).join(' · ')+'</div>';
  }
  if(spoilerFree()){
   if(callouts.has(p.id)||island)html+='<p>'+t('Чтобы увидеть содержимое, включите «Все метки» или выберите фильтр.','Enable All pins or choose a filter to see contents.')+'</p>';
@@ -102,7 +102,7 @@ function hoverSite(tt,x,y,target){
  }
  if(!spoilerFree()&&p.k===16&&!active.size){
   const report=fieldAt(p.id).find(q=>q.stop);
-  if(report)html+='<div class="fieldPeek">'+fieldIcon(report)+'<span>'+esc(report.name[lang])+'</span><small>'+esc(levelName())+'</small></div>';
+  if(report)html+='<div class="fieldPeek">'+fieldIcon(report)+'<span>'+esc(localized(report.name))+'</span><small>'+esc(levelName())+'</small></div>';
  }
  const hint=cave.length?t('Открыть переход','Explore passage'):target.pack?t('Открыть список','Open list'):siteFor(target)?t('Осмотреть объект','Inspect site'):t('Карточка на карте','Map details');
  html+='<div class="peekAction">'+ico('next',14)+hint+'</div>';

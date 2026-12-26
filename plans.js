@@ -107,9 +107,9 @@ function floorDrawing(p,zone,active,ids,checked=[]){
  if(!plan)return '';
  const places=plan.points.filter(q=>ids.includes(q.id));
  if(!places.length)return '';
- return `<figure class="floor"><div class="split"><b>${t('Вид сверху','Top view')}</b><small>${zones[zone.key][lang]}</small></div>
- ${plan.kind?`<div class="planScope">${plan.kind[lang]}</div>`:''}
- ${plan.tip?note(plan.tip[lang]):''}
+ return `<figure class="floor"><div class="split"><b>${t('Вид сверху','Top view')}</b><small>${localized(zones[zone.key])}</small></div>
+ ${plan.kind?`<div class="planScope">${localized(plan.kind)}</div>`:''}
+ ${plan.tip?note(localized(plan.tip)):''}
  <div class="plan"><svg viewBox="0 0 340 216" preserveAspectRatio="none" aria-hidden="true">
  <defs><pattern id="boards" width="56" height="13" patternUnits="userSpaceOnUse"><rect width="56" height="13" fill="#263e48"/><path d="M56 0H0V13M27 0V6" fill="none" stroke="#688790" stroke-width=".6" opacity=".54"/></pattern></defs>
  <path d="${plan.bounds}" stroke="#09171f" stroke-width="12" stroke-linejoin="round" fill="url(#boards)"/>
@@ -118,7 +118,7 @@ function floorDrawing(p,zone,active,ids,checked=[]){
  ${plan.detail?`<path d="${plan.detail}" stroke="#96bec2" stroke-width="1.5" fill="none"/>`:''}
  ${plan.stairs?`<path d="${plan.stairs}" fill="#142833" stroke="#8bacb1" stroke-width="1.5"/><path d="M40 157H88M77 150L89 157L77 164" stroke="#bce0e0" fill="none" stroke-width="1.5"/>`:''}
  ${places.map(({id,x,y,angle=0})=>`<path data-part="${ids.indexOf(id)}" transform="translate(${x},${y}) rotate(${angle})" d="${overhead[id]}" stroke="${id===active?'#85ffde':'#f3c27b'}" fill="${id===active?'#287562':'#7b5736'}" stroke-linejoin="round" stroke-width="2"/>`).join('')}</svg>
- ${places.map(({id,x,y})=>btn('fixture:'+ids.indexOf(id),null,String(ids.indexOf(id)+1),'node'+(id===active?' here':'')+(checked[ids.indexOf(id)]?' visitedStop':''),`aria-label="${inspection[id][lang]}" title="${inspection[id][lang]}" aria-pressed="${id===active}" style="left:${x/3.4}%;top:${y/2.16}%"`)).join('')}</div>
+ ${places.map(({id,x,y})=>btn('fixture:'+ids.indexOf(id),null,String(ids.indexOf(id)+1),'node'+(id===active?' here':'')+(checked[ids.indexOf(id)]?' visitedStop':''),`aria-label="${localized(inspection[id])}" title="${localized(inspection[id])}" aria-pressed="${id===active}" style="left:${x/3.4}%;top:${y/2.16}%"`)).join('')}</div>
  <figcaption><button type="button" class="link planZoom" data-a="expandPlan"><span>${t('Увеличить','Enlarge')}</span><span>${t('Свернуть','Collapse')}</span></button>${t('Нажмите номер · схема без масштаба','Select a number · not to scale')}</figcaption></figure>`;
 }
 

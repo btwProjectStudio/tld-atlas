@@ -113,11 +113,11 @@ function room(p,zone,current=0){
  const selected=ids[current],tip=stopTip(p,zone,selected);
  const checked=stopChecks(p,zone,ids),next=nextStopState(checked,current);
  return (typeof smallPlate==='function'&&!mobile()&&smallPlate(p,zone,current,ids,checked)||floorDrawing(p,zone,selected,ids,checked))+`<div class="room">
- <div aria-live="polite">${note(tip[lang])}</div><div class="stopActions">${btn('checkStop','check',t('Проверил · ','Checked · ')+inspection[selected][lang],checked[current]?'active':'secondary',`aria-pressed="${checked[current]}"`)}
+ <div aria-live="polite">${note(localized(tip))}</div><div class="stopActions">${btn('checkStop','check',t('Проверил · ','Checked · ')+localized(inspection[selected]),checked[current]?'active':'secondary',`aria-pressed="${checked[current]}"`)}
  ${btn('nextStop',null,next.text,'secondary',`title="${next.label}" aria-label="${next.label}"${next.index<0?' disabled':''}`)}
  <small aria-live="polite">${stopCount(checked)}</small></div>
- <div class="segments stations">${ids.map((id,i)=>chips('fixture:'+i,`<svg viewBox="-4 -30 100 106" aria-hidden="true"><g class="fixture">${fixtures[id]}</g></svg>`+(guideOf(p,zone)?(i+1)+' · ':'')+inspection[id][lang]+`<span class="stopTick" ${checked[i]?'':'hidden'}>✓</span>`,current===i)).join('')}</div>
-</div>`+(buildingTips[p.id]?note(buildingTips[p.id][lang]):'');
+ <div class="segments stations">${ids.map((id,i)=>chips('fixture:'+i,`<svg viewBox="-4 -30 100 106" aria-hidden="true"><g class="fixture">${fixtures[id]}</g></svg>`+(guideOf(p,zone)?(i+1)+' · ':'')+localized(inspection[id])+`<span class="stopTick" ${checked[i]?'':'hidden'}>✓</span>`,current===i)).join('')}</div>
+</div>`+(buildingTips[p.id]?note(localized(buildingTips[p.id])):'');
 }
 const stopCount=flags=>t('Проверено','Checked')+' · '+flags.filter(Boolean).length+' / '+flags.length;
 function currentZone(){return profiles[viewing.id]?.layout[floorIndex]||{key:'site',fixed:[]}}
@@ -135,7 +135,7 @@ function inspectFixture(i){
   path.setAttribute('stroke',on?'#85ffde':'#f3c27b');path.setAttribute('fill',on?'#287562':'#7b5736');
  }
  const hint=stopTip(viewing,area,id);
- target.querySelector('.room .note').textContent=hint[lang];
+ target.querySelector('.room .note').textContent=localized(hint);
  const checked=stopChecks(viewing,area,ids),next=nextStopState(checked,i);
  const advance=target.querySelector('[data-a="nextStop"]');
  advance.disabled=next.index<0;
@@ -147,7 +147,7 @@ function inspectFixture(i){
  const button=target.querySelector('[data-a="checkStop"]'),done=checked[i];
  button.className=done?'active':'secondary';
  button.setAttribute('aria-pressed',String(done));
- button.lastChild.textContent=t('Проверил · ','Checked · ')+inspection[id][lang];
+ button.lastChild.textContent=t('Проверил · ','Checked · ')+localized(inspection[id]);
  if($('findSlot'))syncURL();
 }
 function checkStop(){
@@ -161,7 +161,7 @@ function checkStop(){
 }
 async function copySite(){
  const url=new URL(location.protocol==='file:'?'https://btwprojectstudio.github.io/tld-atlas/':new URL('./',location.href));
- url.search=new URLSearchParams({region:A.slugs[viewing.k],lang:t('ru','en'),point:viewing.id,site:viewing.id,floor:String(floorIndex)});
+ url.search=new URLSearchParams({region:A.slugs[viewing.k],lang:languageCode(),point:viewing.id,site:viewing.id,floor:String(floorIndex)});
  if($('roomSlot')?.dataset.stop)url.searchParams.set('stop',$('roomSlot').dataset.stop);
  const button=document.querySelector('[data-a="site-copy"]');
  try{

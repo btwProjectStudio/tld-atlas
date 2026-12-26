@@ -23,7 +23,7 @@ function smallPlate(p,zone,current,ids,checked){
  const sheet=campPlate(p,zone,floorIndex);if(!sheet)return '';
  return `<figure class="floor"><div class="split"><b>${t('Вид сверху','Top view')}</b>${btn('cut:'+p.id,'fit',t('Развернуть','Expand'),'link')}</div>
  <div class="plan campDetail"><svg viewBox="0 0 900 550" aria-hidden="true">${sheet.art}</svg>
- ${sheet.points.map((xy,i)=>btn('fixture:'+i,null,String(i+1),'node'+(i===current?' here':'')+(checked[i]?' visitedStop':''),`style="${pinCSS(xy)}" title="${esc(inspection[ids[i]][lang])}" aria-label="${esc(inspection[ids[i]][lang])}" aria-pressed="${i===current}"`)).join('')}</div>
+ ${sheet.points.map((xy,i)=>btn('fixture:'+i,null,String(i+1),'node'+(i===current?' here':'')+(checked[i]?' visitedStop':''),`style="${pinCSS(xy)}" title="${esc(localized(inspection[ids[i]]))}" aria-label="${esc(localized(inspection[ids[i]]))}" aria-pressed="${i===current}"`)).join('')}</div>
  <figcaption>${cutConvention(p)}</figcaption></figure>`;
 }
 function buildPlate(p,zone,at,ids){
@@ -131,7 +131,7 @@ function drawDesk(state){
  const plan=c?cavePlate(c):buildPlate(p,area,f,ids);
  const reverse=!!state.reverse,drawings=plan?.art||'';
  const reports=ids.map(id=>state.report?.stop===area.key+'.'+id?state.report:reportAt(p,area,id));
- const entries=c?(reverse?c.back:c.nodes).map(node=>node[lang]):ids.map((id,i)=>reports[i]?reports[i].name[lang]:inspection[id][lang]);
+ const entries=c?(reverse?c.back:c.nodes).map(node=>localized(node)):ids.map((id,i)=>reports[i]?localized(reports[i].name):localized(inspection[id]));
  const clean=val=>esc(val||'');
  const num=val=>String(val).padStart(2,'0');
  const from=c&&nameOf(get(c.a).k),to=c&&nameOf(get(c.b).k);
@@ -154,7 +154,7 @@ function drawDesk(state){
   pins+=deskButton('exit:'+c.b,plan.points.at(-1),to,'<span>'+clean(to)+'</span>'+ico('next',15),'endCap finishEnd');
  }else if(plan){
   for(const [x,y,j] of plan.doors){
-   const s=zones[areas[j].key][lang];
+   const s=localized(zones[areas[j].key]);
    pins+=deskButton('floor:'+j,[x,y],s,j>f?'↑':'↓','stairsKey');
   }
   if(plan.entry)pins+='<span class="stopSpot entryKey" style="'+pinCSS(plan.entry)+'">'+t('Вход','Entrance')+'</span>';
@@ -164,12 +164,12 @@ function drawDesk(state){
   caption=c.nodes.length?t('Порядок ориентиров. Масштаб и азимут условны.','Landmark sequence. Distance and bearing are illustrative.'):t('Известны только выходы. Внутренние ходы пока не нанесены.','Only the exits are known. The interior has not been mapped.');
  }else{
   const guide=guideOf(p,area);
-  caption=!plan?t('Для этой зоны пока нет плана.','No plan for this area yet.'):guide?.kind&&p.id!=='l167'&&p.id!=='l181'?guide.kind[lang]+' · '+t('Без масштаба','Not to scale'):cutConvention(p);
+  caption=!plan?t('Для этой зоны пока нет плана.','No plan for this area yet.'):guide?.kind&&p.id!=='l167'&&p.id!=='l181'?localized(guide.kind)+' · '+t('Без масштаба','Not to scale'):cutConvention(p);
  }
  const tabs=c?caveLinks(p).map(route=>{
   const other=get(portalKey(p)===route.a?route.b:route.a);
   return deskKey('branch:'+linkCaves.indexOf(route),esc(nameOf(other.k))+ico('next',14),'deskTab',`aria-pressed="${c===route}"`);
- }).join(''):areas.map((a,i)=>deskKey('floor:'+i,clean(zones[a.key][lang])+'<span>'+stationList(p,a).length+'</span>','deskTab',`aria-pressed="${f===i}"`)).join('');
+ }).join(''):areas.map((a,i)=>deskKey('floor:'+i,clean(localized(zones[a.key]))+'<span>'+stationList(p,a).length+'</span>','deskTab',`aria-pressed="${f===i}"`)).join('');
  const rows=entries.map((name,i)=>deskKey('spot:'+i,'<span>'+num(i+1)+'</span>'+(!c?reports[i]?fieldIcon(reports[i]):stationMark(ids[i]):marker(i)?glyph(marker(i).j,18):'')+'<b>'+clean(name)+'</b><i>'+(checked[i]?'✓':'')+'</i>','deskRow',`aria-pressed="${i===active}"`)).join('');
  const exits=c?[c.a,c.b].map(id=>deskKey('exit:'+id,esc(nameOf(get(id).k))+ico('next',15),'deskExit')).join(''):'';
  desk.innerHTML=`<header><div><small>${clean(sub)}</small><h2 id="deskTitle">${clean(titleText)}</h2></div>
@@ -186,7 +186,7 @@ function drawDesk(state){
  ${c?tunnelPanel(deskState):''}
  ${rows?'<div class="deskListHead"><span>'+ (c?t('Ориентиры по пути','Along the route'):t('Места осмотра','Search stops'))+'</span><span id="deskCount">'+(c?entries.length:checked.filter(Boolean).length+' / '+entries.length)+'</span></div>'+rows:''}
  <div class="deskTip" id="deskTip" aria-live="polite"></div>
- ${c?'<p class="deskNote">'+clean(c.notes[lang])+'</p>':entries.length?deskKey('check',ico('check',16)+'<span></span>','deskCheck')+deskKey('next',t('Следующая точка','Next stop')+ico('next',15),'deskNext'):''}
+ ${c?'<p class="deskNote">'+clean(localized(c.notes))+'</p>':entries.length?deskKey('check',ico('check',16)+'<span></span>','deskCheck')+deskKey('next',t('Следующая точка','Next stop')+ico('next',15),'deskNext'):''}
  </aside></div>`;
  if(!desk.open)desk.showModal();
  $('hover').hidden=true;
@@ -210,7 +210,7 @@ function deskFocus(i,activate=true){
  const info=$('deskTip');
  if(c){info.textContent=t('Отсчёт от входа','Starting from')+' · '+nameOf(get(s.reverse?c.b:c.a).k);return}
  const hint=s.reports[i]?.detail||stopTip(p,a,id);
- info.innerHTML='<b>'+esc(s.entries[i])+'</b>'+esc(hint[lang]);
+ info.innerHTML='<b>'+esc(s.entries[i])+'</b>'+esc(localized(hint));
  const check=desk.querySelector('.deskCheck');
  check.setAttribute('aria-pressed',String(checked[i]));
  check.querySelector('span').textContent=checked[i]?t('Осмотрено','Checked'):t('Отметить осмотр','Mark checked');

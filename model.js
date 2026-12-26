@@ -1,7 +1,7 @@
 'use strict';
 // A playthrough only references the stable IDs in this edition of the index.
 const A=atlas, K=A.keys, items=new Map(), types=A.groups.flatMap(g=>g[1]);
-const normalize=s=>s.normalize('NFC').toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{M}\p{N}]/gu,' ').replace(/\s+/g,' ').trim();
+const normalize=s=>s.normalize('NFC').toLowerCase().replace(/[áéíóúüñ]/g,c=>c.normalize('NFD')[0]).replace(/ё/g,'е').replace(/[^\p{L}\p{M}\p{N}]/gu,' ').replace(/\s+/g,' ').trim();
 const byRegion={}, regions={}, categories={}, typeIndex={};
 const color=['#f5b66e','#6ad9c4','#f0847b','#8bce86','#7dbafe','#be9af2'];
 const symbols=['tools','fire','paw','leaf','mountain','bag'];
@@ -163,7 +163,7 @@ function loadBook(){
 let locked=false, book=loadBook();
 const run=()=>book.runs[book.current], done=()=>new Set(run().done);
 const get=id=>items.get(id)||run().notes.find(n=>n.id===id);
-const label=o=>o.name?(typeof atlasTerm==='function'?atlasTerm(o.id,o.name):o.name[lang]):o.title;
+const label=o=>o.name?(typeof atlasTerm==='function'?atlasTerm(o.id,o.name):localized(o.name)):o.title;
 function commit(){
   if(locked||!save('book',JSON.stringify(book))){
     toast(t('Журнал хранится только до закрытия. Экспортируйте копию.','Session only. Export your journal before closing.'),6000);
@@ -172,8 +172,8 @@ function commit(){
   return true;
 }
 const requestedLang=params.get('lang')||read('lang')||navigator.language;
-let lang=/^ru/i.test(requestedLang)?0:1;
-const t=(ru,en)=>lang?en:ru, nameOf=k=>typeof atlasTerm==='function'?atlasTerm('region.'+k,A.names[k]):A.names[k][lang], typeOf=j=>A.legend[j][lang];
+let lang=/^ru/i.test(requestedLang)?0:/^es/i.test(requestedLang)?2:1;
+const t=(ru,en)=>lang===2?intoES(en):lang===1?en:ru, nameOf=k=>typeof atlasTerm==='function'?atlasTerm('region.'+k,A.names[k]):localized(A.names[k]), typeOf=j=>localized(A.legend[j]);
 const idOf=slug=>K.find(n=>A.slugs[n]===slug);
 const islandRequest=params.get('region')==='anna-island';
 let islandFocus=false;
@@ -214,7 +214,7 @@ function linkURL(includePoint=false){
   let url=new URL(location.href);
   url.hash='';url.search='';
   const q=url.searchParams;
-  q.set('region',mode==='world'&&islandFocus?'anna-island':A.slugs[region]);q.set('lang',t('ru','en'));
+  q.set('region',mode==='world'&&islandFocus?'anna-island':A.slugs[region]);q.set('lang',languageCode());
   if(route.length&&!useRope&&route.some(isTrack))q.set('rope','0');
   q.set('view',mode);
   if(active.size&&active.size<visibleTypes().length)q.set('types',[...active].join(','));

@@ -56,7 +56,7 @@ function toolbar(){
  ${placing?btn('cancel','close',t('Укажите точку на карте','Pick a spot on the map'),'choose'):''}`;
  $('map').setAttribute('aria-label',area());
  $('mini').setAttribute('aria-label',t('Обзор региона','Overview'));
- document.title=area()+' · BPS MAPS · The Long Dark · v2.0.0 beta';
+ document.title=area()+' · BPS MAPS · The Long Dark · 2027';
  document.body.classList.toggle('day',day);
  document.body.dataset.view=mode;document.body.classList.toggle('annaMap',mode==='detail'&&isTrack(region));
  if(focusKey==='mode:detail'||focusKey==='names')$('tools').querySelector(`[data-a="${focusKey}"]`)?.focus({preventScroll:true});
@@ -144,7 +144,7 @@ function filters(){
  if(allPinsShown())s+=note(t('«+» показывает другие метки рядом. Наведите мышь для обзора или нажмите для списка. Ещё одно нажатие «Все метки» скроет спойлеры.','A + shows additional nearby pins. Hover to preview or click for the list. Select All pins again to hide spoilers.'));
  for(const [i,[names,ids]] of A.groups.entries()){
   const enabled=ids.filter(j=>active.has(j)).length,n=ids.reduce((sum,id)=>sum+(stats.local.get(id)||0),0),open=openGroup===i;
-  s+=`<div class="group" style="--swatch:${color[i]}">${btn('group:'+i,null,`<i>${ico(symbols[i],20)}</i><span>${names[lang]}</span>${enabled?`<b>${enabled}</b>`:''}<small>${n}</small>${ico(open?'down':'next',16)}`,'row major',`aria-expanded="${open}"`)}
+  s+=`<div class="group" style="--swatch:${color[i]}">${btn('group:'+i,null,`<i>${ico(symbols[i],20)}</i><span>${localized(names)}</span>${enabled?`<b>${enabled}</b>`:''}<small>${n}</small>${ico(open?'down':'next',16)}`,'row major',`aria-expanded="${open}"`)}
   ${open?`<div class="types">${btn('bulk:'+i,null,enabled===ids.filter(pinAllowed).length?t('Снять группу','Clear category'):t('Выбрать группу','Select category'),'link')}${ids.map(j=>filterRow(j,stats)).join('')}</div>`:''}</div>`;
  }
  s+=row('presets',ico('filter',17),t('Наборы фильтров','Filter presets'),(run().presets.length?'<small>'+run().presets.length+'</small>':'')+ico('next',16),'presets');
@@ -178,7 +178,7 @@ function expandSearch(group){
  if(focused)before.nextElementSibling?.focus({preventScroll:true});
 }
 function itemTerms(id){
- if(!termIndex.has(id))termIndex.set(id,normalize((extNames[id]||A.legend[id]).join(' ')));
+ if(!termIndex.has(id))termIndex.set(id,normalize(namesForSearch((extNames[id]||A.legend[id]))));
  return termIndex.get(id);
 }
 function searchPanel(){
@@ -202,12 +202,12 @@ function searchPanel(){
    const recipe=n!==null&&recipeSites[n],variant=n!==null&&level<3&&variants[n];
    const recorded=personal.get(id);
    if(!recipe&&!variant&&n!==292&&!recorded)return;
-   const place=p.terms??normalize(p.name.join(' '));
+   const place=p.terms??normalize(namesForSearch(p.name));
    const required=words.filter(word=>!place.includes(word));
    if(!required.some(word=>word.length>=2))return;
    const hit=j=>allowed(j)&&matchesItem(itemTerms(j),required);
    if(n===292&&(hit(88)||hit(89))||variant&&hit(variant)||
-      recipe&&matchesItem(normalize([...recipe,...extNames[103]].join(' ')),required)){
+      recipe&&matchesItem(normalize(namesForSearch(recipe)+' '+namesForSearch(extNames[103])),required)){
     matchingSites.push(p);return;
    }
    // A journal entry belongs to the player even when no standard pin is available.
@@ -233,13 +233,13 @@ function searchPanel(){
  // Explicit searches can open a single find without revealing its neighbours.
  if(gear.length>=3){
   if(typeof namedRecords!=='undefined'){
-   const pins=namedRecords.filter(p=>pinAllowed(p.j)&&matchesItem(normalize(p.name.join(' ')+' '+A.names[p.k].join(' ')),words));
+   const pins=namedRecords.filter(p=>pinAllowed(p.j)&&matchesItem(normalize(namesForSearch(p.name)+' '+namesForSearch(A.names[p.k])),words));
    if(pins.length)s+=title(t('Подписанные метки','Named pins'),pins.length)+searchRows('named',pins,p=>itemRow(p,nameOf(p.k)+' · '+(p.sheetSite?label(get(p.sheetSite)):coords(p))));
   }
   const matches=Array.from(annaPinInfo.keys(),get).filter(p=>{
    if(!pinAllowed(p.j))return false;
-   const subject=normalize(p.name.join(' '));
-   const context=normalize(A.names[p.k].join(' ')+' '+get(p.anchor).name.join(' '));
+   const subject=normalize(namesForSearch(p.name));
+   const context=normalize(namesForSearch(A.names[p.k])+' '+namesForSearch(get(p.anchor).name));
    return words.some(word=>word.length>=2&&subject.includes(word))&&matchesItem(subject+' '+context,words);
   });
   if(matches.length)s+=title(railTitle(),matches.length)+searchRows('anna',matches,p=>itemRow(p,nameOf(p.k)+' · '+coords(p)));
@@ -249,7 +249,7 @@ function searchPanel(){
  if(interiors.length)s+=title(t('Открыть план','Open floor plan'))+interiors.map(p=>row('enter:'+p.id,objIcon(p),esc(label(p))+'<small>'+nameOf(p.k)+siteBadges(p)+'</small>',ico('next',16))).join('');
  if(result.places.length)s+=title(t('Места','Places'),result.places.length)+searchRows('places',result.places,p=>itemRow(p));
  if(s)return s;
- const empty=note(t('Ничего не найдено. Попробуйте другое название на русском или английском.','No matches. Try another name in English or Russian.'));
+ const empty=note(t('Ничего не найдено. Попробуйте другое название на русском, английском или испанском.','No matches. Try another name in English, Russian or Spanish.'));
  return words.length<2?empty:empty+note(t('Для поиска в здании укажите один предмет и место. Учитывается выбранная сложность. Отсутствие данных не означает, что предмета нет.','For site finds, enter one item and a place. Results depend on difficulty. Missing data does not rule out an item.'))+levelButton();
 }
 function spoilerNotice(message){
@@ -275,7 +275,7 @@ function choosePinRegion(){
   <div id="pinRegionRows"></div>
  </div>`);
  const query=$('pinRegionQuery'),rows=$('pinRegionRows');
- const order=K.slice().sort((a,b)=>nameOf(a).localeCompare(nameOf(b),t('ru','en')));
+ const order=K.slice().sort((a,b)=>nameOf(a).localeCompare(nameOf(b),languageCode()));
  function refresh(){
   const words=normalize(query.value).split(' ');
   rows.innerHTML=order.filter(k=>words.every(word=>regions[k].includes(word))).map(k=>
@@ -317,7 +317,7 @@ function estimate(){
  return +pace>=1&&+pace<=1440?t('≈ ','≈ ')+Math.round((shortest(meridian,destination).length-1)*pace)+t(' мин',' min'):'';
 }
 function routePanel(){
- const choose=(id,s,v)=>`<label class="field">${s}<select id="${id}">${[...K].sort((a,b)=>nameOf(a).localeCompare(nameOf(b),t('ru','en'))).map(k=>`<option value="${k}" ${v===k?'selected':''}>${nameOf(k)}</option>`).join('')}</select></label>`;
+ const choose=(id,s,v)=>`<label class="field">${s}<select id="${id}">${[...K].sort((a,b)=>nameOf(a).localeCompare(nameOf(b),languageCode())).map(k=>`<option value="${k}" ${v===k?'selected':''}>${nameOf(k)}</option>`).join('')}</select></label>`;
  return choose('from',t('Откуда','From'),meridian)+choose('to',t('Куда','To'),destination)+btn('swap','switch',t('Поменять местами','Swap endpoints'),'link')+
  '<div id="routePlan">'+routePlan()+'</div>';
 }
@@ -436,7 +436,7 @@ function render(keep=false){
  for(const j of active)if(!pinAllowed(j))active.delete(j);
  if(selected&&!pinAllowed(get(selected)?.j))closePopup();
  if(originPin&&!pinAllowed(get(originPin)?.j))originPin=null;
- const locale=t('ru','en');
+ const locale=languageCode();
  const restore=keep&&document.documentElement.lang!==locale&&['map','regions','results'].includes(page)?languageAnchor($('list')):null;
  document.documentElement.lang=locale;
  document.body.classList.toggle('opened',mobileOpen);
@@ -469,7 +469,7 @@ function fixtureLinks(p){
  const site=get(p.fixtureSite);
  if(!site)return '';
  return profiles[site.id].layout.map((zone,floor)=>stationList(site,zone).includes(p.j)?
-  btn('insidePin:'+floor,'next',esc(label(site))+' · '+zones[zone.key][lang],'accent'):'').join('')+
+  btn('insidePin:'+floor,'next',esc(label(site))+' · '+localized(zones[zone.key]),'accent'):'').join('')+
   note(t('Метка указывает на здание. Место внутри показано схематично.','The pin marks the building. The interior is schematic.'));
 }
 function popup(){
@@ -561,7 +561,7 @@ function showPack(pack){
  const query=$('pinQuery'),rows=$('packRows');
  const entries=shown.map(o=>{
   const site=o.sheetSite?get(o.sheetSite):o.fixtureSite&&get(o.fixtureSite);
-  return {site,terms:normalize(o.name.join(' ')+' '+(site?site.name.join(' '):'')+' '+coords(o)),
+  return {site,terms:normalize(namesForSearch(o.name)+' '+(site?namesForSearch(site.name):'')+' '+coords(o)),
     html:itemRow(o,o.reviewBank?t('Положение требует сверки','Location needs verification'):site?sheetScope(o):coords(o))};
  });
  function filterPack(){

@@ -459,7 +459,7 @@ function sheetText(p){
  const site=get(p.sheetSite);
  if(!site)return '';
  const report=typeof fieldRecords==='undefined'?null:fieldRecords.find(o=>o.pin===p.id&&(!o.levels||o.levels.includes(run().level)));
- const message=report?report.detail[lang]:p.recipe?
+ const message=report?localized(report.detail):p.recipe?
   p.k===11&&!p.sheetSite?t('Один из возможных вариантов. Проверяйте тела погибших.','One of the possibilities. Check the bodies.'):
   p.recipe[1]==='Prepper’s Pie'?t('Вариант для одного тайника из девяти. Наличие рецепта в этом бункере не гарантировано.','A possible location in one of nine bunkers. The recipe is not guaranteed in this one.'):
   t('Рецепт связан с этим объектом. Конкретное место может отличаться.','This recipe is associated with this site. Its exact position can vary.'):'';

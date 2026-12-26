@@ -391,7 +391,7 @@ function regionalLegend(){
  for(const [id,,type] of regionalSheets[region].anchors){
   if(id[0]!=='l'||types.has(type))continue;
   types.add(type);
-  out.push(row('select:'+id,'<canvas class="lakeKey" width="120" height="96" data-drawing="'+type+'" data-landmark="'+id+'" aria-hidden="true"></canvas>',esc(localName(id)[lang]),ico('next')));
+  out.push(row('select:'+id,'<canvas class="lakeKey" width="120" height="96" data-drawing="'+type+'" data-landmark="'+id+'" aria-hidden="true"></canvas>',esc(localName(id)[lang?1:0]),ico('next')));
  }
  return title(nameOf(region)+' · '+t('Рисунки на карте','Map drawings'))+
  note(t('Выберите рисунок, чтобы найти ориентир. Размер построек условный. Подписи местности остаются при скрытии меток. Рельеф и лес схематичны.','Choose a drawing to find a landmark. Buildings are drawn out of scale. Place names stay when pins are hidden. Relief and forest cover are schematic.'))+out.join('');

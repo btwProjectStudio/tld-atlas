@@ -203,7 +203,7 @@ function action(raw,source,keyboard=false){
   case 'in':zoom(1.33);return;
   case 'out':zoom(1/1.33);return;
   case 'fit':resetCamera();closePopup();return;
-  case 'lang':$('hover').hidden=true;lang=1-lang;save('lang',t('ru','en'));render(true);return;
+
   case 'presets':presets();return;
   case 'usePreset':
    revealedRegion=null;active=new Set(run().presets[j].ids);$('dialog').close();mobileOpen=false;closePopup();break;
@@ -311,6 +311,19 @@ document.addEventListener('input',e=>{
  if(el.id==='pace'){pace=+el.value||'';save('pace',pace);$('eta').textContent=estimate()}
  if(el.id==='log'){run().journal=el.value;commit()}
 });
+function switchLanguage(e){
+ const el=e.target;
+ if(el.id!=='languageSelect')return;
+ const next=['ru','en','es'].indexOf(el.value);
+ if(next<0||next===lang)return;
+ $('hover').hidden=true;
+ lang=next;
+ save('lang',languageCode());
+ render(true);
+ frame();
+ $('languageSelect')?.focus({preventScroll:true});
+}
+document.addEventListener('change',switchLanguage);
 document.addEventListener('change',e=>{
  const el=e.target;
  if(el.id==='from'||el.id==='to'){
@@ -361,6 +374,13 @@ function forwardWheel(e){
  box.scrollBy(0,e.deltaY*unit);
 }
 for(const id of ['cover','query','foot'])$(id).addEventListener('wheel',forwardWheel,{passive:false});
+function indexSpanish(){
+ for(const k of K)regions[k]+=' '+normalize(intoES(A.names[k][1]))+(annaSections.includes(k)?' isla anna '+normalize(intoES(annaGrid[k].title[1])):'');
+ for(const id of types)typeIndex[id]+=' '+normalize(intoES(A.legend[id][1]));
+ for(const p of landmarks)if(p.terms&&p.name)p.terms+=' '+normalize(intoES(p.name[1]));
+ for(const id of new Set(gearByTitle.values()))gearByTitle.set(normalize(intoES((extNames[id]||A.legend[id])[1])),id);
+}
+indexSpanish();
 function boot(){
  const r=(params.get('route')||'').split(',').map(idOf);
  if(r.length===2&&r.every(Boolean)&&r[0]!==r[1]){

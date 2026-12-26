@@ -1,6 +1,6 @@
 'use strict';
-const railMatch=q=>/железн|анна|анны|ж д участ|ветка пути|ремнант|участок|участка|путев|поезд|фулмар|anna|remnant|section|track|iron road|train|fulmar|cauldron/.test(q);
-const railSection=q=>Number(q.match(/(?:участок пути|track section|участок|участка|участке|ветка|ветка пути|section|track)\s*0?([1-6])(?: |$)/)?.[1]||0);
+const railMatch=q=>/железн|анна|анны|ж д участ|ветка пути|ремнант|участок|участка|путев|поезд|фулмар|anna|tramo|ferrocarril|tren|ferroviario|remnant|section|track|iron road|train|fulmar|cauldron/.test(q);
+const railSection=q=>Number(q.match(/(?:участок пути|track section|tramo ferroviario|tramo|участок|участка|участке|ветка|ветка пути|section|track)\s*0?([1-6])(?: |$)/)?.[1]||0);
 const railTitle=()=>t('Остров Анна','Anna Island');
 const railButton=(i=0)=>row('rail:'+i,swatch(1),'<b>'+railTitle()+'</b><small>'+(i?trackLabel(i):t('Порт и 6 участков на карте мира','Port and 6 sections on the world map'))+'</small>',ico('next'),'railentry');
 function trackInfo(n){
@@ -92,7 +92,7 @@ function islandPinStrip(){
 }
 function sectionPanel(){
  const sheet=annaGrid[region];
- return islandPinStrip()+title(sheet.title[lang])+
+ return islandPinStrip()+title(localized(sheet.title))+
  note(t('Метки привязаны к ориентирам на схеме. Положение приблизительное.','Pins use schematic landmarks. Positions are approximate.'))+
  trackGuide(region-25)+filters()+
  btn('rail:0','world',railTitle(),'secondary')+

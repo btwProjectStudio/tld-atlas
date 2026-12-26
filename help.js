@@ -82,21 +82,21 @@ function legend(){
  title(t('Ориентиры','Landmarks'))+
  marks.map(([id,a,b])=>`<div class="row"><svg viewBox="-12 -12 24 24" width="26" height="26"><path d="${illustrations[id]}" fill="none" stroke="#94e9ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t(a,b)}</div>`).join('')+
  note(t('Число под названием региона показывает количество меток. Нажмите на значок с числом, чтобы выбрать одну из соседних меток.','The number below a region name counts pins. Select a numbered symbol to see the pins grouped there.'))+
- A.groups.map(([n,ids])=>title(n[lang]||n[0])+ids.map(j=>`<div class="row">${glyph(j,24)}${typeOf(j)}</div>`).join('')).join(''));
+ A.groups.map(([n,ids])=>title(localized(n)||n[0])+ids.map(j=>`<div class="row">${glyph(j,24)}${typeOf(j)}</div>`).join('')).join(''));
  if(lakeLocal()||regionalLocal())lakeKeyIcons();
 }
 function tutorial(key){
  const media={
- transfer:[t('Перенос журнала','Transfer a journal'),t('assets/transfer-ru.gif','assets/transfer-en.gif'),[
+ transfer:[t('Перенос журнала','Transfer a journal'),(lang===2?'assets/transfer-es.gif':t('assets/transfer-ru.gif','assets/transfer-en.gif')),[
   t('На первом устройстве откройте «Журнал» и нажмите «Экспорт». Браузер скачает файл BPS-MAPS с датой и расширением .json.','On your first device, open Journal and select Export. The browser downloads a dated BPS-MAPS .json file.'),
   t('Скопируйте этот файл на другое устройство. В нём все прохождения, личные метки, найденные вещи, записи, запасы и наборы фильтров. Сохранений самой игры в нём нет.','Transfer that file to the other device. It includes all your runs, personal pins, finds, notes, supplies and filter sets. Game saves are separate.'),
   t('Откройте карту на втором устройстве. В «Журнале» нажмите «Импорт», выберите .json и проверьте число прохождений.','Open the map on your second device. In Journal, select Import, choose the .json and review the number of runs.'),
   t('Нажмите «Добавить». Старые записи останутся. Повторный импорт создаст копии. Лимит журнала — 30 прохождений.','Choose Add. Existing entries stay intact. Importing twice creates copies. The limit is 30 runs.')]],
- search:[t('Поиск и фильтры','Search and filters'),t('assets/search-ru.gif','assets/search-en.gif'),[
+ search:[t('Поиск и фильтры','Search and filters'),(lang===2?'assets/search-es.gif':t('assets/search-ru.gif','assets/search-en.gif')),[
   t('Нажмите лупу или откройте панель фильтров. Введите название региона или предмета.','Select the magnifier or open the filters panel. Type a region or item name.'),
   t('Нажмите на регион, чтобы открыть его без спойлеров. Для показа всех меток выберите регион через «Все метки» или подтвердите показ в самом регионе. Пока вы в нём, эта же кнопка скрывает и возвращает метки. Кнопка с глазом управляет названиями мест.','Select a region to explore without spoilers. Use All pins on the world map to pick a region, or confirm inside a region. Use the same button to hide and restore pins during this visit. The eye controls place labels.'),
   t('Для возврата нажмите логотип BPS MAPS.','Use the BPS MAPS logo to return.')]],
- finds:[t('Как записать находки','Recording finds'),t('assets/finds-ru.gif','assets/finds-en.gif'),[
+ finds:[t('Как записать находки','Recording finds'),(lang===2?'assets/finds-es.gif':t('assets/finds-ru.gif','assets/finds-en.gif')),[
   t('Откройте «Здания и пещеры» и выберите объект. Если есть этажи, переключитесь на нужный.','Open Sites & caves and pick a place. Choose the floor if available.'),
   t('В разделе «Мои находки» введите название, количество и нажмите «Добавить». Отдельные продукты записывайте разными строками.','Under My finds enter a name and quantity and press Add. Keep different foods on separate lines.'),
   t('Кнопки плюс и минус меняют количество. Нажмите на название в карточке, чтобы его изменить. Общий список находится в журнале.','Use plus and minus to change quantities. Select the name on the site card to edit it. See all finds in Journal.')]]

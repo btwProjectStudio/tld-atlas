@@ -1,1 +1,2 @@
+3565da395a695cd3f68debb3a500e8121e81073247a02c6b1c9bb7f6fb215dbf  BPS-Maps-v2.0.0-beta-RU-EN-ES.zip
 c9222e0cc99618eceb44a059603342b203ef076f9dcb83714abbe01269efa4d6  BPS-Maps-v2.0.0-beta-RU-EN.zip

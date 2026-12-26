@@ -1,29 +1,29 @@
-# BPS MAPS · The Long Dark · v2.0.0 beta
+# BPS MAPS · The Long Dark · 2027
 
-[English](#en) · [Русский](#ru) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [GitHub Releases](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta)
+[English](#en) · [Русский](#ru) · [Español](#es) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta)
+
+[Web · 8dbdeefc](https://github.com/btwProjectStudio/tld-atlas/tree/8dbdeefc54fb029b3719eca076695a946fb4f4fb) · Build `7524740aa8adedbe` · [SHA-256](VERIFY.md) · 27.12.2026
 
 <a name="en"></a>
 
-## What we checked
+## What we tested
 
-[Website source](https://github.com/btwProjectStudio/tld-atlas/tree/336e04cf60302a90395b01785e6f16f79e80c7a4) · Build `92b12466c0224df4` · [ZIP checksum](VERIFY.md#en)
+Chromium loaded all 28 maps offline. We switched languages with a filter active, reloaded Spanish offline and found the same place in English and Spanish. We checked route planning, deep links, journal import and export, 298 site profiles and five difficulty settings. Layout checks covered six viewport widths from 320 to 1340 px. Touch was emulated.
 
-Chromium tests covered all 28 maps offline, deep links, switching languages, filtering, routes, touch controls and the journal round trip. We checked Camp Office stairs and search progress after a reload, opened 11 pairs of cave and mine entrances from both ends in RU and EN, and checked that a private journal entry stayed out of the feedback link.
-
-The tests cover the interface and data structure across five difficulty settings. They cannot verify every coordinate, spawn or route in a live game. Mobile layout work continues. [Earlier test reports](https://github.com/btwProjectStudio/tld-atlas/blob/2bc7e7c76ce5503cdb01d78ebea97975fc1ca10d/STATUS.md)
-
-[↑ BPS MAPS](README.md#en)
-
----
+Map positions, spawns and every real phone still need separate checks. [Send a correction](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform).
 
 <a name="ru"></a>
 
 ## Что проверили
 
-[Код сайта](https://github.com/btwProjectStudio/tld-atlas/tree/336e04cf60302a90395b01785e6f16f79e80c7a4) · Сборка `92b12466c0224df4` · [Контрольная сумма ZIP](VERIFY.md#ru)
+В Chromium все 28 карт открылись без интернета. Сменили язык с активным фильтром, перезагрузили испанскую карту без сети и нашли одно место на английском и испанском. Проверили маршруты, прямые ссылки, экспорт и импорт журнала, 298 карточек и пять уровней сложности. Проверили шесть ширин от 320 до 1340 пикселей. Касания имитировали в браузере.
 
-В Chromium проверили 28 карт без сети, прямые ссылки, смену языка, фильтры, маршруты, сенсорное управление и перенос журнала. Проверили лестницу в администрации турбазы и сохранение отметок после перезагрузки. Открыли 11 пар входов в пещеры и шахты с обоих концов на обоих языках. Убедились, что личная запись из журнала не попала в ссылку обратной связи.
+Координаты и появление предметов нужно сверять в игре. Проверки на реальных телефонах остаются отдельной задачей. [Сообщить об ошибке](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform).
 
-Тесты охватывают интерфейс и структуру данных на пяти уровнях сложности. Проверка координат, мест появления предметов и переходов в самой игре продолжается. Адаптация для телефонов ещё в работе. [Архив проверок](https://github.com/btwProjectStudio/tld-atlas/blob/2bc7e7c76ce5503cdb01d78ebea97975fc1ca10d/STATUS.md)
+<a name="es"></a>
 
-[↑ BPS MAPS](README.md#ru)
+## Pruebas
+
+Abrimos los 28 mapas sin conexión en Chromium. Comprobamos los cambios de idioma con filtros, la recarga sin conexión en español, las búsquedas en dos idiomas, las rutas, los enlaces directos, la transferencia del diario, 298 fichas y cinco dificultades. Probamos seis anchos de 320 a 1340 px con controles táctiles emulados.
+
+Queda comprobar las coordenadas y los objetos en el juego y probar teléfonos reales. [Comunicar un error](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform).

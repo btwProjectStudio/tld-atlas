@@ -1,43 +1,52 @@
 # BPS MAPS · v2.0.0 beta
 
-[English](#en) · [Русский](#ru) · [GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/download/v2.0.0-beta/BPS-Maps-v2.0.0-beta-RU-EN.zip) · [Google Drive](https://drive.google.com/file/d/1gqVDLzyGMg_dSZZZ8hczUffVS0NseE43/view?usp=sharing)
+[English](#en) · [Русский](#ru) · [Español](#es) · [GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/download/v2.0.0-beta/BPS-Maps-v2.0.0-beta-RU-EN-ES.zip)
 
-**BPS-Maps-v2.0.0-beta-RU-EN.zip** · 14 263 396 bytes
+**BPS-Maps-v2.0.0-beta-RU-EN-ES.zip** · 17 469 667 bytes
 
 ## SHA-256
 
 ```text
-c9222e0cc99618eceb44a059603342b203ef076f9dcb83714abbe01269efa4d6
+3565da395a695cd3f68debb3a500e8121e81073247a02c6b1c9bb7f6fb215dbf
 ```
 
 <a name="en"></a>
 
 ### Verify the offline atlas
 
-Download the named ZIP from either mirror. Compare the full result with the value above **before extracting**. If it differs, download again. GitHub’s automatically generated source archives are different files.
+Download the named ZIP from GitHub. Compare the full result with the value above **before extracting**. If it differs, download again. GitHub’s automatically generated source archives are different files.
 
 <a name="ru"></a>
 
 ### Проверка офлайн-карты
 
-Скачай указанный ZIP с любого зеркала. Сравни все символы контрольной суммы со значением выше **до распаковки**. При несовпадении скачай архив заново. Служебные архивы Source code на GitHub имеют другую сумму.
+Скачай указанный ZIP с GitHub. Сравни все символы контрольной суммы со значением выше **до распаковки**. При несовпадении скачай архив заново. Служебные архивы Source code на GitHub имеют другую сумму.
 
 #### Windows · PowerShell
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\BPS-Maps-v2.0.0-beta-RU-EN.zip
+Get-FileHash -Algorithm SHA256 .\BPS-Maps-v2.0.0-beta-RU-EN-ES.zip
 ```
 
 #### Linux
 
 ```sh
-sha256sum BPS-Maps-v2.0.0-beta-RU-EN.zip
+sha256sum BPS-Maps-v2.0.0-beta-RU-EN-ES.zip
 ```
 
 #### macOS
 
 ```sh
-shasum -a 256 BPS-Maps-v2.0.0-beta-RU-EN.zip
+shasum -a 256 BPS-Maps-v2.0.0-beta-RU-EN-ES.zip
 ```
 
 [Checksums file](SHA256SUMS.txt) · [v1.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/blob/2bc7e7c76ce5503cdb01d78ebea97975fc1ca10d/VERIFY.md)
+
+
+---
+
+<a name="es"></a>
+
+### Comprobar la descarga
+
+[Descarga el ZIP de tres idiomas](https://github.com/btwProjectStudio/tld-atlas/releases/download/v2.0.0-beta/BPS-Maps-v2.0.0-beta-RU-EN-ES.zip). Antes de extraerlo, compara su SHA-256 con el valor indicado arriba. Si no coincide, vuelve a descargar el archivo. Los paquetes automáticos de código fuente son distintos.

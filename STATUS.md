@@ -4,11 +4,35 @@
 
 ## RU
 
-**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r21](https://github.com/btwProjectStudio/tld-atlas/commit/dbea08c3b62549dfe3138e6d9f8b5dfdb91aa905) · `3ac5f0cda63a9800`**
+**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r22](https://github.com/btwProjectStudio/tld-atlas/commit/1d89684130644373429d15d0440011c32bc2f318) · `d4873a885a308a4d`**
 
 [Условия использования](LICENSE) · [Инструкция](UPDATES.md#ru) · [Обратная связь](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Очередь](ROADMAP.md#ru) · [История до r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
 
-### Что изменилось после r19
+### Поиск находок · r22
+
+[GitHub Pages](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51926926077) успешно развернул обновление. В r21 после завершённого осмотра метки без собственного названия поиск мог остановиться с ошибкой. Воспроизведено на m3-21 с ножовкой. Теперь поиск понимает названия обычных меток на обоих языках. Переключение сложности и отмена осмотра меняют выдачу. Личные данные не меняются. В браузере проверены штатный переход с r21 на r22, номер сборки в справке, запрос lake и возврат на карту мира со скрытыми метками.
+
+- Счётчики типов используют индекс по регионам. В 690 сочетаниях регионов, режимов, отметок и фильтров результат совпал с полным пересчётом.
+- Пройдено 12 проверок. В том числе прямой импорт двух тестовых прохождений из r6 и обновление с r19 и r21. После перехода с r21 личное фото открывается без сети на исходном этаже и не попадает в экспорт журнала. Проверены 22 региона офлайн, 1 407 остановок, мышь, сенсорная эмуляция, клавиатура и возврат из другого региона. Резервные ZIP, HTML и SHA-256 сохранены.
+- В отдельной серии r21 → r22 отклик общего поиска составил 77,45 → 71,10 мс. Длинных задач свыше 50 мс было 9 → 8. Медиана времени главного потока на ввод слова составила 435,4 → 437,75 мс. Устойчивое ускорение не установлено. Следующий шаг — разделить затраты на разметку и отрисовку при больших журналах. Вопрос независимых замеров координат остаётся открытым.
+
+### Прямое сравнение с r6
+
+Медианы в миллисекундах до второго вызова requestAnimationFrame. Chromium 158, программная отрисовка, русский язык, Загадочное озеро. Порядок серий r6, r19, r21, r21, r19, r6. По шесть повторов действия со списком. В общем поиске брали худшее из четырёх событий ввода слова lake и находили медиану по десяти повторам. Окно шириной 1366 с замедлением CPU ×4. Последняя строка — эмуляция узкого окна шириной 390 без замедления.
+
+| Действие | r6 | r19 | r21 |
+| --- | ---: | ---: | ---: |
+| Открыть здания | 238,65 | 91,65 | 77,70 |
+| Ввести l в списке зданий | 278,20 | 50,40 | 49,95 |
+| Выбрать «Планы» | 213,85 | 50,45 | 50,15 |
+| Общий поиск lake | 279,80 | 67,85 | 90,00 |
+| Открыть здания на узком экране | 51,55 | 33,35 | 33,45 |
+
+В r6 при открытии создавались сразу 323 строки, с r19 сначала появляются 24. Сравнение показывает время до первой порции. В общем поиске r21 оказалась медленнее r19. Это не FPS и не физическая задержка монитора. Исходные данные в резервном архиве r22, папка reports.
+
+В r6 было 25 местных путей. В r19 их стало 26. Сравнение с исходным архивом подтвердило идентичность файлов data.js, coverage.js, geography.js и model.js. Подробности и ограничения собраны ниже.
+
+### Переход с r19 на r21
 
 - В [GitHub Pages](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51925816953) успешно завершились сборка и развёртывание r21. Обе r20 были локальными вариантами. На сайте проверены ссылка на верстак Логова рыбака, переход к столу без отметки в журнале, «Мои фото», номер сборки и ссылка на условия.
 - Убраны прежняя галерея из 143 внешних кадров, её загрузчик, 495 значений по объектам и регионам, ещё шесть замеров по зонам и отдельные оценки спальников. После активации новой версии браузер очищает прежний кэш кадров этого сайта. Старые автономные архивы не меняются.
@@ -36,11 +60,35 @@
 
 ## EN
 
-**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r21](https://github.com/btwProjectStudio/tld-atlas/commit/dbea08c3b62549dfe3138e6d9f8b5dfdb91aa905) · `3ac5f0cda63a9800`**
+**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r22](https://github.com/btwProjectStudio/tld-atlas/commit/1d89684130644373429d15d0440011c32bc2f318) · `d4873a885a308a4d`**
 
 [Terms of use](LICENSE) · [Instructions](UPDATES.md#en) · [Feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Next steps](ROADMAP.md#en) · [History through r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
 
-### Changes since r19
+### Personal finds in search · r22
+
+[GitHub Pages](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51926926077) deployed the update. A search could fail after a completed inspection on an unnamed site in r21. Reproduced with a hacksaw on m3-21 and fixed in both languages. Changing difficulty or reopening an inspection updates results without changing the journal. Verified the live update from r21 to r22, the build number in About, a search for lake and a return to the world with pins hidden.
+
+- Region and type counts matched a full scan in 690 combinations.
+- Twelve checks passed, including importing two r6 runs, upgrading from r19 and r21, offline access to personal photos by floor, journal export without photos, 22 regions offline, 1,407 inspection stops, mouse, touch emulation, keyboard and search return. Private backup, HTML and checksums saved.
+- A separate paired r21 and r22 trial measured 77.45 and 71.10 ms for global search with 9 and 8 long tasks above 50 ms respectively. Median main-thread time per word was 435.4 and 437.75 ms. A consistent performance gain is unproven. Next, isolate layout and paint costs with large journals. Independent geographic measurements remain outstanding.
+
+### Direct comparison with r6
+
+Median milliseconds to the second animation callback in software Chromium 158. Russian UI, Mystery Lake, order r6, r19, r21, r21, r19, r6. Six samples per site action. For global search, median of the slowest of four input events over ten repetitions of lake. Width 1366 with 4× CPU throttling except the last row, which used an emulated 390-wide viewport without throttling.
+
+| Action | r6 | r19 | r21 |
+| --- | ---: | ---: | ---: |
+| Open buildings | 238.65 | 91.65 | 77.70 |
+| Enter l in buildings | 278.20 | 50.40 | 49.95 |
+| Select Plans | 213.85 | 50.45 | 50.15 |
+| Global search for lake | 279.80 | 67.85 | 90.00 |
+| Open buildings at width 390 | 51.55 | 33.35 | 33.45 |
+
+r6 created 323 rows on open. The first 24 are shown initially in r19 and r21. Results describe the first batch. Global search was slower in r21 than in r19. This test does not measure FPS or physical display latency. Raw data is in the reports directory of the private r22 backup.
+
+Local walks went from 25 in r6 to 26 in r19. Files data.js, coverage.js, geography.js and model.js were byte-identical across the three builds.
+
+### Changes from r19 to r21
 
 - [GitHub Pages deployment](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51925816953) succeeded. Both r20 variants were local. The live checks covered the workbench link, moving to the table without marking it checked, My photos, the build number and the terms link.
 - Retired the 143-image external gallery and loader, 495 site and regional values, six area samples and additional bedroll estimates. Activation retires this site's old image cache. Prior standalone copies are unchanged.
@@ -69,6 +117,8 @@ Archived measurements in the r19 CHECKS.md cover separate changes. On a 4× thro
 ## SHA-256
 
 ```text
-05ccb39820d0f87895ad557e122cbca8402ab8e6517aa165a78d75d96278617a  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r21.html
-965f50295ede92ad98fc1a02aa82efce3f4c18a951388a99d1f4f777b83f4ce8  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r21.zip
+418902a4099484d6213c00d8cea77b9428e1097fe22b0f883b94282054b2fa7d  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r22.html
+4afbadf3ede2311181632a74131bec1272643d0299b777eafd3185bd38403903  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r22.zip
 ```
+
+[r21 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a87fbf12e3da3177fd9ec733fbe34ea9e290946a/STATUS.md#sha-256)

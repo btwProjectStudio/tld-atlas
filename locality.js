@@ -37,9 +37,8 @@ function neighborhood(o){
  const seen=new Set(),sections=[[],[],[]];
  for(const [p,d] of around(o)){
   const j=p.j;
-  if(seen.has(j)||!allowed(j)||![20,21,23,24,25,26,27,28,29,30,31,37,38,40,41,42,43,44,46,47,48,49,50,51,52,53,54,55,61,62,63,64,65,66,67,68,76,79,80,81,102].includes(j))continue;
+  if(seen.has(j)||!pinAllowed(j)||![20,21,23,24,25,26,27,28,29,30,31,37,38,40,41,42,43,44,46,47,48,49,50,51,52,53,54,55,61,62,63,64,65,66,67,68,76,79,80,81,102].includes(j))continue;
   const kind=categories[j]===2?2:[20,21,24,25,26,28,29,30,31,40,41,42,43,79,80,81].includes(j)?0:1;
-  if(kind===1&&run().level>=3&&j!==76)continue;
   const yaw=(Math.round(Math.atan2(p.x-o.x,o.y-p.y)*180/Math.PI)+720)%360;
   sections[kind].push(row('select:'+p.id,glyph(j,18),'<b>'+typeOf(j)+'</b>'+(wildlifeRate(p)?'<small>'+wildlifeRate(p)+'</small>':''),'<small>'+(d<10?t('Рядом','Near'):azimuth(yaw))+'</small>'+ico('next',14)));
   seen.add(j);
@@ -52,15 +51,17 @@ function commonChances(l){
  return l>=3?note(t('Вероятность зависит от типа контейнера. Единый процент для всех ящиков не подтверждён.','Availability varies by container. No single rate has been verified across all containers.')):'';
 }
 function regionalSurvey(){
- const lv=run().level;
  return `<details class="distribution"><summary>${t('Где искать по регионам','Find by region')}</summary>
  ${note(t('Цифры показывают число мест на карте. Находки в них зависят от прохождения.','Counts refer to map locations. Actual spawns depend on your run.'))}
  <div class="segments" id="series">${[50,54,28,64,65,66].map((j,i)=>btn('distribution:'+j,null,glyph(j,19),i===0?'active':'',`title="${typeOf(j)}" aria-label="${typeOf(j)}"`)).join('')}</div>
  <div id="seriesRows">${surveyRows(50)}</div></details>`;
 }
+const noPinLocations=()=>t('Нет подтверждённых мест','No confirmed locations');
 function surveyRows(j){
- const data=K.map(k=>[k,byRegion[k].filter(p=>p.j===j&&allowed(j)).length]).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]);
+ if(!pinAllowed(j))return title(typeOf(j))+note(allowed(j)
+  ?noPinLocations()+t(' для этой сложности. Молот можно найти. Запишите находку в журнале объекта.',' for this difficulty. You can still find a heavy hammer. Log it at the site where you found it.')
+  :t('Недоступно на этой сложности.','Unavailable on this difficulty.'));
+ const data=K.map(k=>[k,byRegion[k].filter(p=>p.j===j).length]).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]);
  return title(typeOf(j),data.reduce((v,row)=>v+row[1],0))+
- (j===54&&run().level>=3?note(t('Точки молота в основном индексе собраны для первых трёх режимов.','Most hammer pins refer to the first three presets.')):'')+
  data.map(([k,n])=>row('groupMap:'+k+':'+j,glyph(j,17),nameOf(k),'<b>'+n+'</b>'+ico('next',15))).join('');
 }

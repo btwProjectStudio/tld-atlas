@@ -1,5 +1,5 @@
 'use strict';
-const regionTotal=k=>active.size?mapItems(k).length:!hideDone?noFiltersCount(k):byRegion[k].filter(p=>p.j&&allowed(p.j)&&(!hideDone||!run().done.includes(p.id))).length;
+const regionTotal=k=>active.size?mapItems(k).length:!hideDone?noFiltersCount(k):byRegion[k].filter(p=>p.j&&pinAllowed(p.j)&&(!hideDone||!run().done.includes(p.id))).length;
 const passColor=j=>['#bdebd9','#ffda96','#ff984f','#76dfff'][j];
 const passDash=j=>[[2,4],[],[7,5],[1,5]][j];
 const passName=j=>[t('Пеший переход','Walking connection'),t('Железная дорога','Railway'),t('Пещера, шахта или тоннель','Cave, mine or tunnel'),t('Катер «Фулмар»','Fulmar boat')][j];
@@ -53,10 +53,16 @@ function navigation(){
 function northOffset(n){
  turns=0;
  storeAngle(mode==='world'?'world':region,clamp(n,-180,180));
- angleCache={};$('dialog').close();
+ applyRotation();
+}
+function applyRotation(){
+ cancelWheel();angleCache={};$('dialog').close();
  const ratio=z/fit;
  fit=baseScale();z=clamp(ratio*fit,.72*fit,mode==='world'?.45:5);
- position=null;constrain();toolbar();if(footpath&&autoTrail)fitWalk(!!selected);frame();
+ position=null;constrain();toolbar();
+ if(footpath&&autoTrail)fitWalk(!!selected);
+ else if(selected)revealSelection();
+ frame();
 }
 function pinCountText(n){
  return lang?n+(n===1?' pin':' pins'):n+' '+(n%100>=11&&n%100<=14?'меток':n%10===1?'метка':[2,3,4].includes(n%10)?'метки':'меток');

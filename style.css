@@ -574,3 +574,8 @@ dialog[open]>.body,#list{background:var(--panel)}
 .photos .photoScope{padding-inline:10px}
 .photos #photoStatus{overflow-wrap:anywhere}
 .photos .split button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+.pinQuery{position:sticky;top:0;z-index:1;margin-bottom:10px;box-shadow:0 -16px 0 var(--panel)}
+#packRows>.accent{margin:10px 0 3px}
+#zoomPack{width:100%;margin-bottom:4px}
+@media(max-height:510px){.pinQuery{position:static}}

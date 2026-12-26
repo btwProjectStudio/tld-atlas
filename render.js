@@ -227,9 +227,8 @@ function mini(){
 }
 const cacheTotals={};
 function noFiltersCount(k){
- const lv=run().level>=3?1:0;
- const num=cacheTotals[k]??=byRegion[k].reduce(([total,hard],p)=>p.j?[total+1,hard+(hardExclusions.has(p.j)?0:1)]:[total,hard],[0,0]);
- return num[lv];
+ const lv=run().level,counts=cacheTotals[k]??=[];
+ return counts[lv]??=byRegion[k].reduce((n,p)=>p.j&&pinAllowedAt(p.j,lv)?n+1:n,0);
 }
 
 

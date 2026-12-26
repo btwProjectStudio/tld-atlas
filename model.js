@@ -22,6 +22,20 @@ for(const k of K){
 const landmarks=A.places.map(([k,x,y,name,rank,show],i)=>register({
   id:'l'+i,k,x,y,name,rank,show,kind:'place',terms:normalize(name.join(' '))
 }));
+// A sheet symbol can be offset for print legibility. Keep the index and
+// journal IDs intact. Only these indoor symbols use a shared building anchor.
+function anchorSymbol(id,j,anchor,site=null){
+ const p=items.get(id),target=items.get(anchor);
+ if(!p||!target||p.k!==target.k||p.j!==j)return;
+ p.indexXY=[p.x,p.y];p.x=target.x;p.y=target.y;
+ if(site)p.fixtureSite=site;
+}
+if(items.get('m13-273')?.j===14)anchorSymbol('l620',undefined,'m13-273');
+for(const [site,fixtures] of Object.entries({
+ l620:[['m13-213',28],['m13-226',25],['m13-235',26]],
+ l181:[['m3-63',25],['m3-188',28],['m3-228',26]],
+ l398:[['m6-91',25],['m6-119',26]]
+}))for(const [id,j] of fixtures)anchorSymbol(id,j,site,site);
 const inside=(k,x,y)=>{
   const b=A.boxes[k];return !!b&&x>=b[0]&&y>=b[1]&&x<=b[0]+b[2]&&y<=b[1]+b[3];
 };
@@ -150,14 +164,18 @@ let day=read('palette')==='day', meridian=region, destination=region===4?3:4, ro
 let journalTab='notes', resultPage=0;
 const mobile=()=>window.matchMedia('(max-width: 800px), (max-height: 510px)').matches;
 const hardExclusions=new Set([46,47,48,49,52,53,102]);
-const allowed=j=>run().level<3||!hardExclusions.has(j);
-const visibleTypes=()=>types.filter(allowed);
-let active=new Set((params.get('types')||'').split(',').map(Number).filter(x=>types.includes(x)&&allowed(x)));
+const itemAllowedAt=(j,level)=>level<3||!hardExclusions.has(j);
+const allowed=j=>itemAllowedAt(j,run().level);
+// The hammer can spawn on every preset. Its mapped locations cover only the first three.
+const pinAllowedAt=(j,level)=>itemAllowedAt(j,level)&&(j!==54||level<3);
+const pinAllowed=j=>pinAllowedAt(j,run().level);
+const visibleTypes=()=>types.filter(pinAllowed);
+let active=new Set((params.get('types')||'').split(',').map(Number).filter(x=>types.includes(x)&&pinAllowed(x)));
 if(params.get('pins')==='none'||active.size===visibleTypes().length)active.clear();
 function mapItems(k=region){
  if(!active.size&&(!allPinsShown()||k!==region))return [];
  const checks=hideDone?done():null;
- return byRegion[k].filter(p=>p.j&&allowed(p.j)&&(!active.size||active.has(p.j))&&!checks?.has(p.id));
+ return byRegion[k].filter(p=>p.j&&pinAllowed(p.j)&&(!active.size||active.has(p.j))&&!checks?.has(p.id));
 }
 
 const isCustom=o=>o?.id?.startsWith('n');
@@ -182,7 +200,7 @@ function linkURL(includePoint=false){
       return url.href;
     }
   }
-  if(includePoint&&selected&&items.has(selected))q.set('point',selected);
+  if(includePoint&&selected&&items.has(selected)&&pinAllowed(items.get(selected).j))q.set('point',selected);
   return url.href;
 }
 function syncURL(){

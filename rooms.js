@@ -381,7 +381,7 @@ resurvey(620,'main',[25,26,28],'28,91,53 box,59,103 26,273,58 chest,272,104 shel
  'M133 27V70M218 26V78 M214 136V187',
  ['Проверьте четыре места для спичек возле верстака, печки, горшка на полке и под скамьёй. Ночью внутри темно.','Search by the workbench, stove, the pot on the shelf and under the bench for matches. The room is dark at night.']);
 resurvey(620,'yard',[],'entry,64,140 barrel,169,100 sight,276,55','M37 118V66H96V118H79 M52 118H37',
- ['От Логова рыбака идите вверх по реке мимо бочки. У Широкого водопада поднимитесь по склону к уступу за водой.','Head upstream from Angler’s Den past the fire barrel. Climb the slope at Broad Falls to the ledge behind the water.'],
+ ['От Логова рыбака идите вверх по реке к Широкому водопаду. Справа от водопада поднимитесь мимо бочки к уступу за потоком.','Head upstream from Angler’s Den to Broad Falls. Climb the slope to the right of the falls, past the fire barrel, to the ledge behind the water.'],
  walkRound,'M87 133L145 110 M191 90L250 64 M91 124L102 127L97 137 M232 61L242 67L238 77 M248 97q9 -8 18 0t18 0t18 0 M248 108q9 -8 18 0t18 0t18 0',
  ['Порядок ориентиров · без масштаба','Landmarks in order · not to scale']);
 resurvey(296,'site',[],'entry,88,83 rim,179,156 barrel,178,78 sight,260,106','M54 128V47H126V128H98 M68 128H54 M218 64H285V141H245',
@@ -421,11 +421,12 @@ resurvey(256,'main',[25],'25,256,141 mantel,173,49 table,155,111 shelves,76,50 f
 resurvey(96,'shop',[28,79],'28,251,48 79,86,57 aisle,160,103 shelves,76,145 boards,257,125 entry,169,165',
  'M125 27V84H38 M217 27V84H300 M221 181V100',['От прохода сверните к горну, затем осмотрите верстак и доски у верхнего настила.','From the aisle inspect the forge, then the workbench and planks near the upper platform.']);
 resurvey(96,'landingTop',[],'boards,250,144 floor,126,56 rim,65,136','M117 93H217V181M117 93V181',['Осмотрите край площадки над цехом. Схема охватывает только доступную часть.','Check the platform edge above the shed. Only the accessible area is shown.'],loft,'M216 181L283 98 M229 181L296 98',circuit);
-Object.assign(nearbyCards,{l620:[296,308],l296:[298,620],l298:[296],l308:[621],l621:[308],l333:[329,324],l343:[342]});
+// Angler’s Den falls outside the cabin name filter. Keep all three journal IDs separate.
+Object.assign(nearbyCards,{'m13-273':[620,301],l301:[620],l620:[296,308],l296:[298,620],l298:[296],l308:[621],l621:[308],l333:[329,324],l343:[342]});
 Object.assign(fieldTips,{
- '620.yard.entry':['Начните от хижины. Двигайтесь вдоль реки к Широкому водопаду.','Start at the cabin and follow the river towards Broad Falls.'],
- '620.yard.barrel':['Ищите бочку по дороге к подъёму. На схеме показан порядок ориентиров.','Look for the fire barrel on the way to the climb. The diagram shows the order of the landmarks.'],
- '620.yard.sight':['У водопада найдите подъём к узкому уступу за потоком.','At the falls, look for the uphill approach to the narrow ledge behind the water.'],
+ '620.yard.entry':['От хижины идите вверх по реке к Широкому водопаду.','From the cabin, follow the river upstream to Broad Falls.'],
+ '620.yard.barrel':['Ищите бочку на склоне справа от водопада. Её частично заслоняет поваленное дерево.','Look for the fire barrel on the slope to the right of the falls. A fallen tree partly hides it.'],
+ '620.yard.sight':['Встаньте лицом к водопаду. Поднимитесь по склону справа и пройдите по узкому уступу за потоком.','Face the falls. Climb the slope on your right and follow the narrow ledge behind the water.'],
  '620.main.shelves':['Проверьте полку рядом с цветочным горшком. Здесь находили спички.','Check beside the flowerpot on the shelf for matches.'],
  '620.main.box':['У верстака осмотрите картонную коробку. Это один из вариантов для спичек.','Check the cardboard box near the workbench for matches.'],
  '620.main.chest':['Осмотрите ящик у печки. Возле него находили спички.','Check beside the crate near the stove for matches.'],

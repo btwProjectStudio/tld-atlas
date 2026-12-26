@@ -10,6 +10,20 @@
 
 The beta's place index and coordinates came from [the regional maps in the original guide, with author credits](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). This edition still uses the beta data for pins and generalized land and water contours. The background, symbols and landscape drawings are BPS Maps schematics. Relief is illustrative. Building and vegetation symbols do not indicate measured footprints. Independent in-game verification and a review of permissions remain open. [BPS Maps terms](LICENSE) apply only to original contributions.
 
+## Метки в зданиях · Indoor pins
+
+Восемь меток оборудования привязаны к зданиям на схеме. В Логове рыбака опорой служит уже нанесённый на суше значок здания, в офисе турбазы и на Одиноком маяке — ориентиры из указателя. Планы этажей и взаимное положение мебели условны. Указанные ниже описания использованы для сверки оснащения и подхода к водопаду. Координаты в игре требуют отдельного замера.
+
+Eight indoor pins share their building's position on the sheet. Angler’s Den uses the existing building symbol on dry land. Camp Office and Lonely Lighthouse use their existing landmarks. The floor diagrams and furniture placement are schematic. The following descriptions were consulted for facilities and the approach to Broad Falls. In-game coordinates still need field measurements.
+
+- https://www.reddit.com/r/thelongdark/comments/kgza1r
+- https://steamcommunity.com/app/305620/discussions/0/597388908983001618/?ctp=2
+- https://steamcommunity.com/sharedfiles/filedetails/?id=1560620464
+- https://www.reddit.com/r/thelongdark/comments/yw46gs
+- https://steamcommunity.com/app/305620/discussions/0/2993169283960972288/
+- https://www.reddit.com/r/thelongdark/comments/1eudzzt
+- https://www.reddit.com/r/thelongdark/comments/1em75qv
+
 ## Personal records
 
 Location frequencies use the active player's journal on this device. A completed inspection counts once per playthrough ID, site, floor and difficulty. Item names match either language in the catalogue. Quantity is irrelevant. An unfinished inspection contributes no observation. A missing sample has no numeric value. A Wilson interval cannot account for selection bias, game updates or missed items. No player sample table ships with this version.

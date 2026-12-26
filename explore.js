@@ -266,7 +266,8 @@ function guidance(p,zone){
  const text={
  166:t('Верхняя часть ведёт к машинному залу. Дверь из нижней части к Извилистой реке открывается только наружу. Возвращайтесь по уступу к разбитому окну.','The upper section leads to the turbine hall. The lower exit to Winding River locks behind you. Follow the ledge back to the broken window.'),
  165:t('Начните с кабинетов и сейфа. В машинном зале осмотрите площадку и лестницы.','Check the offices and safe first. Look around the catwalk and stairs in the turbine hall.'),
- 5:t('Спальник ищите на подъёме, в развалинах и гараже. Молот также встречается у троса.','Check the approach, ruins and garage for the bedroll. A hammer can also turn up by the rope.'),
+ 5:t('Спальник ищите на подъёме, в развалинах и гараже.','Check the approach, ruins and garage for the bedroll.')+
+  (pinAllowed(54)?t(' Молот также встречается у троса.',' A hammer can also turn up by the rope.'):''),
  399:t('У печки проверьте стол. В хижине смотрителя можно переночевать.','Check the table by the stove and rest at the keeper’s cabin.'),
  628:t('Под маяком находится причал. Чтобы выйти, возьмите у окна ключ, карту и цилиндр № 2.','The dock is underneath the lighthouse. Find the door key, map and cylinder 2 near the window.'),
  402:t('Можно войти только в один из трёх домиков у дороги. Осмотрите места хранения.','Only one of the three roadside cabins is accessible. Check the storage spots.'),

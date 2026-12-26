@@ -71,13 +71,13 @@ function pinTotals(){
  const totals=new Map(),local=new Map(),world=mode==='world';
  let found=0,available=0;
  for(const [k,counts] of pinIndex)for(const [j,n] of counts){
-  if(!allowed(j))continue;
+  if(!pinAllowed(j))continue;
   totals.set(j,(totals.get(j)||0)+n);
   if(world||k===region){available+=n;local.set(j,(local.get(j)||0)+n)}
  }
  for(const id of done()){
   const p=items.get(id);
-  if(!p?.j||!allowed(p.j))continue;
+  if(!p?.j||!pinAllowed(p.j))continue;
   const here=world||p.k===region;
   if(here)found++;
   if(!hideDone)continue;
@@ -95,11 +95,12 @@ const quickGroups=[
 const matchesQuick=ids=>active.size===ids.length&&ids.every(id=>active.has(id));
 function quickFilters(stats){
  const count=t('Проверено','Checked')+' · '+stats.found+' / '+stats.available;
- return `<div class="quickChoices" role="group" aria-label="${t('Быстрые фильтры','Quick filters')}">${quickGroups.map(([ru,en,ids],i)=>chips('quick:'+i,t(ru,en),matchesQuick(ids))).join('')}</div>
+ return `<div class="quickChoices" role="group" aria-label="${t('Быстрые фильтры','Quick filters')}">${quickGroups.map(([ru,en,ids],i)=>chips('quick:'+i,t(ru,en),matchesQuick(ids.filter(pinAllowed)))).join('')}</div>
  <div class="localProgress"><span>${count}</span><progress aria-label="${count}" value="${stats.found}" max="${stats.available||1}"></progress></div>`;
 }
 function filterRow(j,stats,all=false){
  if(!allowed(j))return row('levels',glyph(j),typeOf(j),'<small>0%</small>','excluded');
+ if(!pinAllowed(j))return row('compare:'+j,glyph(j),`<b>${typeOf(j)}</b><small>${noPinLocations()}</small>`,ico('next',16),'excluded');
  const on=active.has(j),local=stats.local.get(j)||0,total=stats.totals.get(j)||0;
  return row('toggle:'+j,glyph(j),typeOf(j),`<small>${all&&mode!=='world'?local+' / '+total:local}</small><i class="check">${on?ico('check',14):''}</i>`,on?'marked':'',`aria-pressed="${on}"`);
 }
@@ -116,7 +117,7 @@ function filters(){
  for(const [i,[names,ids]] of A.groups.entries()){
   const enabled=ids.filter(j=>active.has(j)).length,n=ids.reduce((sum,id)=>sum+(stats.local.get(id)||0),0),open=openGroup===i;
   s+=`<div class="group" style="--swatch:${color[i]}">${btn('group:'+i,null,`<i>${ico(symbols[i],20)}</i><span>${names[lang]}</span>${enabled?`<b>${enabled}</b>`:''}<small>${n}</small>${ico(open?'down':'next',16)}`,'row major',`aria-expanded="${open}"`)}
-  ${open?`<div class="types">${btn('bulk:'+i,null,enabled===ids.filter(allowed).length?t('Снять группу','Clear category'):t('Выбрать группу','Select category'),'link')}${ids.map(j=>filterRow(j,stats)).join('')}</div>`:''}</div>`;
+  ${open?`<div class="types">${btn('bulk:'+i,null,enabled===ids.filter(pinAllowed).length?t('Снять группу','Clear category'):t('Выбрать группу','Select category'),'link')}${ids.map(j=>filterRow(j,stats)).join('')}</div>`:''}</div>`;
  }
  s+=row('presets',ico('filter',17),t('Наборы фильтров','Filter presets'),(run().presets.length?'<small>'+run().presets.length+'</small>':'')+ico('next',16),'presets');
  s+=row('visited',ico('check',17),t('Скрывать проверенные','Hide checked pins'),`<i class="switch ${hideDone?'on':''}"></i>`,'visited',`aria-pressed="${hideDone}"`);
@@ -181,7 +182,8 @@ function searchPanel(){
       recipe&&matchesItem(normalize([...recipe,...extNames[103]].join(' ')),required)){
     matchingSites.push(p);return;
    }
-   if(recorded)for(const j of recorded)if(hit(j)){matchingSites.push(p);return}
+   // A journal entry belongs to the player even when no standard pin is available.
+   if(recorded)for(const j of recorded)if(matchesItem(itemTerms(j),required)){matchingSites.push(p);return}
   }
   for(const id in profiles)matchSite(id);
   for(const id of personal.keys())if(!profiles[id])matchSite(id);
@@ -193,8 +195,8 @@ function searchPanel(){
  if(result.types.length){
   const stats=pinTotals();
   s+=title(t('Типы меток','Pin types'))+note(mode==='world'?t('Количество по острову','Island totals'):t('В регионе / на острове','In region / on island'))+searchRows('pins',result.types,j=>filterRow(j,stats,true));
-  const matching=K.filter(k=>result.types.some(j=>active.has(j)&&byRegion[k].some(p=>p.j===j)));
-  if(matching.length)s+=btn('totals','world',t('Показать на острове','Show island totals'),'accent');
+  const matching=result.types.some(j=>pinAllowed(j)&&active.has(j)&&stats.totals.get(j)>0);
+  if(matching)s+=btn('totals','world',t('Показать на острове','Show island totals'),'accent');
  }
  if(gear.length>=3&&words.some(word=>word.length>=2)){
   const found=oddsTypes.filter(j=>matchesItem(itemTerms(j),words));
@@ -375,8 +377,10 @@ function listAnchor(el,first,view=el.getBoundingClientRect()){
  };
 }
 function render(keep=false){
- for(const j of active)if(!allowed(j))active.delete(j);
  if(active.size)revealedRegion=null;
+ for(const j of active)if(!pinAllowed(j))active.delete(j);
+ if(selected&&!pinAllowed(get(selected)?.j))closePopup();
+ if(originPin&&!pinAllowed(get(originPin)?.j))originPin=null;
  const locale=t('ru','en');
  const restore=keep&&document.documentElement.lang!==locale&&['map','regions','results'].includes(page)?languageAnchor($('list')):null;
  document.documentElement.lang=locale;
@@ -392,6 +396,7 @@ function selectItem(id,move=true){
  popupReturn=null;cancelWheel();
  const p=get(id);if(!p)return;
  if(p.j&&!allowed(p.j))return levels();
+ if(p.j&&!pinAllowed(p.j))return compareOdds(p.j,'');
  const jump=region!==p.k||mode==='world';
  region=p.k;
  mode='detail';
@@ -406,14 +411,22 @@ function selectItem(id,move=true){
  if(move||jump){z=Math.max(z,fit*2,.68);const [dx,dy]=unrotate(0,mobile()?85:25);cx=p.x+dx/z;cy=p.y+dy/z;constrain()}
  render(true);
  if(footpath)fitWalk(true);
+ else if(typeof revealSelection==='function')revealSelection();
 }
 function adjacent(p){return destinations(p)[0]||0}
+function fixtureLinks(p){
+ const site=get(p.fixtureSite);
+ if(!site)return '';
+ return profiles[site.id].layout.map((zone,floor)=>stationList(site,zone).includes(p.j)?
+  btn('insidePin:'+floor,'next',esc(label(site))+' · '+zones[zone.key][lang],'accent'):'').join('')+
+  note(t('Метка указывает на здание. Место внутри показано схематично.','The pin marks the building. The interior is schematic.'));
+}
 function popup(){
  $('hover').hidden=true;
  const o=get(selected),starred=run().stars.includes(o.id),checked=run().done.includes(o.id),next=adjacent(o);
  $('popup').innerHTML=`<div class="split"><small>${nameOf(o.k)} · ${coords(o)}</small>${tip('dismiss','close',t('Закрыть','Close'))}</div>
  <h2>${objIcon(o)} ${esc(label(o))}</h2>
- ${isCustom(o)?`<p>${esc(o.body)}</p>`:footpath&&walkAt.has(o.id)?walkDetails(o):pointFacts(o)}
+ ${isCustom(o)?`<p>${esc(o.body)}</p>`:footpath&&walkAt.has(o.id)?walkDetails(o):o.fixtureSite?fixtureLinks(o):pointFacts(o)}
  ${siteFor(o)?btn('enter:'+o.id,'next',outdoors(o)?t('Мои фото и сведения','My photos and details'):under(o)?t('Осмотреть пещеру или тоннель','Explore cave or tunnel'):t('Осмотреть объект','Explore site'),'accent'):''}
  ${pinOdds(o)}
  <div class="mybearing">${btn('origin:'+o.id,'target',originPin===o.id?t('Снять точку отсчёта','Clear origin'):t('Я здесь','I am here'),'link')}<strong>${bearingTo(o)}</strong></div>
@@ -479,7 +492,43 @@ function editNote(prev,x,y,defaultTitle=''){
  };
 }
 function showPack(pack){
- dialog(t('Метки рядом','Nearby pins'),pack.map(o=>itemRow(o,coords(o))).join(''));
+ const shown=pack.filter(o=>pinAllowed(o.j)&&(!active.size||active.has(o.j))&&(!hideDone||!run().done.includes(o.id)));
+ if(!shown.length||spoilerFree())return;
+ const spread=z<5&&shown.some(p=>p.x!==shown[0].x||p.y!==shown[0].y);
+ const hint=t('Найти в группе','Search this group');
+ dialog(t('Метки рядом','Nearby pins')+' · '+shown.length,
+  (shown.length>=8?`<label class="input pinQuery">${ico('search',17)}<input type="search" id="pinQuery" aria-label="${hint}" placeholder="${hint}" autocomplete="off"></label>`:'')+
+  (spread?'<button type="button" class="secondary" id="zoomPack">'+ico('target')+t('Приблизить группу','Zoom to group')+'</button>':'')+
+  '<div id="packRows"></div>');
+ if(spread)$('zoomPack').onclick=()=>focusPack(shown);
+ const query=$('pinQuery'),rows=$('packRows');
+ const entries=shown.map(o=>{
+  const site=o.fixtureSite&&get(o.fixtureSite);
+  return {site,terms:normalize(o.name.join(' ')+' '+(site?site.name.join(' '):'')+' '+coords(o)),
+    html:itemRow(o,site?label(site):coords(o))};
+ });
+ function filterPack(){
+  const words=normalize(query?.value||'').split(' ');
+  const groups=new Map(),rest=[];
+  for(const entry of entries){
+   if(!words.every(word=>entry.terms.includes(word)))continue;
+   if(!entry.site){rest.push(entry.html);continue}
+   if(!groups.has(entry.site))groups.set(entry.site,[]);
+   groups.get(entry.site).push(entry.html);
+  }
+  rows.innerHTML=Array.from(groups,([site,body])=>btn('enter:'+site.id,'next',esc(label(site)),'accent')+body.join('')).join('')+
+   rest.join('')||note(t('В этой группе совпадений нет.','No matches in this group.'));
+  $('dialog').querySelector('.body').scrollTop=0;
+ }
+ filterPack();
+ if(query){
+  query.oninput=filterPack;
+  query.onkeydown=e=>{
+   if(e.key!=='Enter'||e.isComposing||e.repeat)return;
+   const targets=rows.querySelectorAll('button[data-a^="select:"]');
+   if(targets.length===1){e.preventDefault();targets[0].click()}
+  };
+ }
 }
 let clock;
 function toast(message,time=2800){

@@ -35,8 +35,9 @@ function frame(){
  if(!dirty)dirty=requestAnimationFrame(()=>{dirty=0;paint()});
 }
 function baseScale(){
- const [a,b]=rotatedSize(...targetBox().slice(2)),side=mobile()?32:w<700?62:93;
- const v=mobile()?(h<415?112:207):160;
+ const [a,b]=rotatedSize(...targetBox().slice(2)),compact=mobile(),world=mode==='world';
+ const side=world?(compact?32:w<700?62:93):(compact?96:142);
+ const v=world?(compact?(h<415?112:207):160):(compact?(h<415?128:242):178);
  return Math.max(.002,Math.min((w-side)/a,Math.max(85,h-v)/b));
 }
 function constrain(){
@@ -44,10 +45,20 @@ function constrain(){
  const dx=Math.min(a*.5,vw*.18/z),dy=Math.min(b*.5,vh*.18/z);
  cx=clamp(cx,x+dx,x+a-dx);cy=clamp(cy,y+dy,y+b-dy);
 }
+// Fit the sheet between the left edge and the controls on the right.
+function sheetCenter(){
+ const [x,y,a,b]=targetBox();
+ const [u,v]=mode==='world'?[0,0]:unrotate(mobile()?29:40,mobile()?-6:4);
+ return [x+a/2+u/fit,y+b/2+v/fit];
+}
+function sheetFitted(){
+ if(z!==fit||selected||footpath)return false;
+ const [x,y]=sheetCenter();
+ return Math.abs(x-cx)+Math.abs(y-cy)<.01;
+}
 function resetCamera(){
  cancelWheel();moving=false;clearTimeout(stopTimer);
- const [x,y,a,b]=targetBox();
- fit=baseScale();cx=x+a/2;cy=y+b/2;z=fit;
+ fit=baseScale();z=fit;[cx,cy]=sheetCenter();
  position=null;$('hover').hidden=true;frame();
 }
 // Keep the event surface at a stable size and resolution throughout a gesture.
@@ -61,12 +72,16 @@ function matchSurface(){
 function measure(){
  gestureBox=null;
  const box=canvas.getBoundingClientRect();
- const first=!w,ratio=z/fit;
+ const first=!w,ratio=z/fit,fitted=!first&&sheetFitted();
  w=Math.max(100,box.width);h=Math.max(110,box.height);
  restingDpr=Math.min(window.devicePixelRatio||1,2.25,Math.sqrt(10000000/(w*h)));
  matchSurface();
  if(first)resetCamera(true);
- else{fit=baseScale();z=clamp(ratio*fit,fit*.72,5);constrain();if(footpath&&selected&&autoTrail)fitWalk(true);frame()}
+ else{
+  fit=baseScale();z=clamp(ratio*fit,fit*.72,5);
+  if(fitted)[cx,cy]=sheetCenter();else constrain();
+  if(footpath&&selected&&autoTrail)fitWalk(true);else if(selected)revealSelection();frame();
+ }
 }
 function zoom(f,x=w/2,y=h/2,repositioned=false){
  const next=clamp(z*f,.72*fit,mode==='world'?.45:5);
@@ -262,12 +277,42 @@ function connections(){
  }
 }
 let occupied=[];
-function reserveControls(){
+function controlBounds(){
+ const result=[];
  const base=canvas.getBoundingClientRect();
  for(const el of document.querySelectorAll('.maptop, .rail, .corner, #mini:not([hidden]), #coords, #stamp, #popup:not([hidden]), .endwalk')){
   const b=el.getBoundingClientRect();
-  if(b.width&&b.height)occupied.push([b.x-base.x+b.width/2,b.y-base.y+b.height/2,b.width+6,b.height+6]);
+  if(b.width&&b.height)result.push([b.x-base.x+b.width/2,b.y-base.y+b.height/2,b.width+6,b.height+6]);
  }
+ return result;
+}
+function reserveControls(){occupied.push(...controlBounds())}
+// A direct link and a tap must leave the selected symbol outside the card.
+// Read layout only on selection/resize/rotation, never on a pointer move.
+function revealSelection(){
+ const p=get(selected);if(!p||mode==='world'||p.k!==region||$('popup').hidden)return;
+ const [x,y]=screen(p.x,p.y),controls=controlBounds();
+ const clear=(u,v)=>u>=24&&v>=30&&u<=w-24&&v<=h-24&&!controls.some(([a,b,c,d])=>Math.abs(u-a)<c/2+24&&Math.abs(v-b)<d/2+26);
+ if(clear(x,y))return;
+ let best=Infinity,dx=0,dy=0;
+ const xs=[w/2,clamp(x,26,w-26)],ys=[h/2,clamp(y,32,h-26)];
+ for(const [a,b,c,d] of controls){xs.push(a-c/2-30,a+c/2+30);ys.push(b-d/2-32,b+d/2+32)}
+ for(const u of xs)for(const v of ys){
+  const score=(u-w/2)**2+(v-h/2)**2;
+  if(score<best&&clear(u,v)){best=score;[dx,dy]=unrotate((u-x)/z,(v-y)/z)}
+ }
+ if(best<Infinity){cx-=dx;cy-=dy;frame()}
+}
+function focusPack(pack){
+ $('dialog').close();cancelWheel();closePopup();autoTrail=false;
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+ for(const p of pack){
+  const [u,v]=rotate(p.x,p.y);
+  x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,v);y1=Math.max(y1,v);
+ }
+ [cx,cy]=unrotate((x0+x1)/2,(y0+y1)/2);
+ z=clamp(Math.min((w-136)/Math.max(x1-x0,1),(h-168)/Math.max(y1-y0,1)),z,Math.min(z*4,5));
+ constrain();duringMove();
 }
 function fits(x,y,a,b){
  return !occupied.some(([u,v,c,d])=>Math.abs(u-x)<(c+a)/2+3&&Math.abs(v-y)<(d+b)/2+3);
@@ -313,13 +358,13 @@ function picture(p){
  return 'flag';
 }
 const labelsByScale=new Map();
-function landmarkLabels(primary=false){
+function landmarkLabels(){
  if(!namesOn)return;
- const priority=p=>p.rank===3?15:profiles[p.id]?11:p.name[0]===nameOf(region)?9:/Office|Trapper|Hydro|Forestry|Camp|Homestead|Lodge|Factory|Church/.test(p.name[1])?7:picture(p)?5:1;
- const cacheKey=[region,primary,z>.39,lang].join('/');
+ const priority=p=>p.rank===3?15:p.id==='l620'?12:profiles[p.id]?11:p.name[0]===nameOf(region)?9:/Office|Trapper|Hydro|Forestry|Camp|Homestead|Lodge|Factory|Church/.test(p.name[1])?7:picture(p)?5:1;
+ const cacheKey=[region,z>.39,lang].join('/');
  let order=labelsByScale.get(cacheKey);
  if(!order){
-  order=byRegion[region].filter(p=>p.show&&(!primary||profiles[p.id]||p.rank===3)&&(p.rank!==1||z>.39||under(p))).sort((a,b)=>priority(b)-priority(a)).map(p=>[p,picture(p),priority(p)>=7]);
+  order=byRegion[region].filter(p=>p.show&&(p.rank!==1||z>.39||under(p))).sort((a,b)=>priority(b)-priority(a)).map(p=>[p,picture(p),priority(p)>=7]);
   labelsByScale.set(cacheKey,order);
  }
  for(const [p,special,important] of order){
@@ -332,7 +377,18 @@ function landmarkLabels(primary=false){
   const width=Math.min(225,ctx.measureText(txt).width),bh=fs+8,bw=width+(exit?30:6);
   const cy=exit?y:y+(special?22:14),tx=clamp(x,bw/2+6-overscan,w+overscan-bw/2-6-(exit&&!mobile()?72:0));
   if(cy>h+overscan-bh/2-2||!fits(tx,cy,bw,bh)||(!exit&&!fits(x,y,21,21))){
-   if(!exit&&fits(x,y,19,19)){
+   // Keep the label separate from the pin underneath. The label is a
+   // link to the building, the original point remains a link to the group.
+   if((profiles[p.id]||exit)&&!spoilerFree()&&!fits(x,y,19,19)){
+    const ly=[y-34,y+35,y-55,y+56].find(v=>v>=bh/2+3-overscan&&v<h+overscan-bh/2-3&&fits(tx,v,bw+6,bh+4));
+    if(ly!==undefined){
+     const shade=exit?'#eea361':'#234352',dir=Math.sign(ly-y);
+     ctx.beginPath();ctx.moveTo(x,y+dir*16);ctx.lineTo(tx,ly);ctx.strokeStyle=exit?shade:'#a3dac8';ctx.lineWidth=1.5;ctx.stroke();
+     box(tx-bw/2,ly-bh/2,bw,bh,5,shade,exit?'#ffd7a4':'#84bdad');
+     words((exit?'↗  ':'')+txt,tx,ly+1,exit?'#172a30':'#f1f5ee',null,bw-6);
+     occupied.push([tx,ly,bw+4,bh+4]);hits.push([tx,ly,bw/2+2,bh/2+2,p]);
+    }
+   }else if(!exit&&fits(x,y,19,19)){
     const sw=under(p)?'#a8d7fc':profiles[p.id]?'#ffbd76':'#a3dac8';
     circle(x,y,9.5,'#152c36',sw,1.1);ctx.save();ctx.translate(x,y);line(illustrations[special],sw,1.4);ctx.restore();
     hits.push([x,y,11,11,p]);occupied.push([x,y,20,20]);
@@ -387,9 +443,12 @@ function pinGroups(){
  for(const {pack,palette} of pinCache.cells){
   const p=pack[0];let [x,y]=screen(p.x,p.y);
   if(x<-22-overscan||x>w+22+overscan||y<-22-overscan||y>h+22+overscan)continue;
-  const multi=pack.length>1,mixed=!!palette;
+  drawPin(x,y,pack,palette,progress);
+ }
+}
+function drawPin(x,y,pack,palette,progress){
+  const p=pack[0],multi=pack.length>1,mixed=!!palette;
   const c=mixed?'#bce3d8':pinColor(p.j);
-  if(!fits(x,y,26,26)&&!active.size&&z<fit*2)continue;
   circle(x,y+2,15,'#0e203687');
   circle(x,y,13.3,multi?'#172d37':'#10252d',c,2.4);
   if(multi){
@@ -409,7 +468,23 @@ function pinGroups(){
   }
   if(progress.has(p.id)&&!multi){circle(x+9,y-9,7,'#5de4be');font(10);words('✓',x+9,y-8,'#103a35')}
   occupied.push([x,y,29,29]);hits.push([x,y,16,16,multi?{pack}:p]);
+}
+function drawSelection(p){
+ if(!p||p.k!==region||hideDone&&run().done.includes(p.id))return;
+ const [x,y]=screen(p.x,p.y);
+ if(x<-24-overscan||x>w+24+overscan||y<-24-overscan||y>h+24+overscan)return;
+ if(hit(x,y)!==p&&!footpath?.stops.includes(p)){
+  if(p.j){
+   if(!pinAllowed(p.j))return;
+   drawPin(x,y,[p],null,done());
+  }else if(p.kind==='place'){
+   const icon=picture(p)||'flag';
+   circle(x,y,12,'#132932','#ffbb77',1.4);
+   ctx.save();ctx.translate(x,y);line(illustrations[icon],'#ffbb77',1.6);ctx.restore();
+   hits.push([x,y,15,15,p]);
+  }
  }
+ circle(x,y,20,null,'#142527',5);circle(x,y,20,null,'#ffb457',2.6);
 }
 function drawNotes(){
  for(const p of run().notes){
@@ -434,15 +509,11 @@ function paintScene(){
   if(footpath)for(const p of footpath.stops){
    const [a,b]=screen(p.x,p.y);occupied.push([a,b,40,40]);
   }
-  if(allPinsShown()&&z<fit*2)landmarkLabels(true);
   pinGroups();drawNotes();
-  landmarkLabels(false);
-  plotBearing();drawWalk();
   const o=get(selected);
-  if(o&&o.k===region){
-   const [x,y]=screen(o.x,o.y);
-   circle(x,y,20,null,'#142527',5);circle(x,y,20,null,'#ffb457',2.6);
-  }
+  if(o&&o.k===region&&o.j)occupied.push([...screen(o.x,o.y),44,44]);
+  landmarkLabels();
+  plotBearing();drawWalk();drawSelection(o);
  }
 }
 // Bake labels, hit targets, tracks and terrain together. Reproject from this
@@ -570,7 +641,7 @@ function updateCoords(){
 function hoverAt(e,x,y){
  const o=hit(x,y),tt=$('hover');
  if(e.pointerType==='touch'||placing||!o||hands.size){tt.hidden=true;return}
- const text=o.to?nameOf(o.to):o.pack?o.pack.length+t(' меток · приблизить',' pins · zoom in'):label(o);
+ const text=o.to?nameOf(o.to):o.pack?o.pack.length+t(' меток · открыть список',' pins · view list'):label(o);
  if(tt.textContent!==text)tt.textContent=text;
  tt.hidden=false;tt.style.left=clamp(x-tt.offsetWidth/2,4,w-tt.offsetWidth-5)+'px';
  tt.style.top=(y<50?y+24:y-tt.offsetHeight-21)+'px';
@@ -583,7 +654,17 @@ function quickPin(x,y){
 }
 canvas.oncontextmenu=e=>{e.preventDefault();if(e.pointerType!=='touch'&&!hands.size)quickPin(...pointer(e))};
 canvas.onpointerleave=()=>{position=null;$('hover').hidden=true;updateCoords()};
-function hit(x,y){return hits.findLast(([sx,sy,rx,ry])=>Math.abs(x-sx)<=rx&&Math.abs(y-sy)<=ry)?.[4]}
+function hit(x,y){
+ let nearest=null,best=Infinity;
+ for(let i=hits.length-1;i>=0;i--){
+  const [sx,sy,rx,ry,target]=hits[i],dx=x-sx,dy=y-sy;
+  if(Math.abs(dx)>rx||Math.abs(dy)>ry)continue;
+  if(!target?.pack&&!target?.j)return nearest||target;
+  const distance=dx*dx+dy*dy;
+  if(distance<=rx*rx&&distance<best){nearest=target;best=distance;if(!distance)break}
+ }
+ return nearest;
+}
 const hands=new Map();
 let moved=false,startPos,prevTap;
 let gestureBox=null;
@@ -619,6 +700,9 @@ canvas.onpointermove=e=>{
   const [a,b,D]=pair();const [dx,dy]=unrotate(a-u,b-v);cx-=dx/z;cy-=dy/z;zoom(D/d,a,b,true);
  }
 };
+// The canvas acts on pointerup. A synthetic click on the new dialog
+// would immediately select the row that appeared under the finger.
+canvas.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 canvas.onpointerup=canvas.onpointercancel=e=>{
  gestureBox=null;
  clearTimeout(holdTimer);if(!hands.delete(e.pointerId))return;
@@ -634,10 +718,10 @@ canvas.onpointerup=canvas.onpointercancel=e=>{
   return;
  }
  const o=hit(x,y);
- if(o?.pack){
-  if(z>=3.9)showPack(o.pack);
-  else{cx=o.pack[0].x;cy=o.pack[0].y;zoom(2.2,w/2,h/2,true)}
- }else if(o?.to)changeRegion(o.to);
+ // A highlighted item may cover its group at a shared building anchor.
+ const pack=o?.pack||(o?.j&&selected===o.id&&hits.find(h=>h[4]?.pack?.includes(o))?.[4].pack);
+ if(pack){prevTap=null;showPack(pack)}
+ else if(o?.to)changeRegion(o.to);
  else if(o){
   selectItem(o.id,false);
   if(siteFor(o)&&!outdoors(o))openInterior(o.id);

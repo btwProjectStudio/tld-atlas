@@ -10,7 +10,7 @@ function changeRegion(k,{preserve=false,reveal=false,filter=null}={}){
  if(!K.includes(k))return;
  // Only a filter deliberately chosen on the world map follows a normal click.
  if(mode!=='world'||filter!==null)active.clear();
- if(filter!==null&&allowed(filter))active.add(filter);
+ if(filter!==null&&pinAllowed(filter))active.add(filter);
  revealedRegion=null;
  footpath=originPin=null;turns=0;position=null;region=k;mode='detail';selected=null;placing=false;
  if(reveal)showAllPins();
@@ -142,7 +142,7 @@ function action(raw,source,keyboard=false){
   case 'origin':footpath=null;originPin=v&&originPin!==v&&get(v)?v:null;$('dialog').close();closePopup();toast(originPin?t('Точка отсчёта задана. Выберите цель.','Origin set. Select a destination.'):t('Отсчёт от центра','Using the map centre'));return;
   case 'compass':navigation();return;
   case 'northReset':turns=0;northOffset(0);return;
-  case 'turn':turns=(turns+j+4)%4;$('dialog').close();toolbar();resetCamera();if(footpath)fitWalk(!!selected);return;
+  case 'turn':turns=(turns+j+4)%4;applyRotation();return;
   case 'orient':northOffset(j);return;
   case 'tutorial':tutorial(v);return;
   case 'transfer':tutorial('transfer');return;
@@ -162,6 +162,12 @@ function action(raw,source,keyboard=false){
   case 'site-level':levels(true);return;
   case 'level':chooseLevel(j);return;
   case 'buildings':siteList();return;
+  case 'insidePin':{
+   const p=get(selected),site=p?.fixtureSite&&get(p.fixtureSite),zone=site&&profiles[site.id]?.layout[j];
+   if(!zone)return;
+   const i=stationList(site,zone).indexOf(p.j);if(i<0)return;
+   openInterior(site.id,j);inspectFixture(i);return;
+  }
   case 'enter':openInterior(v);return;
   case 'checkStop':checkStop();return;
   case 'nextStop':nextStop();return;
@@ -235,15 +241,15 @@ function action(raw,source,keyboard=false){
    return;
   case 'quick':{
    if(mode!=='detail'||!quickGroups[j])return;
-   const ids=quickGroups[j][2].filter(allowed);
+   const ids=quickGroups[j][2].filter(pinAllowed);
    active=new Set(matchesQuick(ids)?[]:ids);
    revealedRegion=null;
    if(mobile()){mobileOpen=false;document.body.classList.remove('opened')}
    filterChanged();return;
   }
-  case 'toggle':if(active.has(j))active.delete(j);else active.add(j);filterChanged();return;
+  case 'toggle':if(!pinAllowed(j))return;if(active.has(j))active.delete(j);else active.add(j);filterChanged();return;
   case 'bulk':{
-   const ids=A.groups[j][1].filter(allowed),remove=ids.every(id=>active.has(id));
+   const ids=A.groups[j][1].filter(pinAllowed),remove=ids.every(id=>active.has(id));
    for(const id of ids)remove?active.delete(id):active.add(id);filterChanged();return;
   }
   case 'all':requestAllPins();return;
@@ -306,7 +312,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.key==='Escape'){
-  if($('dialog').open&&($('pinRegions')||$('pinConsent'))){e.preventDefault();$('dialog').close();return}
+  if($('dialog').open&&($('pinRegions')||$('pinConsent')||$('packRows'))){e.preventDefault();$('dialog').close();return}
   if($('dialog').open&&$('dialog').querySelector('#editNote,#preset,#supply'))return;
   e.preventDefault();if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
   goHome();return;

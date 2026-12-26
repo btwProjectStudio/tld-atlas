@@ -10,6 +10,8 @@
 2. Перепроверить спорные материалы прежних сборок и условия использования. Отдельно проверить поддержку проекта. Не выдавать наличие ссылки или исходного файла за разрешение.
 3. Проверить работу на реальных телефонах и мониторах, включая 240 Гц. Сравнить время кадра при повороте, масштабировании, открытии здания и возврате в конец списка. Проверить доступность хранилища фото в мобильном Safari.
 4. Для каждой сложности собирать собственные наблюдения о находках и животных. Не смешивать смену стаи с шансом встретить её в конкретной точке.
+5. Сверить в игре точки зданий и входов для восьми меток r24. Отдельно подтвердить расположение хижины к северу от условного знака Логова рыбака. До проверки сохранять привязку к схеме и раздельные записи журнала.
+6. Для двух самых сложных режимов записать места находок молота с версией игры и сложностью. Возвращать метки по подтверждённым точкам, без автоматического переноса всего набора из других режимов.
 
 ### Как собрать независимую карту
 
@@ -38,6 +40,8 @@
 2. Review earlier material, permissions and the terms for voluntary support separately. A credit or link does not establish permission.
 3. Measure frame times during rotation, zoom, entry and list return on physical phones and high refresh displays, including 240 Hz. Check photo storage in mobile Safari.
 4. Gather first-hand findings by preset. Pack rotation does not predict an encounter at a pin.
+5. Check the building positions and entrances used for the eight r24 fixture pins in game. Verify the cabin north of the Angler’s Den symbol separately. Keep the schematic anchors and separate journal IDs pending field checks.
+6. Collect hammer observations on the two hardest presets with game version and difficulty. Restore individual pins as they are verified without importing an entire easier preset.
 
 ### Independent map options
 

@@ -4,9 +4,27 @@
 
 ## RU
 
-**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r23](https://github.com/btwProjectStudio/tld-atlas/commit/b21e37c6a7a58c019855e8122663caa1411cf5ce) · `d9588f96a0aca51c`**
+**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r24](https://github.com/btwProjectStudio/tld-atlas/commit/80e8238fce7ee451a0a570f14ac1799c40f13754) · `218b609872632c34`**
 
 [Условия использования](LICENSE) · [Инструкция](UPDATES.md#ru) · [Обратная связь](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Очередь](ROADMAP.md#ru) · [История до r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
+
+### Метки, касания и этажи · r24
+
+[Развёртывание Pages](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51933054507) · [Верстак в Логове рыбака](https://btwprojectstudio.github.io/tld-atlas/?lang=ru&region=ash-canyon&point=m13-213) · [Изменения](https://github.com/btwProjectStudio/tld-atlas/compare/b21e37c6a7a58c019855e8122663caa1411cf5ce...80e8238fce7ee451a0a570f14ac1799c40f13754)
+
+- Подписи больше не исключают группы из обзора. Нажатие на группу открывает список. Есть приближение, а от восьми меток доступен поиск на русском и английском языках. Исправлено повторное срабатывание касания на строке открывшегося списка.
+- Прямые ссылки показывают выбранный предмет с собственным значком, даже если его категория выключена. Остальные предметы скрыты до выбора фильтра. При повороте сохраняется относительный масштаб.
+- Восемь меток оборудования привязаны к трём зданиям на схеме. Девять кнопок ведут к оснащению на нужном этаже. Для печей в офисе турбазы можно выбрать этаж. Для Логова рыбака использован уже существующий знак постройки на суше. В карточке уточнён подход к Широкому водопаду. Идентификаторы прежние.
+- На двух самых сложных режимах скрыты 32 неподтверждённые точки молота. Сам предмет доступен для записей игрока. Счётчики, быстрые фильтры, поиск, ссылки и сохранённые наборы учитывают это различие. В индексе осталось 6 669 меток, на двух самых сложных режимах отображается 6 321 с учётом всех исключений.
+
+| Окно Chromium | Метки, доступные через значки или группы в r23 | В r24 | Пепельный каньон |
+|---|---:|---:|---:|
+| 1366 × 810 | 4 306 | 6 669 | 283 → 400 |
+| 390 × 844 | 2 876 | 6 669 | 245 → 400 |
+
+Обход 22 регионов в режиме «Все метки», без личных записей, на исходном масштабе. Считаются уникальные идентификаторы внутри целей нажатия. В r24 в шести размерах окна каждый центр доступен на холсте. Отдельно проверены клики и эмуляция касаний, поиск и ссылки. Прошли 27 наборов проверок, включая 6 790 вариантов карточек на двух языках и пяти сложностях, импорт тестового журнала из r6 и локальные обновления с r19, r21 и r23. После обновления с r23 сохранены оба профиля, незавершённые осмотры и фото на нужном этаже.
+
+Резервная копия r24 содержит исходники, автономную страницу, тесты и reports/r24. Копия r23 сохранена. Остаются замеры в игре, проверка источников унаследованного индекса и контуров, сбор наблюдений по сложностям и проверка на реальных устройствах. Исходный индекс и контуры в r24 не заменялись. Тесты в Chromium с отключённым GPU не измеряют производительность реального телефона или монитора.
 
 ### Авторство BPS Maps и иллюстрации · r23
 
@@ -68,9 +86,27 @@
 
 ## EN
 
-**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r23](https://github.com/btwProjectStudio/tld-atlas/commit/b21e37c6a7a58c019855e8122663caa1411cf5ce) · `d9588f96a0aca51c`**
+**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r24](https://github.com/btwProjectStudio/tld-atlas/commit/80e8238fce7ee451a0a570f14ac1799c40f13754) · `218b609872632c34`**
 
 [Terms of use](LICENSE) · [Instructions](UPDATES.md#en) · [Feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Next steps](ROADMAP.md#en) · [History through r19](https://github.com/btwProjectStudio/tld-atlas/blob/6e1d11d88279e3f8e5193aaafa1f94f94094c834/STATUS.md)
+
+### Map pins, taps and floors · r24
+
+[Pages deployment](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51933054507) · [Angler’s Den workbench](https://btwprojectstudio.github.io/tld-atlas/?lang=en&region=ash-canyon&point=m13-213) · [Changes](https://github.com/btwProjectStudio/tld-atlas/compare/b21e37c6a7a58c019855e8122663caa1411cf5ce...80e8238fce7ee451a0a570f14ac1799c40f13754)
+
+- Labels no longer displace whole groups. One tap opens a group with optional zoom and bilingual search for eight or more entries. The opening tap no longer selects a row under the finger.
+- A shared link draws the chosen pin without enabling its category. Other pins stay hidden until requested. Turning preserves relative zoom.
+- Eight fixtures share the schematic anchors of Angler’s Den, Camp Office and Lonely Lighthouse. Nine controls open the corresponding floor and stop. Camp Office has a stove option for each floor. The Den now uses the existing building symbol on dry land. Its yard card clarifies the approach to Broad Falls. The journal IDs are unchanged.
+- The two hardest presets exclude 32 unconfirmed hammer pins from totals, map results, links and saved filters. Players can still record a hammer. The full index contains 6,669 pins. Each of the two hardest presets shows 6,321 after all exclusions.
+
+| Chromium viewport | IDs reachable through pins and groups in r23 | In r24 | Ash Canyon |
+|---|---:|---:|---:|
+| 1366 × 810 | 4,306 | 6,669 | 283 → 400 |
+| 390 × 844 | 2,876 | 6,669 | 245 → 400 |
+
+The check covers all 22 regions fitted to the screen with All pins enabled and an empty journal. It counts unique IDs in hit targets. All target centres were accessible at six viewport sizes in r24. Separate scenarios exercised clicks, emulated taps, search and deep links. All 27 suites passed. They covered 6,790 card variants in two languages across five presets, a synthetic r6 journal import and local updates from r19, r21 and r23. Both test profiles, incomplete inspections and the floor-specific photo survived the r23 update.
+
+The r24 backup includes sources, portable HTML, tests and reports/r24. The r23 backup is preserved. Open work includes field measurements, review of inherited data and permissions, preset-specific observations and physical device testing. The underlying index and terrain remain unchanged. Chromium with GPU disabled gives no physical phone or high-refresh display performance result.
 
 ### Project authorship and illustrations · r23
 
@@ -133,8 +169,8 @@ Archived measurements in the r19 CHECKS.md cover separate changes. On a 4× thro
 ## SHA-256
 
 ```text
-4655fd7cdea1218de06a68ead2749cf499491d8505c3205e71cf9d34f489bc99  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r23.html
-b46d95ce04fd87dd3aff5cf693c7b7dee2defeceafb6ad083d29b744bf656c0e  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r23.zip
+6534a0104211d282ac05a058c3d4e10e5a4219a1905e561ddbea0bc7da2ad0dc  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r24.html
+2a5fb83fe055c7be9281ac4a71f3ee944680a096406d8395554ec26af272b9f4  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r24.zip
 ```
 
-[r22 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a7cfce9e6e7e74f4fa0ffebc7b0a0b960472f5c4/STATUS.md#sha-256) · [r21 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a87fbf12e3da3177fd9ec733fbe34ea9e290946a/STATUS.md#sha-256)
+[r23 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/993f2450854bbfa38bb8faef81880d884f0b02b6/STATUS.md#sha-256) · [r22 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a7cfce9e6e7e74f4fa0ffebc7b0a0b960472f5c4/STATUS.md#sha-256) · [r21 · SHA-256](https://github.com/btwProjectStudio/tld-atlas/blob/a87fbf12e3da3177fd9ec733fbe34ea9e290946a/STATUS.md#sha-256)

@@ -4,29 +4,33 @@
 
 ## RU
 
-**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r18](https://github.com/btwProjectStudio/tld-atlas/commit/3319b565e7b812364dd64600fffbed5cb3a21890) · `0e482a320aff0ce5`**
+**26 декабря 2026 · [Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [r19](https://github.com/btwProjectStudio/tld-atlas/commit/b6b58b50ddaea3e9faa06b2150c315958f4c9168) · `8a4c3e2dd627311b`**
 
-[Инструкция](UPDATES.md#ru) · [Обратная связь](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Очередь](ROADMAP.md#ru) · [До r17 включительно](https://github.com/btwProjectStudio/tld-atlas/blob/0d5e80388d12633a4a5468e9f74af6e4571f76d9/STATUS.md)
+[Инструкция](UPDATES.md#ru) · [Обратная связь](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Очередь](ROADMAP.md#ru) · [До r18 включительно](https://github.com/btwProjectStudio/tld-atlas/blob/7eaf032b4edc2315564a9fe8f2e15493c514819d/STATUS.md)
 
-- В «Зданиях и пещерах» строки по-прежнему добавляются по 24. Для прокрутки убран повторный расчёт видимости каждой строки. При переходе к концу списка сохранена отложенная отрисовка. После закрытия окна список освобождается. Кэш хранит до 48 строк.
-- Chromium 158 с программной отрисовкой, 1366 × 820. По два прохода через 566 зданий по запросу l. С замедлением CPU ×4 число интервалов между кадрами дольше 50 мс снизилось со 109 до 17 из 656. Без замедления таких интервалов было 1 и 4, самые длинные заняли 166,7 и 100 мс. После смены фильтров и закрытия окна число узлов вернулось к исходным 757 вместо 1069. Средний объём занятой памяти JS без замедления составил 5,55 и 5,15 МБ.
-- При замедлении ×4 медиана до второго вызова requestAnimationFrame для End выросла с 349 до 387 мс, для ввода l с 69,8 до 100,8 мс. Возврат из последней карточки занял 336 и 257 мс. По три повтора, нагрузка менялась. Нужны замеры на физических устройствах, включая GPU и дисплеи 60–240 Гц.
-- Проверены две миграции тестовых профилей с r17, 16 быстрых повторных открытий, 11 комбинаций фильтров и поиска при трёх размерах окна, 143 кадра галереи, 1407 точек и пять сложностей. GitHub Pages подтвердил развёртывание. На r17 появилось предложение обновить карту. Соединение прервалось во время перехода, проверить номер версии и список на сайте.
+- Из действующей сборки после обращения Code Red Crew исключены сведения о вариантах раскладок Логова рыбака, производные строки RU/EN CSV и ссылки на конкретные данные. Сохранены отдельно атрибутированные наблюдения Kycko: 17/100 поисков с монтировкой и 100/100 со спичками на «Незваном госте», версия игры 2.27. Для остальных четырёх сложностей замер неизвестен. Проверка не устанавливает происхождение всех карт/изображений; историю Git, прежние дистрибутивы и Steam не меняли.
+- Каталог: при восьми повторных эквивалентных действиях пересоздание строк 8 → 0. Chromium 158, headless, GPU отключён, 1366×820 RU CPU ×4: медиана синхронной обработки 38,95 → 0,85 мс, до второго rAF 113,85 → 34,15 мс. 390×820 EN без замедления: 5,95 → 0,25 мс и 33,85 → 33,9 мс. По 24 действия на сценарий, одинаковые строки, фокус и журнал. Это не FPS реального устройства и не время вывода кадра.
+- Исправлено название рецепта «Камбер» в Главном ангаре; подсказка о доске объявлений маяка доступна с любого этажа, точный этаж не назначен. Сохранены идентификаторы зон и точек.
+- PASS: миграция двух профилей r18, прямые ссылки, Esc, поворот 43°, каталог, фильтры, возврат, язык, галерея из 143 изображений, 1407 точек, пять сложностей, 22 региона офлайн, 16 быстрых повторных открытий. ZIP и автономный HTML проверены SHA-256, три файла сохранены в резервной папке BPS MAPS в Library; сырые измерения и сценарии в ZIP.
+- GitHub Pages [развёртывание](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51919110443) завершилось успешно. В браузере проверены прямая ссылка Логова рыбака, таблица монтировки, штатное предложение обновления и переход из r18 на сборку 19.
+- Следом: более широкий аудит прав и источников, ответ на обращение (черновик до согласования), длинные списки End/возврат, реальные GPU/дисплеи/телефоны. Бета, руководство Steam и платежи не изменены.
 
 ## EN
 
-**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r18](https://github.com/btwProjectStudio/tld-atlas/commit/3319b565e7b812364dd64600fffbed5cb3a21890) · `0e482a320aff0ce5`**
+**26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r19](https://github.com/btwProjectStudio/tld-atlas/commit/b6b58b50ddaea3e9faa06b2150c315958f4c9168) · `8a4c3e2dd627311b`**
 
-[Instructions](UPDATES.md#en) · [Feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Next steps](ROADMAP.md#en) · [Through r17](https://github.com/btwProjectStudio/tld-atlas/blob/0d5e80388d12633a4a5468e9f74af6e4571f76d9/STATUS.md)
+[Instructions](UPDATES.md#en) · [Feedback](https://github.com/btwProjectStudio/tld-atlas/issues/1) · [Next steps](ROADMAP.md#en) · [Through r18](https://github.com/btwProjectStudio/tld-atlas/blob/7eaf032b4edc2315564a9fe8f2e15493c514819d/STATUS.md)
 
-- The building list still loads 24 results at a time. Scrolling no longer needs a separate visibility check per row. End keeps deferred rendering for large jumps. Closing the dialog releases the list. The markup cache holds up to 48 rows.
-- Software-rendered Chromium 158 at 1366 × 820. Two passes through 566 results for l per build. With 4× CPU throttling, intervals over 50 ms fell from 109 to 17 out of 656. Without throttling the count was 1 and 4, with peaks of 166.7 and 100 ms. After switching filters and closing the dialog, node count returned to 757 instead of 1069. Mean JS heap usage without throttling fell from 5.55 to 5.15 MB.
-- At 4× throttling, median time to the second animation callback rose from 349 to 387 ms for End and from 69.8 to 100.8 ms for l. Returning from the last card took 336 and 257 ms. Three trials each under variable load. Physical devices, GPU load and 60–240 Hz displays remain untested.
-- Checks covered two test profiles upgraded from r17, 16 rapid reopens, 11 query and filter combinations at three widths, 143 gallery images, 1407 stops and five difficulties. GitHub Pages deployed the build. The update prompt appeared in r17. Connection dropped during the switch. Check the live version and list.
+- Following the Code Red Crew feedback, the current build removes the Angler’s Den layout-selection data, derived RU/EN CSV rows and direct references to those data. Separately attributed Kycko v2.27 Interloper observations remain: 17/100 prybar searches and 100/100 matches searches. No sample for the other four difficulties. This audit does not establish the provenance of every map/image; Git history, earlier distributions and Steam remain unchanged.
+- Catalogue: eight equivalent repeated actions recreated rows 8 → 0 times. Headless Chromium 158, GPU disabled, 1366×820 RU, 4× CPU throttling: median synchronous processing 38.95 → 0.85 ms; second rAF 113.85 → 34.15 ms. At 390×820 EN, no throttling: 5.95 → 0.25 ms and 33.85 → 33.9 ms. 24 actions per scenario; matching rows, focus and journal. Not physical-device FPS or display latency.
+- Camber Flight Porridge named in the Main Hangar hint; the Lonely Lighthouse noticeboard hint remains available on all floors without assigning an unconfirmed floor. Zone and stop IDs retained.
+- PASS: two r18 profiles migrated, deep links, Esc, 43° camera, catalogue, filters, return, language, 143 gallery images, 1407 stops, five difficulties, all 22 regions offline, 16 rapid reopens. ZIP and standalone HTML checksum-verified; three Library backup files saved in BPS MAPS. Raw measurements and scripts included in ZIP.
+- GitHub Pages [deployment](https://github.com/btwProjectStudio/tld-atlas/actions/runs/51919110443) succeeded. Live browser verified Angler's Den deep link, prybar table, update prompt and transition from r18 to build 19.
+- Next: broader rights and provenance audit, prepare factual reply for review, long-list End/return, real GPU/displays/phones. Beta, Steam guide and payments unchanged.
 
 ## SHA-256
 
 ```text
-6aa7beefb7839183e04213ff9b84388dbb075691d06eb4f31059c5d152260380  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r18.html
-664b1de802222d2504681dedb375dae8f083328a1120df0dcfba5ddaea3bedf2  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r18.zip
+ca2b23b40a9b52db3f17097bceb5a5dfb8a69bb1846bcbc7c4f3b79c1305b906  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r19.html
+906a6cce2c06c05d142bb5343a51d029e98101132ac48a1658324c439585a2a5  BPS-MAPS-TLD-v2.0.0-stable-RU-EN-r19.zip
 ```

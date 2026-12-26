@@ -21,6 +21,11 @@
 - Добавлена локальная диагностика интервалов относительно медианы покоя, ввода до rAF и длинных задач при поддержке API. Уточнены семь подсказок к рецептам RU/EN, не назначены неподтверждённые этажи и координаты. Полная оговорка о независимом фан-проекте. Интеграционные тесты, миграция двух профилей r19 и 22 региона офлайн — PASS. Исходная дельта, сырые измерения, точка продолжения и SHA-256 сохранены отдельно в Library, новая публичная упаковка не создана.
 - Более широкий аудит выявил неустановленный объём разрешений на наследованную геометрию, сторонние изображения и компиляции данных. Нужно проверить источники и условия использования, включая [правила Hinterland](https://www.hinterland.com/innovation-and-intellectual-property-rights). До решения не распространяем новую сборку. Опубликованная r19, бета, руководство Steam и текущие способы поддержки остаются без изменений.
 
+### Проверенная локальная альтернатива r20 со ссылками · `e5f2954f1f617d5c`
+
+- Отдельный вариант без загрузки, кэширования и встраивания сторонних кадров, сохраняет страницы источников, подписи и зоны. Реестр: 143 уникальных URL, 113 исходных страниц, 479 привязок к 173 карточкам; факт атрибуции не подтверждает разрешение. Старые кэши или архивы не удаляются.
+- Chromium headless, 320 RU и 1366 EN: проверены все 479 связей в каждой локали, без внешних запросов; сохранены фокус и журнал; 22 региона офлайн; семь рецептов и 1407 точек осмотра. Частная дельта, CSV-реестр и SHA-256 сохранены отдельно. Это не решение прав на наследованную геометрию, наборы данных и другие ресурсы. Публикация остаётся на паузе, r19 работает без изменений.
+
 ## EN
 
 **26 December 2026 · [Open map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [r19](https://github.com/btwProjectStudio/tld-atlas/commit/b6b58b50ddaea3e9faa06b2150c315958f4c9168) · `8a4c3e2dd627311b`**
@@ -39,6 +44,11 @@
 - Building list End/return: Chromium 158, 1366×820 RU, CPU throttled 4×, GPU disabled, 566 rows, six trials each in r19/r20/r20/r19 order. Median to second rAF: End 285.5 → 121.5 ms; open last card 75 → 58.5 ms; return 317 → 120 ms. One End took 301 ms. Not physical display latency. 11 filter/query checks and 9 mid-list returns with Tab, drift ≤1 CSS px.
 - Local diagnostics add intervals relative to the idle median, input-to-rAF and long tasks when supported. Seven RU/EN recipe hints clarified without unconfirmed floor or coordinate placement. Full independent-fan-project notice. Integrated checks, two r19 test profiles upgraded and 22 regions offline — PASS. Source delta, raw measurements, checkpoint and SHA-256 saved privately in Library; no new public package produced.
 - Wider provenance review found undocumented permission scope for inherited geometry, third-party images and data compilations. Review sources and conditions, including [Hinterland's guidelines](https://www.hinterland.com/innovation-and-intellectual-property-rights). New distribution paused pending resolution. Published r19, beta, Steam guide and existing support methods unchanged.
+
+### Tested local r20 link-only alternative · `e5f2954f1f617d5c`
+
+- A separate variant keeps source page links, captions and zones without loading, caching or embedding third-party screenshots. Inventory: 143 unique URLs, 113 source pages, 479 bindings to 173 cards; attribution is not proof of permission. Legacy caches or archives are not removed.
+- Headless Chromium, 320 RU and 1366 EN: all 479 bindings in each locale checked, no external requests; focus and journal preserved; 22 regions offline; seven recipes and 1407 inspection stops. Private delta, CSV inventory and SHA-256 saved separately. This does not resolve rights to inherited geometry, data sets or other assets. Distribution remains paused; published r19 unchanged.
 
 ## SHA-256
 

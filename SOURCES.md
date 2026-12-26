@@ -1,8 +1,14 @@
 # BPS MAPS · The Long Dark · v2.0.0 stable
 
-The index of place names and point locations follows the BPS MAPS beta survey, which originated from HokuOwl’s regional maps. The background, symbols and landscape drawings in this edition are BPS vector schematics. Procedural relief and the coastline are illustrative. Land and water contours are generalized from BPS's earlier coordinate survey. Building symbols and vegetation indicate features to look for and are not measured footprints. The game and its trademarks belong to Hinterland Studio.
+## Карта и данные · Map data
 
-The inherited place index and terrain still require independent in-game verification and a review of permissions. A shared place in the game can have a matching position on multiple maps. That does not establish how a particular data set was produced. [BPS Maps terms](LICENSE) apply only to original contributions.
+Разработка BPS Maps, интерфейс и локализация на русском и английском языках — **fatalist_btw / btw Project Studio**.
+
+Индекс мест и координаты беты получены из [карт регионов в исходном руководстве со списком авторов](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). В этой версии они по-прежнему используются для меток и обобщённых контуров суши и воды. Схемы, рельеф и значки нарисованы для BPS Maps. Рельеф условный, а значки построек и растительности не передают их точные размеры. Независимая сверка данных в игре и проверка разрешений ещё не завершены. [Условия BPS Maps](LICENSE) охватывают только собственные материалы проекта.
+
+**fatalist_btw / btw Project Studio** develops BPS Maps and maintains its interface and Russian and English editions.
+
+The beta's place index and coordinates came from [the regional maps in the original guide, with author credits](https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617). This edition still uses the beta data for pins and generalized land and water contours. The background, symbols and landscape drawings are BPS Maps schematics. Relief is illustrative. Building and vegetation symbols do not indicate measured footprints. Independent in-game verification and a review of permissions remain open. [BPS Maps terms](LICENSE) apply only to original contributions.
 
 ## Personal records
 

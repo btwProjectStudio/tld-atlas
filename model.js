@@ -64,8 +64,10 @@ const inside=(k,x,y)=>{
 };
 const links=k=>[...new Set(A.edges.flatMap(([a,b])=>k===a?[b]:k===b?[a]:[]))];
 const crossings=(k,n)=>A.edges.filter(([a,b])=>(a===k&&b===n)||(b===k&&a===n)).map(e=>e[2]);
-let useRope=paramsAtStart();
-function paramsAtStart(){return new URLSearchParams(location.search).get('rope')!=='0'}
+// Steam guide links can forward a literal &amp; before each map parameter.
+// Leave escaped data inside parameter values (including %26) untouched.
+const params=new URLSearchParams(location.search.replace(/&amp;(?=(?:lang|region|site|point|floor|stop|view|pins|types|route|rope|rail|journey)=)/g,'&'));
+let useRope=params.get('rope')!=='0';
 function shortest(start,end,allowRope=useRope){
   const paths=[[start]],seen=new Set([start]);
   for(const path of paths){
@@ -169,7 +171,6 @@ function commit(){
   }
   return true;
 }
-const params=new URLSearchParams(location.search);
 const requestedLang=params.get('lang')||read('lang')||navigator.language;
 let lang=/^ru/i.test(requestedLang)?0:1;
 const t=(ru,en)=>lang?en:ru, nameOf=k=>typeof atlasTerm==='function'?atlasTerm('region.'+k,A.names[k]):A.names[k][lang], typeOf=j=>A.legend[j][lang];

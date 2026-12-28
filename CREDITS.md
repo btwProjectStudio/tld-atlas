@@ -1,6 +1,6 @@
-# BPS MAPS · The Long Dark · v2.0.0 beta
+# BPS MAPS · The Long Dark · v3.0.0 beta
 
-[English](#en) · [Русский](#ru) · [Español](#es) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [GitHub Releases](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta)
+[English](#en) · [Русский](#ru) · [Español](#es) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [GitHub Releases](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta)
 
 <a name="en"></a>
 

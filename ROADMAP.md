@@ -1,12 +1,12 @@
-# BPS MAPS · The Long Dark · v2.0.0 beta
+# BPS MAPS · The Long Dark · v3.0.0 beta
 
-[English](#en) · [Русский](#ru) · [Español](#es) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [GitHub Releases](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta)
+[English](#en) · [Русский](#ru) · [Español](#es) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [GitHub Releases](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta)
 
 <a name="en"></a>
 
-## Before v3.0.0 stable
+## Before stable
 
-The public release is [v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta). The first stable release moves to **v3.0.0 stable** so we can verify the details players rely on.
+The public release is [v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta). A stable release is planned only after we verify the details players rely on.
 
 1. Check terrain, locations and connections against the game, beginning with Ash Canyon. Document sources and review permissions for inherited data.
 2. Check floor transitions and distinguish a possible spawn from a recorded find. Label uncertainty for each difficulty.
@@ -20,9 +20,9 @@ The public release is [v2.0.0 beta](https://github.com/btwProjectStudio/tld-atla
 
 <a name="ru"></a>
 
-## До выхода v3.0.0 stable
+## До стабильного выпуска
 
-Сейчас доступна [v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta). Первый стабильный выпуск переносим на **v3.0.0 stable**, чтобы проверить детали, от которых зависит маршрут игрока.
+Сейчас доступна [v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta). Стабильный выпуск запланирован после проверки деталей, от которых зависит маршрут игрока.
 
 1. Сверить рельеф, ориентиры и переходы с игрой, начиная с Пепельного каньона. Уточнить источники и разрешения для унаследованных данных.
 2. Проверить лестницы и разделить возможные места появления предметов и фактические находки. Указать, какие данные по сложностям ещё требуют проверки.
@@ -37,7 +37,7 @@ The public release is [v2.0.0 beta](https://github.com/btwProjectStudio/tld-atla
 
 <a name="es"></a>
 
-## Antes de v3.0.0 stable
+## Antes de la versión estable
 
 1. Comprobar el relieve, los puntos y las conexiones dentro del juego. Revisar las fuentes y los permisos.
 2. Verificar los planos y separar los posibles objetos de los hallazgos confirmados por dificultad.

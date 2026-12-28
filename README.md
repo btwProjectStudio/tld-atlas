@@ -2,13 +2,13 @@
 
 [English](#en) · [Русский](#ru) · [Español](#es) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [SHA-256](VERIFY.md)
 
-**[🗺 Map · English](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [Русский](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [Español](https://btwprojectstudio.github.io/tld-atlas/?lang=es) · [↓ ZIP · RU / EN / ES](https://github.com/btwProjectStudio/tld-atlas/releases/download/v2.0.0-beta/BPS-Maps-v2.0.0-beta-RU-EN-ES.zip)**
+**[🗺 Map · English](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [Русский](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [Español](https://btwprojectstudio.github.io/tld-atlas/?lang=es) · [↓ ZIP · RU / EN / ES](https://github.com/btwProjectStudio/tld-atlas/releases/download/v3.0.0-beta/BPS-Maps-v3.0.0-beta-RU-EN-ES.zip)**
 
 <a name="en"></a>
 
 ## The Long Dark · 2027
 
-**[Open the map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [Download ZIP](https://github.com/btwProjectStudio/tld-atlas/releases/download/v2.0.0-beta/BPS-Maps-v2.0.0-beta-RU-EN-ES.zip)**
+**[Open the map](https://btwprojectstudio.github.io/tld-atlas/?lang=en) · [Download ZIP](https://github.com/btwProjectStudio/tld-atlas/releases/download/v3.0.0-beta/BPS-Maps-v3.0.0-beta-RU-EN-ES.zip)**
 
 A blizzard is closing in. Find a shelter, check the crossing and see where you left your matches without revealing every cache on the way. **Free · RU / EN / ES · Online and offline.**
 
@@ -26,7 +26,7 @@ Choose **English, Русский or Español** in the globe menu. Search for **C
 
 ### Support & credits
 
-[fatalist_btw / btw Project Studio](https://github.com/btwProjectStudio) builds the atlas and maintains the English, Russian and Spanish editions. Share a route in the Steam group or send a correction. Donations are optional and help keep the maps free of ads and subscriptions.
+[fatalist_btw / btw Project Studio](https://github.com/btwProjectStudio) builds BPS Maps and maintains the English, Russian and Spanish editions. Share a route in the Steam group or send a correction. Donations are optional and help keep the maps free of ads and subscriptions.
 
 [DonationAlerts](https://www.donationalerts.com/r/fatalist_btw) · [Twitch](https://www.twitch.tv/fatalist_btw) · [YouTube](https://www.youtube.com/@fatalist_btw) · [Steam](https://steamcommunity.com/groups/bpsmaps)
 
@@ -35,13 +35,16 @@ Choose **English, Русский or Español** in the globe menu. Search for **C
 **[v1.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) · 24 Dec 2026**  
 22 regions and connecting zones, landmark search, 72 filters and routes between regions. The original HTML atlas and 100-page PDF remain available.
 
+**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 Dec 2026**  
+New region loading and navigation, persistent filters, terrain profiles, refined map art, vehicle and building inspection, and a possible-location guide across five difficulties. The guide distinguishes possible, uncertain and rule-excluded records; it does not report spawn probabilities or guarantee loot. In-game verification continues.
+
 **[v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) · 26 Dec 2026**  
 The atlas grew from 22 to **28 maps** and from 6,669 to **7,535 pins**. Explore six sections of the Anna Island railway, switch between day and night views, check floors and follow linked cave exits. Each run has its own finds and supplies. The new download is a single HTML atlas with built-in tutorials.
 
 **27 Dec 2026** · Spanish, a language menu and three-language search are live online and offline.
 
-**Next · v3.0.0 stable**  
-We moved the first stable release to v3.0.0 so we can verify disputed locations in game, check floor plans and connections, and test offline updates before calling the atlas ready.
+**Next · stable**  
+Before the first stable release, we will verify disputed locations in game, check floor plans and connections, and test offline updates.
 
 [More changes](CHANGELOG.md#en) · [Roadmap](ROADMAP.md#en)
 
@@ -51,7 +54,7 @@ We moved the first stable release to v3.0.0 so we can verify disputed locations 
 
 ## The Long Dark · 2027
 
-**[Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [Скачать ZIP](https://github.com/btwProjectStudio/tld-atlas/releases/download/v2.0.0-beta/BPS-Maps-v2.0.0-beta-RU-EN-ES.zip)**
+**[Открыть карту](https://btwprojectstudio.github.io/tld-atlas/?lang=ru) · [Скачать ZIP](https://github.com/btwProjectStudio/tld-atlas/releases/download/v3.0.0-beta/BPS-Maps-v3.0.0-beta-RU-EN-ES.zip)**
 
 Надвигается метель. Найди укрытие, проверь переход и вспомни, где оставил спички, не раскрывая по пути все тайники. **Бесплатно · RU / EN / ES · В браузере и без сети.**
 
@@ -78,13 +81,16 @@ We moved the first stable release to v3.0.0 so we can verify disputed locations 
 **[v1.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) · 24 декабря 2026**  
 22 региона и переходные зоны, поиск по ориентирам, 72 фильтра и маршруты между регионами. В архиве первой беты остались HTML и PDF на 100 страниц.
 
+**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 декабря 2026**  
+Обновлены загрузка регионов, навигация и сохранение фильтров, рельеф, схемы транспорта и строений. Справочник возможных мест по пяти сложностям различает возможные, неопределённые и исключённые варианты, не выдаёт их за гарантированный лут или вероятность. Сверка в игре продолжается.
+
 **[v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) · 26 декабря 2026**  
 Теперь **28 карт вместо 22** и **7 535 меток вместо 6 669**. Добавили шесть участков железной дороги на острове Анна, дневной и ночной виды, планы этажей и связанные выходы из пещер. Находки и запасы можно вести отдельно для каждого прохождения. Вся карта с инструкциями собрана в одном HTML.
 
 **27.12.2026** · В браузере и офлайн доступны испанский перевод, выбор языка и поиск на трёх языках.
 
-**Дальше · v3.0.0 stable**  
-Первый стабильный выпуск переносим на v3.0.0. Хотим сверить спорные места в игре, проверить этажи, переходы и обновления без сети, чтобы не выпускать сырую карту.
+**Дальше: стабильный выпуск**  
+Стабильный выпуск ещё впереди. Хотим сверить спорные места в игре, проверить этажи, переходы и обновления без сети, чтобы не выпускать сырую карту.
 
 [Подробнее об изменениях](CHANGELOG.md#ru) · [Планы](ROADMAP.md#ru)
 
@@ -95,7 +101,7 @@ We moved the first stable release to v3.0.0 so we can verify disputed locations 
 
 ## The Long Dark · 2027
 
-**[Abrir el mapa](https://btwprojectstudio.github.io/tld-atlas/?lang=es) · [Descargar ZIP](https://github.com/btwProjectStudio/tld-atlas/releases/download/v2.0.0-beta/BPS-Maps-v2.0.0-beta-RU-EN-ES.zip) · [Guía y cuatro ejemplos](UPDATES.md#es)**
+**[Abrir el mapa](https://btwprojectstudio.github.io/tld-atlas/?lang=es) · [Descargar ZIP](https://github.com/btwProjectStudio/tld-atlas/releases/download/v3.0.0-beta/BPS-Maps-v3.0.0-beta-RU-EN-ES.zip) · [Guía y cuatro ejemplos](UPDATES.md#es)**
 
 Se acerca una ventisca. Busca refugio, comprueba los pasos entre regiones y recuerda en qué planta dejaste las cerillas. **Gratis, sin publicidad ni suscripción.**
 
@@ -118,13 +124,16 @@ En PC o Linux, extrae el ZIP y abre `BPS-Maps.html`. En iOS o Android, abre el m
 **[v1.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) · 24 dic 2026**  
 La primera beta reunía 22 regiones y zonas de transición, 6669 marcadores, 72 filtros, buscador y rutas. El PDF original sigue en esta publicación.
 
+**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 dic 2026**  
+Carga de regiones, navegación y filtros mejorados, perfiles del relieve, esquemas de vehículos y edificios, y guía de ubicaciones posibles en cinco dificultades. No representa probabilidades ni garantiza objetos. La verificación en el juego continúa.
+
 **[v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) · 26 dic 2026**  
 El atlas pasó a 28 mapas y 7535 marcadores. Añadimos seis tramos del ferrocarril de la isla Anna, vistas de día y de noche, planos por plantas, conexiones entre cuevas y un diario de hallazgos por partida.
 
 **27 dic 2026 · Actualización de idiomas**  
 Elige **Español, English o Русский** en el menú del globo. Puedes buscar **Camp Office** u **Oficina del campamento** en cualquiera de los tres idiomas. Conservas la región, los filtros y el diario al cambiar de idioma. La descarga incluye el atlas sin conexión y los tutoriales en los tres idiomas.
 
-**Próxima meta · v3.0.0 stable**  
+**Próxima meta · versión estable**  
 Aplazamos la primera versión estable para comprobar las ubicaciones dudosas dentro del juego, revisar los planos y las conexiones y probar las actualizaciones sin conexión.
 
 [↑ BPS MAPS](#en)

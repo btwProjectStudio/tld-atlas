@@ -32,16 +32,21 @@ Choose **English, Русский or Español** in the globe menu. Search for **C
 
 ### Version history
 
+| [v1.0.0 beta · 24.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) | [v2.0.0 beta · 26.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) | [v3.0.0 beta · 28.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) |
+| --- | --- | --- |
+| [![Original PDF map — v1.0.0 beta](media/history/bps-history-v1-en.jpg)](media/history/bps-history-v1-en.jpg) | [![Original guide frame — v2.0.0 beta](media/history/bps-history-v2-en.png)](media/history/bps-history-v2-en.png) | [![Live web screenshot — v3.0.0 beta](media/history/bps-history-v3-en.jpg)](media/history/bps-history-v3-en.jpg) |
+| Original PDF map | Original guide frame | Live web screenshot |
+
 **[v1.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) · 24 Dec 2026**  
 22 regions and connecting zones, landmark search, 72 filters and routes between regions. The original HTML atlas and 100-page PDF remain available.
-
-**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 Dec 2026**  
-New region loading and navigation, persistent filters, terrain profiles, refined map art, vehicle and building inspection, and a possible-location guide across five difficulties. The guide distinguishes possible, uncertain and rule-excluded records; it does not report spawn probabilities or guarantee loot. In-game verification continues.
 
 **[v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) · 26 Dec 2026**  
 The atlas grew from 22 to **28 maps** and from 6,669 to **7,535 pins**. Explore six sections of the Anna Island railway, switch between day and night views, check floors and follow linked cave exits. Each run has its own finds and supplies. The new download is a single HTML atlas with built-in tutorials.
 
 **27 Dec 2026** · Spanish, a language menu and three-language search are live online and offline.
+
+**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 Dec 2026**  
+New region loading and navigation, persistent filters, terrain profiles, refined map art, vehicle and building inspection, and a possible-location guide across five difficulties. The guide distinguishes possible, uncertain and rule-excluded records; it does not report spawn probabilities or guarantee loot. In-game verification continues.
 
 **Next · stable**  
 Before the first stable release, we will verify disputed locations in game, check floor plans and connections, and test offline updates.
@@ -78,16 +83,21 @@ Before the first stable release, we will verify disputed locations in game, chec
 
 ### История версий
 
+| [v1.0.0 beta · 24.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) | [v2.0.0 beta · 26.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) | [v3.0.0 beta · 28.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) |
+| --- | --- | --- |
+| [![Оригинальная PDF-карта — v1.0.0 beta](media/history/bps-history-v1-ru.jpg)](media/history/bps-history-v1-ru.jpg) | [![Кадр из руководства — v2.0.0 beta](media/history/bps-history-v2-ru.png)](media/history/bps-history-v2-ru.png) | [![Скриншот веб-карты — v3.0.0 beta](media/history/bps-history-v3-ru.jpg)](media/history/bps-history-v3-ru.jpg) |
+| Оригинальная PDF-карта | Кадр из руководства | Скриншот веб-карты |
+
 **[v1.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) · 24 декабря 2026**  
 22 региона и переходные зоны, поиск по ориентирам, 72 фильтра и маршруты между регионами. В архиве первой беты остались HTML и PDF на 100 страниц.
-
-**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 декабря 2026**  
-Обновлены загрузка регионов, навигация и сохранение фильтров, рельеф, схемы транспорта и строений. Справочник возможных мест по пяти сложностям различает возможные, неопределённые и исключённые варианты, не выдаёт их за гарантированный лут или вероятность. Сверка в игре продолжается.
 
 **[v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) · 26 декабря 2026**  
 Теперь **28 карт вместо 22** и **7 535 меток вместо 6 669**. Добавили шесть участков железной дороги на острове Анна, дневной и ночной виды, планы этажей и связанные выходы из пещер. Находки и запасы можно вести отдельно для каждого прохождения. Вся карта с инструкциями собрана в одном HTML.
 
 **27.12.2026** · В браузере и офлайн доступны испанский перевод, выбор языка и поиск на трёх языках.
+
+**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 декабря 2026**  
+Обновлены загрузка регионов, навигация и сохранение фильтров, рельеф, схемы транспорта и строений. Справочник возможных мест по пяти сложностям различает возможные, неопределённые и исключённые варианты, не выдаёт их за гарантированный лут или вероятность. Сверка в игре продолжается.
 
 **Дальше: стабильный выпуск**  
 Стабильный выпуск ещё впереди. Хотим сверить спорные места в игре, проверить этажи, переходы и обновления без сети, чтобы не выпускать сырую карту.
@@ -121,17 +131,22 @@ En PC o Linux, extrae el ZIP y abre `BPS-Maps.html`. En iOS o Android, abre el m
 
 ### Versiones
 
+| [v1.0.0 beta · 24.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) | [v2.0.0 beta · 26.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) | [v3.0.0 beta · 28.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) |
+| --- | --- | --- |
+| [![Mapa PDF original — v1.0.0 beta](media/history/bps-history-v1-en.jpg)](media/history/bps-history-v1-en.jpg) | [![Fotograma de la guía — v2.0.0 beta](media/history/bps-history-v2-en.png)](media/history/bps-history-v2-en.png) | [![Captura web real — v3.0.0 beta](media/history/bps-history-v3-en.jpg)](media/history/bps-history-v3-en.jpg) |
+| Mapa PDF original | Fotograma de la guía | Captura web real |
+
 **[v1.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) · 24 dic 2026**  
 La primera beta reunía 22 regiones y zonas de transición, 6669 marcadores, 72 filtros, buscador y rutas. El PDF original sigue en esta publicación.
-
-**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 dic 2026**  
-Carga de regiones, navegación y filtros mejorados, perfiles del relieve, esquemas de vehículos y edificios, y guía de ubicaciones posibles en cinco dificultades. No representa probabilidades ni garantiza objetos. La verificación en el juego continúa.
 
 **[v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) · 26 dic 2026**  
 El atlas pasó a 28 mapas y 7535 marcadores. Añadimos seis tramos del ferrocarril de la isla Anna, vistas de día y de noche, planos por plantas, conexiones entre cuevas y un diario de hallazgos por partida.
 
 **27 dic 2026 · Actualización de idiomas**  
 Elige **Español, English o Русский** en el menú del globo. Puedes buscar **Camp Office** u **Oficina del campamento** en cualquiera de los tres idiomas. Conservas la región, los filtros y el diario al cambiar de idioma. La descarga incluye el atlas sin conexión y los tutoriales en los tres idiomas.
+
+**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 dic 2026**  
+Carga de regiones, navegación y filtros mejorados, perfiles del relieve, esquemas de vehículos y edificios, y guía de ubicaciones posibles en cinco dificultades. No representa probabilidades ni garantiza objetos. La verificación en el juego continúa.
 
 **Próxima meta · versión estable**  
 Aplazamos la primera versión estable para comprobar las ubicaciones dudosas dentro del juego, revisar los planos y las conexiones y probar las actualizaciones sin conexión.

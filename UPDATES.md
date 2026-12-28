@@ -20,7 +20,7 @@ Choose **English, Русский or Español** in the globe menu. Search for **C
 
 #### Offline on PC or Linux
 
-**[Download ZIP](https://github.com/btwProjectStudio/tld-atlas/releases/download/v3.0.0-beta/BPS-Maps-v3.0.0-beta-RU-EN-ES.zip)** · [GitHub release](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta)
+**[Download ZIP](https://github.com/btwProjectStudio/tld-atlas/releases/download/v3.0.0-beta/BPS-Maps-v3.0.0-beta-RU-EN-ES.zip)** · [GitHub release](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta)
 
 Download `BPS-Maps-v3.0.0-beta-RU-EN-ES.zip` under **Assets** on GitHub. Extract the ZIP and open `BPS-Maps.html` in your browser. The maps and tutorials are built in.
 
@@ -92,12 +92,14 @@ Unofficial fan project for The Long Dark by Hinterland Studio.
 
 ### 📋 EN 06 · Version history
 
+| [v1.0.0 beta · 24.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) | [v2.0.0 beta · 26.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) | [v3.0.0 beta · 28.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) |
+| --- | --- | --- |
+| [![Original PDF map — v1.0.0 beta](media/history/bps-history-v1-en.jpg)](media/history/bps-history-v1-en.jpg) | [![Original guide frame — v2.0.0 beta](media/history/bps-history-v2-en.png)](media/history/bps-history-v2-en.png) | [![Live web screenshot — v3.0.0 beta](media/history/bps-history-v3-en.jpg)](media/history/bps-history-v3-en.jpg) |
+| Original PDF map | Original guide frame | Live web screenshot |
+
 #### v1.0.0 beta · 24 Dec 2026
 
 The first beta brought 22 regions and connecting zones together with landmark search, 72 filters and routes between regions. The [original HTML and 100-page PDF](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) remain available.
-
-**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 Dec 2026**  
-New region loading and navigation, persistent filters, terrain profiles, refined map art, vehicle and building inspection, and a possible-location guide across five difficulties. The guide distinguishes possible, uncertain and rule-excluded records; it does not report spawn probabilities or guarantee loot. In-game verification continues.
 
 #### v2.0.0 beta · 26 Dec 2026
 
@@ -109,6 +111,9 @@ New region loading and navigation, persistent filters, terrain profiles, refined
 
 **27 Dec 2026 · Language update**  
 Choose **English, Русский or Español** in the globe menu. Search for **Camp Office** or **Oficina del campamento** in any language. Your map, filters and journal stay in place. The offline ZIP includes all three languages.
+
+**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 Dec 2026**  
+New region loading and navigation, persistent filters, terrain profiles, refined map art, vehicle and building inspection, and a possible-location guide across five difficulties. The guide distinguishes possible, uncertain and rule-excluded records; it does not report spawn probabilities or guarantee loot. In-game verification continues.
 
 #### Why this release remains beta
 
@@ -210,12 +215,14 @@ We want to verify uncertain locations and connections in game, check floor plans
 
 ### 📋 RU 06 · История версий
 
+| [v1.0.0 beta · 24.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) | [v2.0.0 beta · 26.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) | [v3.0.0 beta · 28.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) |
+| --- | --- | --- |
+| [![Оригинальная PDF-карта — v1.0.0 beta](media/history/bps-history-v1-ru.jpg)](media/history/bps-history-v1-ru.jpg) | [![Кадр из руководства — v2.0.0 beta](media/history/bps-history-v2-ru.png)](media/history/bps-history-v2-ru.png) | [![Скриншот веб-карты — v3.0.0 beta](media/history/bps-history-v3-ru.jpg)](media/history/bps-history-v3-ru.jpg) |
+| Оригинальная PDF-карта | Кадр из руководства | Скриншот веб-карты |
+
 #### v1.0.0 beta · 24.12.2026
 
 Первая бета объединила 22 региона и переходные зоны. В ней были поиск по ориентирам, 72 фильтра и маршруты между регионами. [Архив с HTML и PDF на 100 страниц](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) останется доступен.
-
-**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 декабря 2026**  
-Обновлены загрузка регионов, навигация и сохранение фильтров, рельеф, схемы транспорта и строений. Справочник возможных мест по пяти сложностям различает возможные, неопределённые и исключённые варианты, не выдаёт их за гарантированный лут или вероятность. Сверка в игре продолжается.
 
 #### v2.0.0 beta · 26.12.2026
 
@@ -227,6 +234,9 @@ We want to verify uncertain locations and connections in game, check floor plans
 
 **27.12.2026 · Обновление языков**  
 В меню с глобусом выбери **Русский, English или Español**. Попробуй ввести **Camp Office** или **Oficina del campamento**. Поиск найдёт администрацию турбазы на любом языке. Регион, фильтры и журнал сохранятся. В офлайн-архиве доступны все три языка.
+
+**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 декабря 2026**  
+Обновлены загрузка регионов, навигация и сохранение фильтров, рельеф, схемы транспорта и строений. Справочник возможных мест по пяти сложностям различает возможные, неопределённые и исключённые варианты, не выдаёт их за гарантированный лут или вероятность. Сверка в игре продолжается.
 
 #### Почему эта версия остаётся бетой
 
@@ -295,17 +305,22 @@ Desarrollo y traducciones de [fatalist_btw / btw Project Studio](https://github.
 
 ### 📖 ES 06 · Versiones
 
+| [v1.0.0 beta · 24.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) | [v2.0.0 beta · 26.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) | [v3.0.0 beta · 28.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) |
+| --- | --- | --- |
+| [![Mapa PDF original — v1.0.0 beta](media/history/bps-history-v1-en.jpg)](media/history/bps-history-v1-en.jpg) | [![Fotograma de la guía — v2.0.0 beta](media/history/bps-history-v2-en.png)](media/history/bps-history-v2-en.png) | [![Captura web real — v3.0.0 beta](media/history/bps-history-v3-en.jpg)](media/history/bps-history-v3-en.jpg) |
+| Mapa PDF original | Fotograma de la guía | Captura web real |
+
 **[v1.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) · 24 dic 2026**  
 La primera beta reunía 22 regiones y zonas de transición, 6669 marcadores, 72 filtros, buscador y rutas. El PDF original sigue en esta publicación.
-
-**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 dic 2026**  
-Carga de regiones, navegación y filtros mejorados, perfiles del relieve, esquemas de vehículos y edificios, y guía de ubicaciones posibles en cinco dificultades. No representa probabilidades ni garantiza objetos. La verificación en el juego continúa.
 
 **[v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) · 26 dic 2026**  
 El atlas pasó a 28 mapas y 7535 marcadores. Añadimos seis tramos del ferrocarril de la isla Anna, vistas de día y de noche, planos por plantas, conexiones entre cuevas y un diario de hallazgos por partida.
 
 **27 dic 2026 · Actualización de idiomas**  
 Elige **Español, English o Русский** en el menú del globo. Puedes buscar **Camp Office** u **Oficina del campamento** en cualquiera de los tres idiomas. Conservas la región, los filtros y el diario al cambiar de idioma. La descarga incluye el atlas sin conexión y los tutoriales en los tres idiomas.
+
+**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 dic 2026**  
+Carga de regiones, navegación y filtros mejorados, perfiles del relieve, esquemas de vehículos y edificios, y guía de ubicaciones posibles en cinco dificultades. No representa probabilidades ni garantiza objetos. La verificación en el juego continúa.
 
 **Próxima meta · versión estable**  
 Aplazamos la primera versión estable para comprobar las ubicaciones dudosas dentro del juego, revisar los planos y las conexiones y probar las actualizaciones sin conexión.

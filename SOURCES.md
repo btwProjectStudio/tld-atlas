@@ -1,4 +1,4 @@
-# BPS MAPS · The Long Dark · v2.0.0 beta
+# BPS MAPS · The Long Dark · v3.0.0 beta
 
 ## Карта и данные · Map data
 
@@ -124,3 +124,12 @@ BPS Maps is an independent fan project. Hinterland Studio Inc. has not authorize
 Региональный лист для ПК использует контуры из атласа и рисунок водосбора в качестве иллюстрации. Референс, предоставленный для работы над композицией, в приложение не включён. Затенение рельефа и условные знаки леса сгенерированы для оформления карты. Рисунок склонов, деревья, берега, плотина и примыкания русла не подтверждают проходимость, высоту или отдельные игровые объекты. Деления рамки относятся к локальным координатам атласа.
 
 The desktop regional sheet uses the existing atlas outlines and an illustrative drainage sketch. The supplied composition reference is not embedded. Shaded relief and forest symbols are generated cartographic decoration. Slopes, trees, shorelines, the dam and river joins do not establish elevation, traversability or individual game objects. Frame ticks use the atlas’s local coordinates.
+
+
+## v3.0.0 beta · измерения и новые слои / derived survey and new layers
+
+В основу вошла генерализованная сетка высот, контуры водоёмов и регистрация координат из материалов игрового исследования BPS. Справочник возможных мест содержит производные записи по пяти сложностям, включая неопределённые и исключённые варианты. Это не журнал сохранения игры, не подтверждение наличия предмета и не измеренная вероятность. Проверка всех слоёв в игре не завершена. Старый индекс и часть контуров остаются с указанным выше авторством; права третьих лиц не переходят к BPS. Личные замеры и файл сборщика не входят в пакет.
+
+The terrain reading grid, generalized water contours and coordinate registration come from the BPS game survey materials. The possible-location guide contains derived entries across five difficulties, including uncertain and rule-excluded options, not a save-game inventory or measured spawn probabilities. In-game verification is ongoing. The legacy index and some contours retain the attribution above; BPS claims no third-party rights. Personal measurements and the collection tool are not distributed.
+
+La cuadrícula de relieve y los contornos de agua se generalizaron a partir de materiales de la investigación de BPS. Las posibles ubicaciones no garantizan la presencia de objetos ni representan probabilidades medidas. Se conserva la atribución anterior. Las mediciones personales y la herramienta de recogida no se distribuyen.

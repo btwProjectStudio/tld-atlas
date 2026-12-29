@@ -143,7 +143,7 @@ We want to verify uncertain locations and connections in game, check floor plans
 
 #### Без сети на ПК и Linux
 
-**[Скачать ZIP](https://github.com/btwProjectStudio/tld-atlas/releases/download/v3.0.0-beta/BPS-Maps-v3.0.0-beta-RU-EN-ES.zip)** · [Релиз на GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta)
+**[Скачать ZIP](https://github.com/btwProjectStudio/tld-atlas/releases/download/v3.0.0-beta/BPS-Maps-v3.0.0-beta-RU-EN-ES.zip)** · [Релиз на GitHub](https://github.com/btwProjectStudio/tld-atlas/releases/latest)
 
 Скачай `BPS-Maps-v3.0.0-beta-RU-EN-ES.zip` из раздела **Assets** на GitHub. Распакуй архив и открой `BPS-Maps.html` в браузере. Карты и инструкции уже внутри.
 

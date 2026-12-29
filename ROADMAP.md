@@ -1,6 +1,6 @@
 # BPS MAPS · The Long Dark · v3.0.0 beta
 
-[English](#en) · [Русский](#ru) · [Español](#es) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [GitHub Releases](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta)
+[English](#en) · [Русский](#ru) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [GitHub Releases](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta)
 
 <a name="en"></a>
 
@@ -31,16 +31,3 @@ The public release is [v3.0.0 beta](https://github.com/btwProjectStudio/tld-atla
 [Прислать исправление](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform) · [Архив планов](https://github.com/btwProjectStudio/tld-atlas/blob/2bc7e7c76ce5503cdb01d78ebea97975fc1ca10d/ROADMAP.md)
 
 [↑ BPS MAPS](README.md#ru)
-
-
----
-
-<a name="es"></a>
-
-## Antes de la versión estable
-
-1. Comprobar el relieve, los puntos y las conexiones dentro del juego. Revisar las fuentes y los permisos.
-2. Verificar los planos y separar los posibles objetos de los hallazgos confirmados por dificultad.
-3. Probar las actualizaciones sin conexión, la transferencia del diario y el rendimiento en dispositivos reales.
-
-[Enviar comentarios](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform)

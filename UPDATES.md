@@ -1,6 +1,6 @@
 # BPS MAPS · The Long Dark · v3.0.0 beta
 
-[English](#en) · [Русский](#ru) · [Español](#es) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [GitHub Releases](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta)
+[English](#en) · [Русский](#ru) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [GitHub Releases](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta)
 
 <a name="en"></a>
 
@@ -16,7 +16,7 @@
 
 Pick a shelter before nightfall, see which regions connect and record what you found on each floor. The atlas is free. On a phone, start with the link above.
 
-Choose **English, Русский or Español** in the globe menu. Search for **Camp Office** or **Oficina del campamento** in any language. Your map, filters and journal stay in place.
+Choose your language in the globe menu. Search for **Camp Office**; your map, filters and journal stay in place.
 
 #### Offline on PC or Linux
 
@@ -110,7 +110,7 @@ The first beta brought 22 regions and connecting zones together with landmark se
 - **Offline use.** One HTML file includes the maps, tips and GIFs. This release has no separate PDF.
 
 **27 Dec 2026 · Language update**  
-Choose **English, Русский or Español** in the globe menu. Search for **Camp Office** or **Oficina del campamento** in any language. Your map, filters and journal stay in place. The offline ZIP includes all three languages.
+Choose your language in the globe menu. Search for **Camp Office**; your map, filters and journal stay in place. The offline ZIP includes all three languages.
 
 **[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 Dec 2026**  
 New region loading and navigation, persistent filters, terrain profiles, refined map art, vehicle and building inspection, and a possible-location guide across five difficulties. The guide distinguishes possible, uncertain and rule-excluded records; it does not report spawn probabilities or guarantee loot. In-game verification continues.
@@ -139,7 +139,7 @@ We want to verify uncertain locations and connections in game, check floor plans
 
 Выбери укрытие до темноты, проверь переходы между регионами и запиши находки на каждом этаже. Карта бесплатна. На iPhone и Android открой ссылку выше.
 
-В меню с глобусом выбери **Русский, English или Español**. Попробуй ввести **Camp Office** или **Oficina del campamento**. Поиск найдёт администрацию турбазы на любом языке. Регион, фильтры и журнал сохранятся.
+Выбери язык в меню с глобусом. Найди администрацию турбазы через поиск; регион, фильтры и журнал сохранятся.
 
 #### Без сети на ПК и Linux
 
@@ -233,7 +233,7 @@ We want to verify uncertain locations and connections in game, check floor plans
 - **Офлайн.** Вся карта с подсказками и GIF открывается из одного HTML. В новой сборке нет отдельного PDF.
 
 **27.12.2026 · Обновление языков**  
-В меню с глобусом выбери **Русский, English или Español**. Попробуй ввести **Camp Office** или **Oficina del campamento**. Поиск найдёт администрацию турбазы на любом языке. Регион, фильтры и журнал сохранятся. В офлайн-архиве доступны все три языка.
+Выбери язык в меню с глобусом. Найди администрацию турбазы через поиск; регион, фильтры и журнал сохранятся. В офлайн-архиве доступны все три языка.
 
 **[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 декабря 2026**  
 Обновлены загрузка регионов, навигация и сохранение фильтров, рельеф, схемы транспорта и строений. Справочник возможных мест по пяти сложностям различает возможные, неопределённые и исключённые варианты, не выдаёт их за гарантированный лут или вероятность. Сверка в игре продолжается.
@@ -245,84 +245,3 @@ We want to verify uncertain locations and connections in game, check floor plans
 [Список изменений](CHANGELOG.md#ru) · [Архив заметок о разработке](https://github.com/btwProjectStudio/tld-atlas/blob/2bc7e7c76ce5503cdb01d78ebea97975fc1ca10d/UPDATES.md) · [↑ К оглавлению](#ru) · [BPS MAPS](README.md#ru)
 
 [![Оценить руководство, добавить в избранное и поделиться](media/BPS-2027-thanks-ru.gif)](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813)
-
-
----
-
-<a name="es"></a>
-
-## Guía del atlas
-
-[01 Mapa](#es-01) · [02 Filtros](#es-02) · [03 Planos](#es-03) · [04 Diario](#es-04) · [05 Apoyo](#es-05) · [06 Versiones](#es-06)
-
-<a name="es-01"></a>
-
-### 📥 ES 01 · [Abrir el atlas](https://btwprojectstudio.github.io/tld-atlas/?lang=es)
-
-Elige **Español, English o Русский** en el menú del globo. Puedes buscar **Camp Office** u **Oficina del campamento** en cualquiera de los tres idiomas. Conservas la región, los filtros y el diario al cambiar de idioma.
-
-En PC o Linux [descarga el ZIP](https://github.com/btwProjectStudio/tld-atlas/releases/download/v3.0.0-beta/BPS-Maps-v3.0.0-beta-RU-EN-ES.zip), [comprueba su SHA-256](VERIFY.md#es), descomprímelo y abre `BPS-Maps.html`. En iOS y Android usa el enlace del mapa y espera a que indique que está disponible sin conexión. Prueba a volver a abrirlo en modo avión antes de salir.
-
-<a name="es-02"></a>
-
-### 🔎 ES 02 · Buscar un banco de trabajo
-
-Pulsa **/**, busca **Lago Misterioso** y abre **Artesanía y refugio**. Activa **Banco de trabajo** para ver solo tres marcadores. Si prefieres explorar sin pistas, desactiva el filtro. Pulsa **Esc** para volver al mapa del mundo.
-
-![Buscar y filtrar](media/search-es.gif)
-
-<a name="es-03"></a>
-
-### 🏠 ES 03 · Planos y hallazgos
-
-Abre la [Oficina del campamento](https://btwprojectstudio.github.io/tld-atlas/?lang=es&region=mystery-lake&point=l181&site=l181&floor=0&pins=none). Sube por la escalera y marca el punto que hayas revisado. Los planos son esquemáticos y los objetos varían según la partida.
-
-![Subir a la planta alta](media/plans-es.gif)
-
-En **Mis hallazgos**, escribe **Cerillas**, introduce **2** y guarda la entrada. El diario conserva la planta y el lugar.
-
-![Registrar dos cajas de cerillas](media/finds-es.gif)
-
-<a name="es-04"></a>
-
-### 🧭 ES 04 · Rutas y diario
-
-Elige el origen y el destino en **Ruta**. Compara los recorridos con y sin cuerdas. Revisa las salidas de cuevas y los refugios antes de salir.
-
-Antes de cambiar de navegador, exporta el diario a JSON. En el otro dispositivo importa ese archivo y pulsa **Añadir** una sola vez. Las notas son manuales y no modifican tu partida.
-
-![Exportar e importar el diario](media/transfer-es.gif)
-
-<a name="es-05"></a>
-
-### 💬 ES 05 · Apoyo y créditos
-
-[Comunica un error](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform) con la región, el punto y lo que observaste. [Únete al grupo](https://steamcommunity.com/groups/bpsmaps) para compartir rutas. Las [donaciones](https://www.donationalerts.com/r/fatalist_btw) ayudan a mantener el atlas gratuito y sin anuncios.
-
-Desarrollo y traducciones de [fatalist_btw / btw Project Studio](https://github.com/btwProjectStudio). Proyecto de la comunidad sin afiliación a Hinterland Studio. [Fuentes](CREDITS.md#es).
-
-<a name="es-06"></a>
-
-### 📖 ES 06 · Versiones
-
-| [v1.0.0 beta · 24.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) | [v2.0.0 beta · 26.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) | [v3.0.0 beta · 28.12.2026](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) |
-| --- | --- | --- |
-| [![Mapa PDF original — v1.0.0 beta](media/history/bps-history-v1-en.jpg)](media/history/bps-history-v1-en.jpg) | [![Fotograma de la guía — v2.0.0 beta](media/history/bps-history-v2-en.png)](media/history/bps-history-v2-en.png) | [![Captura web real — v3.0.0 beta](media/history/bps-history-v3-en.jpg)](media/history/bps-history-v3-en.jpg) |
-| Mapa PDF original | Fotograma de la guía | Captura web real |
-
-**[v1.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v1.0.0beta) · 24 dic 2026**  
-La primera beta reunía 22 regiones y zonas de transición, 6669 marcadores, 72 filtros, buscador y rutas. El PDF original sigue en esta publicación.
-
-**[v2.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v2.0.0-beta) · 26 dic 2026**  
-El atlas pasó a 28 mapas y 7535 marcadores. Añadimos seis tramos del ferrocarril de la isla Anna, vistas de día y de noche, planos por plantas, conexiones entre cuevas y un diario de hallazgos por partida.
-
-**27 dic 2026 · Actualización de idiomas**  
-Elige **Español, English o Русский** en el menú del globo. Puedes buscar **Camp Office** u **Oficina del campamento** en cualquiera de los tres idiomas. Conservas la región, los filtros y el diario al cambiar de idioma. La descarga incluye el atlas sin conexión y los tutoriales en los tres idiomas.
-
-**[v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta) · 28 dic 2026**  
-Carga de regiones, navegación y filtros mejorados, perfiles del relieve, esquemas de vehículos y edificios, y guía de ubicaciones posibles en cinco dificultades. No representa probabilidades ni garantiza objetos. La verificación en el juego continúa.
-
-**Próxima meta · versión estable**  
-Aplazamos la primera versión estable para comprobar las ubicaciones dudosas dentro del juego, revisar los planos y las conexiones y probar las actualizaciones sin conexión.
-
-[↑ Índice](#es)

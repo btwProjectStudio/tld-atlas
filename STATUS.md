@@ -1,6 +1,6 @@
 # BPS MAPS · The Long Dark · 2027
 
-[English](#en) · [Русский](#ru) · [Español](#es) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta)
+[English](#en) · [Русский](#ru) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [v3.0.0 beta](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta)
 
 [Web · fe3bc4ae](https://github.com/btwProjectStudio/tld-atlas/tree/fe3bc4aedff6ec23e07e65f53d4c49d0e49c1c3a) · Previous public build `a79e1e8967bc673b` · 27.12.2026
 
@@ -19,14 +19,6 @@ Map positions, spawns and every real phone still need separate checks. [Send a c
 В Chromium все 28 карт открылись без интернета. Сменили язык с активным фильтром, перезагрузили испанскую карту без сети и нашли одно место на английском и испанском. Проверили маршруты, прямые ссылки, экспорт и импорт журнала, 298 карточек и пять уровней сложности. Проверили шесть ширин от 320 до 1340 пикселей. Касания имитировали в браузере.
 
 Координаты и появление предметов нужно сверять в игре. Проверки на реальных телефонах остаются отдельной задачей. [Сообщить об ошибке](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform).
-
-<a name="es"></a>
-
-## Pruebas de la versión anterior v2.0.0 beta
-
-Abrimos los 28 mapas sin conexión en Chromium. Comprobamos los cambios de idioma con filtros, la recarga sin conexión en español, las búsquedas en dos idiomas, las rutas, los enlaces directos, la transferencia del diario, 298 fichas y cinco dificultades. Probamos seis anchos de 320 a 1340 px con controles táctiles emulados.
-
-Queda comprobar las coordenadas y los objetos en el juego y probar teléfonos reales. [Comunicar un error](https://docs.google.com/forms/d/e/1FAIpQLSf4JBuH1BezB1tzJLGtaSxlQr1emSAM10YREAGBq3yZV-Q9Rg/viewform).
 
 
 ## v3.0.0 beta · 28.12.2026

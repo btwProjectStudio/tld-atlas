@@ -1,3 +1,18 @@
+# BPS MAPS 2027 · История / Changelog
+
+## v4.0beta · 02.01.2027 · Предварительная версия / Beta preview
+
+За несколько выпусков BPS MAPS вырос из простого атласа в интерактивную карту на основе игровых замеров. Опубликованный счётчик меток вырос с 7 535 в v2 до 97 565 уникальных меток в v4.0beta — почти в 13 раз. Теперь в итог также входят метки на планах помещений и наблюдения для всех уровней сложности, поэтому это сравнение объёма каталогов, а не строгий замер прироста одинаковой выборки.
+
+Over several releases, BPS MAPS has grown from a simple atlas into an interactive map based on in-game measurements. The published pin count grew from 7,535 in v2 to 97,565 unique pins in v4.0beta — nearly 13 times as many. The new total also includes interior floor-plan pins and observations across all difficulties, so this compares the size of the published catalogues, not a like-for-like growth measurement.
+
+29 карт и 97 565 меток при выборе всех сложностей. Из них 56 109 учтены снаружи и 41 456 на планах. Совпадающие точки учитываются один раз. Фильтры меняют доступный набор. Добавлены осмотр рельефа и помещений в 3D, переходы между картами и этажами, поиск по наблюдениям и выбор соседних объектов. Общие настройки языка и эффектов доступны в 2D и 3D. В разделе «Все метки» можно сравнить количество мест по регионам. Появились дополнительные словари, адаптивное управление и автономная веб-загрузка.
+
+29 maps and 97,565 pins across all difficulties. The total includes 56,109 outdoor pins and 41,456 on plans. Shared locations count once. Filters change the visible set. Explore terrain and interiors in 3D, navigate between maps and floors, search observations and inspect nearby places. Language and effect controls work across 2D and 3D. All pins lists counts by region. This beta adds dictionaries, responsive touch controls and offline web caching.
+
+[Языки и ограничения перевода / Translation coverage](LANGUAGES.md) · [Архив выпусков / All releases](https://github.com/btwProjectStudio/tld-atlas/releases) · [Метки версий / Git tags](https://github.com/btwProjectStudio/tld-atlas/tags)
+
+
 # BPS MAPS · The Long Dark · v3.0.0 beta
 
 [English](#en) · [Русский](#ru) · [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861265813) · [GitHub Releases](https://github.com/btwProjectStudio/tld-atlas/releases/tag/v3.0.0-beta)
